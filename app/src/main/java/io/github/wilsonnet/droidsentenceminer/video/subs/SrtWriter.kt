@@ -1,12 +1,41 @@
 package io.github.wilsonnet.droidsentenceminer.video.subs
 
-// TEMPORARY STUB (lead): replaced by the sync agent's implementation on merge.
+import java.util.Locale
 
-/** Stub. */
+/** Writes cues as SubRip text. */
 object SrtWriter {
-    /** Stub. */
-    fun write(cues: List<SubtitleCue>): String =
-        cues.mapIndexed { i, c -> "${i + 1}\n${t(c.startMs)} --> ${t(c.endMs)}\n${c.text}\n" }.joinToString("\n")
+    private const val MS_PER_SECOND = 1000L
+    private const val MS_PER_MINUTE = 60_000L
+    private const val MS_PER_HOUR = 3_600_000L
 
-    private fun t(ms: Long): String = "%02d:%02d:%02d,%03d".format(ms / 3600000, ms / 60000 % 60, ms / 1000 % 60, ms % 1000)
+    /** [cues] as an SRT document (numbered from 1, `\n` line endings, negative times clamped to 0). */
+    fun write(cues: List<SubtitleCue>): String {
+        val out = StringBuilder()
+        for ((i, cue) in cues.withIndex()) {
+            out
+                .append(i + 1)
+                .append('\n')
+                .append(time(cue.startMs))
+                .append(" --> ")
+                .append(time(cue.endMs))
+                .append('\n')
+            // A blank line would end the cue early; keep the text's lines, never empty ones.
+            cue.text
+                .split('\n')
+                .filter { it.isNotBlank() }
+                .forEach { out.append(it).append('\n') }
+            out.append('\n')
+        }
+        return out.toString()
+    }
+
+    /** `HH:MM:SS,mmm` for [ms] (clamped to 0). */
+    fun time(ms: Long): String {
+        val t = ms.coerceAtLeast(0L)
+        val hours = t / MS_PER_HOUR
+        val minutes = t % MS_PER_HOUR / MS_PER_MINUTE
+        val seconds = t % MS_PER_MINUTE / MS_PER_SECOND
+        val millis = t % MS_PER_SECOND
+        return String.format(Locale.ROOT, "%02d:%02d:%02d,%03d", hours, minutes, seconds, millis)
+    }
 }
