@@ -16,7 +16,7 @@ import org.json.JSONObject
  */
 object DebugExtras {
     /** Paths answered by [handle]. */
-    val PATHS = setOf("/whats_new", "/card_contents", "/card_fields", "/manga_ocr", "/manga_enhance") + AiDebug.PATHS + VideoDebug.PATHS
+    val PATHS = setOf("/whats_new", "/card_contents", "/card_fields", "/manga_ocr", "/manga_enhance") + AiDebug.PATHS + VideoDebug.PATHS + JimakuDebug.PATHS
 
     /** Answers one request for a path in [PATHS]. */
     fun handle(app: Application, path: String, params: Map<String, String>): JSONObject {
@@ -28,6 +28,7 @@ object DebugExtras {
                 "/manga_enhance" -> EnhanceDebug.handle(app, params)
                 in AiDebug.PATHS -> AiDebug.handle(app, path, params)
                 in VideoDebug.PATHS -> VideoDebug.handle(app, path, params)
+                in JimakuDebug.PATHS -> JimakuDebug.handle(app, path, params) ?: JSONObject()
                 else -> MangaDebug.handle(app, params)
             }
         return response

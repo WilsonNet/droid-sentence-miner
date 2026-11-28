@@ -144,6 +144,7 @@ fun SettingsScreen(modifier: Modifier = Modifier, onOpen: (String) -> Unit = {})
             "Backend, deck, note type and fields" + if (ankiDeck.isNotBlank()) " · deck: $ankiDeck" else "",
         ) { onOpen(io.github.wilsonnet.droidsentenceminer.PAGE_ANKI) }
         AiSettingsRow(onOpen = { onOpen(PAGE_AI) })
+        Card(Modifier.fillMaxWidth()) { JimakuKeySettings(Modifier.padding(16.dp)) }
         LanguageLookupOptionsCard(languageCode = language.code)
 
         Card(Modifier.fillMaxWidth()) {
