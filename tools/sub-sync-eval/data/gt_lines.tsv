@@ -1,0 +1,22 @@
+# Hand-verified speech onsets, ep24 (tools/sub-sync-eval/README.md, "Hand ground truth").
+# cue index (0-based, ep24.srt order)	onset s (media time, read off a spectrogram)	ASR onset s	cue start s (broadcast)	note
+2	10.37	10.50	56.348	
+11	110.73	110.84	157.515	
+17	131.10	131.24	177.469	
+36	216.38	216.34	262.353	
+52	286.76	286.70	332.490	plosive k
+58	322.60	322.62	368.459	
+74	391.67	391.68	438.329	
+85	445.77	445.80	492.450	battle noise, Silero misses it
+96	502.13	502.08	548.306	
+129	674.74	674.52	720.344	ASR 0.2 s early
+142	743.70	743.56	788.479	
+150	785.79	785.86	831.455	
+164	873.60	873.56	919.343	
+175	960.80	960.78	1007.298	shout over battle
+182	1013.36	1013.50	1059.383	shout over battle
+194	1104.28	1104.40	1150.441	
+209	1194.03	1194.16	1240.464	affricate ch
+220	1248.08	1248.30	1294.518	
+224	1261.33	1261.36	1307.397	
+226	1273.38	1273.42	1319.476	
