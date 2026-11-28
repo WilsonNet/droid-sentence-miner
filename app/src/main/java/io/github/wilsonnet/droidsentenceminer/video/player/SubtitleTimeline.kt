@@ -10,9 +10,16 @@ import io.github.wilsonnet.droidsentenceminer.video.subs.SubtitleCue
  * @property cues subtitle lines sorted by start.
  */
 @Immutable
-data class SubtitleTimeline(val cues: List<SubtitleCue>) {
+class SubtitleTimeline(val cues: List<SubtitleCue>) {
     /** Whether there are no lines. */
     val isEmpty: Boolean get() = cues.isEmpty()
+
+    // Value equality (as the data class had), so StateFlow skips identical timelines.
+    override fun equals(other: Any?): Boolean = other is SubtitleTimeline && other.cues == cues
+
+    override fun hashCode(): Int = cues.hashCode()
+
+    override fun toString(): String = "SubtitleTimeline(cues=$cues)"
 
     /** Index of the line shown at [timeMs] (the latest one starting before it that hasn't ended), or -1. */
     fun activeIndex(timeMs: Long): Int {
@@ -29,7 +36,7 @@ data class SubtitleTimeline(val cues: List<SubtitleCue>) {
         var high = cues.lastIndex
         var found = -1
         while (low <= high) {
-            val mid = (low + high) ushr 1
+            val mid = low + high ushr 1
             if (cues[mid].startMs <= timeMs) {
                 found = mid
                 low = mid + 1

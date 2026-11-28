@@ -6,6 +6,39 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Added
+- **Video player with subs2srs-style mining.** A new *Video* tab plays your episodes with mpv
+  (the same engine as mpv-android: hardware decoding, every container and codec, styled
+  subtitles). The app draws the Japanese subtitle line itself, so you can tap any word to look it
+  up. *+ Anki* makes a card with the line as the sentence, the line's audio cut straight from the
+  file and the paused frame as the picture. It also has asbplayer/mpvacious tools:
+  - a scrolling list of every line; tap one to jump to it
+  - *Auto-pause* at the end of each line
+  - previous / next / replay line, on screen and on a keyboard (A / D / R, ← →, Space)
+  - adjustable padding for the card audio
+  - picture-in-picture
+- **Subtitle sync, four ways.**
+  - *Sync to audio* matches the lines to the episode's speech. It finds the global offset,
+    framerate mismatches (25 vs 23.976 fps) and the jumps left by commercial breaks or a cut
+    opening, in about 3 seconds for a 24-minute episode.
+  - *Sync to another subtitle* uses a correctly timed file (for example the English track) as the
+    reference.
+  - *±100 ms / ±1 s* steps.
+  - *Previous / Current / Next line to now* moves one line to the current moment, optionally only
+    from that line on, to fix the part after a commercial break.
+  - Synced timings are saved with the episode, and every automatic sync can be undone.
+- **Video library.** Episodes are grouped by series, with thumbnails, a "Continue watching" row,
+  progress bars, watched marks and the subtitle status of each episode.
+  - *Add videos* opens the system picker. Pick from the device, or from Google Drive through the
+    Drive app in the picker's side menu: Drive videos are copied to the tablet with a progress bar.
+  - Subtitles picked together with the videos pair with them by file name.
+- **Jimaku subtitles (bring your own key).** *Find subtitles on Jimaku* searches jimaku.cc by
+  series and episode (anime and live action) and downloads `.srt`/`.ass` files, unpacking `.zip`
+  archives. The key is stored encrypted under *Settings → Jimaku*.
+- **"Open with" for video files.** Any app can open a video in the player.
+- TV-caption half-width katakana (ﾄﾞﾓﾝ) is shown and mined as normal katakana, and speaker labels
+  like (竜也) are left off the card's sentence.
+
 ## [0.12.0] — 2026-11-27
 
 ### Added

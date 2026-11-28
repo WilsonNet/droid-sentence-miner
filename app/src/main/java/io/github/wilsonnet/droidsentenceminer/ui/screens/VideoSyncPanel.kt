@@ -110,9 +110,9 @@ private fun LineToNowSection(session: VideoSession) {
             }
             Switch(checked = isFromLineOn, onCheckedChange = { isFromLineOn = it })
         }
-        timeline.cues.getOrNull(current)?.let {
+        timeline.cues.getOrNull(current)?.let { cue ->
             Text(
-                "Current: ${formatTime(it.startMs)}  ${it.text.replace('\n', ' ')}",
+                text = "Current: ${formatTime(cue.startMs)}  ${cue.text.replace(oldChar = '\n', newChar = ' ')}",
                 style = MaterialTheme.typography.bodySmall,
                 maxLines = 2,
             )

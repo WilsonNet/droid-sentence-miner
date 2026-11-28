@@ -89,6 +89,7 @@ export default defineConfig({
             { label: "Screen dictionary", slug: "docs/guides/screen-dictionary" },
             { label: "Manual scan and bubble", slug: "docs/guides/manual-scan" },
             { label: "Books and manga", slug: "docs/guides/books" },
+            { label: "Video player", slug: "docs/guides/video" },
             { label: "Live text window", slug: "docs/guides/live-text" },
             { label: "Texts and sentence audio", slug: "docs/guides/texts-and-audio" },
             { label: "Anki mining", slug: "docs/guides/anki" },

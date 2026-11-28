@@ -13,8 +13,8 @@ import androidx.core.graphics.createBitmap
 import io.github.wilsonnet.droidsentenceminer.audio.AudioSegment
 import io.github.wilsonnet.droidsentenceminer.video.media.AudioDecoder
 import io.github.wilsonnet.droidsentenceminer.video.subs.SubtitleCue
+import io.github.wilsonnet.droidsentenceminer.video.subs.SubtitleText
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -55,7 +55,6 @@ class VideoSession(
     private val mutableOffsetMs = MutableStateFlow(0L)
     private val mutableActiveCue = MutableStateFlow(-1)
     private val mutableLastStartedCue = MutableStateFlow(-1)
-    private var autoPauseJob: Job? = null
     private var armedCue = -1
 
     /** The engine. */
@@ -101,7 +100,7 @@ class VideoSession(
 
     /** Replaces the study subtitles (a freshly loaded or synced file). */
     fun setSubtitles(cues: List<SubtitleCue>) {
-        mutableTimeline.value = SubtitleTimeline(cues.sortedBy { it.startMs })
+        mutableTimeline.value = SubtitleTimeline(displayed(cues))
         mutableOffsetMs.value = 0
         armedCue = -1
         updateActive(player.currentPositionMs())
@@ -167,7 +166,7 @@ class VideoSession(
 
     /** Replaces the timeline with a synced one (auto sync result). */
     fun applySynced(cues: List<SubtitleCue>) {
-        mutableTimeline.value = SubtitleTimeline(cues.sortedBy { it.startMs })
+        mutableTimeline.value = SubtitleTimeline(displayed(cues))
         armedCue = -1
         updateActive(player.currentPositionMs())
         onTimelineEdited?.invoke(timeline.value.cues)
@@ -178,18 +177,23 @@ class VideoSession(
         val settings = prefs.settings.value
         val start = (cue.startMs - settings.clipPadBeforeMs).coerceAtLeast(0)
         val end = cue.endMs + settings.clipPadAfterMs
-        return AudioDecoder.extractClip(context, source.uri, start, end)
+        return AudioDecoder.extractClip(context = context, uri = source.uri, startMs = start, endMs = end)
     }
 
     /** The video frame on screen right now, cropped to the picture (no subtitles, no controls). */
     suspend fun grabFrame(): Bitmap? {
-        val view = surfaceView ?: return null
+        val view = surfaceView
+        val isReady = view != null && view.width > 0 && view.height > 0 && view.holder.surface.isValid
+        return if (view != null && isReady) copyFrame(view) else null
+    }
+
+    // PixelCopy of the picture area of [view]; null when the copy fails.
+    private suspend fun copyFrame(view: SurfaceView): Bitmap? {
         val width = view.width
         val height = view.height
-        if (width <= 0 || height <= 0 || !view.holder.surface.isValid) return null
         val state = player.state.value
-        val crop = PlayerSources.pictureRect(width, height, state.videoWidth, state.videoHeight)
-        val bitmap = createBitmap(crop.width(), crop.height())
+        val crop = PlayerSources.pictureRect(surfaceW = width, surfaceH = height, videoW = state.videoWidth, videoH = state.videoHeight)
+        val bitmap = createBitmap(width = crop.width(), height = crop.height())
         val result =
             suspendCancellableCoroutine { cont ->
                 PixelCopy.request(view, crop, bitmap, { code -> cont.resume(code) }, Handler(Looper.getMainLooper()))
@@ -199,7 +203,6 @@ class VideoSession(
 
     /** Stops the player and frees it. */
     fun release() {
-        autoPauseJob?.cancel()
         player.release()
     }
 
@@ -243,7 +246,14 @@ class VideoSession(
     }
 }
 
-private fun SubtitleCue.shifted(deltaMs: Long): SubtitleCue = copy(startMs = startMs + deltaMs, endMs = endMs + deltaMs)
+// Sorted by start, half-width katakana (TV captions) shown as normal kana.
+internal fun displayed(cues: List<SubtitleCue>): List<SubtitleCue> {
+    val shown = cues.map { it.copy(text = SubtitleText.forDisplay(it.text)) }
+    return shown.sortedBy { it.startMs }
+}
+
+internal fun SubtitleCue.shifted(deltaMs: Long): SubtitleCue =
+    copy(startMs = startMs + deltaMs, endMs = endMs + deltaMs)
 
 /** Opening sources for mpv and mapping the picture inside the surface. */
 internal object PlayerSources {

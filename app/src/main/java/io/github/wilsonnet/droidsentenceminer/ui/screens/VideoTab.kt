@@ -1,7 +1,6 @@
 package io.github.wilsonnet.droidsentenceminer.ui.screens
 
 import android.content.Context
-import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -9,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.net.toUri
 import io.github.wilsonnet.droidsentenceminer.AppContainer
 import io.github.wilsonnet.droidsentenceminer.video.library.VideoEntity
 import io.github.wilsonnet.droidsentenceminer.video.player.VideoPlayerActivity
@@ -32,7 +32,9 @@ fun VideoTab(modifier: Modifier = Modifier) {
             fileName = video.sourceName,
             onPicked = { name, bytes ->
                 jimakuFor = null
-                container.appScope.launch { container.videoRepo.setSubtitle(video.id, name, bytes, VideoEntity.SUBTITLE_JIMAKU) }
+                container.appScope.launch {
+                    container.videoRepo.setSubtitle(id = video.id, name = name, bytes = bytes, source = VideoEntity.SUBTITLE_JIMAKU)
+                }
             },
             onDismiss = { jimakuFor = null },
         )
@@ -42,7 +44,7 @@ fun VideoTab(modifier: Modifier = Modifier) {
 private fun play(context: Context, video: VideoEntity) {
     VideoPlayerActivity.start(
         context = context,
-        uri = Uri.parse(video.uri),
+        uri = video.uri.toUri(),
         title = video.title,
         videoId = video.id,
         subtitlePath = video.subtitlePath,

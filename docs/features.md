@@ -138,6 +138,48 @@ Everything the app does, in detail. The short version is in the [README](../READ
   full-screen interactive cropper with *Panel*, *Bubble*, and *Full page* quick presets, corner/edge
   resize handles, inside move, and outside redraw so the Anki card's picture contains only the
   panel or bubble you want rather than the whole page.
+- **Video player (subs2srs / mpvacious / asbplayer style)** — the *Video* tab's library opens
+  episodes in a full-screen player built on libmpv (mpv-android's engine,
+  `dev.jdtech.mpv:libmpv`):
+  - **Playback:** MediaCodec zero-copy decoding with FFmpeg fallback, every container, and exact
+    seeks to line starts. Rotation keeps playing without a reload, and it has picture-in-picture.
+  - **Subtitles:** the study subtitle is drawn by the app (outlined text), so every character is
+    tappable. A tap opens the usual lookup popup and pauses playback, which resumes on close.
+    Half-width katakana from TV captions is shown as normal katakana. Without an external file,
+    an embedded text track's current line (mpv `sub-text`) is shown instead.
+  - **Mining:** the popup's *+ Anki* adds the line (speaker labels and narration brackets removed)
+    as the sentence, the line's audio cut from the file (padding set in *Settings*, default
+    −150 / +350 ms), and the paused frame (PixelCopy of the video surface, no subtitles or
+    controls) as the picture.
+  - **Controls:** previous/next/replay line, *Auto-pause* at the end of each line, ±5 s double-tap
+    seek, and keyboard shortcuts (Space/K, ← →, Shift+← → or A/D for lines, R/S replay, P
+    auto-pause, Z/X offset).
+  - **Lines panel:** every line in a list beside the video in landscape, or under it in portrait.
+    The current line is highlighted and followed; tap a line to seek to it.
+- **Subtitle sync** — the player's *Sync* tab:
+  - **Sync to audio:** a speech-activity signal from the episode (decoded by a headless mpv, about
+    2.5 s for 24 minutes on the Pad 7) is matched to the lines. FFT cross-correlation finds the
+    global offset and a framerate ratio; an alass-style split pass gives each block of lines its
+    own offset, for commercial breaks and cut openings.
+  - **Sync to another subtitle:** a correctly timed file is the reference.
+  - **Manual:** ±100 ms / ±1 s steps, and *Previous / Current / Next line to now*, optionally
+    *only from that line on*.
+  - Results show the offsets of each part and can be undone. Edited timings are saved as the
+    episode's `.synced.srt`.
+- **Video library** — series shelf, *Continue watching*, episode lists with thumbnails, progress,
+  watched marks and subtitle status (none / Japanese subs / synced). *Add videos* uses the system
+  picker:
+  - Device files are linked in place.
+  - Cloud files (Google Drive through the Drive app) are copied into app storage with byte
+    progress, so seeking is instant.
+  - Subtitles picked together with the videos pair with them by stem, including tags like `.ja`
+    and `.jpn`.
+  - Per episode: attach a subtitle file, *Find subtitles on Jimaku*, mark watched, or remove.
+- **Jimaku** — bring-your-own-key subtitle search on jimaku.cc:
+  - Searches by series name and episode number parsed from the file name. Anime is tried first,
+    then live action.
+  - Results are filtered to the episode, and `.zip` archives are unpacked.
+  - The key is stored encrypted, under *Settings → Jimaku* or inline in the sheet.
 - **Book mode (paper books, manga)** — the *Book* tab takes a photo with Samsung Camera on Galaxy
   phones (any camera app elsewhere) or picks one from the gallery, reads the page with ML Kit — vertical (tategaki, columns right to left)
   and horizontal print — and outlines each paragraph on the photo. Tap a paragraph, tap a word,

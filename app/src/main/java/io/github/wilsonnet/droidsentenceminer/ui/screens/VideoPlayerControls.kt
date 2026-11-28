@@ -53,6 +53,9 @@ import java.util.Locale
 private const val SCRIM_ALPHA = 0.72f
 private const val PLAY_BUTTON_DP = 72
 private const val PLAY_ICON_DP = 40
+private const val COMPACT_PLAY_BUTTON_DP = 52
+private const val COMPACT_PLAY_ICON_DP = 30
+private const val COMPACT_CENTER_TOP_DP = 56
 private const val SECONDS_PER_MINUTE = 60
 private const val MS_PER_SECOND = 1000
 private const val MINUTES_PER_HOUR = 60
@@ -71,6 +74,7 @@ fun VideoControls(
     onClose: () -> Unit,
     onInteraction: () -> Unit,
     isPortrait: Boolean,
+    isCompact: Boolean,
     modifier: Modifier = Modifier,
 ) {
     AnimatedVisibility(visible = isVisible, enter = fadeIn(), exit = fadeOut(), modifier = modifier) {
@@ -83,7 +87,14 @@ fun VideoControls(
                 isPortrait = isPortrait,
                 modifier = Modifier.align(Alignment.TopCenter),
             )
-            ControlsCenter(session, onInteraction, Modifier.align(Alignment.Center))
+            // On a short stage (phone portrait) the row sits under the top bar, clear of the subtitle.
+            val centerModifier =
+                if (isCompact) {
+                    Modifier.align(Alignment.TopCenter).padding(top = COMPACT_CENTER_TOP_DP.dp)
+                } else {
+                    Modifier.align(Alignment.Center)
+                }
+            ControlsCenter(session = session, onInteraction = onInteraction, isCompact = isCompact, modifier = centerModifier)
             ControlsSeekBar(session, onInteraction, Modifier.align(Alignment.BottomCenter))
         }
     }
@@ -115,14 +126,14 @@ private fun ControlsTopBar(
         }
         Column(Modifier.weight(1f)) {
             Text(
-                session.source.title,
+                text = session.source.title,
                 color = Color.White,
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             session.source.subtitleName?.let {
-                Text(it, color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                Text(text = it, color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.labelSmall, maxLines = 1)
             }
         }
         FilterChip(
@@ -130,9 +141,17 @@ private fun ControlsTopBar(
             onClick = { session.prefs.update { it.copy(isAutoPause = !it.isAutoPause) } },
             label = { Text("Auto-pause") },
         )
-        if (!isPortrait) PanelToggle(Icons.AutoMirrored.Filled.Subject, "Subtitle lines", VideoPanel.LINES, panel, onPanel)
-        PanelToggle(Icons.Default.Sync, "Sync subtitles", VideoPanel.SYNC, panel, onPanel)
-        PanelToggle(Icons.Default.Tune, "Player settings", VideoPanel.SETTINGS, panel, onPanel)
+        if (!isPortrait) {
+            PanelToggle(
+                icon = Icons.AutoMirrored.Filled.Subject,
+                label = "Subtitle lines",
+                target = VideoPanel.LINES,
+                panel = panel,
+                onPanel = onPanel,
+            )
+        }
+        PanelToggle(icon = Icons.Default.Sync, label = "Sync subtitles", target = VideoPanel.SYNC, panel = panel, onPanel = onPanel)
+        PanelToggle(icon = Icons.Default.Tune, label = "Player settings", target = VideoPanel.SETTINGS, panel = panel, onPanel = onPanel)
     }
 }
 
@@ -156,7 +175,7 @@ private fun PanelToggle(icon: ImageVector, label: String, target: VideoPanel, pa
 // Previous line, play/pause, next line, replay line.
 @Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun ControlsCenter(session: VideoSession, onInteraction: () -> Unit, modifier: Modifier = Modifier) {
+private fun ControlsCenter(session: VideoSession, onInteraction: () -> Unit, isCompact: Boolean, modifier: Modifier = Modifier) {
     val state by session.player.state.collectAsState()
     val white = IconButtonDefaults.iconButtonColors(contentColor = Color.White)
     Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically, modifier = modifier) {
@@ -173,12 +192,12 @@ private fun ControlsCenter(session: VideoSession, onInteraction: () -> Unit, mod
                 session.player.togglePause()
             },
             shape = CircleShape,
-            modifier = Modifier.size(PLAY_BUTTON_DP.dp),
+            modifier = Modifier.size(if (isCompact) COMPACT_PLAY_BUTTON_DP.dp else PLAY_BUTTON_DP.dp),
         ) {
             Icon(
                 if (state.isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
                 contentDescription = if (state.isPaused) "Play" else "Pause",
-                modifier = Modifier.size(PLAY_ICON_DP.dp),
+                modifier = Modifier.size(if (isCompact) COMPACT_PLAY_ICON_DP.dp else PLAY_ICON_DP.dp),
             )
         }
         IconButton(

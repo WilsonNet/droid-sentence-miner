@@ -44,6 +44,11 @@ object AudioDecoder {
 
     private const val TAG = "DSM-VideoAudio"
     private const val TIMEOUT_US = 10_000L
+    private const val POLL_US = 1_000L
+    private const val PERCENT = 100L
+    private const val FEED_NONE = 0
+    private const val FEED_QUEUED = 1
+    private const val FEED_END = 2
     private const val US_PER_MS = 1000L
     private const val US_PER_SECOND = 1_000_000L
     private const val SHORT_SCALE = 32_768f
@@ -78,6 +83,7 @@ object AudioDecoder {
     ) {
         withContext(io) {
             var resampler: StreamingResampler? = null
+            var reported = -1
             decode(context = context, uri = uri, startUs = 0L, endUs = Long.MAX_VALUE) {
                     pcm,
                     format,
@@ -90,7 +96,12 @@ object AudioDecoder {
                         resampler = it
                     }
                 onChunk(active.process(mono))
-                if (durationUs > 0) onProgress((ptsUs.toFloat() / durationUs).coerceIn(minimumValue = 0f, maximumValue = 1f))
+                // Whole percents only: a progress callback per AAC frame (67 k per episode) flooded the UI.
+                val percent = if (durationUs > 0) (ptsUs * PERCENT / durationUs).toInt() else -1
+                if (percent > reported) {
+                    reported = percent
+                    onProgress((percent / PERCENT.toFloat()).coerceIn(minimumValue = 0f, maximumValue = 1f))
+                }
             }
             resampler?.let { onChunk(it.flush()) }
             onProgress(1f)
@@ -218,8 +229,14 @@ object AudioDecoder {
         var isOutputDone = false
         while (!isOutputDone) {
             currentCoroutineContext().ensureActive()
-            if (!isInputDone) isInputDone = feed(extractor = extractor, codec = codec, endUs = endUs)
-            val index = codec.dequeueOutputBuffer(info, TIMEOUT_US)
+            // Keep every free input buffer filled: feeding one sample and then waiting for its
+            // output (lock-step) stalled ~1.7 ms per AAC frame, 2 minutes for a 24-minute episode.
+            var fed = FEED_QUEUED
+            while (!isInputDone && fed == FEED_QUEUED) {
+                fed = feed(extractor = extractor, codec = codec, endUs = endUs)
+                isInputDone = fed == FEED_END
+            }
+            val index = codec.dequeueOutputBuffer(info, if (isInputDone) TIMEOUT_US else POLL_US)
             when {
                 index == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
                     format = PcmFormat.from(format = codec.outputFormat, fallback = format)
@@ -239,32 +256,36 @@ object AudioDecoder {
         }
     }
 
-    // Queues one input sample; true once end of stream (or [endUs]) was queued.
-    private fun feed(extractor: MediaExtractor, codec: MediaCodec, endUs: Long): Boolean {
-        val index = codec.dequeueInputBuffer(TIMEOUT_US)
+    // Queues one input sample without waiting: FEED_NONE (no free buffer), FEED_QUEUED or FEED_END
+    // (end of stream or [endUs] queued).
+    private fun feed(extractor: MediaExtractor, codec: MediaCodec, endUs: Long): Int {
+        val index = codec.dequeueInputBuffer(0L)
         val buffer = if (index >= 0) codec.getInputBuffer(index) else null
-        var isEnd = false
+        var result = FEED_NONE
         if (buffer != null) {
             val size = extractor.readSampleData(buffer, 0)
-            isEnd = size < 0 || extractor.sampleTime >= endUs
+            val isEnd = size < 0 || extractor.sampleTime >= endUs
             if (isEnd) {
                 codec.queueInputBuffer(index, 0, 0, 0L, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+                result = FEED_END
             } else {
                 codec.queueInputBuffer(index, 0, size, extractor.sampleTime, 0)
                 extractor.advance()
+                result = FEED_QUEUED
             }
         }
-        return isEnd
+        return result
     }
 
     private fun readPcm(buffer: ByteBuffer, format: PcmFormat): FloatArray {
         val ordered = buffer.order(ByteOrder.nativeOrder())
         return if (format.isFloat) {
             val floats = ordered.asFloatBuffer()
-            FloatArray(floats.remaining()) { floats.get(it) }
+            FloatArray(floats.remaining()).also { floats.get(it) }
         } else {
-            val shorts = ordered.asShortBuffer()
-            FloatArray(shorts.remaining()) { shorts.get(it) / SHORT_SCALE }
+            val view = ordered.asShortBuffer()
+            val shorts = ShortArray(view.remaining()).also { view.get(it) }
+            FloatArray(shorts.size) { shorts[it] / SHORT_SCALE }
         }
     }
 

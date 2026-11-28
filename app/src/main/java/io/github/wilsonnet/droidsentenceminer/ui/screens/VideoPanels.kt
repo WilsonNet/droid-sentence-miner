@@ -52,7 +52,7 @@ fun VideoPanelContent(session: VideoSession, panel: VideoPanel, onPanel: (VideoP
             when (panel) {
                 VideoPanel.SYNC -> VideoSyncPanel(session, Modifier.weight(1f).verticalScroll(rememberScrollState()))
                 VideoPanel.SETTINGS -> VideoSettingsPanel(session, Modifier.weight(1f).verticalScroll(rememberScrollState()))
-                else -> SubtitleLinesPanel(session, Modifier.weight(1f))
+                VideoPanel.LINES, VideoPanel.NONE -> SubtitleLinesPanel(session, Modifier.weight(1f))
             }
         }
     }
@@ -91,7 +91,7 @@ private fun SubtitleLinesPanel(session: VideoSession, modifier: Modifier = Modif
     }
     if (timeline.isEmpty) {
         Text(
-            "No subtitle file loaded. Attach one from the library, find one on Jimaku, or open Sync to load a file.",
+            text = "No subtitle file loaded. Attach one from the library, find one on Jimaku, or open Sync to load a file.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = modifier.padding(24.dp),
@@ -111,14 +111,14 @@ private fun SubtitleLinesPanel(session: VideoSession, modifier: Modifier = Modif
                     .padding(horizontal = 16.dp, vertical = 10.dp),
             ) {
                 Text(
-                    formatTime(cue.startMs),
+                    text = formatTime(cue.startMs),
                     style = MaterialTheme.typography.labelMedium,
                     fontFamily = FontFamily.Monospace,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.width(TIME_COLUMN_DP.dp),
                 )
                 Text(
-                    cue.text,
+                    text = cue.text,
                     style = MaterialTheme.typography.bodyLarge,
                     color = if (isCurrent) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface,
                     maxLines = 3,

@@ -266,3 +266,35 @@ What was measured, on which device, and how. Recipes and scripts: [`.opencode/sk
   the rest): after the first page every turn showed the finished AI page at once (one AI run per
   turn in the background, logcat `DSM-Enhance`). The cache keys on sampled pixels, not the Bitmap —
   the reader and the prefetcher decoded the same page twice and never shared a cached result.
+
+## Video player and subtitle sync (Xiaomi Pad 7, 2026-11-28)
+
+Test media: *Mirai Sentai Timeranger* ep 20, 21 and 24 (640×480 H.264 + AAC 48 kHz `.mkv`, about
+24 min each) with the broadcast's Japanese closed captions (`.srt`), from Google Drive.
+
+| What | Result |
+| --- | --- |
+| Open → first frame (resume at 2:30) | ~0.4 s; `hwdec=mediacodec` |
+| libass font setup at open | 1.1 s → 0.16 s (cached `fonts.conf`; libmpv needs `config=yes` to read it) |
+| Process CPU while playing (`top`, of 800 %) | 80 % → ~55 % once per-frame positions stopped recomposing the UI (main thread 28 % → 11 %) |
+| Speech detection for sync, whole episode | MediaCodec AAC decode 120–163 s (software Codec2 component, one binder trip per frame) → headless mpv 2.3 s decode, 2.5 s with the VAD |
+| *Sync to audio* in the app, ep 24 | 3.1 s; offset −46.120 s (host ground truth: −46.1 s) |
+| Sentence clip for a card (2.4 s of audio) | 622 ms (MediaCodec) |
+| *+ Anki* from a subtitle word to a note in AnkiDroid | 4.5 s, including word audio; fields verified with `/anki_notes` |
+| Drive import of 2 episodes (616 MB) through the Drive app picker | ~1 min, subtitles paired |
+
+Sync accuracy, host evaluation (`tools/sub-sync-eval`, ep 24): median / p90 start error in
+seconds against hand-checked ground truth.
+
+| Case | DSM | alass | ffsubsync |
+| --- | --- | --- | --- |
+| Real captions | 0.02 / 0.02 | 0.74 / 11.5 | 0.36 / 0.36 |
+| −83 s shift | 0.02 | 19.5 | 139.7 |
+| PAL speed-up | 0.03 | 0.74 / 11.5 | 106.6 |
+| +90 s gap | 0.12 | 0.85 / 11.5 | 118.6 |
+| Broadcast, 3 offsets | 0.05 / 0.15 | 15.5 / 24.0 | 144.1 / 231.7 |
+| 90 s cut | 0.01 / 0.15 | 4.7 / 80.1 | 60.6 / 151.2 |
+
+Against 20 hand-checked speech onsets the median error is 0.32 s. That is how far the captions
+themselves lead the speech, which no shift can remove.
+

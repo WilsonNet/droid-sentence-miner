@@ -1,0 +1,41 @@
+---
+title: Video player
+description: Watch episodes with Japanese subtitles, tap any word, and mine cards with the line's audio and frame — subs2srs in your hand, with automatic subtitle sync and Jimaku.
+---
+
+The **Video** tab is a library of your episodes and an mpv-powered player made for sentence mining,
+in the spirit of mpvacious and asbplayer.
+
+## Adding episodes
+
+Tap **Add videos** and pick the episodes together with their `.srt` / `.ass` files: each subtitle
+pairs with the video of the same name. For **Google Drive**, open the picker's side menu, choose
+*Drive* and browse to the folder (long-press the first file, then tap the others). Drive videos are
+copied to the device first, so seeking is instant; videos already on the device play where they
+are.
+
+No subtitle file? Use the episode's ⋮ menu → **Find subtitles on Jimaku**. It needs a free API key
+from [jimaku.cc/account](https://jimaku.cc/account), stored encrypted on the device.
+
+## Mining
+
+Tap any word in the subtitle: the dictionary popup opens and playback pauses. **+ Anki** adds a card
+with the line as the sentence (speaker names removed), the line's audio cut from the file, and the
+paused frame. The **Lines** panel lists every line; tap one to jump there. Turn on **Auto-pause** to
+stop at the end of each line, and use previous / next / replay line to drill a scene.
+
+Keyboard: Space play/pause, ← → seek, A / D previous / next line, R replay, P auto-pause, Z / X
+subtitle offset.
+
+## Syncing subtitles
+
+Open **Sync**:
+
+- **Sync to audio** matches the lines to the speech in the episode, in a few seconds. It handles a
+  constant offset, a different framerate, and jumps left by commercial breaks.
+- **Sync to another subtitle** uses a correctly timed file (for example an English track) as the
+  reference, which is usually the most accurate.
+- **±100 ms / ±1 s** steps, and **Previous / Current / Next line to now**: pause where a line is
+  spoken and move it here. Turn on *Only from that line on* to fix just the part after a break.
+
+Every automatic sync can be undone, and synced timings are saved with the episode.

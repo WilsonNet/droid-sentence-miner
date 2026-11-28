@@ -77,8 +77,8 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
         MpvOptions.apply(mpv, context)
         mpv.init()
         // Options that only exist as properties after init.
-        mpv.setOptionString("save-position-on-quit", "no")
-        mpv.setOptionString("force-window", "no")
+        mpv.setOptionString(name = "save-position-on-quit", value = "no")
+        mpv.setOptionString(name = FORCE_WINDOW, value = "no")
         mpv.addObserver(this)
         OBSERVED.forEach { (name, format) -> mpv.observeProperty(name, format) }
     }
@@ -88,8 +88,8 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
         if (isReleased) return
         mpv.attachSurface(surface)
         hasSurface = true
-        mpv.setOptionString("force-window", "yes")
-        mpv.setPropertyString("vo", MpvOptions.VIDEO_OUTPUT)
+        mpv.setOptionString(name = FORCE_WINDOW, value = "yes")
+        mpv.setPropertyString(property = "vo", value = MpvOptions.VIDEO_OUTPUT)
         // A file opened before the surface existed would start without video: load it now.
         pendingLoad?.let { mpv.command(it) }
         pendingLoad = null
@@ -98,15 +98,15 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
     /** Tells mpv the surface's new size in px (surfaceChanged). */
     fun resizeSurface(width: Int, height: Int) {
         if (isReleased) return
-        mpv.setPropertyString("android-surface-size", "${width}x$height")
+        mpv.setPropertyString(property = "android-surface-size", value = "${width}x$height")
     }
 
     /** Stops rendering (surfaceDestroyed); playback state is kept. */
     fun detachSurface() {
         if (isReleased) return
         hasSurface = false
-        mpv.setPropertyString("vo", "null")
-        mpv.setOptionString("force-window", "no")
+        mpv.setPropertyString(property = "vo", value = "null")
+        mpv.setOptionString(name = FORCE_WINDOW, value = "no")
         mpv.detachSurface()
     }
 
@@ -114,7 +114,7 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
     fun load(source: String, startMs: Long, isPaused: Boolean) {
         if (isReleased) return
         mutableState.update { PlayerState(isPaused = isPaused) }
-        mpv.setPropertyBoolean("pause", isPaused)
+        mpv.setPropertyBoolean(PAUSE, isPaused)
         val start = if (startMs > 0) "start=${startMs / MS_PER_SECOND_DOUBLE}" else "start=0"
         val command = arrayOf("loadfile", source, "replace", "-1", start)
         if (hasSurface) mpv.command(command) else pendingLoad = command
@@ -123,7 +123,7 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
     /** Pauses or resumes. */
     fun setPaused(isPaused: Boolean) {
         if (isReleased) return
-        mpv.setPropertyBoolean("pause", isPaused)
+        mpv.setPropertyBoolean(PAUSE, isPaused)
     }
 
     /** Toggles pause; at the end of the file, restarts from the beginning. */
@@ -133,7 +133,7 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
             seekTo(0, isExact = false)
             setPaused(isPaused = false)
         } else {
-            mpv.command(arrayOf("cycle", "pause"))
+            mpv.command(arrayOf("cycle", PAUSE))
         }
     }
 
@@ -141,7 +141,7 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
     fun seekTo(positionMs: Long, isExact: Boolean = true) {
         if (isReleased) return
         val seconds = positionMs.coerceAtLeast(0) / MS_PER_SECOND_DOUBLE
-        mpv.command(arrayOf("seek", seconds.toString(), if (isExact) "absolute+exact" else "absolute+keyframes"))
+        mpv.command(arrayOf(SEEK, seconds.toString(), if (isExact) "absolute+exact" else "absolute+keyframes"))
         lastPositionMs = positionMs.coerceAtLeast(0)
         onPosition?.invoke(lastPositionMs)
         mutableState.update { it.copy(positionMs = positionMs.coerceAtLeast(0), isEnded = false) }
@@ -150,19 +150,19 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
     /** Seeks [deltaMs] relative to now. */
     fun seekBy(deltaMs: Long) {
         if (isReleased) return
-        mpv.command(arrayOf("seek", (deltaMs / MS_PER_SECOND_DOUBLE).toString(), "relative+exact"))
+        mpv.command(arrayOf(SEEK, (deltaMs / MS_PER_SECOND_DOUBLE).toString(), "relative+exact"))
     }
 
     /** Sets the playback speed (audio pitch-corrected by mpv's scaletempo2). */
     fun setSpeed(speed: Double) {
         if (isReleased) return
-        mpv.setPropertyDouble("speed", speed)
+        mpv.setPropertyDouble(SPEED, speed)
     }
 
     /** Picks an mpv track ([type] "aid" / "sid" / "secondary-sid"), "no" disables it. */
     fun selectTrack(type: String, id: String) {
         if (isReleased) return
-        mpv.setPropertyString(type, id)
+        mpv.setPropertyString(property = type, value = id)
     }
 
     /** Whether mpv draws its own subtitles (embedded tracks) on the video. */
@@ -173,7 +173,7 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
 
     /** The exact playback position, read synchronously (frame-accurate for the subtitle overlay). */
     fun currentPositionMs(): Long {
-        val seconds = if (isReleased) null else mpv.getPropertyDouble("time-pos")
+        val seconds = if (isReleased) null else mpv.getPropertyDouble(TIME_POS)
         return seconds?.let { (it * MS_PER_SECOND_DOUBLE).roundToLong() } ?: lastPositionMs
     }
 
@@ -187,44 +187,50 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
 
     override fun eventProperty(property: String) {
         // Properties that became unavailable (e.g. `duration` while loading).
-        if (property == "sub-text") mutableState.update { it.copy(embeddedSubText = "") }
+        if (property == SUB_TEXT) mutableState.update { it.copy(embeddedSubText = "") }
     }
 
     override fun eventProperty(property: String, value: Long) {
         when (property) {
             "dwidth" -> mutableState.update { it.copy(videoWidth = value.toInt()) }
             "dheight" -> mutableState.update { it.copy(videoHeight = value.toInt()) }
-            else -> Log.v(TAG, "$property=$value")
+            else -> logOther(property, value)
         }
     }
 
     override fun eventProperty(property: String, value: Boolean) {
         when (property) {
-            "pause" -> mutableState.update { it.copy(isPaused = value) }
+            PAUSE -> mutableState.update { it.copy(isPaused = value) }
             "paused-for-cache", "seeking" -> mutableState.update { it.copy(isBuffering = value) }
             "eof-reached" -> mutableState.update { it.copy(isEnded = value) }
-            else -> Log.v(TAG, "$property=$value")
+            else -> logOther(property, value)
         }
     }
 
     override fun eventProperty(property: String, value: Double) {
         val ms = (value * MS_PER_SECOND_DOUBLE).roundToLong()
         when (property) {
-            "time-pos" -> publishPosition(ms)
-            "duration" -> mutableState.update { it.copy(durationMs = ms) }
-            "speed" -> mutableState.update { it.copy(speed = value) }
+            TIME_POS -> publishPosition(ms)
+            DURATION -> mutableState.update { it.copy(durationMs = ms) }
+            SPEED -> mutableState.update { it.copy(speed = value) }
             "sub-start" -> mutableState.update { it.copy(embeddedSubStartMs = ms) }
             "sub-end" -> mutableState.update { it.copy(embeddedSubEndMs = ms) }
-            else -> Log.v(TAG, "$property=$value")
+            else -> logOther(property, value)
         }
     }
 
     override fun eventProperty(property: String, value: String) {
         when (property) {
-            "sub-text" -> mutableState.update { it.copy(embeddedSubText = value) }
+            SUB_TEXT -> mutableState.update { it.copy(embeddedSubText = value) }
             "hwdec-current" -> mutableState.update { it.copy(hwdec = value) }
             "track-list" -> mutableState.update { it.copy(trackListJson = value) }
-            else -> Log.v(TAG, "$property=$value")
+            else -> logOther(property, value)
+        }
+    }
+
+    private fun logOther(property: String, value: Any) {
+        if (Log.isLoggable(TAG, Log.VERBOSE)) {
+            Log.v(TAG, "$property=$value")
         }
     }
 
@@ -262,19 +268,26 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
         const val UI_POSITION_STEP_MS = 250L
         private const val TAG = "DSM-Mpv"
         private const val MS_PER_SECOND_DOUBLE = 1000.0
+        private const val FORCE_WINDOW = "force-window"
+        private const val PAUSE = "pause"
+        private const val SPEED = "speed"
+        private const val TIME_POS = "time-pos"
+        private const val SUB_TEXT = "sub-text"
+        private const val SEEK = "seek"
+        private const val DURATION = "duration"
         private val OBSERVED =
             listOf(
-                "time-pos" to MPVLib.MpvFormat.MPV_FORMAT_DOUBLE,
-                "duration" to MPVLib.MpvFormat.MPV_FORMAT_DOUBLE,
-                "pause" to MPVLib.MpvFormat.MPV_FORMAT_FLAG,
+                TIME_POS to MPVLib.MpvFormat.MPV_FORMAT_DOUBLE,
+                DURATION to MPVLib.MpvFormat.MPV_FORMAT_DOUBLE,
+                PAUSE to MPVLib.MpvFormat.MPV_FORMAT_FLAG,
                 "paused-for-cache" to MPVLib.MpvFormat.MPV_FORMAT_FLAG,
                 "seeking" to MPVLib.MpvFormat.MPV_FORMAT_FLAG,
                 "eof-reached" to MPVLib.MpvFormat.MPV_FORMAT_FLAG,
-                "speed" to MPVLib.MpvFormat.MPV_FORMAT_DOUBLE,
+                SPEED to MPVLib.MpvFormat.MPV_FORMAT_DOUBLE,
                 "dwidth" to MPVLib.MpvFormat.MPV_FORMAT_INT64,
                 "dheight" to MPVLib.MpvFormat.MPV_FORMAT_INT64,
                 "hwdec-current" to MPVLib.MpvFormat.MPV_FORMAT_STRING,
-                "sub-text" to MPVLib.MpvFormat.MPV_FORMAT_STRING,
+                SUB_TEXT to MPVLib.MpvFormat.MPV_FORMAT_STRING,
                 "sub-start" to MPVLib.MpvFormat.MPV_FORMAT_DOUBLE,
                 "sub-end" to MPVLib.MpvFormat.MPV_FORMAT_DOUBLE,
                 "track-list" to MPVLib.MpvFormat.MPV_FORMAT_STRING,

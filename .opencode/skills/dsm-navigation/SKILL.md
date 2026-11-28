@@ -173,3 +173,17 @@ DSM auto OCR + mic fallback on it): see the `dsm-nightshade` skill.
   `am start` is often dropped (rail tab stays put): wait ~2.5 s and tap again, or re-check with
   uiautomator before the next step. Inspect the popup DOM with DevTools over adb (recipe in AGENTS.md
   → *Glossary images*).
+
+## 7. Google Drive through the system picker (video / manga import)
+
+- DSM's *Add videos* (Video tab) or the manga import opens the DocumentsUI picker. Open its root
+  menu (top-left `ルートを表示する`, ~121,178 in portrait), then `ドライブ`, then `マイドライブ`.
+- The picker's Drive **search** answers `現在、コンテンツを読み込むことができません`. Browse folders
+  instead. The user's test episodes are in `マイドライブ › ajatt › videos › timeranger` (Mirai
+  Sentai Timeranger 20–51 `.mkv` + `.srt`).
+- Multi-select: long-press the first file (`input swipe x y x y 900`), tap the others, then tap
+  `選択` (top-right). The picker lists names as `text=` nodes, so tap by text with a uiautomator
+  dump.
+- To find where a file lives: the Drive app → search → ⋮ on the file → `ファイルの場所を表示`.
+  Tap the breadcrumb `•••` for the full path.
+

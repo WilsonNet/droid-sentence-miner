@@ -12,7 +12,7 @@ internal object AssParser {
     private val DIALOGUE = Regex("""^\s*Dialogue\s*:\s*(.*)$""", RegexOption.IGNORE_CASE)
     private val FORMAT = Regex("""^\s*Format\s*:\s*(.*)$""", RegexOption.IGNORE_CASE)
     private val SECTION = Regex("""^\s*\[(.+)]\s*$""")
-    private val OVERRIDE_BLOCK = Regex("""\{([^}]*)}""")
+    private val OVERRIDE_BLOCK = Regex("""\{([^}]*)\}""")
     private val DRAWING = Regex("""\\p(\d+)""")
     private val KARAOKE = Regex("""\\[kK][fo]?\d""")
     private val POSITIONED = Regex("""\\(?:pos|move)\s*\(""")

@@ -88,3 +88,18 @@ Step by step from a fresh install. The website has the same flow with screenshot
    on Home or in Settings: every AI button disappears.
 10. **Test drive** — the Home tab has a built-in sample (a public-domain Aozora Bunko passage) and
    an image picker to test OCR + lookup without a game.
+
+## Watching videos and mining from subtitles
+
+1. **Video** tab → **Add videos**. Pick the episodes *and* their `.srt`/`.ass` files together.
+   For Google Drive, open the picker's side menu → *Drive*, go to the folder, long-press the first
+   file and tap the others, then *Select*.
+2. Open the series and tap an episode (or *Resume*).
+3. If the subtitles are off, open **Sync** and tap **Sync to audio**. If you have a correctly timed
+   subtitle file in another language, use **Sync to another subtitle** instead. To fix it by hand,
+   pause where a line is spoken and tap **Current** under *Line to now*.
+4. Tap a word in the subtitle to look it up, then tap **+ Anki** for a card with the sentence, its
+   audio and the frame.
+5. No subtitle file? Use the episode's ⋮ menu → **Find subtitles on Jimaku** (needs a free
+   jimaku.cc API key).
+

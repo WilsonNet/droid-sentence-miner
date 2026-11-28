@@ -56,6 +56,13 @@ All GET, all JSON (except `frame.png`). Regions are screen fractions unless note
 | `/quick?l=&t=&r=&b=` | Quick lookup of a box (screen fractions) as if drawn after a bubble tap (accessibility screenshot when `/state.accessibilityScreenshots`, else the projection frame): OCRs it and opens the screen dictionary popup on its first word; returns `lines` read (0 = toast "No Japanese text") |
 | `/live?show=1\|0&mode=compact\|normal\|fullscreen` | Live text window: open/hide it and/or switch mode; returns `shown`, `mode`, `rect` ([x, y, w, h] px) |
 | `/book?file=/sdcard/...` | Book mode: read a page photo (EXIF-rotated, ≤3000 px) with ML Kit into ordered paragraphs (`text`, `vertical`, `box`) and show it in the Book tab — validates tategaki order without a camera |
+| `/video_open?file=&sub=&start=` | Opens the video player on a file (path under the app's `files/`, absolute path, or `content:` URI) with an optional subtitle file and start position (ms). Stage test media with `cat X.mkv \| adb shell run-as <pkg> sh -c 'cat > files/videos/x.mkv'` |
+| `/video_state` | Player state: `positionMs`/`exactPositionMs`, `durationMs`, `paused`, `loaded`, `video` size, `hwdec` (`mediacodec` = hardware), `cues`, `activeCue`/`activeText`, `offsetMs`, `autoPause`, `embeddedSub` |
+| `/video_cmd?pause=1\|0&seek=<ms>&cue=<i>&line=prev\|next\|replay&shift=<ms>&autopause=1\|0` | Drives the open player; answers `/video_state` |
+| `/video_clip?index=` | Cuts line *i*'s card audio (padding from settings): `clipMs`, `rate`, `channels`, `tookMs` |
+| `/video_sync_bench?file=&vad=0` | Speech detection for audio sync on a file: `detectMs` (headless-mpv decode + VAD); `vad=0` times only the decode (`decodeMs`, `samples` at 16 kHz) |
+| `/jimaku_search?q=&anime=1\|0&episode=&file=&entry=&download=` | Jimaku search / files / download with the stored key; failures report the problem kind and advice |
+| `/jimaku_key?set=KEY` | Stores (empty: clears) the Jimaku API key |
 | `/manga_ocr?file=<path>&engine=local\|lens\|lensreg\|mlkit&raw=1&maxdim=` | Manga reader OCR on an image file (app-private, e.g. `files/manga-eval/` via `run-as cp`): `local` = on-device PP-OCRv6_manga + bubble regions (`timings`: `regionMs`/`detMs`/`recMs`/`boxes`), `lens` = Google Lens + Manatan merge, `lensreg` = Lens lines grouped by the bubble detector, `mlkit`. Reports `ms`, grouped `blocks` (`text`, `vertical`, `box`, `lines`, `sfx` = flagged sound effect); `raw=1` adds the engine's `lines` (`box`, `conf`, `glyphs`, `para`) and detected `regions`. `maxdim` = Lens upload size. `engine=reader&mode=auto\|local\|lens\|mlkit` runs the reader's own `MangaOcrEngine.recognize` (`mlkit` = offline: the PaddleOCR pack for French/English/German, ML Kit for Japanese) — use it to check a spaced language's comic path. Benchmark: `tools/manga-eval/run_device.py` + `score.py` |
 | `/ai?enabled=1\|0&mode=app\|api&provider=&key=&model=&url=&protocol=&placement=&app=` | AI settings: sets what is given (key/model/url apply to the provider in effect after `provider=`), returns them with the key masked, `ready`, prompt ids (`(edited)`) and installed AI apps. Providers: `gemini`, `openrouter`, `groq`, `cerebras`, `openai`, `anthropic`, `deepseek`, `mistral`, `xai`, `opencode-go`, `ollama-cloud`, `ollama`, `custom` (`protocol=OPENAI_CHAT\|ANTHROPIC\|GEMINI`) |
 | `/ai_ask?word=&sentence=&prompt=&heal=1` | `heal=1`: the popup's own path (`AiPopupState`: retired model → live replacement, `notice`, `AiFailure` text in `error`). Without it: runs a prompt (default: the settings' default) like the popup: `answer`, `chunks`, `firstTextMs`, `totalMs`, the rendered `prompt`; keeps the answer for the next card (`AiCardNotes`) |
@@ -146,6 +153,16 @@ Push test images where the app can read them without media permissions:
 
 ```bash
 $ADB -s <serial> push test.png /sdcard/Android/data/io.github.wilsonnet.droidsentenceminer.debug/files/
+```
+
+## Video player recipe
+
+```bash
+curl -s "localhost:9099/video_open?file=videos/ep24.mkv&sub=videos/ep24.srt&start=150000"
+curl -s localhost:9099/video_state            # hwdec should be "mediacodec", cues > 0
+curl -s "localhost:9099/video_cmd?cue=50&pause=1"   # then tap a subtitle word over adb, + Anki
+curl -s "localhost:9099/anki_notes?word=..."  # Audio / Picture / Context Sentence filled
+curl -s "localhost:9099/video_sync_bench?file=videos/ep24.mkv"   # ~2.5 s on the Pad 7
 ```
 
 ## Gotchas

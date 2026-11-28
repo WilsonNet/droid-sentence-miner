@@ -15,8 +15,10 @@ import org.json.JSONObject
  * baselined lint findings, see the dsm-lint skill). Add new endpoints here.
  */
 object DebugExtras {
+    private val OWN_PATHS = setOf("/whats_new", "/card_contents", "/card_fields", "/manga_ocr", "/manga_enhance")
+
     /** Paths answered by [handle]. */
-    val PATHS = setOf("/whats_new", "/card_contents", "/card_fields", "/manga_ocr", "/manga_enhance") + AiDebug.PATHS + VideoDebug.PATHS + JimakuDebug.PATHS
+    val PATHS = OWN_PATHS + AiDebug.PATHS + VideoDebug.PATHS + JimakuDebug.PATHS
 
     /** Answers one request for a path in [PATHS]. */
     fun handle(app: Application, path: String, params: Map<String, String>): JSONObject {

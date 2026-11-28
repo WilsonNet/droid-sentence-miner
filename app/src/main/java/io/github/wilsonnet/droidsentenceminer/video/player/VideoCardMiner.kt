@@ -47,7 +47,12 @@ class VideoCardMiner(
                 details = details,
                 audio = encoded,
             )
-        Log.i(TAG, "「${request.word}」 ${(System.nanoTime() - start) / NANOS_PER_MS} ms (${segment?.durationMs ?: 0} ms audio) → $result")
+        if (Log.isLoggable(TAG, Log.INFO)) {
+            Log.i(
+                TAG,
+                "「${request.word}」 ${(System.nanoTime() - start) / NANOS_PER_MS} ms (${segment?.durationMs ?: 0} ms audio) → $result",
+            )
+        }
         return result
     }
 
@@ -73,6 +78,7 @@ class VideoCardMiner(
      * @property frame the paused video frame, if grabbed.
      * @property clip cuts the line's audio from the file.
      */
+    @Suppress("UseDataClass") // Holds a suspend lambda; value equality and copy() would mean nothing here.
     class Request(val word: String, val sentence: String, val frame: Bitmap?, val clip: suspend () -> AudioSegment?)
 
     private companion object {

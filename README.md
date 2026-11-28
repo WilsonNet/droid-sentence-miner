@@ -58,6 +58,11 @@ with AI upscaling (right). Pages: *Black Jack ni Yoroshiku* by Shuho Sato (free 
 - **Tap the real text** — an invisible layer over the on-screen text lets you tap a word in any
   app and get its definition right there. A floating bubble, a live text window and a *Texts* log
   do the same.
+- **Video player for sentence mining** — subs2srs in your hand, like mpvacious and asbplayer:
+  an mpv-powered player where every subtitle word is tappable and *+ Anki* adds the line, its audio
+  cut from the file and the frame. Subtitles sync automatically to the audio or to another
+  subtitle file, or by hand. Episodes come from the device or Google Drive, and subtitles from
+  Jimaku (your own key).
 - **Yomitan dictionaries** — Jitendex, JMdict, monolingual dictionaries, pitch and frequency
   dictionaries, with images and dictionary CSS. Install them with one tap, from files or from
   Google Drive; reorder by dragging.
@@ -132,6 +137,14 @@ in the same commit ([checklist](.opencode/skills/dsm-docs/SKILL.md)). The websit
 ## Credits
 
 This project stands on the shoulders of these projects — thank you:
+
+- **[mpv](https://mpv.io)** / **[mpv-android](https://github.com/mpv-android/mpv-android)** and
+  **[libmpv-android](https://github.com/jarnedemeulemeester/libmpv-android)** (GPL with FFmpeg) are
+  the video player's engine. **[mpvacious](https://github.com/Ajatt-Tools/mpvacious)** and
+  **[asbplayer](https://github.com/killergerbah/asbplayer)** inspired its mining workflow.
+  **[alass](https://github.com/kaegi/alass)** and **[ffsubsync](https://github.com/smacke/ffsubsync)**
+  are the subtitle-sync methods ours builds on and is measured against.
+  **[Jimaku](https://jimaku.cc)** provides the subtitle search.
 
 - **[Manatan](https://github.com/KolbyML/Manatan)**, **[Mokuro](https://github.com/kha-white/mokuro)**,
   and **[Mokuro Reader](https://github.com/ZXY101/mokuro-reader)** — the manga reading UX, `.mokuro`

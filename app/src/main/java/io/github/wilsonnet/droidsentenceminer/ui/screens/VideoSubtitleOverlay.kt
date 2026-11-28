@@ -46,21 +46,14 @@ import io.github.wilsonnet.droidsentenceminer.video.subs.SubtitleCue
 import io.github.wilsonnet.droidsentenceminer.video.subs.SubtitleText
 import kotlinx.coroutines.launch
 
-/** Spacing between the subtitle and the controls / screen edge. */
-internal object VideoControlsMetrics {
-    /** Room the bottom control bar takes when visible. */
-    const val BOTTOM_BAR_DP = 112
-
-    /** Subtitle distance from the bottom edge with the controls hidden. */
-    const val SUBTITLE_MARGIN_DP = 28
-}
-
+private const val SUBTITLE_WIDTH_DIVISOR = 15f
 private const val SUBTITLE_MAX_WIDTH_FRACTION = 0.92f
 private const val OUTLINE_PX = 7f
 private const val HIGHLIGHT_ALPHA = 0.55f
 
 // A word picked in a subtitle line: the frozen line, the character range and its window bounds.
-private class SubtitlePick(val cue: SubtitleCue, val range: IntRange, val anchor: Rect, val wasPlaying: Boolean)
+@Suppress("UseDataClass") // Each tap is a new pick state; value equality would skip recompositions.
+private class SubtitlePick(val cue: SubtitleCue, val range: IntRange, val anchor: Rect, val isResumeOnClose: Boolean)
 
 /**
  * The study subtitle drawn by the app (not mpv), so every character can be tapped: a tap looks
@@ -87,11 +80,18 @@ fun VideoSubtitleOverlay(session: VideoSession, bottomInsetDp: Int, modifier: Mo
             SubtitleLine(
                 cue = shown,
                 highlight = pick?.range,
-                sizeSp = settings.subtitleSizeSp,
+                // At most 1/15 of the stage width: 26 sp filled a phone held upright two lines deep.
+                sizeSp = minOf(a = settings.subtitleSizeSp, b = (maxWidth.value / SUBTITLE_WIDTH_DIVISOR).toInt()),
                 onPick = { range, anchor ->
-                    val wasPlaying = !session.player.state.value.isPaused
+                    val isPlaying = !session.player.state.value.isPaused
                     if (settings.isPauseOnLookup) session.player.setPaused(isPaused = true)
-                    pick = SubtitlePick(shown, range, anchor, wasPlaying = pick?.wasPlaying ?: wasPlaying)
+                    pick =
+                        SubtitlePick(
+                            cue = shown,
+                            range = range,
+                            anchor = anchor,
+                            isResumeOnClose = pick?.isResumeOnClose ?: isPlaying,
+                        )
                 },
                 modifier =
                 Modifier
@@ -104,7 +104,7 @@ fun VideoSubtitleOverlay(session: VideoSession, bottomInsetDp: Int, modifier: Mo
     pick?.let { picked ->
         SubtitleLookup(session, picked) {
             pick = null
-            if (picked.wasPlaying && settings.isPauseOnLookup) session.player.setPaused(isPaused = false)
+            if (picked.isResumeOnClose && settings.isPauseOnLookup) session.player.setPaused(isPaused = false)
         }
     }
 }
@@ -118,7 +118,7 @@ private fun SubtitleLookup(session: VideoSession, pick: SubtitlePick, onDismiss:
     val cardMiner = remember { VideoCardMiner(context, container.miner) }
     var frame by remember(pick.cue) { mutableStateOf<Bitmap?>(null) }
     LaunchedEffect(pick.cue) { frame = session.grabFrame() }
-    val word = pick.cue.text.substring(pick.range.first, pick.range.last + 1)
+    val word = pick.cue.text.substring(startIndex = pick.range.first, endIndex = pick.range.last + 1)
     val sentence = remember(pick.cue) { SubtitleText.forCard(pick.cue.text) }
     WordLookupPopup(
         word = word,
@@ -129,8 +129,8 @@ private fun SubtitleLookup(session: VideoSession, pick: SubtitlePick, onDismiss:
         onMine = { details, edits ->
             val request =
                 VideoCardMiner.Request(word = word, sentence = sentence, frame = frame, clip = {
-                session.clipFor(pick.cue)
-            })
+                    session.clipFor(pick.cue)
+                })
             cardMiner.mine(request, details, edits)
         },
         loadAudio = { session.clipFor(pick.cue) },
@@ -175,15 +175,17 @@ private fun SubtitleLine(
                 .onGloballyPositioned { origin = it.positionInWindow() }
                 .pointerInput(cue) {
                     detectTapGestures { at ->
-                        val l = layout ?: return@detectTapGestures
-                        val index = charIndexAt(l, at, cue.text.length)
-                        if (index >= 0) {
+                        val l = layout
+                        val index = if (l == null) -1 else charIndexAt(l, at, cue.text.length)
+                        if (l != null && index >= 0) {
                             scope.launch {
-                                val range = container.lookup.wordAt(cue.text, index)
-                                if (!range.isEmpty()) {
-                                    val bounds = l.getPathForRange(range.first, range.last + 1).getBounds().translate(origin)
-                                    onPick(range, bounds)
-                                }
+                                container.pickWord(
+                                    text = cue.text,
+                                    index = index,
+                                    layout = l,
+                                    origin = { origin },
+                                    onPick = onPick,
+                                )
                             }
                         }
                     }
@@ -194,6 +196,21 @@ private fun SubtitleLine(
 
 private const val LINE_HEIGHT_FACTOR = 1.3f
 private const val SHADOW_BLUR = 6f
+
+// Looks up the word at [index] and reports its range and window bounds (nothing when no word is there).
+private suspend fun AppContainer.pickWord(
+    text: String,
+    index: Int,
+    layout: TextLayoutResult,
+    origin: () -> Offset,
+    onPick: (IntRange, Rect) -> Unit,
+) {
+    val range = lookup.wordAt(text, index)
+    if (!range.isEmpty()) {
+        val bounds = layout.getPathForRange(start = range.first, end = range.last + 1).getBounds().translate(origin())
+        onPick(range, bounds)
+    }
+}
 
 private fun charIndexAt(layout: TextLayoutResult, at: Offset, length: Int): Int {
     val offset = layout.getOffsetForPosition(at)

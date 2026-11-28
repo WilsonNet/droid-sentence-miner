@@ -143,6 +143,59 @@ reuse the engine with their own pack. Code per language is plain Kotlin of a few
 cannot safely load downloaded code in a sideloaded APK, so modules ship in the APK and only data is
 downloaded. Adding a language: `.opencode/skills/dsm-language/SKILL.md`.
 
+## Video player (`video/`)
+
+```
+VideoLibraryScreen ──► VideoPlayerActivity ──► VideoSession ──► MpvPlayer (libmpv, SurfaceView)
+ (video.db, import      (configChanges,         │  SubtitleTimeline (cues in media time)
+  queue, thumbnails)     PiP, keys)             │  activeCue ◄── mpv time-pos (every frame, off the UI)
+                                                ├─► VideoSubtitleOverlay ──► WordLookupPopup ──► VideoCardMiner
+                                                │     (Compose text, tap → wordAt)                  (AudioDecoder.extractClip
+                                                │                                                    + PixelCopy frame → CardMiner.mine)
+                                                └─► Sync panel ──► SpeechDetector (MpvAudioDecoder: headless mpv,
+                                                                    ao=pcm → FIFO → ModulationVad, 100 Hz)
+                                                                  └► SubtitleSync.toAudio / toReference → applySynced
+                                                                     → VideoProgress.saveSubtitles (.synced.srt)
+```
+
+- `video/player/`:
+  - **`MpvPlayer`** wraps `dev.jdtech.mpv.MPVLib`. Options are in `MpvOptions`: `vo=gpu`,
+    `gpu-context=android`, `hwdec=mediacodec,mediacodec-copy`, a 64 MiB demuxer cache, `hr-seek`,
+    and a cached `fonts.conf`.
+  - **Position:** `PlayerState.positionMs` is published at 4 Hz. Every frame's position goes to
+    `onPosition` only, which `VideoSession` turns into `activeCue`/`lastStartedCue` flows. These
+    emit on line changes, so the UI does not recompose per frame.
+  - **`VideoSession`** holds line navigation, auto-pause (a 16 ms poll only while playing), manual
+    sync, the clip/frame for cards and `applySynced`.
+  - **`VideoProgress`** saves the resume position into the library row (or per URI for "Open
+    with" files) and the edited timings, debounced.
+- `video/subs/`:
+  - **`SubtitleParser`** reads SRT/ASS/VTT, and **`SubtitleFiles.decode`** detects BOM, UTF-16,
+    Shift_JIS and EUC-JP.
+  - **`SubtitleText`** has `forDisplay` (NFKC of half-width katakana) and `forCard` (no speaker
+    labels, narration brackets or music lines; rows joined by the study language).
+  - **`SrtWriter`** writes the synced file.
+- `video/sync/` is pure Kotlin and unit-tested. The method and its measurements are in
+  `tools/sub-sync-eval/README.md`.
+  - **`ModulationVad`:** speech activity at 100 Hz.
+  - **`SubtitleSync`:** a zero-mean FFT cross-correlation over ±120 s and the framerate ratios
+    {1, 24/23.976, 25/23.976, 25/24 and their inverses}. Then an alass-style DP over blocks of
+    lines (split where a gap is longer than ~2 s), maximizing speech overlap minus a split
+    penalty.
+  - **`SubtitleTiming`:** the manual operations.
+- `video/media/`:
+  - **`MpvAudioDecoder`** decodes the whole file for sync through a second, headless libmpv
+    (`ao=pcm` into a FIFO, `untimed`, 16 kHz mono s16).
+  - **`AudioDecoder`** (MediaCodec) cuts the short sentence clips for cards and is the fallback
+    decoder.
+- `video/library/`:
+  - `video.db` is a separate Room DB.
+  - **`VideoImportQueue`** links device files in place and copies cloud files (Drive) into
+    `getExternalFilesDir("videos")`, pairing subtitles by stem.
+  - **`EpisodeName`** parses series and episode from the file name.
+- `video/jimaku/`: **`JimakuClient`** (raw key in `Authorization`, User-Agent set), **`JimakuFiles`**
+  (zip extraction, episode filter) and **`JimakuPrefs`** (key encrypted with `AiKeyStore`).
+
 ## AI explanations (`ai/`)
 
 - **Providers are data, protocols are code.** `AiProvider` rows (`AiProviders.ALL`) name a base URL,

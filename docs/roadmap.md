@@ -57,3 +57,16 @@ Ideas and known gaps, roughly in priority order. Shipped work moves to [CHANGELO
   frame-injection test path.
 - Optional ASR engines (e.g. whisper.cpp or Moonshine via JNI) as an alternative/complement to OCR
   for games with hard-to-read fonts.
+
+## Video player
+
+- **Jimaku with a real key:** search, download and archive handling are unit-tested, but have not
+  been run against jimaku.cc with a key. `.7z` and `.rar` archives are refused.
+- **Embedded subtitle tracks:** these show only their current line (mpv `sub-text`). There is no
+  line list or sync for them, and they can't be a reference for *Sync to another subtitle*.
+- **Secondary subtitles:** no second subtitle (e.g. English) under the Japanese one yet.
+- **Card clips:** they still use MediaCodec (~0.6 s for a 2.4 s line). The headless mpv decoder
+  could cut them faster.
+- **Streaming:** Drive videos are copied to the device first; there is no streaming.
+- **Condensed audio:** no condensed audio export, and no batch subs2srs deck export.
+

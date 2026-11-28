@@ -112,7 +112,7 @@ upgrade each other in place (no uninstall, dictionaries survive).
 
 Versions: AGP 8.13.2, Kotlin 2.3.21, KSP 2.3.12, compileSdk 36, minSdk 26, targetSdk 35,
 Compose BOM 2024.12.01, Room 2.8.5, ML Kit Japanese 16.0.1, ONNX Runtime Android 1.31.0,
-AnkiDroid API v2.24.1 (JitPack). APK ships arm64-v8a, armeabi-v7a and x86_64 only (`ndk.abiFilters`).
+AnkiDroid API v2.24.1 (JitPack), libmpv `dev.jdtech.mpv:libmpv` 1.0.0 (mpv 0.41; 1.1.0 needs compileSdk 37). APK ships arm64-v8a, armeabi-v7a and x86_64 only (`ndk.abiFilters`).
 
 ## Common commands
 
@@ -185,7 +185,7 @@ Endpoints: `/state`, `/scan`, `/frame.png`, `/ocr` (`l,t,r,b` crops the file fir
 `/install_dict?id=jitendex|jmnedict|pixiv-light` (background install; progress in `/state.dictInstall`),
 `/drive_list?url=` (public Drive folder listing), `/install_drive?url=` (public Drive file, same progress),
 `/anki_notes?word=` (field-level card verification via the AnkiDroid provider),
-`/anki_meta` (decks + note types), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`.
+`/anki_meta` (decks + note types), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`.
 Regions are screen fractions.
 See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes.
 
@@ -738,6 +738,31 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   consumes it). `/ai_ask?heal=1` runs the popup's own path. The `gh auth` token gets a bare `200 OK`
   from GitHub Models (no answer), so there's no GitHub preset.
   Test with `/ai`, `/ai_ask`, `/ai_models`, `/ai_send`; never commit a key (set it over adb only).
+- **Video player** (`video/`, `ui/screens/Video*.kt`, `VideoPlayerActivity`; `docs/architecture.md`):
+  - **Surface first:** libmpv must have a surface before `loadfile`. A file loaded while
+    `vo=gpu` had no surface opened as "no video" (audio only). `MpvPlayer` starts with `vo=null`
+    and keeps the load pending until `attachSurface`.
+  - **Fonts:** libmpv defaults to `config=no`, which also ignores `~~/fonts.conf`. Without it
+    libass rescanned `/system/fonts` on every open (1.1 s). We set `config=yes` with our own
+    config dir and a cached `fonts.conf` (0.16 s).
+  - **No per-frame UI state:** never put `time-pos` per frame into Compose state (main thread
+    28 %). `PlayerState.positionMs` is 4 Hz; `VideoSession.activeCue` emits on line changes.
+  - **Whole-file decode = headless mpv:** the Pad 7's MediaCodec AAC decoder is a software Codec2
+    component (one binder trip per frame) that ran ~5× real time, 2+ min an episode, even with the
+    pipelined loop in `AudioDecoder.pump`. Sync decodes with a second libmpv (`MpvAudioDecoder`:
+    `ao=pcm` into a FIFO, `untimed`, 16 kHz mono) in 2.3 s. mpv keeps the FIFO open after the
+    file ends, so read it non-blocking and stop on `END_FILE`. A blocking open of the write end
+    from the event thread hung `destroy()`.
+  - **Regex braces:** Android's ICU regex rejects an unescaped `}` that the host JVM accepts
+    (`\{[^}]*}` crashed `SrtParser`'s static init on the device while unit tests passed). Write
+    `\}`.
+  - **Subtitles are ours:** the study subtitle is drawn by Compose (`VideoSubtitleOverlay`) so it
+    can be tapped. mpv renders only embedded tracks when there is no external file.
+  - **Frames:** card frames come from `PixelCopy` on the `SurfaceView` (works with zero-copy
+    `hwdec`; mpv screenshots would not).
+  - **Drive:** goes through the Drive app in the system picker (the user's choice, no OAuth).
+    Cloud URIs are copied, device URIs linked (`VideoImportQueue`). In the picker, the Drive
+    *search* answered "can't load"; browse folders instead.
 - **New debug endpoints go in `debug/DebugExtras.kt`** (routed by one `if` before `DebugApi`'s
   `when`): adding a `when` branch, or editing any branch, resurfaces ~90 baselined findings.
 
@@ -767,6 +792,7 @@ app/src/main/java/io/github/wilsonnet/droidsentenceminer/
 ├── book/      Book mode: page photo loading, ML Kit page OCR, tategaki layout
 ├── manga/     Manga .cbz reader: CBZ archive, .mokuro parser, on-device manga OCR (models, region grouping), Lens/ML Kit + Manatan grouping, batch pre-OCR, Room DB (manga.db), Drive/local import queue
 ├── ui/        Compose screens, theme, lookup dialogs, audio editor, panel cropper, What's new dialog
+├── video/     Video player: player/ (libmpv MpvPlayer, VideoSession, activity), subs/ (SRT/ASS/VTT), sync/ (VAD + FFT + split DP), media/ (headless-mpv and MediaCodec decode), library/ (video.db, import, EpisodeName), jimaku/
 ├── ai/        AI explanations: provider presets, OpenAI/Anthropic/Gemini wire + SSE parsing, prompts, encrypted keys, app hand-off, answers for cards
 ├── update/    In-app updater (GitHub releases), What's new (bundled CHANGELOG.md)
 └── core/      Settings (DataStore)
@@ -776,6 +802,7 @@ tools/lang-packs/ builds per-language data zips (OCR models) for GitHub Releases
 tools/ocr-eval/   OCR benchmark scripts (desktop meikiocr, on-device runner/A-B timing, scorer, subtitle burner, hand GT)
 tools/manga-eval/ manga OCR benchmark: hand-checked bubble GT (data/gt.json), scorer, PP-OCRv6_manga/bubble-detector/manga-ocr host runners, Manatan merge port, region-grouping prototype, device runner
 tools/mic-eval/   microphone fallback scoring (LTAS/PESQ/STOI vs clean speech) + Python port of the EQ fit
+tools/sub-sync-eval/ subtitle sync benchmark vs alass/ffsubsync (ground truth, synthetic cases, scorer)
 tools/meiki-variants/  builds the meikiocr model cuts in app/src/main/assets/meiki (make_assets.py)
 site/             Astro/Starlight marketing site + docs (Node 24, pnpm 12)
 docs/             contributor docs (features, usage, architecture, building, validation, roadmap) + README media

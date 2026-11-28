@@ -22,6 +22,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -41,21 +42,6 @@ import io.github.wilsonnet.droidsentenceminer.video.player.VideoPlayerKeys
 import io.github.wilsonnet.droidsentenceminer.video.player.VideoSession
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
-
-/** Which panel is open beside/below the video. */
-enum class VideoPanel {
-    /** None. */
-    NONE,
-
-    /** The subtitle list (asbplayer's side panel). */
-    LINES,
-
-    /** Subtitle sync tools. */
-    SYNC,
-
-    /** Player settings. */
-    SETTINGS,
-}
 
 private const val CONTROLS_HIDE_MS = 3_500L
 private const val SIDE_PANEL_DP = 380
@@ -114,32 +100,52 @@ fun VideoPlayerScreen(
                     // The picture takes its own height (16:9 on a phone leaves most of the screen to the lines),
                     // at most 60 % of the screen.
                     val stageHeight = minOf(a = boxWidth / videoAspect(session), b = boxHeight * PORTRAIT_STAGE_MAX)
-                    VideoStage(session, panel, {
-                        panel = it
-                    }, onClose, isPortrait = true, modifier = Modifier.fillMaxWidth().height(stageHeight))
+                    VideoStage(
+                        session = session,
+                        panel = panel,
+                        onPanel = { panel = it },
+                        onClose = onClose,
+                        isPortrait = true,
+                        modifier = Modifier.fillMaxWidth().height(stageHeight),
+                    )
                     VideoPanelContent(
-                        session,
-                        if (panel == VideoPanel.NONE) VideoPanel.LINES else panel,
-                        { panel = it },
-                        Modifier.weight(1f),
+                        session = session,
+                        panel = if (panel == VideoPanel.NONE) VideoPanel.LINES else panel,
+                        onPanel = { panel = it },
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }
 
             panel != VideoPanel.NONE && isWide -> {
                 Row(Modifier.fillMaxSize()) {
-                    VideoStage(session, panel, {
-                        panel = it
-                    }, onClose, isPortrait = false, modifier = Modifier.weight(1f).fillMaxHeight())
-                    VideoPanelContent(session, panel, { panel = it }, Modifier.width(SIDE_PANEL_DP.dp).fillMaxHeight())
+                    VideoStage(
+                        session = session,
+                        panel = panel,
+                        onPanel = { panel = it },
+                        onClose = onClose,
+                        isPortrait = false,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                    VideoPanelContent(
+                        session = session,
+                        panel = panel,
+                        onPanel = { panel = it },
+                        modifier = Modifier.width(SIDE_PANEL_DP.dp).fillMaxHeight(),
+                    )
                 }
             }
 
             else -> {
                 Box(Modifier.fillMaxSize()) {
-                    VideoStage(session, panel, {
-                        panel = it
-                    }, onClose, isPortrait = false, modifier = Modifier.fillMaxSize())
+                    VideoStage(
+                        session = session,
+                        panel = panel,
+                        onPanel = { panel = it },
+                        onClose = onClose,
+                        isPortrait = false,
+                        modifier = Modifier.fillMaxSize(),
+                    )
                     if (panel != VideoPanel.NONE) {
                         VideoPanelContent(
                             session = session,
@@ -167,15 +173,16 @@ private fun VideoStage(
 ) {
     val state by session.player.state.collectAsState()
     var areControlsVisible by remember { mutableStateOf(true) }
-    var interaction by remember { mutableStateOf(0) }
-    LaunchedEffect(areControlsVisible, state.isPaused, interaction) {
+    var interaction by remember { mutableIntStateOf(0) }
+    LaunchedEffect(key1 = areControlsVisible, key2 = state.isPaused, key3 = interaction) {
         if (areControlsVisible && !state.isPaused) {
             delay(CONTROLS_HIDE_MS)
             areControlsVisible = false
         }
     }
     val bump: () -> Unit = { interaction++ }
-    Box(modifier.background(Color.Black)) {
+    BoxWithConstraints(modifier.background(Color.Black)) {
+        val isCompact = maxHeight < VideoControlsMetrics.COMPACT_STAGE_DP.dp
         VideoSurface(session, Modifier.fillMaxSize())
         Box(
             Modifier
@@ -196,7 +203,7 @@ private fun VideoStage(
         )
         VideoSubtitleOverlay(
             session = session,
-            bottomInsetDp = if (areControlsVisible) VideoControlsMetrics.BOTTOM_BAR_DP else VideoControlsMetrics.SUBTITLE_MARGIN_DP,
+            bottomInsetDp = subtitleInsetDp(isCompact = isCompact, areControlsVisible = areControlsVisible),
             modifier = Modifier.fillMaxSize(),
         )
         if (state.isBuffering && !state.isPaused) {
@@ -213,6 +220,7 @@ private fun VideoStage(
             onClose = onClose,
             onInteraction = bump,
             isPortrait = isPortrait,
+            isCompact = isCompact,
             modifier = Modifier.fillMaxSize(),
         )
     }
@@ -249,4 +257,10 @@ private fun VideoSurface(session: VideoSession, modifier: Modifier = Modifier) {
     DisposableEffect(session) {
         onDispose { if (session.surfaceView != null) session.surfaceView = null }
     }
+}
+
+// Subtitle distance from the stage bottom: above the control bar when it shows.
+private fun subtitleInsetDp(isCompact: Boolean, areControlsVisible: Boolean): Int {
+    val bar = if (isCompact) VideoControlsMetrics.COMPACT_BOTTOM_BAR_DP else VideoControlsMetrics.BOTTOM_BAR_DP
+    return if (areControlsVisible) bar else VideoControlsMetrics.SUBTITLE_MARGIN_DP
 }

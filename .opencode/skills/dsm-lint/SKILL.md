@@ -125,6 +125,17 @@ flagged by ExpressionBodySyntax/FunctionExpressionBody).
 | ComposeUnstableCollections | no `List` params on composables: wrap in an `@Immutable data class` (see `ChangelogNotes`) — kotlinx-collections-immutable isn't a dependency |
 | Compose mutable params | don't pass `MutableStateFlow`/`MutableState`; pass the owner (`AppContainer`) or a read-only `StateFlow` + callback |
 
+Shapes from the video player (2026-11-28):
+
+| Finding | Write |
+| --- | --- |
+| Lint `LogConditional` on `Log.i`/`Log.d` | `Log.w` for things worth logging in release, or guard with `BuildConfig.DEBUG` |
+| Lint `UsableSpace` | `StorageManager.getAllocatableBytes` |
+| Lint `SyntheticAccessor` (private top-level fun / companion val used from a nested class or object) | make it `internal` |
+| detekt `MissingUseCall` on `MediaMetadataRetriever` | it is `AutoCloseable` only from API 29: `try/finally { release() }` + `@Suppress` with that reason (minSdk 26) |
+| `NamedArguments` on Compose `Text`/`Icon` with > 3 args | name the first one: `Text(text = …)`, `Icon(imageVector = …)` |
+| Regex with `}` | escape it (`\}`): Android's ICU regex throws on a bare `}` the host JVM accepts, so unit tests pass and the device crashes |
+
 More shapes that bit the AI feature (2026-11-20, ~300 findings on first run):
 
 | Finding | Write |

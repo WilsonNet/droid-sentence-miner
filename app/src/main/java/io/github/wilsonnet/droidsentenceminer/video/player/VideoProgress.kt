@@ -29,7 +29,9 @@ object VideoProgress {
         val videoId = session.source.videoId
         if (videoId >= 0) {
             val container = AppContainer.from(context)
-            container.appScope.launch { container.videoRepo.updatePosition(videoId, state.positionMs, state.durationMs) }
+            container.appScope.launch {
+                container.videoRepo.updatePosition(id = videoId, positionMs = state.positionMs, durationMs = state.durationMs)
+            }
         } else {
             val prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
             prefs.edit {
@@ -40,7 +42,8 @@ object VideoProgress {
     }
 
     /** The saved position of [uri], 0 when none. */
-    fun positionOf(context: Context, uri: String): Long = context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getLong(uri, 0)
+    fun positionOf(context: Context, uri: String): Long =
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getLong(uri, 0)
 
     /**
      * Saves edited timings of a library video as its synced subtitle (debounced: manual sync
@@ -50,13 +53,19 @@ object VideoProgress {
         val videoId = session.source.videoId
         if (videoId < 0) return
         val container = AppContainer.from(context)
-        val base = session.source.subtitleName?.substringBeforeLast('.')?.removeSuffix(".synced") ?: "subtitles"
+        val name = session.source.subtitleName
+        val base = name?.run { substringBeforeLast('.').removeSuffix(".synced") } ?: "subtitles"
         pendingSubtitleSave?.cancel()
         pendingSubtitleSave =
             container.appScope.launch {
                 delay(SAVE_SUBTITLES_DELAY_MS)
                 val bytes = SrtWriter.write(cues).toByteArray()
-                container.videoRepo.setSubtitle(videoId, base + SYNCED_SUFFIX, bytes, VideoEntity.SUBTITLE_SYNCED)
+                container.videoRepo.setSubtitle(
+                    id = videoId,
+                    name = base + SYNCED_SUFFIX,
+                    bytes = bytes,
+                    source = VideoEntity.SUBTITLE_SYNCED,
+                )
             }
     }
 }

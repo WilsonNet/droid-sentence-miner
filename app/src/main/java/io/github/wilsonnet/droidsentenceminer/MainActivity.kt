@@ -180,7 +180,7 @@ private fun AppBottomBar(tab: Int, onSelect: (Int) -> Unit) {
                 selected = tab == index,
                 onClick = { onSelect(index) },
                 icon = { Icon(item.icon, contentDescription = null) },
-                label = { Text(item.label) },
+                label = { NavLabel(item.label) },
             )
         }
     }
@@ -291,4 +291,11 @@ fun openAiSettings(context: Context) {
         Intent(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
     context.startActivity(intent)
+}
+
+// Bottom-bar label: one line, small enough for six tabs on a 360 dp phone ("Settings" wrapped).
+@Suppress("FunctionName") // Composables are PascalCase.
+@Composable
+private fun NavLabel(label: String) {
+    Text(text = label, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelSmall)
 }

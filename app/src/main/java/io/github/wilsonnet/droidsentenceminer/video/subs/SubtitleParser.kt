@@ -50,7 +50,7 @@ internal object SrtParser {
     private val TAGS = Regex("""</?(?:i|b|u|s)>|<font\b[^>]*>|</font>""", RegexOption.IGNORE_CASE)
 
     // ASS override blocks that some SRT files carry ({\an8}).
-    private val OVERRIDES = Regex("""\{\\[^}]*}""")
+    private val OVERRIDES = Regex("""\{\\[^}]*\}""")
     private val INDEX = Regex("""^\s*\d+\s*$""")
 
     /** Cues of an SRT document with `\n` line endings. */
