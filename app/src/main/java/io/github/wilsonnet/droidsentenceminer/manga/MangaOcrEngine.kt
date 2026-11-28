@@ -115,7 +115,7 @@ class MangaOcrEngine(
             Log.d(TAG, "Local manga OCR: regions ${page.regionMs} ms, det ${page.detMs} ms, rec ${page.recMs} ms, ${page.lines.size} lines")
         }
         val groups =
-            MangaRegionGrouping.group(
+            MangaRegionGrouping.groupDetailed(
                 lines = page.lines,
                 regions = page.regions,
                 pageWidth = bitmap.width,
@@ -125,7 +125,7 @@ class MangaOcrEngine(
         return MangaPageOcr(
             imgWidth = bitmap.width,
             imgHeight = bitmap.height,
-            blocks = buildOrderedBlocks(groups = groups, language = language),
+            blocks = MangaSoundEffects.buildBlocks(groups = groups, language = language),
             source = MangaPageOcr.SOURCE_LOCAL,
         )
     }
@@ -163,14 +163,14 @@ class MangaOcrEngine(
         val blocks =
             if (regions != null) {
                 val groups =
-                    MangaRegionGrouping.group(
+                    MangaRegionGrouping.groupDetailed(
                         lines = rawBlocks.flatten(),
                         regions = regions,
                         pageWidth = bitmap.width,
                         pageHeight = bitmap.height,
                         language = language,
                     )
-                buildOrderedBlocks(groups = groups, language = language)
+                MangaSoundEffects.buildBlocks(groups = groups, language = language)
             } else {
                 buildBlocks(
                     rawBlocks = rawBlocks,

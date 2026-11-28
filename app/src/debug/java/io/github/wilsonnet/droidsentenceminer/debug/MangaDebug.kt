@@ -12,6 +12,7 @@ import io.github.wilsonnet.droidsentenceminer.manga.MangaOcrEngine
 import io.github.wilsonnet.droidsentenceminer.manga.MangaOcrMode
 import io.github.wilsonnet.droidsentenceminer.manga.MangaOcrModels
 import io.github.wilsonnet.droidsentenceminer.manga.MangaRegionGrouping
+import io.github.wilsonnet.droidsentenceminer.manga.MangaSoundEffects
 import io.github.wilsonnet.droidsentenceminer.ocr.BoundingBox
 import io.github.wilsonnet.droidsentenceminer.ocr.ChromeLensOcr
 import io.github.wilsonnet.droidsentenceminer.ocr.ImagePreprocessor
@@ -92,14 +93,14 @@ internal object MangaDebug {
         val blocks =
             if (raw.regions != null) {
                 val groups =
-                    MangaRegionGrouping.group(
+                    MangaRegionGrouping.groupDetailed(
                         lines = raw.blocks.flatten(),
                         regions = raw.regions,
                         pageWidth = raw.width,
                         pageHeight = raw.height,
                         language = Languages.current,
                     )
-                MangaOcrEngine.buildOrderedBlocks(groups)
+                MangaSoundEffects.buildBlocks(groups)
             } else {
                 MangaOcrEngine.buildBlocks(
                     rawBlocks = raw.blocks,
@@ -192,7 +193,8 @@ internal object MangaDebug {
                     .put("text", b.text)
                     .put("vertical", b.isVertical)
                     .put("box", boxJson(b.boundingBox))
-                    .put("lines", JSONArray(b.lines)),
+                    .put("lines", JSONArray(b.lines))
+                    .put("sfx", b.isSoundEffect),
             )
         }
         return arr

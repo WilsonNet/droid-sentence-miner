@@ -25,7 +25,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.wilsonnet.droidsentenceminer.manga.MangaDirection
-import io.github.wilsonnet.droidsentenceminer.manga.MangaOverlayStyle
 import io.github.wilsonnet.droidsentenceminer.manga.MangaPageFilter
 import io.github.wilsonnet.droidsentenceminer.manga.MangaReadingMode
 import io.github.wilsonnet.droidsentenceminer.manga.MangaTapZone
@@ -59,7 +58,7 @@ internal fun ReaderFieldLabel(text: String, modifier: Modifier = Modifier) {
 @Composable
 internal fun ReadingModeSegments(selected: MangaReadingMode, onSelect: (MangaReadingMode) -> Unit) {
     val entries = MangaReadingMode.entries
-    Segments(
+    ReaderSegments(
         count = entries.size,
         selectedIndex = entries.indexOf(selected),
         label = { i ->
@@ -78,30 +77,10 @@ internal fun ReadingModeSegments(selected: MangaReadingMode, onSelect: (MangaRea
 @Composable
 internal fun DirectionSegments(selected: MangaDirection, onSelect: (MangaDirection) -> Unit) {
     val entries = MangaDirection.entries
-    Segments(
+    ReaderSegments(
         count = entries.size,
         selectedIndex = entries.indexOf(selected),
         label = { i -> if (entries[i] == MangaDirection.RTL) "Right to left" else "Left to right" },
-        onSelect = { i -> onSelect(entries[i]) },
-    )
-}
-
-/** How OCR text boxes draw over the artwork. */
-@Suppress("FunctionName") // Composables are PascalCase.
-@Composable
-internal fun OverlayStyleSegments(selected: MangaOverlayStyle, onSelect: (MangaOverlayStyle) -> Unit) {
-    val entries = MangaOverlayStyle.entries
-    Segments(
-        count = entries.size,
-        selectedIndex = entries.indexOf(selected),
-        label = { i ->
-            when (entries[i]) {
-                MangaOverlayStyle.TRANSPARENT -> "Clear"
-                MangaOverlayStyle.LIGHT_BOX -> "Light"
-                MangaOverlayStyle.DARK_BOX -> "Dark"
-                MangaOverlayStyle.HIDDEN -> "Hidden"
-            }
-        },
         onSelect = { i -> onSelect(entries[i]) },
     )
 }
@@ -112,7 +91,7 @@ internal fun OverlayStyleSegments(selected: MangaOverlayStyle, onSelect: (MangaO
 internal fun PageFilterControl(selected: MangaPageFilter, onSelect: (MangaPageFilter) -> Unit, modifier: Modifier = Modifier) {
     val entries = MangaPageFilter.entries
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Segments(
+        ReaderSegments(
             count = entries.size,
             selectedIndex = entries.indexOf(selected),
             label = { i ->
@@ -162,7 +141,7 @@ internal fun ReaderImageSettings(
 @Composable
 internal fun TapZoneSegments(selected: MangaTapZone, onSelect: (MangaTapZone) -> Unit) {
     val entries = MangaTapZone.entries
-    Segments(
+    ReaderSegments(
         count = entries.size,
         selectedIndex = entries.indexOf(selected),
         label = { i ->
@@ -181,7 +160,7 @@ internal fun TapZoneSegments(selected: MangaTapZone, onSelect: (MangaTapZone) ->
 @OptIn(ExperimentalMaterial3Api::class)
 @Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun Segments(count: Int, selectedIndex: Int, label: (Int) -> String, onSelect: (Int) -> Unit) {
+internal fun ReaderSegments(count: Int, selectedIndex: Int, label: (Int) -> String, onSelect: (Int) -> Unit) {
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
         for (i in 0 until count) {
             SegmentedButton(

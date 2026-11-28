@@ -9,6 +9,7 @@ import io.github.wilsonnet.droidsentenceminer.lang.WordAudioSource
 import java.text.Normalizer
 
 /** Japanese: no spaces, every substring is a candidate, Yomitan's deinflection rules. */
+@Suppress("TooManyFunctions") // One override per LanguageModule hook.
 object JapaneseLanguage : LanguageModule {
     override val code = "ja"
     override val displayName = "Japanese"
@@ -44,6 +45,8 @@ object JapaneseLanguage : LanguageModule {
     override fun termMatches(conditions: Long, ruleMask: Long): Boolean = InflectionType.termMatches(conditions, ruleMask)
 
     override fun isRubyChar(c: Char): Boolean = TermLookup.isKana(c)
+
+    override fun isIdeograph(c: Char): Boolean = TermLookup.isKanji(c)
 
     override fun textScore(text: String): Double = JapaneseTextScore.score(text)
 

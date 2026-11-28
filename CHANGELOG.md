@@ -6,6 +6,29 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Added
+- **Manga text re-lettered like print.** The *Paper* overlay (was *Light*) now letters each bubble
+  in the face manga is printed in, Mincho kana with Gothic kanji, on a patch that takes the
+  bubble's own paper tone. A white bubble stays white, an old scan keeps its yellow, and a black
+  flashback bubble gets light letters. Vertical text uses proper vertical forms: ー, …, small
+  kana, brackets, and `!!`/`!?` side by side in one cell. Turn AI upscaling on for the art without
+  it blurring the text. *Ink* (was *Dark*) gives dark patches for night reading. Taps and
+  highlights land on the re-lettered characters.
+- **Text sheet.** The top bar's text button (was the eye icon, which only cycled styles) opens
+  everything about the page's text in one place. *Edit boxes* and *Re-read page* sit at the top.
+  Below them: the style tiles (Clear, Paper, Ink, Off); *Manga*/*Gothic* typeface;
+  *Regular*/*Bold*/*Heavy* weight; size (70–160 % of the page's own lettering); *Paper texture*
+  (uneven ink in the letters); and *Hide sound effects*. The sheet opens half-way over a faint
+  scrim, so the page above it shows each change live. *Tap to turn pages* moved to *Reader settings
+  → Layout*.
+- **Sound effects stay part of the art.** On-device manga OCR no longer puts boxes on drawn sound
+  effects (ドドド, ガシャ): lines outside every detected bubble or narration region that have no
+  kanji are marked as sound effects and hidden. On the test pages this cut stray boxes from 28 to 5
+  with no dialogue lost. On 12 unseen pages it hid 42 blocks, none of which mokuro read as dialogue.
+  *Hide sound effects* (default on) shows them again. In *Edit text boxes* they get an amber dashed
+  outline, and a *Sound effect* switch in the box editor hides or restores any box. Re-read a page
+  (⋮ → *Re-read this page*) to apply this to pages read before.
+
 ### Fixed
 - Typing in a Settings field (API key, AnkiConnect URL…) no longer pushes the page's top bar under
   the status bar: the page now shrinks above the keyboard instead of sliding up.

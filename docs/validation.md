@@ -208,6 +208,18 @@ What was measured, on which device, and how. Recipes and scripts: [`.opencode/sk
   Pad 7 (one blob for a whole page, rec 3.4 s) while the same files ran fine on the x86 host — the
   app downloads FP32. *Prepare OCR for all pages* with Manga OCR: 227 Berserk pages in < 105 s
   (~500 % CPU), then a tap on 頼 highlighted 頼ん and opened 頼む.
+- Manga sound effects (2026-11-27, Xiaomi Pad 7 `c2bd6564`, `engine=local`, `SKIP_SFX=1 score.py`):
+  on the 11 GT pages, noise blocks (matching no dialogue bubble) went 28 → 5. Exact 84/99, bubble CER
+  0.044 and char recall 0.986 did not change. Every flagged block lay outside the bubble
+  detector's regions and was kana-only (ドドドォン, ガタァアン, ボソ, single-kana fragments). The 5
+  left are inside regions (わああああ, グオォオ, a split いけま/あ〜れ〜). Held-out check on 12 One
+  Piece v100 pages (p020…p175, never used for tuning): 42 of 152 blocks flagged, 0 of them matching
+  any block mokuro read (1,068 mokuro characters). Lettering checked by eye on Berserk p90 at tablet
+  size and at S24 size (`wm size 1080x2340`, density 480): Paper patches vanish into white bubbles,
+  vertical ー/…/small kana/`!!` set correctly, and taps open the word under the re-lettered glyph.
+  Text sheet (Pad 7 portrait): the top-bar `Tт` button opens it half-way with the page visible
+  above; switching Ink → Paper and size 120 → 100 % redrew the page under the sheet at once, Back
+  closed only the sheet, and *Edit boxes* entered box editing and closed it.
 - Manga page filter and AI upscaling (2026-11-16, `tools/manga-eval/enhance_bench.py`, Xiaomi Pad 7
   `c2bd6564` via `/manga_enhance`). Quality: the 11 eval pages shrunk 2× (box), blurred (σ 0.6) and
   saved as JPEG q80, then scaled back to full size on the device and compared with the original

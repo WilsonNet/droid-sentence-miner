@@ -21,6 +21,13 @@ owns what is in `.opencode/skills/dsm-docs/SKILL.md` — follow it before commit
 the first time, the two ktlint rules that contradict each other, and how to edit legacy code
 without resurfacing its baseline. Writing to it up front saves hours of lint iterations.
 
+**Lint loop: the detekt CLI before any manual fix.** `tools/detekt.sh --fix --changed` auto-corrects
+(detekt CLI + its ktlint wrapper + Compose rules, same config and baseline as Gradle) only the
+changed/new files, in ~10 s, and lists what is left; fix that by hand, re-check with
+`tools/detekt.sh --changed`, then run `./gradlew detektDebug detektDebugUnitTest testDebugUnitTest`
+(type-resolved rules) and `lintDebug assembleDebug` once each at the end. Never use Gradle's
+`-PdetektAutoCorrect` (it reformats the whole repo) and never pipe Gradle through `sort -u`.
+
 Skills: `dsm-lint` (write lint-clean Kotlin, edit baselined code), `dsm-debug-api` (drive/validate the app over adb), `dsm-language` (add/improve a
 study-language module, build/publish language packs), `dsm-navigation` (navigate DroidDeck,
 MediaProjection consent dialogs, YouTube and DSM UI over adb with exact coordinates), `dsm-nightshade`
@@ -47,6 +54,25 @@ phone). If the device is locked (`mInputRestricted=true` in `dumpsys window poli
 disconnected, wake the screen (`adb shell input keyevent 224`), send a desktop notification via
 `notify-send -u critical "Droid Sentence Miner" "Please unlock or connect the tablet for testing"`,
 and wait/retry rather than falling back to an emulator.
+
+## Keep the tablet unlocked while testing — and restore it after
+
+The Xiaomi Pad 7 (`c2bd6564`) charges from AC, not USB, so `svc power stayon usb` does nothing and
+the screen locks after 30 min (secure lock: an agent can't unlock it, and DSM's network is then
+blocked as `APP_BACKGROUND`). At the start of device work, while the tablet is connected:
+
+```bash
+$ADB -s c2bd6564 shell svc power stayon true
+$ADB -s c2bd6564 shell settings put system screen_off_timeout 2147483647
+```
+
+When the work is finished, **always put it back** (originals: `stay_on_while_plugged_in=0`,
+`screen_off_timeout=1800000`; check with `settings get` first if unsure):
+
+```bash
+$ADB -s c2bd6564 shell svc power stayon false
+$ADB -s c2bd6564 shell settings put system screen_off_timeout 1800000
+```
 
 ## Git
 
@@ -91,7 +117,11 @@ AnkiDroid API v2.24.1 (JitPack). APK ships arm64-v8a, armeabi-v7a and x86_64 onl
 ## Common commands
 
 ```bash
-# Lint + build + unit tests (= PR CI gate, .github/workflows/ci.yml)
+# Lint loop (see dsm-lint): CLI on your files first, ~10 s per run
+tools/detekt.sh --fix --changed      # auto-correct + list what is left; then hand fixes
+tools/detekt.sh --changed            # diagnose only
+$GRADLE detektDebug detektDebugUnitTest testDebugUnitTest --console=plain -q   # type-resolved rules + tests
+# Full PR CI gate (.github/workflows/ci.yml), once before committing
 $GRADLE detekt detektDebug detektDebugUnitTest lintDebug testDebugUnitTest assembleDebug --console=plain
 
 # NEVER launch an Android emulator! It kills the host machine. Always test on the physical device
@@ -185,7 +215,8 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   resurfaces its findings — fix them, don't regenerate the baseline over new code. Two ktlint
   rules disagree on expression bodies (`FunctionSignature` vs `MultilineExpressionWrapping`):
   use a block body. Raising `maxLineLength` on signature rules reflows the whole codebase — don't.
-  Binary downloads (ktlint CLI) are blocked in this environment: format by hand.
+  Format with `tools/detekt.sh --fix` (Maven Central jars download fine; it skips files that have
+  baselined findings), not by hand and not with Gradle's autocorrect.
 - **Word audio is per language** (`LanguageModule.wordAudioSources`, `lang/WordAudioSource.kt`):
   Japanese = JapanesePod101 → its search → Jisho; English = Wiktionary (Commons `En-us-*.ogg`) →
   Lingua Libre (Commons `LL-Q1860 (eng)-<speaker>-<word>.wav`, via `linguaLibrePrefix`). A
@@ -551,7 +582,8 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   *Share entire screen* → *Share screen*.
 - **`adb forward` silently disappears** when another adb binary restarts the server; if
   `curl localhost:9099` is refused, re-run `adb forward tcp:9099 tcp:9099`. Keep the phone awake
-  during long runs (`adb shell svc power stayon usb`) or Samsung freezes the app.
+  during long runs (`adb shell svc power stayon usb` on a USB-charged phone; the AC-charged tablet
+  needs `stayon true`, see above) or Samsung freezes the app.
 - **`connectedAndroidTest` uninstalls the app** (wiping dictionaries/settings) when it finishes,
   and `Gradle 8.14` targets *every* connected device — always set `ANDROID_SERIAL`.
 - **AnkiDroid API `addNote(modelId, deckId, fields, tags)`** — model first, deck second. Passing them
@@ -596,7 +628,7 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   `DialogWindowProvider` plus `.windowInsetsPadding(WindowInsets.safeDrawing)` — otherwise Android
   clamps the Dialog window frame below the status bar (`frame=[0,90][2136,3156]`) while Compose
   still measures full display height (`3201`), clipping bottom buttons off-screen.
-  Also remember tablet orientation (`svc power stayon usb`) and test with real `.cbz` + `.mokuro` volumes.
+  Also remember tablet orientation and stay-awake (`svc power stayon true`, restore after) and test with real `.cbz` + `.mokuro` volumes.
 - **Manga OCR engine** (`manga/MangaLocalOcr.kt`, `MangaOcrModels`, `ocr/MangaPaddleOcr.kt`,
   `ocr/BubbleDetector.kt`, `manga/MangaRegionGrouping.kt`; mode `LOCAL`, source `local`): grouping,
   not recognition, was what lost Lens bubbles — ogkalu's bubble detector regions decide the bubble,
@@ -608,6 +640,23 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   of a kanji line beside it — the 0.8.0 filter (0.78, any kana neighbour) ate real kana columns.
   Measure any change with `tools/manga-eval` (`run_device.py local` + `score.py data/gt.json`):
   84/99 exact on-device; never tune on the GT pages alone without looking at the misses.
+- **Manga sound effects** (`manga/MangaSoundEffects.kt`, `MangaRegionGrouping.groupDetailed`):
+  a block is `sfx` when no bubble-detector region holds its lines (the geometric fallback) and it
+  has no ideograph (`LanguageModule.isIdeograph`; generic code may not test `UnicodeScript.HAN`, the
+  Konsist test fails). Flag, never drop: the reader hides them (`MangaOverlay.isHiding`, blocks
+  swapped for `offPage()` stubs so indices stay), and box editing restores them. mokuro has no SFX
+  filter; its detector just rarely proposes stylized text. Score with `SKIP_SFX=1 score.py`; old
+  cached pages carry no flag until re-read.
+- **Manga re-lettering** (`manga/MangaLettering.kt` pure layout + `ui/screens/MangaLettering*.kt`):
+  Paper/Ink draw each block in page coordinates (columns RTL, top-aligned, 1 em per char, `!!`
+  pairs in one cell). The block's glyph boxes are replaced by the drawn cells
+  (`MangaLettering.relettered`), so hit-tests and highlights follow the letters. Font = Shippori
+  Mincho B1 kana-only subset (`res/font/manga_kana_*.ttf`, pyftsubset with `ccmp,vert,vrt2,vkna`
+  only; `aalt`/`salt` pull in kanji alternates and triple the size). `！？` are left out: Shippori's
+  are slanted, the system Gothic's stand upright. Kanji fall back to the system Gothic at the same
+  weight. Paper's patch colour = mean of the brightest ring samples around the text (a 75th
+  percentile picked grey); grain on a Paper patch reads as a grey box, so grain goes only on Ink
+  patches and in the letters.
 
 - **German** (`lang/de/`): wty's `wty-de-en` lists ~600 k entries, most of them inflected forms
   pointing at their lemma, so `GermanDeinflector` is only a fallback for regular endings; surfaces
@@ -722,6 +771,7 @@ app/src/main/java/io/github/wilsonnet/droidsentenceminer/
 ├── update/    In-app updater (GitHub releases), What's new (bundled CHANGELOG.md)
 └── core/      Settings (DataStore)
 
+tools/detekt.sh   detekt CLI (+ ktlint wrapper, Compose rules) on chosen/changed files: --fix auto-corrects, ~10 s
 tools/lang-packs/ builds per-language data zips (OCR models) for GitHub Releases `lang-<code>-<n>`
 tools/ocr-eval/   OCR benchmark scripts (desktop meikiocr, on-device runner/A-B timing, scorer, subtitle burner, hand GT)
 tools/manga-eval/ manga OCR benchmark: hand-checked bubble GT (data/gt.json), scorer, PP-OCRv6_manga/bubble-detector/manga-ocr host runners, Manatan merge port, region-grouping prototype, device runner

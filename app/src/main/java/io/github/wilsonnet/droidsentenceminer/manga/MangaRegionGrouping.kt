@@ -30,6 +30,16 @@ object MangaRegionGrouping {
      */
     data class TextRegion(val box: BoundingBox)
 
+    /**
+     * One bubble's lines in reading order.
+     *
+     * @property lines the bubble's lines
+     * @property isOutsideRegions true when no text region held them (geometric fallback): the
+     *   bubble detector proposes speech and narration, so these are mostly sound effects drawn
+     *   into the artwork (23 of 28 noise blocks on the eval pages, no dialogue bubble)
+     */
+    data class LineGroup(val lines: List<OcrLine>, val isOutsideRegions: Boolean)
+
     /** Lines grouped per bubble, each in reading order. */
     fun group(
         lines: List<OcrLine>,
@@ -38,6 +48,25 @@ object MangaRegionGrouping {
         pageHeight: Int,
         language: LanguageModule,
     ): List<List<OcrLine>> {
+        val groups =
+            groupDetailed(
+                lines = lines,
+                regions = regions,
+                pageWidth = pageWidth,
+                pageHeight = pageHeight,
+                language = language,
+            )
+        return groups.map { it.lines }
+    }
+
+    /** [group], telling which groups no text region held. */
+    fun groupDetailed(
+        lines: List<OcrLine>,
+        regions: List<TextRegion>,
+        pageWidth: Int,
+        pageHeight: Int,
+        language: LanguageModule,
+    ): List<LineGroup> {
         val nonEmpty = lines.filter { it.text.isNotBlank() }
         val kept =
             if (language.usesSpaces) {
@@ -54,7 +83,7 @@ object MangaRegionGrouping {
             val owner = MangaRegionAssignment.ownerOf(box = line.box, regions = regions)
             if (owner == null) free += line else owned.getOrPut(owner) { ArrayList() } += line
         }
-        val groups = owned.values.map { readingOrder(it) }.toMutableList()
+        val groups = owned.values.map { LineGroup(lines = readingOrder(it), isOutsideRegions = false) }.toMutableList()
         if (free.isNotEmpty()) {
             val merged =
                 MangaOcrGrouping.groupSpeechBubbles(
@@ -64,7 +93,7 @@ object MangaRegionGrouping {
                     pageHeight = pageHeight,
                     language = language,
                 )
-            groups += merged.map { readingOrder(it) }
+            groups += merged.map { LineGroup(lines = readingOrder(it), isOutsideRegions = true) }
         }
         return groups
     }

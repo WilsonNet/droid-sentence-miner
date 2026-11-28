@@ -53,8 +53,10 @@ baseline (`./gradlew detektBaseline detektBaselineDebug detektBaselineDebugUnitT
 `lint-baseline.xml` and run `lintDebug` twice) only after fixing old findings, never to hide new
 ones. How to write code that passes the first time (the shapes ktlint accepts, conflicting
 rules, when a `@Suppress` with a reason is right, editing legacy code without resurfacing its
-baseline): `.opencode/skills/dsm-lint/SKILL.md`. `./gradlew detekt -PdetektAutoCorrect` applies
-ktlint's formatting fixes — to *every* file, so revert files you didn't mean to touch.
+baseline): `.opencode/skills/dsm-lint/SKILL.md`. `tools/detekt.sh --fix --changed` runs the
+detekt CLI (same config, baseline, ktlint wrapper and Compose rules) on the files you changed:
+it applies ktlint's formatting fixes in ~10 s and lists what is left, skipping files with
+baselined findings. Gradle's `-PdetektAutoCorrect` reformats *every* file; don't use it.
 
 **Property-based tests** (kotest-property, `app/src/test/.../properties/`) check invariants on
 generated input where examples can't cover the space: every language module's scanner, deinflector

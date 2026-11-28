@@ -67,7 +67,7 @@ with AI upscaling (right). Pages: *Black Jack ni Yoroshiku* by Shuho Sato (free 
   normalization, and a calibrated microphone fallback for apps that block capture.
 - **Books and manga (`.cbz`)** — read `.cbz` manga from local files or Google Drive with
   `.mokuro` overlays, on-device manga OCR (PP-OCRv6_manga + a bubble detector) or Google Lens (plus
-  background volume pre-OCR, single/double-page/vertical modes, readable text boxes, a page filter
+  background volume pre-OCR, single/double-page/vertical modes, text re-lettered like print (sound effects left as art), a page filter
   with Anime4K AI upscaling for blurry scans, and panel cropping before sending to Anki), or
   photograph a printed page and tap the text to look it up.
 - **AI explanations (optional)** — a grammar breakdown of the sentence focused on the tapped word:

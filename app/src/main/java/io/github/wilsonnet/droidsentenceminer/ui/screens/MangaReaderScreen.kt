@@ -37,6 +37,9 @@ import io.github.wilsonnet.droidsentenceminer.book.PageLayout
 import io.github.wilsonnet.droidsentenceminer.manga.MangaBlock
 import io.github.wilsonnet.droidsentenceminer.manga.MangaDirection
 import io.github.wilsonnet.droidsentenceminer.manga.MangaOcrMode
+import io.github.wilsonnet.droidsentenceminer.manga.MangaOverlay
+import io.github.wilsonnet.droidsentenceminer.manga.MangaOverlayPrefs
+import io.github.wilsonnet.droidsentenceminer.manga.MangaOverlaySettings
 import io.github.wilsonnet.droidsentenceminer.manga.MangaOverlayStyle
 import io.github.wilsonnet.droidsentenceminer.manga.MangaPageFilter
 import io.github.wilsonnet.droidsentenceminer.manga.MangaPageOcr
@@ -71,7 +74,10 @@ internal data class ReaderPrefsState(
     val isPreloadOcr: Boolean,
     val pageFilter: MangaPageFilter,
     val isAiUpscale: Boolean,
-)
+    val overlaySettings: MangaOverlaySettings = MangaOverlaySettings(),
+) {
+    val overlay: MangaOverlay get() = MangaOverlay(style = overlayStyle, settings = overlaySettings)
+}
 
 private data class ReaderCharTapInput(
     val container: AppContainer,
@@ -129,6 +135,7 @@ fun MangaReaderScreen(volume: MangaVolumeEntity, onClose: () -> Unit, modifier: 
     }
     var isHudVisible by remember { mutableStateOf(false) }
     var isSettingsOpen by remember { mutableStateOf(false) }
+    var isTextOpen by remember { mutableStateOf(false) }
     var isEditMode by remember { mutableStateOf(false) }
     var picked by remember { mutableStateOf<MangaPick?>(null) }
     var editingBox by remember { mutableStateOf<MangaEditingBox?>(null) }
@@ -267,11 +274,7 @@ fun MangaReaderScreen(volume: MangaVolumeEntity, onClose: () -> Unit, modifier: 
             editMode = isEditMode,
             onBack = onClose,
             onReOcr = { scope.launch { loadPage(currentPage, true) } },
-            onCycleOverlay = {
-                val order = MangaOverlayStyle.entries
-                val next = order[(order.indexOf(prefsState.overlayStyle) + 1) % order.size]
-                scope.launch { container.prefs.setMangaOverlayStyle(next.id) }
-            },
+            onOpenText = { isTextOpen = true },
             onToggleEdit = { isEditMode = !isEditMode },
             onOpenSettings = { isSettingsOpen = true },
             onSeek = goToPage,
@@ -291,7 +294,7 @@ fun MangaReaderScreen(volume: MangaVolumeEntity, onClose: () -> Unit, modifier: 
         batchProgress = batchProgress,
         onDismissPick = { picked = null },
         onDismissEdit = { editingBox = null },
-        onSaveEditedBox = { target, ocr, cleaned ->
+        onSaveEditedBox = { target, ocr, cleaned, isEffect ->
             val editContext =
                 MangaBoxEditContext(
                     scope = scope,
@@ -300,7 +303,7 @@ fun MangaReaderScreen(volume: MangaVolumeEntity, onClose: () -> Unit, modifier: 
                     target = target,
                     pageOcrs = pageOcrs,
                 )
-            saveEditedMangaBox(ctx = editContext, ocr = ocr, cleaned = cleaned)
+            saveEditedMangaBox(ctx = editContext, ocr = ocr, cleaned = cleaned, isSoundEffect = isEffect)
             editingBox = null
         },
         onDismissSettings = { isSettingsOpen = false },
@@ -313,6 +316,45 @@ fun MangaReaderScreen(volume: MangaVolumeEntity, onClose: () -> Unit, modifier: 
         },
         onUpdateSetting = { updater -> scope.launch { updater(container) } },
     )
+    ReaderTextSheetHost(
+        isOpen = isTextOpen,
+        container = container,
+        prefsState = prefsState,
+        isEditMode = isEditMode,
+        onToggleEdit = {
+            isEditMode = !isEditMode
+            isTextOpen = false
+        },
+        onReOcr = { scope.launch { loadPage(currentPage, true) } },
+        onDismiss = { isTextOpen = false },
+    )
+}
+
+// The Text sheet while [isOpen], saving each change as it is made. (ModalBottomSheet handles Back.)
+@Suppress("FunctionName") // Composables are PascalCase.
+@Composable
+private fun ReaderTextSheetHost(
+    isOpen: Boolean,
+    container: AppContainer,
+    prefsState: ReaderPrefsState,
+    isEditMode: Boolean,
+    onToggleEdit: () -> Unit,
+    onReOcr: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    if (!isOpen) return
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val overlayPrefs = remember(context) { MangaOverlayPrefs(context) }
+    val actions =
+        TextOverlayActions(
+            onOverlayStyle = { style -> scope.launch { container.prefs.setMangaOverlayStyle(style.id) } },
+            onShowBorders = { isShown -> scope.launch { container.prefs.setMangaShowBorders(isShown) } },
+            onOverlayChange = { change -> scope.launch { overlayPrefs.change() } },
+            onEditBoxes = onToggleEdit,
+            onReOcr = onReOcr,
+        )
+    ReaderTextSheet(prefsState = prefsState, isEditMode = isEditMode, actions = actions, onDismiss = onDismiss)
 }
 
 private fun onReaderCharTap(
@@ -368,6 +410,9 @@ private fun rememberReaderPrefsState(container: AppContainer): ReaderPrefsState 
     val isPreloadOcr by container.prefs.mangaPreloadOcr.collectAsState(initial = true)
     val pageFilterId by container.prefs.mangaPageFilter.collectAsState(initial = null)
     val isAiUpscale by container.prefs.mangaAiUpscale.collectAsState(initial = true)
+    val context = LocalContext.current
+    val overlayPrefs = remember(context) { MangaOverlayPrefs(context) }
+    val overlaySettings by overlayPrefs.settings.collectAsState(initial = MangaOverlaySettings())
     return ReaderPrefsState(
         readingMode = MangaReadingMode.fromId(readingModeId),
         direction = MangaDirection.fromId(directionId),
@@ -380,6 +425,7 @@ private fun rememberReaderPrefsState(container: AppContainer): ReaderPrefsState 
         isPreloadOcr = isPreloadOcr,
         pageFilter = MangaPageFilter.fromId(pageFilterId),
         isAiUpscale = isAiUpscale,
+        overlaySettings = overlaySettings,
     )
 }
 
@@ -472,7 +518,7 @@ private fun ReaderVerticalBody(
             LaunchedEffect(pageIdx) { currentOnEnsure(pageIdx) }
             VerticalMangaPageItem(
                 state = pageState(pageIdx),
-                overlayStyle = prefs.overlayStyle,
+                overlay = prefs.overlay,
                 showBorders = prefs.hasBorders,
                 editMode = editMode,
                 onTapChar = { b, c, a -> onTapChar(pageIdx, b, c, a) },
@@ -531,7 +577,7 @@ private fun ReaderPagedBody(
                 slot = slot,
                 leftState = slot.leftPage?.let(pageState),
                 rightState = slot.rightPage?.let(pageState),
-                overlayStyle = prefs.overlayStyle,
+                overlay = prefs.overlay,
                 showBorders = prefs.hasBorders,
                 editMode = editMode,
                 onZoomChange = { z -> isZoomed = z > ZOOM_THRESHOLD },
@@ -557,7 +603,7 @@ private fun ReaderDialogs(
     batchProgress: MangaPreOcrQueue.VolumeProgress?,
     onDismissPick: () -> Unit,
     onDismissEdit: () -> Unit,
-    onSaveEditedBox: (MangaEditingBox, MangaPageOcr, String) -> Unit,
+    onSaveEditedBox: (MangaEditingBox, MangaPageOcr, String, Boolean) -> Unit,
     onDismissSettings: () -> Unit,
     onToggleBatchPreOcr: () -> Unit,
     onUpdateSetting: (suspend (AppContainer) -> Unit) -> Unit,
@@ -573,7 +619,7 @@ private fun ReaderDialogs(
         EditBoxDialog(
             target = editingBox,
             onDismiss = onDismissEdit,
-            onSave = { cleaned -> onSaveEditedBox(editingBox, editingOcr, cleaned) },
+            onSave = { cleaned, isEffect -> onSaveEditedBox(editingBox, editingOcr, cleaned, isEffect) },
         )
     }
     if (settingsOpen) {
@@ -587,8 +633,6 @@ private fun ReaderDialogs(
             onCoverOffset = { v -> onUpdateSetting { it.prefs.setMangaCoverOffset(v) } },
             onPageFilter = { f -> onUpdateSetting { it.prefs.setMangaPageFilter(f.id) } },
             onAiUpscale = { v -> onUpdateSetting { it.prefs.setMangaAiUpscale(v) } },
-            onOverlayStyle = { s -> onUpdateSetting { it.prefs.setMangaOverlayStyle(s.id) } },
-            onShowBorders = { v -> onUpdateSetting { it.prefs.setMangaShowBorders(v) } },
             onTapZone = { z -> onUpdateSetting { it.prefs.setMangaTapZone(z.id) } },
             onOcrMode = { mode -> onUpdateSetting { it.prefs.setMangaOcrMode(mode.id) } },
             onToggleBatchPreOcr = onToggleBatchPreOcr,

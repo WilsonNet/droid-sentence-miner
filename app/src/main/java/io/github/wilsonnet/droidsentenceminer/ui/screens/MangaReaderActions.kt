@@ -155,12 +155,15 @@ internal fun stepMangaSlot(nav: MangaReaderNavState, delta: Int, currentPage: In
     }
 }
 
-internal fun saveEditedMangaBox(ctx: MangaBoxEditContext, ocr: MangaPageOcr, cleaned: String) {
+internal fun saveEditedMangaBox(ctx: MangaBoxEditContext, ocr: MangaPageOcr, cleaned: String, isSoundEffect: Boolean) {
     val updatedBlocks = ocr.blocks.toMutableList()
     if (cleaned.isEmpty()) {
         updatedBlocks.removeAt(ctx.target.blockIndex)
     } else {
-        updatedBlocks[ctx.target.blockIndex] = ctx.target.block.withText(cleaned)
+        // Unchanged text keeps its lines (withText folds them into one, which re-letters as one column).
+        val block = ctx.target.block
+        val edited = if (cleaned == block.text) block else block.withText(cleaned)
+        updatedBlocks[ctx.target.blockIndex] = edited.copy(isSoundEffect = isSoundEffect)
     }
     val updated = ocr.copy(blocks = updatedBlocks, source = MangaPageOcr.SOURCE_EDITED)
     ctx.pageOcrs[ctx.target.pageIndex] = updated

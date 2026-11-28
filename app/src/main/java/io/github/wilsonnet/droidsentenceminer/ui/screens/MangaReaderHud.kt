@@ -25,16 +25,19 @@ import androidx.compose.material.icons.automirrored.filled.NavigateNext
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.EditOff
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -96,7 +99,7 @@ internal fun ReaderHudOverlay(
     editMode: Boolean,
     onBack: () -> Unit,
     onReOcr: () -> Unit,
-    onCycleOverlay: () -> Unit,
+    onOpenText: () -> Unit,
     onToggleEdit: () -> Unit,
     onOpenSettings: () -> Unit,
     onSeek: (Int) -> Unit,
@@ -118,7 +121,7 @@ internal fun ReaderHudOverlay(
                 editMode = editMode,
                 onBack = onBack,
                 onReOcr = onReOcr,
-                onCycleOverlay = onCycleOverlay,
+                onOpenText = onOpenText,
                 onToggleEdit = onToggleEdit,
                 onOpenSettings = onOpenSettings,
             )
@@ -154,26 +157,28 @@ internal fun ReaderHudOverlay(
 
 @Suppress("FunctionName")
 @Composable
-internal fun EditBoxDialog(target: MangaEditingBox, onDismiss: () -> Unit, onSave: (String) -> Unit) {
+internal fun EditBoxDialog(target: MangaEditingBox, onDismiss: () -> Unit, onSave: (String, Boolean) -> Unit) {
     var draft by remember(target) { mutableStateOf(target.block.text) }
+    var isSoundEffect by remember(target) { mutableStateOf(target.block.isSoundEffect) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Edit text box") },
         text = {
-            OutlinedTextField(
-                value = draft,
-                onValueChange = { draft = it },
-                textStyle = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.fillMaxWidth(),
-                minLines = 2,
+            EditBoxFields(
+                draft = draft,
+                isSoundEffect = isSoundEffect,
+                onDraft = { draft = it },
+                onSoundEffect = { isSoundEffect = it },
             )
         },
         confirmButton = {
-            TextButton(onClick = { onSave(draft.replace(oldValue = "\n", newValue = "").trim()) }) { Text("Save") }
+            TextButton(onClick = {
+                onSave(draft.replace(oldValue = "\n", newValue = "").trim(), isSoundEffect)
+            }) { Text("Save") }
         },
         dismissButton = {
             Row {
-                TextButton(onClick = { onSave("") }) {
+                TextButton(onClick = { onSave("", isSoundEffect) }) {
                     val err = MaterialTheme.colorScheme.error
                     Icon(
                         imageVector = Icons.Default.Delete,
@@ -201,7 +206,7 @@ private fun ReaderTopBar(
     editMode: Boolean,
     onBack: () -> Unit,
     onReOcr: () -> Unit,
-    onCycleOverlay: () -> Unit,
+    onOpenText: () -> Unit,
     onToggleEdit: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
@@ -235,10 +240,10 @@ private fun ReaderTopBar(
                     Icon(Icons.Default.EditOff, contentDescription = "Stop editing text boxes", tint = MaterialTheme.colorScheme.primary)
                 }
             }
-            IconButton(onClick = onCycleOverlay) {
+            IconButton(onClick = onOpenText) {
                 Icon(
-                    if (overlayStyle == MangaOverlayStyle.HIDDEN) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                    contentDescription = "Cycle text overlay (${overlayStyle.label})",
+                    if (overlayStyle == MangaOverlayStyle.HIDDEN) Icons.Default.VisibilityOff else Icons.Default.TextFields,
+                    contentDescription = "Text on the page (${overlayStyle.label})",
                     tint = Color.White,
                 )
             }
@@ -359,8 +364,6 @@ internal fun ReaderSettingsSheet(
     onCoverOffset: (Boolean) -> Unit,
     onPageFilter: (MangaPageFilter) -> Unit,
     onAiUpscale: (Boolean) -> Unit,
-    onOverlayStyle: (MangaOverlayStyle) -> Unit,
-    onShowBorders: (Boolean) -> Unit,
     onTapZone: (MangaTapZone) -> Unit,
     onOcrMode: (MangaOcrMode) -> Unit,
     onToggleBatchPreOcr: () -> Unit,
@@ -382,14 +385,9 @@ internal fun ReaderSettingsSheet(
                 onReadingMode = onReadingMode,
                 onDirection = onDirection,
                 onCoverOffset = onCoverOffset,
-            )
-            ReaderImageSettings(prefsState = prefsState, onPageFilter = onPageFilter, onAiUpscale = onAiUpscale)
-            ReaderOverlaySettings(
-                prefsState = prefsState,
-                onOverlayStyle = onOverlayStyle,
-                onShowBorders = onShowBorders,
                 onTapZone = onTapZone,
             )
+            ReaderImageSettings(prefsState = prefsState, onPageFilter = onPageFilter, onAiUpscale = onAiUpscale)
             ReaderOcrSettingsSection(
                 ocrMode = prefsState.ocrMode,
                 hasMokuro = hasMokuro,
@@ -423,6 +421,7 @@ private fun ReaderLayoutSettings(
     onReadingMode: (MangaReadingMode) -> Unit,
     onDirection: (MangaDirection) -> Unit,
     onCoverOffset: (Boolean) -> Unit,
+    onTapZone: (MangaTapZone) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         ReaderSectionTitle("Layout")
@@ -439,28 +438,7 @@ private fun ReaderLayoutSettings(
                 onCheckedChange = onCoverOffset,
             )
         }
-    }
-}
-
-@Suppress("FunctionName")
-@Composable
-private fun ReaderOverlaySettings(
-    prefsState: ReaderPrefsState,
-    onOverlayStyle: (MangaOverlayStyle) -> Unit,
-    onShowBorders: (Boolean) -> Unit,
-    onTapZone: (MangaTapZone) -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        ReaderSectionTitle("Text & taps")
-        ReaderFieldLabel("Text boxes")
-        OverlayStyleSegments(selected = prefsState.overlayStyle, onSelect = onOverlayStyle)
-        SettingToggleRow(
-            title = "Box outlines",
-            subtitle = "Faint borders around detected bubbles",
-            checked = prefsState.hasBorders,
-            onCheckedChange = onShowBorders,
-        )
-        ReaderFieldLabel("Tap to turn pages")
+        ReaderFieldLabel("Tap to turn pages", modifier = Modifier.padding(top = 4.dp))
         TapZoneSegments(selected = prefsState.tapZone, onSelect = onTapZone)
     }
 }
@@ -482,5 +460,39 @@ internal fun classifyTapZone(zone: MangaTapZone, nx: Float, ny: Float, rtl: Bool
         !rtl || raw == TapZoneAction.MENU -> raw
         raw == TapZoneAction.PREV -> TapZoneAction.NEXT
         else -> TapZoneAction.PREV
+    }
+}
+
+// The box editor's text field and its sound-effect switch.
+@Suppress("FunctionName") // Composables are PascalCase.
+@Composable
+private fun EditBoxFields(draft: String, isSoundEffect: Boolean, onDraft: (String) -> Unit, onSoundEffect: (Boolean) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedTextField(
+            value = draft,
+            onValueChange = onDraft,
+            textStyle = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.fillMaxWidth(),
+            minLines = 2,
+        )
+        FilterChip(
+            selected = isSoundEffect,
+            onClick = { onSoundEffect(!isSoundEffect) },
+            label = { Text("Sound effect") },
+            leadingIcon = {
+                Icon(
+                    imageVector = if (isSoundEffect) Icons.Default.VisibilityOff else Icons.Default.GraphicEq,
+                    contentDescription = null,
+                    modifier = Modifier.size(FilterChipDefaults.IconSize),
+                )
+            },
+        )
+        val hint =
+            if (isSoundEffect) {
+                "Hidden from the page while Hide sound effects is on"
+            } else {
+                "Mark drawn sound effects (ドドド) to hide them from the page"
+            }
+        Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

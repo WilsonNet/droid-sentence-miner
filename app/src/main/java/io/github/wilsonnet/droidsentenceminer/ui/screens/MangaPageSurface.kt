@@ -2,25 +2,18 @@ package io.github.wilsonnet.droidsentenceminer.ui.screens
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -45,24 +39,19 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import io.github.wilsonnet.droidsentenceminer.manga.MangaBlock
+import io.github.wilsonnet.droidsentenceminer.manga.MangaOverlay
 import io.github.wilsonnet.droidsentenceminer.manga.MangaOverlayStyle
 import io.github.wilsonnet.droidsentenceminer.manga.MangaPageFilter
 import io.github.wilsonnet.droidsentenceminer.manga.MangaPageOcr
 import io.github.wilsonnet.droidsentenceminer.manga.MangaSpreadSlot
-import io.github.wilsonnet.droidsentenceminer.ocr.BoundingBox
+import io.github.wilsonnet.droidsentenceminer.manga.isHiding
 import kotlin.math.min
-import kotlin.math.roundToInt
 
 @Immutable
 private data class BlockList(val items: List<MangaBlock>)
-
-@Immutable
-private data class LineList(val items: List<String>)
 
 private const val DEFAULT_PAGE_ASPECT = 0.7f
 private const val HIT_SLACK_DP = 14
@@ -70,23 +59,10 @@ private const val DETAIL_ZOOM = 1.15f
 private const val EDIT_BORDER_ALPHA = 0.7f
 private const val NORMAL_BORDER_ALPHA = 0.28f
 private const val HIGHLIGHT_ALPHA = 0.36f
-private const val DARK_BOX_BG = 0xFA181A1EL
-private const val LIGHT_BOX_BG = 0xFAFFFFFFL
-private const val DARK_BOX_FG = 0xFFF3F4F6L
-private const val LIGHT_BOX_FG = 0xFF111827L
-private const val DARK_BOX_BORDER = 0xFF4B5563L
-private const val LIGHT_BOX_BORDER = 0xFFD1D5DBL
-private const val MIN_READABLE_DIM = 12f
-private const val VERTICAL_COL_FIT = 0.74f
-private const val VERTICAL_ROW_FIT = 0.68f
-private const val HORIZONTAL_ROW_FIT = 0.74f
-private const val HORIZONTAL_COL_FIT = 0.86f
-private const val MIN_READABLE_FONT_PX = 8f
-private const val MAX_READABLE_FONT_PX = 40f
-private const val READABLE_BOX_PAD_DP = 1
-private const val READABLE_PAD_PX_FALLBACK = 4f
-private const val VERTICAL_LINE_HEIGHT_SCALE = 1.0f
-private const val HORIZONTAL_LINE_HEIGHT_SCALE = 1.1f
+private const val SFX_DASH_DP = 4
+
+// Amber dashes for sound effects in box editing: visible on white paper and on screentone.
+private val SFX_OUTLINE = Color(0xFFE08A00)
 
 /** Active word selection highlighted on a manga page. */
 data class MangaPick(
@@ -124,7 +100,7 @@ fun PagedMangaSlotView(
     slot: MangaSpreadSlot,
     leftState: MangaPageRenderState?,
     rightState: MangaPageRenderState?,
-    overlayStyle: MangaOverlayStyle,
+    overlay: MangaOverlay,
     showBorders: Boolean,
     editMode: Boolean,
     onZoomChange: (Float) -> Unit,
@@ -171,7 +147,7 @@ fun PagedMangaSlotView(
         SpreadRow(
             leftState = leftState,
             rightState = rightState,
-            overlayStyle = overlayStyle,
+            overlay = overlay,
             showBorders = showBorders,
             editMode = editMode,
             zoom = zoom,
@@ -187,7 +163,7 @@ fun PagedMangaSlotView(
 private fun SpreadRow(
     leftState: MangaPageRenderState?,
     rightState: MangaPageRenderState?,
-    overlayStyle: MangaOverlayStyle,
+    overlay: MangaOverlay,
     showBorders: Boolean,
     editMode: Boolean,
     zoom: Float,
@@ -211,7 +187,7 @@ private fun SpreadRow(
         if (leftState != null && rightState != null) {
             MangaPageSurface(
                 state = leftState,
-                overlayStyle = overlayStyle,
+                overlay = overlay,
                 showBorders = showBorders,
                 editMode = editMode,
                 zoom = zoom,
@@ -221,7 +197,7 @@ private fun SpreadRow(
             )
             MangaPageSurface(
                 state = rightState,
-                overlayStyle = overlayStyle,
+                overlay = overlay,
                 showBorders = showBorders,
                 editMode = editMode,
                 zoom = zoom,
@@ -234,7 +210,7 @@ private fun SpreadRow(
             if (single != null) {
                 MangaPageSurface(
                     state = single,
-                    overlayStyle = overlayStyle,
+                    overlay = overlay,
                     showBorders = showBorders,
                     editMode = editMode,
                     zoom = zoom,
@@ -252,7 +228,7 @@ private fun SpreadRow(
 @Composable
 fun VerticalMangaPageItem(
     state: MangaPageRenderState,
-    overlayStyle: MangaOverlayStyle,
+    overlay: MangaOverlay,
     showBorders: Boolean,
     editMode: Boolean,
     onTapChar: (blockIndex: Int, charIndex: Int, anchor: Rect) -> Unit,
@@ -277,7 +253,7 @@ fun VerticalMangaPageItem(
     Box(modifier = boxModifier) {
         MangaPageSurface(
             state = state,
-            overlayStyle = overlayStyle,
+            overlay = overlay,
             showBorders = showBorders,
             editMode = editMode,
             zoom = 1f,
@@ -296,7 +272,7 @@ fun VerticalMangaPageItem(
 @Composable
 fun MangaPageSurface(
     state: MangaPageRenderState,
-    overlayStyle: MangaOverlayStyle,
+    overlay: MangaOverlay,
     showBorders: Boolean,
     editMode: Boolean,
     zoom: Float,
@@ -319,6 +295,14 @@ fun MangaPageSurface(
     var dragging by remember(state.pageIndex) { mutableStateOf<Pair<Int, IntRange>?>(null) }
 
     val coords = remember(surfaceSize, bitmap, state.ocr) { computePageCoords(surfaceSize, bitmap, state.ocr) }
+    val (lettered, shownBlocks) =
+        rememberPageBlocks(
+            state = state,
+            bitmap = bitmap,
+            coords = coords,
+            overlay = overlay,
+            editMode = editMode,
+        )
     val slackPx = with(density) { HIT_SLACK_DP.dp.toPx() }
     val hitSlack = slackPx / (coords.fit * zoom * min(a = coords.ocrToBmpX, b = coords.ocrToBmpY))
 
@@ -326,11 +310,11 @@ fun MangaPageSurface(
         modifier
             .onSizeChanged { surfaceSize = it }
             .onGloballyPositioned { windowOrigin = it.positionInWindow() }
-            .pointerInput(state.pageIndex, state.ocr, overlayStyle, editMode, surfaceSize, zoom) {
+            .pointerInput(state.pageIndex, shownBlocks, overlay, editMode, surfaceSize, zoom) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
-                    val blocks = state.ocr?.blocks
-                    val isHidden = overlayStyle == MangaOverlayStyle.HIDDEN && !editMode
+                    val blocks = shownBlocks.items.takeIf { state.ocr != null }
+                    val isHidden = overlay.style == MangaOverlayStyle.HIDDEN && !editMode
                     val initialHit =
                         if (blocks == null || isHidden) {
                             null
@@ -370,9 +354,10 @@ fun MangaPageSurface(
     PageArtworkAndOverlays(
         pageIndex = state.pageIndex,
         bitmap = bitmap,
-        blocks = BlockList(state.ocr?.blocks.orEmpty()),
+        blocks = shownBlocks,
+        lettered = lettered,
         coords = coords,
-        overlayStyle = overlayStyle,
+        overlay = overlay,
         showBorders = showBorders,
         editMode = editMode,
         dragging = dragging,
@@ -384,14 +369,55 @@ fun MangaPageSurface(
     )
 }
 
+// The page's lettering (Paper/Ink) and the blocks taps and highlights use: re-lettered glyph
+// boxes where text is re-lettered, hidden sound effects moved off the page (indices kept).
+@Composable
+private fun rememberPageBlocks(
+    state: MangaPageRenderState,
+    bitmap: Bitmap,
+    coords: PageCoords,
+    overlay: MangaOverlay,
+    editMode: Boolean,
+): Pair<LetteredPage, BlockList> {
+    val pageBlocks = state.ocr?.blocks.orEmpty()
+    val lettered =
+        remember(pageBlocks, bitmap, coords, overlay, state.filter) {
+            val isEffectHidden = overlay.settings.isHidingSoundEffects
+            letterPage(
+                blocks =
+                pageBlocks.map { block ->
+                    block.takeIf { overlay.isLettered && !(it.isSoundEffect && isEffectHidden) }
+                },
+                bitmap = bitmap,
+                coords = coords,
+                style = overlay.settings.lettering,
+                pageTone =
+                PageTone(
+                    isNight = overlay.style == MangaOverlayStyle.DARK_BOX,
+                    isPaperWhite = state.filter != MangaPageFilter.OFF,
+                ),
+            )
+        }
+    val shown =
+        remember(pageBlocks, lettered, overlay, editMode) {
+            BlockList(
+                pageBlocks.mapIndexed { i, block ->
+                    if (overlay.isHiding(block = block, isEditMode = editMode)) block.offPage() else lettered.items[i]?.block ?: block
+                },
+            )
+        }
+    return lettered to shown
+}
+
 @Suppress("FunctionName")
 @Composable
 private fun PageArtworkAndOverlays(
     pageIndex: Int,
     bitmap: Bitmap,
     blocks: BlockList,
+    lettered: LetteredPage,
     coords: PageCoords,
-    overlayStyle: MangaOverlayStyle,
+    overlay: MangaOverlay,
     showBorders: Boolean,
     editMode: Boolean,
     dragging: Pair<Int, IntRange>?,
@@ -411,20 +437,16 @@ private fun PageArtworkAndOverlays(
             modifier = Modifier.fillMaxSize(),
         )
 
-        if (overlayStyle != MangaOverlayStyle.HIDDEN || editMode) {
-            if (overlayStyle == MangaOverlayStyle.LIGHT_BOX || overlayStyle == MangaOverlayStyle.DARK_BOX) {
-                ReadableTextOverlayLayer(
-                    blocks = blocks,
-                    isDark = overlayStyle == MangaOverlayStyle.DARK_BOX,
-                    toLocalRect = coords::ocrBoxToLocalRect,
-                )
+        if (overlay.style != MangaOverlayStyle.HIDDEN || editMode) {
+            if (overlay.isLettered) {
+                LetteringLayer(page = lettered, coords = coords, style = overlay.settings.lettering, modifier = Modifier.fillMaxSize())
             }
 
             val primary = MaterialTheme.colorScheme.primary
             val selectingColor = MaterialTheme.colorScheme.tertiary
             val highlightState =
                 HighlightDrawState(
-                    hasBorders = showBorders,
+                    hasBorders = showBorders && !overlay.isLettered,
                     isEditMode = editMode,
                     dragging = dragging,
                     picked = picked,
@@ -438,6 +460,21 @@ private fun PageArtworkAndOverlays(
     }
 }
 
+// Block outlines; sound effects show in box editing with a dashed outline, so they can be told
+// apart and restored.
+private fun DrawScope.drawBlockOutlines(blocks: List<MangaBlock>, coords: PageCoords, state: HighlightDrawState) {
+    val alpha = if (state.isEditMode) EDIT_BORDER_ALPHA else NORMAL_BORDER_ALPHA
+    val strokeW = if (state.isEditMode) 1.5.dp.toPx() else 1.dp.toPx()
+    val dashes = PathEffect.dashPathEffect(intervals = floatArrayOf(SFX_DASH_DP.dp.toPx(), SFX_DASH_DP.dp.toPx()))
+    for (item in blocks) {
+        val isEffect = item.isSoundEffect && state.isEditMode
+        val color = if (isEffect) SFX_OUTLINE else state.primary
+        val r = coords.ocrBoxToLocalRect(item.boundingBox)
+        val stroke = Stroke(width = strokeW, pathEffect = if (isEffect) dashes else null)
+        drawRect(color = color.copy(alpha = alpha), topLeft = r.topLeft, size = r.size, style = stroke)
+    }
+}
+
 private data class HighlightDrawState(
     val hasBorders: Boolean,
     val isEditMode: Boolean,
@@ -448,14 +485,7 @@ private data class HighlightDrawState(
 )
 
 private fun DrawScope.drawPageHighlights(blocks: List<MangaBlock>, coords: PageCoords, state: HighlightDrawState) {
-    if (state.hasBorders || state.isEditMode) {
-        val alpha = if (state.isEditMode) EDIT_BORDER_ALPHA else NORMAL_BORDER_ALPHA
-        val strokeW = if (state.isEditMode) 1.5.dp.toPx() else 1.dp.toPx()
-        for (item in blocks) {
-            val r = coords.ocrBoxToLocalRect(item.boundingBox)
-            drawRect(color = state.primary.copy(alpha = alpha), topLeft = r.topLeft, size = r.size, style = Stroke(width = strokeW))
-        }
-    }
+    if (state.hasBorders || state.isEditMode) drawBlockOutlines(blocks = blocks, coords = coords, state = state)
     val active = state.dragging ?: state.picked?.let { it.blockIndex to it.range }
     val block = active?.let { blocks.getOrNull(it.first) } ?: return
     val color = if (state.dragging != null) state.selectingColor else state.primary
@@ -464,77 +494,6 @@ private fun DrawScope.drawPageHighlights(blocks: List<MangaBlock>, coords: PageC
         if (glyphBox != null) {
             val r = coords.ocrBoxToLocalRect(glyphBox)
             drawRect(color = color.copy(alpha = HIGHLIGHT_ALPHA), topLeft = r.topLeft, size = r.size)
-        }
-    }
-}
-
-@Suppress("FunctionName")
-@Composable
-private fun ReadableTextOverlayLayer(blocks: BlockList, isDark: Boolean, toLocalRect: (BoundingBox) -> Rect) {
-    Box(Modifier.fillMaxSize()) {
-        for (block in blocks.items) {
-            val rect = toLocalRect(block.boundingBox)
-            if (rect.width >= MIN_READABLE_DIM && rect.height >= MIN_READABLE_DIM) {
-                ReadableTextBubble(block = block, rect = rect, isDark = isDark)
-            }
-        }
-    }
-}
-
-@Suppress("FunctionName")
-@Composable
-private fun ReadableTextBubble(block: MangaBlock, rect: Rect, isDark: Boolean) {
-    val bg = Color(if (isDark) DARK_BOX_BG else LIGHT_BOX_BG)
-    val fg = Color(if (isDark) DARK_BOX_FG else LIGHT_BOX_FG)
-    val border = Color(if (isDark) DARK_BOX_BORDER else LIGHT_BOX_BORDER)
-    val density = LocalDensity.current
-
-    val cols = block.lines.ifEmpty { listOf(block.text) }
-    val maxChars = cols.maxOfOrNull { it.length }?.coerceAtLeast(1) ?: 1
-    val padPx =
-        with(density) {
-            (READABLE_BOX_PAD_DP * 2).dp.toPx()
-        }.coerceAtLeast(READABLE_PAD_PX_FALLBACK)
-    val innerW = (rect.width - padPx).coerceAtLeast(1f)
-    val innerH = (rect.height - padPx).coerceAtLeast(1f)
-    val rawFontPx =
-        if (block.isVertical) {
-            min(a = innerW / cols.size * VERTICAL_COL_FIT, b = innerH / maxChars * VERTICAL_ROW_FIT)
-        } else {
-            min(a = innerH / cols.size * HORIZONTAL_ROW_FIT, b = innerW / maxChars * HORIZONTAL_COL_FIT)
-        }
-    val fontPx = rawFontPx.coerceIn(minimumValue = MIN_READABLE_FONT_PX, maximumValue = MAX_READABLE_FONT_PX)
-    val fontSp =
-        with(density) {
-            fontPx.toSp()
-        }
-
-    val boxModifier =
-        Modifier
-            .offset { IntOffset(x = rect.left.roundToInt(), y = rect.top.roundToInt()) }
-            .size(width = with(density) { rect.width.toDp() }, height = with(density) { rect.height.toDp() })
-            .background(bg, RoundedCornerShape(4.dp))
-            .border(0.75.dp, border, RoundedCornerShape(4.dp))
-            .padding(READABLE_BOX_PAD_DP.dp)
-    Box(modifier = boxModifier, contentAlignment = Alignment.Center) {
-        if (block.isVertical) {
-            VerticalReadableColumns(cols = LineList(cols), fg = fg, fontSp = fontSp)
-        } else {
-            Text(text = cols.joinToString("\n"), color = fg, fontSize = fontSp, lineHeight = fontSp * HORIZONTAL_LINE_HEIGHT_SCALE)
-        }
-    }
-}
-
-@Suppress("FunctionName")
-@Composable
-private fun VerticalReadableColumns(cols: LineList, fg: Color, fontSp: TextUnit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.Top) {
-        for (line in cols.items.reversed()) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                for (ch in line) {
-                    Text(text = ch.toString(), color = fg, fontSize = fontSp, lineHeight = fontSp * VERTICAL_LINE_HEIGHT_SCALE)
-                }
-            }
         }
     }
 }

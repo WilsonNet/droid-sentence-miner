@@ -118,6 +118,9 @@ interface LanguageModule {
      */
     fun isRubyChar(c: Char): Boolean = false
 
+    /** An ideograph (kanji): manga sound effects are written without them. False for alphabets. */
+    fun isIdeograph(c: Char): Boolean = false
+
     /** Scores OCR output as text of this language; higher is better (two-pass refinement). */
     fun textScore(text: String): Double
 

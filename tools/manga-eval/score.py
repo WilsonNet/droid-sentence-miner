@@ -9,6 +9,7 @@ neighbour scores as the errors a tap would show). Text is compared punctuation-i
   exact      bubbles read exactly; good = CER <= 0.1
   charRecall page multiset overlap of characters (recognition only, ignores grouping)
   noise      predicted blocks with Japanese text that match no GT bubble (SFX, garbage)
+SKIP_SFX=1 drops blocks the engine flagged as sound effects ("sfx": true), as the reader hides them.
 """
 import json
 import os
@@ -59,7 +60,10 @@ def score(gt, engine):
         pred = engine.get(page, {"blocks": []})
         if pred.get("ms") is not None:
             times.append(pred["ms"])
-        texts = [norm(b["text"]) for b in pred["blocks"]]
+        blocks = pred["blocks"]
+        if os.environ.get("SKIP_SFX"):
+            blocks = [b for b in blocks if not b.get("sfx")]
+        texts = [norm(b["text"]) for b in blocks]
         texts = [t for t in texts if t]
         used = set()
         for raw in bubbles:

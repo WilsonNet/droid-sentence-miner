@@ -40,8 +40,10 @@ Ideas and known gaps, roughly in priority order. Shipped work moves to [CHANGELO
   bubble detector reads tategaki well (84–88/99 bubbles vs ML Kit's 21) and could serve them;
   meikiocr's vertical recognizer (`meiki.text.rec.v0.vertical.32x480`) scored 53/99 on manga
   line crops (game-trained), so it is not the candidate.
-- Manga reader: merge/split text boxes by hand (Manatan's merge anchor), and a per-page noise
-  filter for sound effects outside speech bubbles (they are kept and tappable today).
+- Manga reader: merge/split text boxes by hand (Manatan's merge anchor). Sound effects inside a
+  bubble region (shouts like わああああ) are still read as text; a detector with an onomatopoeia
+  class (koharu-yolo26s: frame / dialogue / balloon / onomatopoeia, 46 MB, license "other") could
+  subtract them, but needs a license check and on-device timing first.
 - Skip the detector on visual novels: a simulation (static background, typewriter text) showed
   reusing the last line boxes, grown rightwards for typewriter text and verified by the
   recognizer, cuts detector runs by ~65 % with identical lines; on video it saves nothing (the

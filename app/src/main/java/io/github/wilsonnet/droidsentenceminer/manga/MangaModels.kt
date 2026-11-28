@@ -22,6 +22,8 @@ data class MangaBlock(
     val lines: List<String> = emptyList(),
     /** One box per character of [text] in page pixel coordinates. */
     val glyphs: List<BoundingBoxDto> = emptyList(),
+    /** True for a sound effect drawn into the artwork (ドドド), hidden by default ([MangaSoundEffects]). */
+    @SerialName("sfx") val isSoundEffect: Boolean = false,
 ) {
     /** Converts [box] to an OCR [BoundingBox]. */
     val boundingBox: BoundingBox
@@ -209,16 +211,16 @@ enum class MangaOverlayStyle(
     val label: String,
 ) {
     /** Invisible hit boxes directly over the artwork text. */
-    TRANSPARENT("transparent", "Transparent"),
+    TRANSPARENT("transparent", "Clear"),
 
-    /** White crisp-text boxes matching Manatan's readable overlay. */
-    LIGHT_BOX("light_box", "Readable (Light)"),
+    /** Text re-lettered on a patch of the bubble's own paper tone ([MangaLetteringStyle]). */
+    LIGHT_BOX("light_box", "Paper"),
 
-    /** High-contrast dark boxes matching Manatan's dark readable theme. */
-    DARK_BOX("dark_box", "Readable (Dark)"),
+    /** Text re-lettered light on a dark ink patch, for night reading. */
+    DARK_BOX("dark_box", "Ink"),
 
     /** No interactive text overlay rendered. */
-    HIDDEN("hidden", "Hidden"),
+    HIDDEN("hidden", "Off"),
     ;
 
     /** Lookup helpers. */

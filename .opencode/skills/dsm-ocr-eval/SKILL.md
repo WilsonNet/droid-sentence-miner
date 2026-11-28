@@ -140,7 +140,12 @@ mokuro --disable_confirmation=True pages                                        
 # device: pages into the app (run-as cp to files/manga-eval/), adb forward tcp:9099, then
 python -I tools/manga-eval/run_device.py local out/dev_local.json "" op042 op064 … bk080   # engine=local|lens|lensreg|mlkit
 MISSES=1 python -I tools/manga-eval/score.py tools/manga-eval/data/gt.json pages.mokuro out/dev_local.json
+SKIP_SFX=1 python -I tools/manga-eval/score.py tools/manga-eval/data/gt.json out/dev_local.json   # as the reader shows it (sfx blocks hidden)
 ```
+
+Sound effects (2026-11-27): `sfx` flags cut noise blocks 28 → 5 with exact/CER unchanged; held-out
+check = 12 One Piece v100 pages scored against `one-piece-100.mokuro` (flagged blocks that match a
+mokuro block = false positives; 0 of 42).
 
 Results (2026-11-16, numbers in `docs/validation.md`): mokuro 89/99 exact, manga-ocr on bubble
 regions 88, PP-OCRv6_manga + regions 88 host / 84 on the Pad 7 (~0.7 s/page), Lens + regions 71,

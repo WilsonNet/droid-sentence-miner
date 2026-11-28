@@ -10,11 +10,38 @@ metadata:
 
 `./gradlew detekt detektDebug detektDebugUnitTest lintDebug testDebugUnitTest assembleDebug` is the
 PR gate. Every detekt rule is on (`allRules = true`), warnings are errors, ktlint runs inside detekt
-(140 columns). Old findings live in `app/detekt-baseline*.xml`; new code must be clean.
+(its wrapper plugin, 140 columns). Old findings live in `app/detekt-baseline*.xml`; new code must be clean.
 
-Fast loop: `./gradlew detekt` (syntax, ~20 s) for main+test, `detektDebug` / `detektDebugUnitTest`
-add type resolution (named-argument and Compose rules). Collect findings with
-`./gradlew detekt detektDebug detektDebugUnitTest --continue 2>&1 | grep '^e: ' | sort -u`.
+## The loop: CLI first, Gradle once at the end
+
+**Always start with `tools/detekt.sh`, before fixing anything by hand.** It runs the detekt CLI
+(same config, baseline and plugins as Gradle: ktlint wrapper + Compose rules, jars fetched from
+Maven Central into `~/.cache/dsm-detekt`) on just the files you name, in ~10 s. This is what an
+IDE plugin gives a human: format automatically, then fix the short list that is left.
+
+```bash
+tools/detekt.sh --fix --changed      # 1. auto-correct every changed/new .kt file, then list what is left
+tools/detekt.sh --fix FILE.kt ...    #    same for chosen files
+tools/detekt.sh --changed            # 2. after hand fixes: diagnose only (exit 1 while findings remain)
+./gradlew detektDebug detektDebugUnitTest testDebugUnitTest --console=plain -q   # 3. type-resolved rules + tests (~1.5 min)
+./gradlew lintDebug assembleDebug --console=plain -q                             # 4. Android Lint + build, once, before commit
+```
+
+- `--fix` never touches files with baselined findings (legacy code): reformatting them changes the
+  baseline keys and resurfaces every old finding. The script says which files it skipped; fix
+  those by hand, minimal diff.
+- The CLI has no type resolution: NamedArguments, CouldBeSequence, UnnecessarySafeCall, Compose
+  stability and similar rules only show in step 3. Fix those, then re-run only step 3.
+- **Never `-PdetektAutoCorrect`** on the Gradle tasks: it reformats every file in the repo (130+
+  legacy files) and you have to revert them all. The CLI does the same fixes on your files only.
+- Never pipe Gradle through `sort -u`: it hides all output until the build ends. Use `-q` and
+  `grep`, and don't add `--continue` unless you need every failure at once.
+- The dev box has 13 GB RAM and Gradle's heap is 4 GB: one Gradle invocation at a time, and keep
+  Lint out of the inner loop (it is the slowest task).
+
+What autocorrect does not fix (and the table below covers): multi-line expression bodies
+(the FunctionSignature/MultilineExpressionWrapping contradiction), TooManyFunctions,
+complexity, magic numbers, documentation, Boolean naming, named arguments.
 
 ## How baselines resurface (read this before touching an old file)
 
@@ -32,9 +59,9 @@ baselined finding inside it comes back:
 
 So: **change as little legacy text as possible**, put new logic in new functions/files
 (`CardTemplates.kt`, `DebugExtras.kt`, `GermanScanner.kt`), and fix what still resurfaces. Never
-run `-PdetektAutoCorrect` and keep the result wholesale: it reformats *every* file, which
-resurfaces thousands of baselined findings (tried: 515 → 1121). If you use it, revert every file
-you didn't mean to change (`git checkout -- <file>`), and prefer it only for brand-new files.
+run Gradle's `-PdetektAutoCorrect`: it reformats *every* file, which resurfaces thousands of
+baselined findings (tried: 515 → 1121; on 2026-11-27 an interrupted run left 130 legacy files
+reformatted). `tools/detekt.sh --fix` formats only the files you name and skips baselined ones.
 
 When a legacy function you touched resurfaces a finding that needs a rewrite to fix
 (MultilineExpressionWrapping on an old expression body, CyclomaticComplexMethod, LongMethod),
@@ -119,23 +146,10 @@ More shapes that bit the AI feature (2026-11-20, ~300 findings on first run):
 | `TooManyFunctions` on an object (11) | inline one-line helpers (`(x as? JsonPrimitive)?.booleanOrNull`) or split the object (`AiWire` / `AiStream`) |
 | `NestedScopeFunctions` with `x?.let { … y?.let(run) }` | `val shown = x; if (shown != null) …` and `if (config != null) run(config)` |
 
-**Autocorrect only your own files.** `-PdetektAutoCorrect=true` fixes most wrapping in new files
-but reformats every legacy file too. Safe recipe (used three times on the AI feature):
-
-```bash
-B=$(mktemp -d); MINE='/ai/|/Ai[A-Z][A-Za-z]*\.kt$'           # your new files
-git diff --name-only | grep -vE "$MINE" > $B/legacy.txt      # legacy files you edited by hand
-while read f; do mkdir -p $B/$(dirname $f); cp $f $B/$f; done < $B/legacy.txt
-./gradlew detekt detektDebug detektDebugUnitTest -PdetektAutoCorrect=true --continue -q
-git diff --name-only | grep -vE "$MINE" | grep -vxF -f $B/legacy.txt | xargs -r git checkout --
-while read f; do cp $B/$f $f; done < $B/legacy.txt          # your hand edits, unformatted
-```
-
 Autocorrect sometimes produces shapes another rule rejects (an expression body re-indented at the
-wrong depth, `}.orEmpty()` after a wrapped `?.let`): re-run detekt and fix those by hand with the
-table above. Shell gotchas while doing this: `pkill -f "<pattern>"` also matches the shell running
-it (the command dies with exit 144); in zsh a variable like `ADB="adb -s X"` is not word-split, so
-use a function (`A(){ adb -s c2bd6564 "$@"; }`).
+wrong depth, `}.orEmpty()` after a wrapped `?.let`): the CLI's second pass lists them; fix by hand
+with the table above (usually: block body with a local `val`). Shell gotcha: in zsh a variable like
+`ADB="adb -s X"` or a list of files in `$F` is not word-split; use a function or `$(cat list)`.
 
 Tests: same rules (names in backticks are allowed). Expression bodies with `runTest { checkAll(...) }`
 hit the contradiction above — use block bodies: `fun \`name\`() { runTest { … } }`.
@@ -153,5 +167,6 @@ of its own, not because Lint noticed a release.
 2. Every Boolean `is/has`, every same-type call named, every public thing documented.
 3. Lines ≤ 140; lambdas on long lines multi-line; no multi-line single-expression bodies without
    the suppression or a local `val`.
-4. Run `detekt` first (fast), then the full gate. Fix new-file findings by hand; for legacy
-   resurfacing, prefer reverting the legacy edit to a smaller one over fixing its whole body.
+4. `tools/detekt.sh --fix --changed` first, hand-fix the rest, then step 3 and step 4 of the loop
+   once each. For legacy resurfacing, prefer reverting the legacy edit to a smaller one over fixing
+   its whole body.

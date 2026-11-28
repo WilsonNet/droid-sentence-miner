@@ -103,11 +103,29 @@ Everything the app does, in detail. The short version is in the [README](../READ
   shelf menu with live `OCR X/Y` progress; pages read by another engine are redone, hand edits and
   mokuro pages kept). Desktop `mokuro volume.cbz` writes a `volume.mokuro` that imports alongside the
   `.cbz` — still the most accurate option (89 vs 84–88 of 99 bubbles). Inside the reader: Single-page, Double-page spread (with
-  *Cover page offset*), and Vertical-scroll modes; RTL / LTR direction; *Clear*, *Light*,
-  *Dark*, and *Hidden* text boxes (the eye icon cycles them) with optional box outlines;
+  *Cover page offset*), and Vertical-scroll modes; RTL / LTR direction; *Clear*, *Paper*,
+  *Ink*, and *Off* text overlays, picked in the *Text* sheet (top bar text button: style tiles,
+  lettering, sound effects, *Edit boxes*, *Re-read page*; it opens half-way, so the page shows each
+  change live) with optional box outlines (Clear);
   pinch-to-zoom and pan; narrowed edge / L-shape / off tap zones with nearest-glyph bubble
   fallback so tapping words never turns pages; tap any character to look up or hold-and-drag to
   select; and an inline *Edit text boxes* mode (top bar ⋮ menu, next to *Re-read this page* and *Reader settings*) to fix or delete any box.
+- **Re-lettered text (Paper / Ink)** — *Text* sheet: Paper re-letters each
+  bubble the way manga is printed (Shippori Mincho B1 kana, bundled as a 0.2 MB kana-only subset
+  per weight, with the system Gothic for kanji) on a patch in the bubble's own paper tone, sampled
+  around the text. White bubbles stay white (pure white when the page filter whitens paper), and
+  dark bubbles get light letters. Ink uses dark patches. Vertical text uses the fonts' `vert` forms
+  and sets `!!`/`!?`/two digits in one cell. The text fits the bubble and is never larger than the
+  page's own lettering, times the *Size* setting (70–160 %; the patch grows when needed).
+  *Typeface* (Manga/Gothic), *Weight* (Regular/Bold/Heavy) and *Paper texture* (ink grain) apply
+  to the page as you change them. Taps and highlights use the re-lettered glyph positions,
+  so AI upscaling can sharpen the art without the text having to survive it.
+- **Sound effects hidden** — the on-device engine marks blocks whose lines lie outside every text
+  region of the bubble detector and contain no kanji as sound effects (`MangaSoundEffects`, stored
+  as `sfx` on the block). The reader hides them while *Hide sound effects* is on (default). *Edit
+  text boxes* shows them with amber dashed outlines, and the box editor's *Sound effect* chip
+  hides or restores any box. mokuro needs no such filter: its detector rarely proposes stylized
+  lettering.
 - **Crisp pages and AI upscaling** — *Reader settings → Image*: the *Page filter* (*Off* / *Soft* /
   *Crisp*, the default / *Strong*) whitens paper, deepens ink, resizes each page to the exact screen
   size with Lanczos (anti-ringing, so black lines on white get no halo) and sharpens with AMD CAS;
