@@ -6,6 +6,8 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+## [0.12.0] — 2026-11-27
+
 ### Added
 - **Manga text re-lettered like print.** The *Paper* overlay (was *Light*) now letters each bubble
   in the face manga is printed in, Mincho kana with Gothic kanji, on a patch that takes the
@@ -376,7 +378,8 @@ First release.
 - Microphone fallback for apps that block audio capture; typewriter-text handling for visual novels.
 - Tablet/landscape layout with a navigation rail.
 
-[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.9.0...v0.9.1
