@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Subject
 import androidx.compose.material3.Icon
@@ -56,6 +57,7 @@ import io.github.wilsonnet.droidsentenceminer.ui.screens.HomeScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.MangaScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.SettingsScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.TextsScreen
+import io.github.wilsonnet.droidsentenceminer.ui.screens.VideoTab
 import io.github.wilsonnet.droidsentenceminer.ui.theme.DsmTheme
 
 class MainActivity : ComponentActivity() {
@@ -83,14 +85,16 @@ class MainActivity : ComponentActivity() {
 
 private data class Tab(val label: String, val icon: ImageVector)
 
-private const val TAB_MANGA = 1
-private const val TAB_BOOK = 2
-private const val TAB_TEXTS = 3
-private const val TAB_SETTINGS = 4
+private const val TAB_VIDEO = 1
+private const val TAB_MANGA = 2
+private const val TAB_BOOK = 3
+private const val TAB_TEXTS = 4
+private const val TAB_SETTINGS = 5
 
 private val TABS =
     listOf(
         Tab("Home", Icons.Default.Home),
+        Tab("Video", Icons.Default.Movie),
         Tab("Manga", Icons.Default.AutoStories),
         Tab("Book", Icons.AutoMirrored.Filled.MenuBook),
         Tab("Texts", Icons.Default.Subject),
@@ -211,6 +215,10 @@ private fun AppTabContent(
     when (tab) {
         0 -> {
             ReadableWidth(modifier) { HomeScreen(it) }
+        }
+
+        TAB_VIDEO -> {
+            VideoTab(modifier)
         }
 
         TAB_MANGA -> {

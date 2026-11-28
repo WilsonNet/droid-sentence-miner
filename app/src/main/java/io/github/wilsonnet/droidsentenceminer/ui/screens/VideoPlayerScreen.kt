@@ -106,12 +106,14 @@ fun VideoPlayerScreen(
     }
     BoxWithConstraints(root) {
         val isWide = maxWidth >= WIDE_DP.dp
+        val boxWidth = maxWidth
+        val boxHeight = maxHeight
         when {
             isPortrait -> {
                 Column(Modifier.fillMaxSize()) {
                     // The picture takes its own height (16:9 on a phone leaves most of the screen to the lines),
                     // at most 60 % of the screen.
-                    val stageHeight = minOf(a = maxWidth / videoAspect(session), b = maxHeight * PORTRAIT_STAGE_MAX)
+                    val stageHeight = minOf(a = boxWidth / videoAspect(session), b = boxHeight * PORTRAIT_STAGE_MAX)
                     VideoStage(session, panel, {
                         panel = it
                     }, onClose, isPortrait = true, modifier = Modifier.fillMaxWidth().height(stageHeight))

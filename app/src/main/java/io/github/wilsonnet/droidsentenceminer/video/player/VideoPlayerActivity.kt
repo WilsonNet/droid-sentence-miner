@@ -50,6 +50,7 @@ class VideoPlayerActivity : ComponentActivity() {
         val opened = VideoSession(this, source, VideoPlayerPrefs(this), lifecycleScope)
         session = opened
         current = opened
+        opened.onTimelineEdited = { cues -> VideoProgress.saveSubtitles(this, opened, cues) }
         opened.open(intent.getLongExtra(EXTRA_START_MS, VideoProgress.positionOf(this, source.uri.toString())))
         intent.getStringExtra(EXTRA_SUBTITLE_PATH)?.let { loadSubtitles(opened, File(it)) }
         setContent {
