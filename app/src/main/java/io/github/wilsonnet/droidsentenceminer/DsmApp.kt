@@ -28,6 +28,9 @@ import io.github.wilsonnet.droidsentenceminer.ocr.OcrEngine
 import io.github.wilsonnet.droidsentenceminer.textlog.TextLog
 import io.github.wilsonnet.droidsentenceminer.textlog.TextLogDatabase
 import io.github.wilsonnet.droidsentenceminer.update.ChangelogSection
+import io.github.wilsonnet.droidsentenceminer.video.library.VideoDatabase
+import io.github.wilsonnet.droidsentenceminer.video.library.VideoImportQueue
+import io.github.wilsonnet.droidsentenceminer.video.library.VideoRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -108,6 +111,17 @@ class AppContainer(private val context: Context) {
     /** Background full-volume pre-OCR queue so reading later feels like a `.mokuro` file. */
     val mangaPreOcr: MangaPreOcrQueue by lazy {
         MangaPreOcrQueue(repository = mangaRepo, scope = appScope, hasLocalModels = { MangaOcrModels.isInstalled(context) })
+    }
+
+    /** Room database of the video library (`video.db`). */
+    val videoDb: VideoDatabase by lazy { VideoDatabase.build(context) }
+
+    /** Video library storage: rows, subtitles, thumbnails, cloud copies. */
+    val videoRepo: VideoRepository by lazy { VideoRepository(context, videoDb.videoDao()) }
+
+    /** Background video/subtitle import (device files linked in place, Google Drive files copied). */
+    val videoImports: VideoImportQueue by lazy {
+        VideoImportQueue(context = context, repository = videoRepo, scope = appScope)
     }
 
     /** The last photographed page; kept here so it survives tab switches and rotation. */
