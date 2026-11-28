@@ -25,3 +25,6 @@
 
 # ONNX Runtime (meikiocr): native code looks up its Java classes/methods by name over JNI
 -keep class ai.onnxruntime.** { *; }
+
+# libmpv: native code calls MPVLib's event methods by name over JNI
+-keep class dev.jdtech.mpv.** { *; }

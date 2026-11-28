@@ -98,6 +98,10 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+        // libmpv and ONNX Runtime both bundle the NDK's C++ runtime.
+        jniLibs {
+            pickFirsts += "**/libc++_shared.so"
+        }
     }
 
     testOptions {
@@ -173,6 +177,8 @@ dependencies {
 
     implementation(libs.mlkit.japanese)
     implementation(libs.onnxruntime.android)
+    // Video player engine: mpv (libass, FFmpeg, MediaCodec hwdec). GPL-3.0 like the app.
+    implementation(libs.libmpv)
     implementation(libs.ankidroid.api)
 
     detektPlugins(libs.detekt.ktlint.wrapper)

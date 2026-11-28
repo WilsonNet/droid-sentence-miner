@@ -23,6 +23,7 @@ detekt = "2.0.0-alpha.6"
 composeRules = "0.6.8"
 konsist = "1.0.0-beta.1"
 kotest = "6.2.7"
+libmpv = "1.0.0"
 
 [libraries]
 detekt-ktlint-wrapper = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
@@ -51,6 +52,7 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 mlkit-japanese = { module = "com.google.mlkit:text-recognition-japanese", version.ref = "mlkitJapanese" }
+libmpv = { module = "dev.jdtech.mpv:libmpv", version.ref = "libmpv" }
 onnxruntime-android = { module = "com.microsoft.onnxruntime:onnxruntime-android", version.ref = "onnxruntime" }
 ankidroid-api = { module = "com.github.ankidroid:Anki-Android", version.ref = "ankiDroidApi" }
 junit = { module = "junit:junit", version.ref = "junit" }

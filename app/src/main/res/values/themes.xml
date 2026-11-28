@@ -7,6 +7,13 @@
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
+    <!-- Video player: black from the first frame (no white flash before mpv draws). -->
+    <style name="Theme.DroidSentenceMiner.Player" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
     <style name="Theme.Transparent" parent="android:Theme.Translucent.NoTitleBar">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
