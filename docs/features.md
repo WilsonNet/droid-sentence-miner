@@ -151,11 +151,16 @@ Everything the app does, in detail. The short version is in the [README](../READ
     as the sentence, the line's audio cut from the file (padding set in *Settings*, default
     −150 / +350 ms), and the paused frame (PixelCopy of the video surface, no subtitles or
     controls) as the picture.
-  - **Controls:** previous/next/replay line, *Auto-pause* at the end of each line, ±5 s double-tap
-    seek, and keyboard shortcuts (Space/K, ← →, Shift+← → or A/D for lines, R/S replay, P
-    auto-pause, Z/X offset).
-  - **Lines panel:** every line in a list beside the video in landscape, or under it in portrait.
-    The current line is highlighted and followed; tap a line to seek to it.
+  - **Controls:** play/pause in the centre; a subtitle dock above the seek bar with replay line,
+    previous / next line and subtitles on/off (on a stage under 480 dp tall — any phone — the dock
+    and play/pause share one row under the top bar, clear of the subtitle). *Auto-pause* at the
+    end of each line, ±5 s double-tap seek, and keyboard shortcuts (Space/K, ← →, Shift+← → or A/D
+    for lines, R/S replay, V subtitles on/off, P auto-pause, Z/X offset).
+  - **Subtitles on/off:** hides the study line and mpv's own track, for listening practice; it
+    is remembered. Line navigation never turns them back on, so you can step back and re-listen.
+  - **Lines panel:** every line in a list beside the video in landscape (it slides in; on a wide
+    screen the picture moves over to make room), or under it in portrait. It opens on the current
+    line, which is highlighted and followed; tap a line to seek to it.
 - **Subtitle sync** — the player's *Sync* tab:
   - **Sync to audio:** a speech-activity signal from the episode (decoded by a headless mpv, about
     2.5 s for 24 minutes on the Pad 7) is matched to the lines. FFT cross-correlation finds the

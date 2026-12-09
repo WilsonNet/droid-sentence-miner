@@ -165,7 +165,13 @@ VideoLibraryScreen ──► VideoPlayerActivity ──► VideoSession ──�
   - **Position:** `PlayerState.positionMs` is published at 4 Hz. Every frame's position goes to
     `onPosition` only, which `VideoSession` turns into `activeCue`/`lastStartedCue` flows. These
     emit on line changes, so the UI does not recompose per frame.
-  - **`VideoSession`** holds line navigation, auto-pause (a 16 ms poll only while playing), manual
+  - **`VideoPlayerScreen`** keeps the stage (and its `SurfaceView`) in one composition slot for
+    every orientation and panel: moving it between layouts rebuilt the surface, and mpv restarted
+    the hardware decoder on each panel toggle. The side panel slides over the stage
+    (`graphicsLayer`), the overlays shrink in the layout phase (`endInset`), and on wide screens
+    mpv moves the picture with `video-margin-ratio-right` (`MpvPlayer.setVideoMarginRight`, also
+    used by the frame crop) instead of resizing the surface.
+  - **`VideoSession`** holds line navigation, the subtitles on/off switch (`toggleSubtitles`), auto-pause (a 16 ms poll only while playing), manual
     sync, the clip/frame for cards and `applySynced`.
   - **`VideoProgress`** saves the resume position into the library row (or per URI for "Open
     with" files) and the edited timings, debounced.

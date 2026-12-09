@@ -95,6 +95,7 @@ class VideoSession(
             Log.w(TAG, "cannot open ${source.uri}")
             return
         }
+        player.setSubtitlesVisible(prefs.settings.value.areSubtitlesShown)
         player.load(target, startMs, isPaused = false)
     }
 
@@ -134,6 +135,15 @@ class VideoSession(
             seekToCue(index)
             player.setPaused(isPaused = false)
         }
+    }
+
+    /**
+     * Shows or hides the subtitles (study line and mpv's own track). Line navigation never
+     * changes this: a listener can step back a line and hear it again without reading it.
+     */
+    fun toggleSubtitles() {
+        prefs.update { it.copy(areSubtitlesShown = !it.areSubtitlesShown) }
+        player.setSubtitlesVisible(prefs.settings.value.areSubtitlesShown)
     }
 
     /** Seeks back by the seek step (double tap left, ←). */
@@ -192,7 +202,14 @@ class VideoSession(
         val width = view.width
         val height = view.height
         val state = player.state.value
-        val crop = PlayerSources.pictureRect(surfaceW = width, surfaceH = height, videoW = state.videoWidth, videoH = state.videoHeight)
+        val crop =
+            PlayerSources.pictureRect(
+                surfaceW = width,
+                surfaceH = height,
+                videoW = state.videoWidth,
+                videoH = state.videoHeight,
+                marginRight = player.videoMarginRight,
+            )
         val bitmap = createBitmap(width = crop.width(), height = crop.height())
         val result =
             suspendCancellableCoroutine { cont ->
@@ -279,16 +296,20 @@ internal object PlayerSources {
         return source
     }
 
-    /** The video picture's rect inside a [surfaceW]x[surfaceH] surface (mpv letterboxes to fit). */
-    fun pictureRect(surfaceW: Int, surfaceH: Int, videoW: Int, videoH: Int): Rect {
+    /**
+     * The video picture's rect inside a [surfaceW]x[surfaceH] surface (mpv letterboxes to fit),
+     * with [marginRight] of the width kept free on the right (`video-margin-ratio-right`).
+     */
+    fun pictureRect(surfaceW: Int, surfaceH: Int, videoW: Int, videoH: Int, marginRight: Float = 0f): Rect {
+        val areaW = (surfaceW * (1f - marginRight.coerceIn(minimumValue = 0f, maximumValue = 1f))).roundToInt().coerceAtLeast(1)
         val rect =
             if (videoW <= 0 || videoH <= 0) {
-                Rect(0, 0, surfaceW, surfaceH)
+                Rect(0, 0, areaW, surfaceH)
             } else {
-                val scale = minOf(a = surfaceW / videoW.toFloat(), b = surfaceH / videoH.toFloat())
-                val w = (videoW * scale).roundToInt().coerceIn(minimumValue = 1, maximumValue = surfaceW)
+                val scale = minOf(a = areaW / videoW.toFloat(), b = surfaceH / videoH.toFloat())
+                val w = (videoW * scale).roundToInt().coerceIn(minimumValue = 1, maximumValue = areaW)
                 val h = (videoH * scale).roundToInt().coerceIn(minimumValue = 1, maximumValue = surfaceH)
-                val left = (surfaceW - w) / 2
+                val left = (areaW - w) / 2
                 val top = (surfaceH - h) / 2
                 Rect(left, top, left + w, top + h)
             }

@@ -14,7 +14,10 @@ versions are the `v*` tags that publish a signed APK on
   file and the paused frame as the picture. It also has asbplayer/mpvacious tools:
   - a scrolling list of every line; tap one to jump to it
   - *Auto-pause* at the end of each line
-  - previous / next / replay line, on screen and on a keyboard (A / D / R, ← →, Space)
+  - replay / previous / next line from a small subtitle dock above the seek bar (on a phone it
+    shares one row with play/pause), and on a keyboard (A / D / R, ← →, Space)
+  - a subtitles on/off switch in the same dock (or V) for listening without text: switch it on
+    to mine a word, then off again. Stepping lines keeps hidden subtitles hidden
   - adjustable padding for the card audio
   - picture-in-picture
 - **Subtitle sync, four ways.**
@@ -65,6 +68,9 @@ versions are the `v*` tags that publish a signed APK on
   (⋮ → *Re-read this page*) to apply this to pages read before.
 
 ### Fixed
+- On small phones the bottom tabs no longer cut their names ("Setting"): when the six names
+  don't fit the width or a large font size, only the selected tab shows its name. A phone held
+  sideways now gets the bottom tabs instead of a side rail that hid *Settings* off screen.
 - Typing in a Settings field (API key, AnkiConnect URL…) no longer pushes the page's top bar under
   the status bar: the page now shrinks above the keyboard instead of sliding up.
 

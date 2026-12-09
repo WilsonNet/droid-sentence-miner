@@ -73,7 +73,8 @@ fun VideoSubtitleOverlay(session: VideoSession, bottomInsetDp: Int, modifier: Mo
             ?: state.embeddedSubText.takeIf { timeline.isEmpty && it.isNotBlank() }?.let {
                 SubtitleCue(startMs = state.embeddedSubStartMs, endMs = state.embeddedSubEndMs, text = it)
             }
-    val shown = pick?.cue ?: liveCue
+    // Hidden subtitles stay hidden while stepping lines; an open lookup keeps its frozen line.
+    val shown = pick?.cue ?: liveCue?.takeIf { settings.areSubtitlesShown }
     val bottom by animateDpAsState(bottomInsetDp.dp, label = "subtitleInset")
     BoxWithConstraints(modifier) {
         if (shown != null) {

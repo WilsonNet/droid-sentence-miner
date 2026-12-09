@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * @property subtitleSizeSp study subtitle font size.
  * @property seekStepMs double-tap / arrow seek step.
  * @property syncStepMs manual subtitle offset step.
+ * @property areSubtitlesShown whether the study subtitle (and mpv's own) is drawn; hidden for listening, still minable from the line list.
  */
 @Immutable
 data class VideoPlayerSettings(
@@ -27,6 +28,7 @@ data class VideoPlayerSettings(
     val subtitleSizeSp: Int = DEFAULT_SUBTITLE_SP,
     val seekStepMs: Long = DEFAULT_SEEK_STEP_MS,
     val syncStepMs: Long = DEFAULT_SYNC_STEP_MS,
+    val areSubtitlesShown: Boolean = true,
 ) {
     /** Defaults. */
     companion object {
@@ -67,6 +69,7 @@ class VideoPlayerPrefs(context: Context) {
             putInt(KEY_SUB_SIZE, next.subtitleSizeSp)
             putLong(KEY_SEEK_STEP, next.seekStepMs)
             putLong(KEY_SYNC_STEP, next.syncStepMs)
+            putBoolean(KEY_SUBTITLES_SHOWN, next.areSubtitlesShown)
         }
     }
 
@@ -80,6 +83,7 @@ class VideoPlayerPrefs(context: Context) {
             subtitleSizeSp = prefs.getInt(KEY_SUB_SIZE, defaults.subtitleSizeSp),
             seekStepMs = prefs.getLong(KEY_SEEK_STEP, defaults.seekStepMs),
             syncStepMs = prefs.getLong(KEY_SYNC_STEP, defaults.syncStepMs),
+            areSubtitlesShown = prefs.getBoolean(KEY_SUBTITLES_SHOWN, defaults.areSubtitlesShown),
         )
     }
 
@@ -92,5 +96,6 @@ class VideoPlayerPrefs(context: Context) {
         const val KEY_SUB_SIZE = "subtitle_size_sp"
         const val KEY_SEEK_STEP = "seek_step_ms"
         const val KEY_SYNC_STEP = "sync_step_ms"
+        const val KEY_SUBTITLES_SHOWN = "subtitles_shown"
     }
 }

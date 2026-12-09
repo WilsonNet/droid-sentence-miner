@@ -10,7 +10,7 @@ import androidx.compose.ui.input.key.type
 /**
  * Keyboard shortcuts (tablet keyboards, Bluetooth remotes), mpv/asbplayer style: Space / K play-pause,
  * ← → seek, A / D (or Shift+← →) previous / next line, R / S replay line, P auto-pause,
- * Z / X subtitle offset −/+ one step, media keys.
+ * Z / X subtitle offset −/+ one step, V show / hide subtitles (mpv's key), media keys.
  */
 object VideoPlayerKeys {
     /** Handles [event]; true when it was a player shortcut. */
@@ -28,6 +28,7 @@ object VideoPlayerKeys {
             Key.MediaPlay -> session.player.setPaused(isPaused = false)
             Key.MediaPause -> session.player.setPaused(isPaused = true)
             Key.P -> session.prefs.update { it.copy(isAutoPause = !it.isAutoPause) }
+            Key.V -> session.toggleSubtitles()
             Key.Z -> session.shiftAll(-step)
             Key.X -> session.shiftAll(step)
             else -> isHandled = false

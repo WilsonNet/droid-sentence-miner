@@ -73,6 +73,11 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
     @Volatile
     var onPosition: ((Long) -> Unit)? = null
 
+    /** Fraction of the surface width kept free on the right (see [setVideoMarginRight]). */
+    @Volatile
+    var videoMarginRight: Float = 0f
+        private set
+
     init {
         MpvOptions.apply(mpv, context)
         mpv.init()
@@ -99,6 +104,9 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
     fun resizeSurface(width: Int, height: Int) {
         if (isReleased) return
         mpv.setPropertyString(property = "android-surface-size", value = "${width}x$height")
+        // Hardware decoding renders straight into the surface, so a paused frame isn't redrawn at
+        // the new size (rotation kept a stretched, offset picture until play): decode it again.
+        if (state.value.isPaused && state.value.isLoaded) seekTo(currentPositionMs(), isExact = true)
     }
 
     /** Stops rendering (surfaceDestroyed); playback state is kept. */
@@ -169,6 +177,16 @@ class MpvPlayer(context: Context) : MPVLib.EventObserver {
     fun setSubtitlesVisible(isVisible: Boolean) {
         if (isReleased) return
         mpv.setPropertyBoolean("sub-visibility", isVisible)
+    }
+
+    /**
+     * Keeps [ratio] of the surface width free on the right (a side panel sliding over it): mpv
+     * re-centres the picture in the rest without resizing the surface, so the decoder keeps running.
+     */
+    fun setVideoMarginRight(ratio: Float) {
+        if (isReleased || ratio == videoMarginRight) return
+        videoMarginRight = ratio
+        mpv.setPropertyDouble("video-margin-ratio-right", ratio.toDouble())
     }
 
     /** The exact playback position, read synchronously (frame-accurate for the subtitle overlay). */

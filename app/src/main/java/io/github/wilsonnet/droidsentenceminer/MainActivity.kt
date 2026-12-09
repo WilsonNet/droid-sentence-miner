@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.MenuBook
@@ -46,6 +47,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import io.github.wilsonnet.droidsentenceminer.ui.components.ReadableWidth
 import io.github.wilsonnet.droidsentenceminer.ui.components.WhatsNewOnUpdate
@@ -142,7 +145,8 @@ private fun MainTabsScaffold(
         settingsPage = page
         onTabChange(TAB_SETTINGS)
     }
-    val wide = LocalConfiguration.current.screenWidthDp >= 600
+    // The rail needs height too: six items didn't fit a phone held sideways (Settings was cut off).
+    val isRail = NavLabels.isRail(LocalConfiguration.current)
     val select = { index: Int ->
         if (index != TAB_MANGA) onMangaReaderOpenChange(false)
         if (index == TAB_SETTINGS && tab == TAB_SETTINGS) settingsPage = null
@@ -150,14 +154,14 @@ private fun MainTabsScaffold(
     }
 
     Scaffold(
-        bottomBar = { if (!wide && !hideChrome) AppBottomBar(tab = tab, onSelect = select) },
+        bottomBar = { if (!isRail && !hideChrome) AppBottomBar(tab = tab, onSelect = select) },
     ) { padding ->
         // The keyboard shrinks the content (adjustResize + imePadding): panning the window pushed the
         // page's top bar under the status bar. The Scaffold's padding is consumed first so the bottom
         // bar isn't counted twice.
         val content = if (hideChrome) Modifier else Modifier.padding(padding).consumeWindowInsets(padding).imePadding()
         Row(content) {
-            if (wide && !hideChrome) {
+            if (isRail && !hideChrome) {
                 AppSideRail(tab = tab, onSelect = select)
             }
             AppTabContent(
@@ -174,16 +178,35 @@ private fun MainTabsScaffold(
 @Suppress("FunctionName")
 @Composable
 private fun AppBottomBar(tab: Int, onSelect: (Int) -> Unit) {
+    val mode = navLabelMode()
     NavigationBar {
         TABS.forEachIndexed { index, item ->
             NavigationBarItem(
                 selected = tab == index,
                 onClick = { onSelect(index) },
-                icon = { Icon(item.icon, contentDescription = null) },
-                label = { NavLabel(item.label) },
+                icon = { Icon(item.icon, contentDescription = if (mode.isAlwaysShown) null else item.label) },
+                label = { NavLabel(label = item.label, mode = mode, anchor = NavLabels.anchor(index = index, count = TABS.size)) },
+                alwaysShowLabel = mode.isAlwaysShown,
             )
         }
     }
+}
+
+// Whether the tab labels fit this width and font scale (see NavLabelMode).
+@Composable
+private fun navLabelMode(): NavLabelMode {
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.labelSmall
+    val density = LocalDensity.current
+    val widthDp = LocalConfiguration.current.screenWidthDp
+    val mode =
+        remember(widthDp, style, density) {
+            val labelPx = with(density) { NavLabels.labelWidth(barWidth = widthDp.dp, count = TABS.size).toPx() }
+            NavLabels.mode(labels = TABS.map { it.label }, labelWidthPx = labelPx) { text, isTight ->
+                measurer.measure(text = text, style = NavLabels.style(base = style, isTight = isTight), density = density).size.width
+            }
+        }
+    return mode
 }
 
 @Suppress("FunctionName")
@@ -296,6 +319,14 @@ fun openAiSettings(context: Context) {
 // Bottom-bar label: one line, small enough for six tabs on a 360 dp phone ("Settings" wrapped).
 @Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun NavLabel(label: String) {
-    Text(text = label, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelSmall)
+private fun NavLabel(label: String, mode: NavLabelMode, anchor: Alignment.Horizontal) {
+    // Only the selected label shows in SELECTED mode; it may be wider than its item.
+    val width = if (mode.isAlwaysShown) Modifier else Modifier.wrapContentWidth(align = anchor, unbounded = true)
+    Text(
+        text = label,
+        maxLines = 1,
+        softWrap = false,
+        style = NavLabels.style(base = MaterialTheme.typography.labelSmall, isTight = mode.isTight),
+        modifier = width,
+    )
 }

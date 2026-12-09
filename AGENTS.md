@@ -468,10 +468,14 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   sizes from `ScreenCaptureManager.screenMetrics`. Width: 420 dp portrait, 600 dp landscape.
   Test the YouTube flow like a user: pause, tap an empty spot to hide the player controls (they
   cover the subtitle and the layer re-reads them), then tap the word.
-- **Navigation**: Home · Book · Texts · Settings. Dictionaries and Anki are Settings sub-pages
-  (`MainActivity.SettingsSubPage`, back button/gesture returns to the list). At ≥600 dp width
-  (tablets, landscape phones) the tabs move to a `NavigationRail` and screens sit in a centered
-  column ≤840 dp (`ReadableWidth`); cards are `fillMaxWidth` so they don't shrink to their content.
+- **Navigation**: Home · Video · Manga · Book · Texts · Settings. Dictionaries and Anki are Settings sub-pages
+  (`MainActivity.SettingsSubPage`, back button/gesture returns to the list). At ≥600 dp width *and*
+  ≥540 dp height (`NavLabels.isRail`; tablets) the tabs move to a `NavigationRail` and screens sit
+  in a centered column ≤840 dp (`ReadableWidth`); cards are `fillMaxWidth` so they don't shrink to
+  their content. A phone held sideways keeps the bottom bar: six rail items cut *Settings* off at
+  360 dp height. The bottom bar measures its labels (`NavLabels.mode`, unit-tested): all labels,
+  then all without letter spacing, then selected-only (edge labels anchored inwards) — at 320 dp
+  or font scale 1.3 "Settings" was clipped. Check with `wm density 540` + `font_scale 1.3`.
 - **Tap verify** (`ScreenDictionary.lookupFrom`): the popup opens at once from the layer (up to one
   auto OCR interval old), then 250 ms later `AutoOcrController.readNow()` reads the paused frame;
   if the word under the finger changed (rolling captions) the popup moves to it, if the read sees
@@ -758,6 +762,12 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
     `\}`.
   - **Subtitles are ours:** the study subtitle is drawn by Compose (`VideoSubtitleOverlay`) so it
     can be tapped. mpv renders only embedded tracks when there is no external file.
+  - **One stage slot:** `VideoStage` must stay at one place in the composition. In a `when`
+    branch per layout, opening a panel rebuilt the `SurfaceView` and mpv stopped/restarted
+    MediaCodec (logcat `MediaCodec … stop` per toggle; a visible hitch). The panel slides over it
+    and mpv shifts the picture with `video-margin-ratio-right` (redraws while paused too). A
+    *resize* while paused (rotation) is not redrawn with zero-copy `hwdec`, so
+    `MpvPlayer.resizeSurface` re-seeks to the current position.
   - **Frames:** card frames come from `PixelCopy` on the `SurfaceView` (works with zero-copy
     `hwdec`; mpv screenshots would not).
   - **Drive:** goes through the Drive app in the system picker (the user's choice, no OAuth).

@@ -83,7 +83,9 @@ private fun PanelTabs(panel: VideoPanel, onPanel: (VideoPanel) -> Unit) {
 private fun SubtitleLinesPanel(session: VideoSession, modifier: Modifier = Modifier) {
     val timeline by session.timeline.collectAsState()
     val active by session.lastStartedCue.collectAsState()
-    val listState = rememberLazyListState()
+    // Opens on the current line: starting at the top scrolled the whole list into place as the panel slid in.
+    val listState =
+        rememberLazyListState(initialFirstVisibleItemIndex = (active - SCROLL_CONTEXT_LINES).coerceAtLeast(0))
     LaunchedEffect(active) {
         if (active >= 0 && !listState.isScrollInProgress) {
             listState.animateScrollToItem((active - SCROLL_CONTEXT_LINES).coerceAtLeast(0))

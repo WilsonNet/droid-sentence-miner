@@ -146,11 +146,18 @@ DSM auto OCR + mic fallback on it): see the `dsm-nightshade` skill.
   (1068, 676), English row (1068, 914), *Continue* (1068, 1174). Reshow with `/language?setup=1`.
 - **Settings → Language** is the first card of Settings (rail `Settings` at (110, 1880) portrait).
 
-- **Navigation**: `Home` · `Book` · `Texts` · `Settings`.
-  - Width `< 600 dp` (phones, or tablet in `wm size 1080x2400`): bottom navigation bar at `y ≈ 2292`
-    (`Home` `x ≈ 127`, `Book` `403`, `Texts` `677`, `Settings` `953`).
-  - Width `≥ 600 dp` (tablet portrait/landscape, landscape phones): left `NavigationRail`; screen
-    content sits in a centered `≤ 840 dp` column.
+- **Navigation**: `Home` · `Video` · `Manga` · `Book` · `Texts` · `Settings`.
+  - Width `< 600 dp` or height `< 540 dp` (phones either way up, or tablet in `wm size 1080x2340`):
+    bottom navigation bar. Below ~360 dp (or with a large font) only the selected tab has a label,
+    so tap by `content-desc` (the icons carry the tab name then), not by text.
+  - Otherwise (tablet portrait/landscape): left `NavigationRail`; screen content sits in a
+    centered `≤ 840 dp` column. Rail `Video` at (110, 830) in landscape.
+- **Video player controls** (tablet landscape 3200×2136, controls shown — tap the picture first,
+  they hide after 3.5 s while playing): top bar `Subtitle lines` (2859, 77), dock above the seek
+  bar `Replay line` (1386, 1883), `Previous line` (1529, 1883), `Next line` (1672, 1883),
+  `Hide subtitles`/`Show subtitles` (1815, 1883); play/pause at the centre. With the side panel
+  open the top bar and dock shift left by 380 dp. On a phone the dock (with play/pause inside)
+  sits right under the top bar. `KEYCODE_V` toggles subtitles, `KEYCODE_SPACE` play/pause.
 - **Settings sub-pages**: `Dictionaries` and `Anki` open inside `Settings` (`SettingsSubPage`) and
   are remembered when switching tabs; send `input keyevent BACK` to return to the main Settings list.
 - **Dictionaries page (Xiaomi Pad 7 portrait, 2136×3200)**: from the rail, `Settings` (110, 1914) →
