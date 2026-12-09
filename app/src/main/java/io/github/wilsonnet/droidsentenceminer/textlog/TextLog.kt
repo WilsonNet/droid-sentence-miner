@@ -65,6 +65,7 @@ class TextLog(
      * to DSM: a word is matched to the newest logged line containing it, so mining keeps that
      * line's sentence, screenshot and audio; anything else is logged as a new manual line.
      */
+    @Suppress("MultilineExpressionWrapping") // Legacy expression body; ktlint's wrapping rules disagree on these (dsm-lint skill).
     suspend fun lineForSharedText(text: String): TextLineEntity = withContext(Dispatchers.IO) {
         val cleaned = TextSimilarity.clean(text)
         val compact = cleaned.filterNot { it.isWhitespace() }
@@ -72,7 +73,10 @@ class TextLog(
             val lineText = line.text.filterNot { it.isWhitespace() }
             // An earlier share of the same bare word is not a sentence.
             if (lineText == compact && line.source == TextLineEntity.SOURCE_MANUAL) return@firstOrNull false
-            lineText.contains(compact) || (compact.length > 12 && TextSimilarity.ratio(lineText, compact) > 0.8)
+            // Fuzzy matching absorbs OCR misreads; an earlier share is exact, and a longer share must not reuse it.
+            val isOcrLine = line.source != TextLineEntity.SOURCE_MANUAL
+            val isSimilar = isOcrLine && compact.length > 12 && TextSimilarity.ratio(lineText, compact) > 0.8
+            lineText.contains(compact) || isSimilar
         } ?: run {
             val now = System.currentTimeMillis()
             val id = dao.insert(TextLineEntity(text = cleaned, startMs = now, endMs = now, source = TextLineEntity.SOURCE_MANUAL))

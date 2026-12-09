@@ -312,5 +312,7 @@ Everything the app does, in detail. The short version is in the [README](../READ
 - **Text selection lookup** — other apps can send selected text via `ACTION_PROCESS_TEXT`, including
   Samsung's text selection on screenshots/images and Circle to Search. A selected word is matched to
   the newest logged line containing it, so the card still gets the full sentence, screenshot and
-  audio; a selected sentence is logged as a new line. Handy for text auto OCR can't read (vertical
+  audio; a selected sentence is logged as a new line. A shared sentence opens a dialog with the whole
+  sentence: tap any word in it to look that word up (multi-word expressions such as *pas mal* are
+  picked as one). An earlier share is only reused when it holds the new text exactly. Handy for text auto OCR can't read (vertical
   or handwritten-style), using Google's cloud OCR by hand.
