@@ -60,7 +60,8 @@ with AI upscaling (right). Pages: *Black Jack ni Yoroshiku* by Shuho Sato (free 
   do the same.
 - **Video player for sentence mining** — subs2srs in your hand, like mpvacious and asbplayer:
   an mpv-powered player where every subtitle word is tappable and *+ Anki* adds the line, its audio
-  cut from the file and the frame. Subtitles sync automatically to the audio or to another
+  cut from the file and the frame. Replay, previous / next line and a subtitles on/off switch
+  for listening practice sit in one dock. Subtitles sync automatically to the audio or to another
   subtitle file, or by hand. Episodes come from the device or Google Drive, and subtitles from
   Jimaku (your own key).
 - **Yomitan dictionaries** — Jitendex, JMdict, monolingual dictionaries, pitch and frequency

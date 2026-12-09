@@ -6,6 +6,8 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+## [0.13.0] — 2026-12-08
+
 ### Added
 - **Video player with subs2srs-style mining.** A new *Video* tab plays your episodes with mpv
   (the same engine as mpv-android: hardware decoding, every container and codec, styled
@@ -417,7 +419,8 @@ First release.
 - Microphone fallback for apps that block audio capture; typewriter-text handling for visual novels.
 - Tablet/landscape layout with a navigation rail.
 
-[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.9.1...v0.10.0
