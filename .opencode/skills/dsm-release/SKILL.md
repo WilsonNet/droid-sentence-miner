@@ -36,7 +36,7 @@ GitHub (`gh release download vN -p '*.apk'`), publish N+1, open the app → Home
 vN+1* (download with progress) → the first time Android's "install unknown apps" page for DSM opens
 (`appops set io.github.wilsonnet.droidsentenceminer REQUEST_INSTALL_PACKAGES allow` is the same
 switch) → back in the app *Install vN+1* → system dialog このアプリを更新しますか? → 更新. Uninstall
-the release app afterwards. HyperOS shows a 10 s "USB経由でインストール" prompt for an adb install of a
+the release app afterwards (see *After the smoke test* below). HyperOS shows a 10 s "USB経由でインストール" prompt for an adb install of a
 new package; run `adb install` in the background and tap インストール (landscape Pad 7: 1384,1322) —
 otherwise it is cancelled (`INSTALL_FAILED_USER_RESTRICTED`). Check the result with `adb shell dumpsys package io.github.wilsonnet.droidsentenceminer |
 grep versionName`.
@@ -55,6 +55,15 @@ git -c credential.helper= -c credential.helper='!gh auth git-credential' \
 gh run watch $(gh run list -w Release -L1 --json databaseId -q '.[0].databaseId')
 gh release view v0.2.0           # APK attached?
 ```
+
+## After the smoke test: remove the release app, keep the dev app
+
+Once the published APK is smoke-tested on the device, **uninstall the release app**
+(`adb shell pm uninstall io.github.wilsonnet.droidsentenceminer`). **Never uninstall the dev app**
+(`io.github.wilsonnet.droidsentenceminer.debug`, "Droid Sentence Miner (Dev)"): it is the user's
+daily app, with their dictionaries, text log and settings. When the release ships a fix for a
+GitHub issue, move the issue to *Done* on the project board (`gh project item-edit`) and close
+it with a comment naming the release.
 
 A failed run leaves no release; fix, then delete and re-push the tag
 (`git push --delete <remote> v0.2.0 && git tag -d v0.2.0`) — only with the user's OK.

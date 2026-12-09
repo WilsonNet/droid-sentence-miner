@@ -42,7 +42,9 @@ scripted mining recordings, GIF previews), `dsm-release` (signed APK → GitHub 
 ## Releases — only when asked
 
 Never create or push a `v*` tag unless the user explicitly asks for a release: the tag *is* the
-release (`.github/workflows/release.yml` builds a signed APK and publishes it). Recipe, signing key
+release (`.github/workflows/release.yml` builds a signed APK and publishes it). After smoke-testing a
+release on a device, uninstall the release app (`io.github.wilsonnet.droidsentenceminer`); never
+uninstall the dev app (`.debug`): it is the user's daily app with their dictionaries and log. Recipe, signing key
 and secrets: `.opencode/skills/dsm-release/SKILL.md`.
 
 ## NEVER launch an Android emulator (unless explicitly asked)

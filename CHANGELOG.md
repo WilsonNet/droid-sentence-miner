@@ -6,6 +6,15 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+## [0.13.1] — 2026-12-08
+
+### Fixed
+- **Shared sentences: every word can be looked up** ([#3](https://github.com/WilsonNet/droid-sentence-miner/issues/3)).
+  When you shared a sentence, only the first few words had buttons, and the last button could be
+  squeezed until its letters stacked. Now the dialog shows the whole sentence, and you tap any word
+  in it to look it up. The card still gets the full sentence.
+- Sharing a longer version of a sentence you shared before no longer reuses the older, shorter text.
+
 ## [0.13.0] — 2026-12-08
 
 ### Added
@@ -419,7 +428,8 @@ First release.
 - Microphone fallback for apps that block audio capture; typewriter-text handling for visual novels.
 - Tablet/landscape layout with a navigation rail.
 
-[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.13.1...HEAD
+[0.13.1]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.10.0...v0.11.0
