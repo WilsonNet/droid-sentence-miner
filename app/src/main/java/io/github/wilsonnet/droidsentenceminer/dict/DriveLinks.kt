@@ -20,8 +20,9 @@ object DriveLinks {
     data class Entry(val id: String, val name: String, val isFolder: Boolean, val modified: String? = null) {
         val isZip: Boolean get() = !isFolder && name.endsWith(".zip", ignoreCase = true)
 
-        /** True for `.cbz` or `.zip` manga comic archives. */
-        val isCbz: Boolean get() = !isFolder && (name.endsWith(".cbz", ignoreCase = true) || isZip)
+        /** True for `.cbz` / `.zip` manga comic archives and `.pdf` comics. */
+        val isCbz: Boolean
+            get() = !isFolder && (name.endsWith(".cbz", ignoreCase = true) || name.endsWith(".pdf", ignoreCase = true) || isZip)
 
         /** True for `.mokuro` OCR sidecar JSON files. */
         val isMokuro: Boolean get() = !isFolder && name.endsWith(".mokuro", ignoreCase = true)

@@ -87,8 +87,8 @@ Everything the app does, in detail. The short version is in the [README](../READ
   fullscreen always reopens as the normal window.
 - **App focus** — share "A single app" (Android 14+) and pick the game: only it is read, and
   auto OCR pauses while you are in other apps or in Droid Sentence Miner itself.
-- **Manga `.cbz` reader (Manatan / Mokuro style)** — the *Manga* tab opens a dedicated shelf of
-  `.cbz` volumes with cover thumbnails, reading progress, and *Mokuro* / *Auto OCR* badges.
+- **Manga `.cbz` / `.pdf` reader (Manatan / Mokuro style)** — the *Manga* tab opens a dedicated shelf of
+  `.cbz` volumes and `.pdf` comics (pages rendered on the device with `PdfRenderer`) with cover thumbnails, reading progress, and *Mokuro* / *Auto OCR* badges.
   Import from local files (*From files*) or *Google Drive* (*Browse my Drive* or public Drive
   file/folder links); `.mokuro` JSON files selected alongside (same stem), embedded in the `.cbz`,
   or attached later give instant Manatan/Mokuro-style overlays. Raw `.cbz` volumes are read by the

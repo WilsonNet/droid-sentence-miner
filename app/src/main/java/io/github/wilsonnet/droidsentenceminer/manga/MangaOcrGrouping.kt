@@ -40,6 +40,7 @@ internal object MangaOcrGrouping {
     private const val GIANT_SFX_AREA_FRAC = 0.30f
     private const val MIN_GIANT_SFX_CHARS = 6
     private const val TINY_NOISE_AREA_FRAC = 0.0004f
+    private const val MIN_TINY_WORD_LETTERS = 2
     private const val PAGE_NUM_TOP_FRAC = 0.08f
     private const val PAGE_NUM_BOTTOM_FRAC = 0.90f
     private const val MAX_PAGE_NUM_DIGITS = 3
@@ -165,8 +166,10 @@ internal object MangaOcrGrouping {
         val boxArea = box.width.toLong() * box.height.toLong()
         val isSingleSymbol = trimmed.length == 1 && (trimmed.matches(noiseRegex) || trimmed[0].isDigit())
         val isGiantSfx = pageArea > 0 && boxArea > pageArea * GIANT_SFX_AREA_FRAC && trimmed.length < MIN_GIANT_SFX_CHARS
-        val hasTarget = trimmed.any { ch -> language.isTargetChar(ch) }
-        val isTinyNoise = pageArea > 0 && boxArea < pageArea * TINY_NOISE_AREA_FRAC && (usesSpaces || !hasTarget)
+        val targetCount = trimmed.count { ch -> language.isTargetChar(ch) }
+        // Spaced languages: a short word ("DE", "ÇA NE") is a tiny box too; only stray 0–1 letter specks are noise.
+        val isTinyWordless = if (usesSpaces) targetCount < MIN_TINY_WORD_LETTERS else targetCount == 0
+        val isTinyNoise = pageArea > 0 && boxArea < pageArea * TINY_NOISE_AREA_FRAC && isTinyWordless
         val isPageNum = isEdgePageNumber(trimmed = trimmed, top = box.top, bottom = box.bottom, pageHeight = pageHeight)
         return trimmed.isEmpty() || isSingleSymbol || isPageNum || isGiantSfx || isTinyNoise
     }

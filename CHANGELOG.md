@@ -6,6 +6,22 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+## [0.14.0] — 2026-12-10
+
+### Added
+- **PDF comics in the Manga tab.** *From files* and *Google Drive* now take `.pdf` comics as well
+  as `.cbz`. Each page is drawn from the PDF on the device and works like a `.cbz` page: tap words,
+  OCR (Google Lens, on-device), *Prepare OCR*, panel crops for Anki. Password-protected PDFs are
+  refused with a message.
+
+### Fixed
+- **French, English and German comics: short words in bubbles are no longer dropped.** The OCR
+  cleanup threw away every small text box, so a bubble lost lines like « ÇA NE », « DE » or « MAIS ».
+  Now only stray single letters are dropped.
+- **French, English and German comics open left to right.** Until you pick a direction in *Reader
+  settings*, the reader follows the study language: left to right for spaced languages, right to
+  left (manga) for Japanese.
+
 ## [0.13.1] — 2026-12-08
 
 ### Fixed
@@ -428,7 +444,8 @@ First release.
 - Microphone fallback for apps that block audio capture; typewriter-text handling for visual novels.
 - Tablet/landscape layout with a navigation rail.
 
-[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.13.1...HEAD
+[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.13.1...v0.14.0
 [0.13.1]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.11.0...v0.12.0

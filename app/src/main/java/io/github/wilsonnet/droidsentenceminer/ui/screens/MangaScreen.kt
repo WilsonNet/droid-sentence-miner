@@ -328,7 +328,7 @@ private fun MangaHeader(
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Manga", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(
-            "Read .cbz volumes with Mokuro or automatic on-device OCR. " +
+            "Read .cbz and .pdf comics with Mokuro or automatic on-device OCR. " +
                 "Tap any word to look it up, then crop the panel for Anki.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -408,7 +408,7 @@ private fun MangaEmptyCard() {
                 )
             }
             Text(
-                "• Pick .cbz / .zip volumes alongside matching .mokuro files to load pre-OCR'd text.\n" +
+                "• Pick .cbz / .zip / .pdf comics; a matching .mokuro file loads pre-OCR'd text.\n" +
                     "• Or open Google Drive to browse your Drive or paste a shared folder link — " +
                     "matching .mokuro files are paired automatically.\n" +
                     "• Volumes without .mokuro are OCR'd automatically on-device as you read.",

@@ -11,7 +11,7 @@ import java.io.File
 import java.util.UUID
 
 /**
- * Manages the local `.cbz` manga library, `.mokuro` OCR sidecars, page decoding, and progress.
+ * Manages the local `.cbz` / `.pdf` manga library, `.mokuro` OCR sidecars, page decoding, and progress.
  */
 class MangaRepository(
     private val context: Context,
@@ -43,7 +43,8 @@ class MangaRepository(
                 require(inspection.imageEntries.isNotEmpty()) { "No manga pages (images) found inside $displayName" }
 
                 val idSlug = UUID.randomUUID().toString()
-                val destFile = File(mangaDir, "$idSlug.cbz")
+                val extension = if (PdfPages.isPdf(sourceFile)) "pdf" else "cbz"
+                val destFile = File(mangaDir, "$idSlug.$extension")
                 sourceFile.copyTo(destFile, overwrite = true)
 
                 val coverFile = File(coversDir, "$idSlug.jpg")
@@ -56,7 +57,7 @@ class MangaRepository(
 
                 val title =
                     parsedMokuro?.volume?.takeIf { it.isNotBlank() }
-                        ?: displayName.removeSuffix(".cbz").removeSuffix(".zip").ifBlank { "Untitled Manga" }
+                        ?: volumeTitleOf(displayName).ifBlank { "Untitled Manga" }
                 val seriesTitle = parsedMokuro?.title.orEmpty()
                 val now = System.currentTimeMillis()
 
@@ -171,8 +172,18 @@ class MangaRepository(
             bitmaps.evictVolume(volume.id)
             db.pageOcrDao().deleteVolumePages(volume.id)
             db.volumeDao().deleteVolume(volume.id)
+            PdfPages.close(File(volume.cbzPath))
             File(volume.cbzPath).delete()
             volume.coverPath?.let { File(it).delete() }
         }
     }
 }
+
+/** [displayName] without its `.cbz` / `.zip` / `.pdf` extension. */
+internal fun volumeTitleOf(displayName: String): String {
+    val extension = displayName.substringAfterLast('.', missingDelimiterValue = "").lowercase()
+    return if (extension in VOLUME_EXTENSIONS) displayName.substringBeforeLast('.') else displayName
+}
+
+/** File extensions the manga library imports as volumes. */
+internal val VOLUME_EXTENSIONS = setOf("cbz", "zip", "pdf")

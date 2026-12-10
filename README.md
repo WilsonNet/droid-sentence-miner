@@ -32,7 +32,7 @@ GIF for the MP4; recorded on a Xiaomi Pad 7).
 
 ## Manga reader
 
-Open `.cbz` volumes, tap any word in a speech bubble, and send it to Anki with the panel as the
+Open `.cbz` or `.pdf` comics, tap any word in a speech bubble, and send it to Anki with the panel as the
 picture. Raw volumes are read by on-device manga OCR (no account, no upload); `.mokuro` files load
 instantly. Blurry, low-resolution scans are cleaned up as you read: whiter paper, solid ink,
 sharp lines, and AI upscaling for small pages.
@@ -71,7 +71,7 @@ with AI upscaling (right). Pages: *Black Jack ni Yoroshiku* by Shuho Sato (free 
   screenshot, sentence audio, word audio, pitch graph, mapped to your existing note type.
 - **Sentence audio** — a replay buffer of the app's audio, a waveform editor, loudness
   normalization, and a calibrated microphone fallback for apps that block capture.
-- **Books and manga (`.cbz`)** — read `.cbz` manga from local files or Google Drive with
+- **Books and manga (`.cbz`, `.pdf`)** — read `.cbz` manga and `.pdf` comics from local files or Google Drive with
   `.mokuro` overlays, on-device manga OCR (PP-OCRv6_manga + a bubble detector) or Google Lens (plus
   background volume pre-OCR, single/double-page/vertical modes, text re-lettered like print (sound effects left as art), a page filter
   with Anime4K AI upscaling for blurry scans, and panel cropping before sending to Anki), or

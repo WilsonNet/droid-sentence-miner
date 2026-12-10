@@ -198,7 +198,7 @@ fun DriveImportSheet(
                     }
                     Text(
                         if (target == DriveSheetTarget.MANGA) {
-                            "Paste a link to a .cbz manga or a folder of them (matching .mokuro files are paired automatically). " +
+                            "Paste a link to a .cbz or .pdf comic or a folder of them (matching .mokuro files are paired automatically). " +
                                 "It has to be shared as \"Anyone with the link\"; no sign-in needed."
                         } else {
                             "Paste a link to a dictionary .zip or to a folder of them. It has to be shared as \"Anyone with the link\"; no sign-in needed."
@@ -375,7 +375,7 @@ fun DriveImportSheet(
                 items(files, key = { "z-" + it.id }) { entry ->
                     val checked = entry.id in selected
                     val pairedMokuro = mokurosByStem[entry.stem]
-                    val displayName = entry.name.removeSuffix(".cbz").removeSuffix(".zip")
+                    val displayName = entry.name.removeSuffix(".cbz").removeSuffix(".zip").removeSuffix(".pdf")
                     val subtitle =
                         buildString {
                             if (pairedMokuro != null) append("Paired with .mokuro")
@@ -447,7 +447,7 @@ private fun MyDriveCard(
     onBrowse: () -> Unit,
     onOpenDriveApp: () -> Unit,
 ) {
-    val noun = if (target == DriveSheetTarget.MANGA) "manga (.cbz / .mokuro)" else "dictionaries"
+    val noun = if (target == DriveSheetTarget.MANGA) "manga (.cbz / .pdf / .mokuro)" else "dictionaries"
     Card(
         modifier = Modifier
             .padding(horizontal = 20.dp)

@@ -133,14 +133,14 @@ class MangaImportQueue(
                 .associateBy { (_, n) -> stemOf(n) }
         val archives =
             named.filter { (_, n) ->
-                n.endsWith(".cbz", ignoreCase = true) || n.endsWith(".zip", ignoreCase = true)
+                n.substringAfterLast('.', missingDelimiterValue = "").lowercase() in VOLUME_EXTENSIONS
             }
         val sources =
             archives.map { (uri, name) ->
                 Source.Local(uri = uri, name = name, mokuroUri = mokuros[stemOf(name)]?.first)
             }
         if (sources.isEmpty()) {
-            val msg = "Pick a .cbz or .zip manga archive (optionally alongside its .mokuro file)."
+            val msg = "Pick a .cbz, .zip or .pdf comic (optionally alongside its .mokuro file)."
             _state.update { s -> s.copy(failures = listOf(msg)) }
             return
         }

@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import io.github.wilsonnet.droidsentenceminer.AppContainer
 import io.github.wilsonnet.droidsentenceminer.book.PageLayout
+import io.github.wilsonnet.droidsentenceminer.lang.Languages
 import io.github.wilsonnet.droidsentenceminer.manga.MangaBlock
 import io.github.wilsonnet.droidsentenceminer.manga.MangaDirection
 import io.github.wilsonnet.droidsentenceminer.manga.MangaOcrMode
@@ -415,7 +416,7 @@ private fun rememberReaderPrefsState(container: AppContainer): ReaderPrefsState 
     val overlaySettings by overlayPrefs.settings.collectAsState(initial = MangaOverlaySettings())
     return ReaderPrefsState(
         readingMode = MangaReadingMode.fromId(readingModeId),
-        direction = MangaDirection.fromId(directionId),
+        direction = MangaDirection.fromId(id = directionId, usesSpaces = Languages.current.usesSpaces),
         isCoverOffset = isCoverOffset,
         overlayStyle = MangaOverlayStyle.fromId(overlayStyleId),
         hasBorders = hasBorders,

@@ -66,8 +66,8 @@ Step by step from a fresh install. The website has the same flow with screenshot
    After a photo the page opens in the overlay reader: tap the printed text itself to look it up,
    pinch to zoom; ✕ or Back returns to the paragraph view (*Read on the photo* reopens it).
    Arrows step through paragraphs; ✎ corrects the OCR text.
-8. **Manga (`.cbz`)** — open the *Manga* tab and import `.cbz` (optionally paired with `.mokuro`
-   files of the same name) via *From files* or *Google Drive* (*Browse my Drive* or public Drive
+8. **Manga (`.cbz`, `.pdf`)** — open the *Manga* tab and import `.cbz` or `.pdf` comics (a `.cbz`
+   optionally paired with a `.mokuro` file of the same name) via *From files* or *Google Drive* (*Browse my Drive* or public Drive
    links/folders). Use the volume card menu (`⋮`) → *Prepare OCR (all pages)* to pre-OCR an entire
    volume in the background, or tap any volume to read on the go. For the best offline OCR open
    *Reader settings* (⚙) → *Download manga OCR models* (34 MB) once; *Auto* then reads pages

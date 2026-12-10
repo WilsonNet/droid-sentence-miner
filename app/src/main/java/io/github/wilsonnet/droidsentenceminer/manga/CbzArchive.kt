@@ -14,6 +14,7 @@ import kotlin.math.roundToInt
 /**
  * Random-access `.cbz`/`.zip` archive reader for manga volumes.
  * Sorts page entries with natural numeric ordering and decodes pages downsampled when needed.
+ * A file that is a PDF is handed to [PdfPages], so PDF volumes share every caller of this object.
  */
 object CbzArchive {
     private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "avif", "bmp", "gif")
@@ -31,6 +32,7 @@ object CbzArchive {
 
     /** Lists sorted image entries and any embedded `.mokuro` file inside [cbzFile]. */
     fun inspect(cbzFile: File): Inspection {
+        if (PdfPages.isPdf(cbzFile)) return Inspection(imageEntries = PdfPages.pageEntries(cbzFile), embeddedMokuroEntry = null)
         ZipFile(cbzFile).use { zip ->
             val images = ArrayList<String>()
             var mokuroEntry: String? = null
@@ -72,7 +74,11 @@ object CbzArchive {
         val result =
             withContext(Dispatchers.IO) {
                 runCatching {
-                    ZipFile(cbzFile).use { zip -> decodeZipEntry(zip, entryName, maxSide) }
+                    if (PdfPages.isPdf(cbzFile)) {
+                        PdfPages.render(file = cbzFile, entryName = entryName, maxSide = maxSide)
+                    } else {
+                        ZipFile(cbzFile).use { zip -> decodeZipEntry(zip, entryName, maxSide) }
+                    }
                 }
             }
         return result.getOrNull()

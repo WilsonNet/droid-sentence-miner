@@ -182,7 +182,7 @@ Endpoints: `/state`, `/scan`, `/frame.png`, `/ocr` (`l,t,r,b` crops the file fir
 `/language?set=ja|en&setup=1` (study language; `setup=1` reshows the first-run screen), `/lang_pack?install=1|remove=1`,
 `/word_audio?term=`, `/autoocr?on=1|0`, `/lines?limit=`, `/clip.wav?id=&trim=0|1`, `/line_shot.jpg?id=`, `/mine_line?id=&word=`,
 `/set_region?l=&t=&r=&b=&orientation=`, `/clear_lines`, `/add_line?text=&ago=&dur=`,
-`/quick?l=&t=&r=&b=` (bubble quick lookup of a box), `/whats_new?reset=1|show=1` (update dialog), `/manga_ocr?file=&engine=local|lens|lensreg|mlkit&raw=1` (manga page OCR; `?models=install|status` downloads the manga models), `/manga_enhance?file=&w=&h=&method=&ai=1` (manga page filter benchmark),
+`/quick?l=&t=&r=&b=` (bubble quick lookup of a box), `/whats_new?reset=1|show=1` (update dialog), `/manga_ocr?file=&engine=local|lens|lensreg|mlkit&raw=1` (manga page OCR; `?models=install|status` downloads the manga models), `/manga_enhance?file=&w=&h=&method=&ai=1` (manga page filter benchmark), `/manga_volume?import=|id=&page=&out=|delete=` (manga library: import `.cbz`/`.pdf`, decode a page),
 `/card_contents` (Anki contents the current field mapping receives), `/ai`, `/ai_ask`, `/ai_models`, `/ai_send` (AI explanations), `/card_fields?word=&sentence=` (a card's IPA/gender/lemma/word audio, not added), `/install_ocr_models` (meikiocr download), `/ocr?engine=meiki|mlkit`, `/select_areas` (opens the area editor),
 `/install_dict?id=jitendex|jmnedict|pixiv-light` (background install; progress in `/state.dictInstall`),
 `/drive_list?url=` (public Drive folder listing), `/install_drive?url=` (public Drive file, same progress),
@@ -488,6 +488,14 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   when another is ≥0.8 (a hardsub half-hidden under YouTube captions read as garbage, 0.27 vs 0.97).
 - **Netflix**: the video surface is DRM-black, but subtitles are drawn as normal views and OCR fine.
   Audio is silent (per-stream capture policy), so cards get no sentence clip. Not supported.
+- **Redmi Pad / HyperOS 1** (adb `5D9XDINN4DPNWGFU`, 2000×1200 landscape, Android 14): *Install via
+  USB* needs a Xiaomi account, so `adb install` fails with `INSTALL_FAILED_USER_RESTRICTED`. Push
+  the APK to `/sdcard/Download`, find its id with `content query --uri content://media/external/file
+  --where "_display_name='x.apk'"` and `am start -a android.intent.action.VIEW -t
+  application/vnd.android.package-archive -d content://media/external/file/<id>`; tap *Install* /
+  *Update* in the system installer (force-stop `com.google.android.packageinstaller` first, or the
+  old *InstallSuccess* task comes back instead). `run-as … sh -c 'cat > f' < /sdcard/…` gets no
+  stdin there: pipe it, `cat /sdcard/x | run-as <pkg> sh -c 'cat > files/x'`.
 - **Xiaomi Pad 7 / HyperOS 3** (adb `c2bd6564`): the first `adb install` of a package shows a 10 s
   `com.miui.securitycenter` "USB経由でインストール" prompt that defaults to refuse — run the install in
   the background and tap インストール (landscape: 1384,1322); later `install -r` works. `appops set SYSTEM_ALERT_WINDOW allow` is reverted on next launch; the
@@ -646,6 +654,16 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   of a kanji line beside it — the 0.8.0 filter (0.78, any kana neighbour) ate real kana columns.
   Measure any change with `tools/manga-eval` (`run_device.py local` + `score.py data/gt.json`):
   84/99 exact on-device; never tune on the GT pages alone without looking at the misses.
+- **PDF comics** (`manga/PdfPages.kt`): `CbzArchive.inspect`/`decodePage` sniff `%PDF-` and hand
+  the file to `PdfPages`, so the reader, pre-OCR and covers need no PDF branch. Entries are
+  synthetic (`pdf-page-0001`); `PdfRenderer` is single-page and not thread-safe, so one document
+  stays open behind a lock (`PdfPages.close` before deleting it). Pages render on white (it leaves
+  unpainted areas transparent). A scanned 52-page French BD: 0.7–1.0 s per page at 1820×2400 on a
+  Redmi Pad (Helio G99). `/manga_volume?import=` / `?id=&page=&out=` drives it over the debug API.
+- **Spaced-language comics** (`MangaOcrGrouping.isNoiseOrPageNumber`): the tiny-box noise rule
+  dropped every short word (« DE », « ÇA NE ») — for spaced languages a tiny box is noise only with
+  < 2 letters. The reader's direction defaults to LTR for spaced languages until the user picks one
+  (`MangaDirection.fromId(id, usesSpaces)`).
 - **Manga sound effects** (`manga/MangaSoundEffects.kt`, `MangaRegionGrouping.groupDetailed`):
   a block is `sfx` when no bubble-detector region holds its lines (the geometric fallback) and it
   has no ideograph (`LanguageModule.isIdeograph`; generic code may not test `UnicodeScript.HAN`, the
@@ -802,7 +820,7 @@ app/src/main/java/io/github/wilsonnet/droidsentenceminer/
 ├── overlay/   Foreground service, bubble, region selector, Compose panel
 ├── anki/      AnkiDroid + AnkiConnect bridges, card builder/miner
 ├── book/      Book mode: page photo loading, ML Kit page OCR, tategaki layout
-├── manga/     Manga .cbz reader: CBZ archive, .mokuro parser, on-device manga OCR (models, region grouping), Lens/ML Kit + Manatan grouping, batch pre-OCR, Room DB (manga.db), Drive/local import queue
+├── manga/     Manga .cbz/.pdf reader: CBZ archive, PdfPages (PdfRenderer), .mokuro parser, on-device manga OCR (models, region grouping), Lens/ML Kit + Manatan grouping, batch pre-OCR, Room DB (manga.db), Drive/local import queue
 ├── ui/        Compose screens, theme, lookup dialogs, audio editor, panel cropper, What's new dialog
 ├── video/     Video player: player/ (libmpv MpvPlayer, VideoSession, activity), subs/ (SRT/ASS/VTT), sync/ (VAD + FFT + split DP), media/ (headless-mpv and MediaCodec decode), library/ (video.db, import, EpisodeName), jimaku/
 ├── ai/        AI explanations: provider presets, OpenAI/Anthropic/Gemini wire + SSE parsing, prompts, encrypted keys, app hand-off, answers for cards

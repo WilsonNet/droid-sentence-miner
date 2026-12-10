@@ -36,8 +36,11 @@ MediaProjection ──► ScreenCaptureManager ──► AutoOcrController ─�
   blocks are kept as paragraphs; `PageLayout` decides vertical vs horizontal from line shapes,
   orders columns right→left (lines top→bottom when horizontal), drops thin kana-only ruby lines
   and non-Japanese blocks, and joins a block that ends mid-sentence with the adjacent one.
-- **Manga `.cbz` reader** (`manga/`, `ui/screens/Manga*.kt`, `ui/components/PanelCropper.kt`,
-  `ocr/ChromeLensOcr.kt`): volumes copy into `files/manga/` and store metadata, progress, and cached
+- **Manga `.cbz` / `.pdf` reader** (`manga/`, `ui/screens/Manga*.kt`, `ui/components/PanelCropper.kt`,
+  `ocr/ChromeLensOcr.kt`): volumes copy into `files/manga/` (`<uuid>.cbz` or `<uuid>.pdf`). A PDF
+  is sniffed by its `%PDF-` header and handed to `PdfPages` inside `CbzArchive`, so every caller
+  (reader, pre-OCR, covers) is unchanged: entries are synthetic `pdf-page-0001…`, pages render with
+  `PdfRenderer` on white, long side ≤ 2400 px, one document kept open behind a lock and store metadata, progress, and cached
   page OCR (`manga_volumes`, `page_ocr`) in `manga.db`. If a paired or embedded `.mokuro` file exists
   (`MokuroParser`, `DriveLinks.stem`), its text blocks and per-character/line geometry load directly
   (`hasMokuro = true`). Otherwise `MangaOcrEngine` (respecting `Languages.current` and pref

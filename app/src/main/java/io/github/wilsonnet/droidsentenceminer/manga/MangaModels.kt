@@ -198,8 +198,12 @@ enum class MangaDirection(
 
     /** Lookup helpers. */
     companion object {
-        /** Resolves [id] or defaults to [RTL]. */
-        fun fromId(id: String?): MangaDirection = entries.firstOrNull { it.id == id } ?: RTL
+        /**
+         * Resolves [id]; with no saved choice, [LTR] for languages written with spaces (French, English,
+         * German comics) and [RTL] (manga) otherwise.
+         */
+        fun fromId(id: String?, usesSpaces: Boolean = false): MangaDirection =
+            entries.firstOrNull { it.id == id } ?: if (usesSpaces) LTR else RTL
     }
 }
 

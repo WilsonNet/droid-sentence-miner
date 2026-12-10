@@ -15,7 +15,8 @@ import org.json.JSONObject
  * baselined lint findings, see the dsm-lint skill). Add new endpoints here.
  */
 object DebugExtras {
-    private val OWN_PATHS = setOf("/whats_new", "/card_contents", "/card_fields", "/manga_ocr", "/manga_enhance")
+    private val OWN_PATHS =
+        setOf("/whats_new", "/card_contents", "/card_fields", "/manga_ocr", "/manga_enhance", "/manga_volume")
 
     /** Paths answered by [handle]. */
     val PATHS = OWN_PATHS + AiDebug.PATHS + VideoDebug.PATHS + JimakuDebug.PATHS
@@ -28,6 +29,7 @@ object DebugExtras {
                 "/card_contents" -> cardContents(app)
                 "/card_fields" -> cardFields(app = app, word = params["word"].orEmpty(), sentence = params["sentence"].orEmpty())
                 "/manga_enhance" -> EnhanceDebug.handle(app, params)
+                "/manga_volume" -> VolumeDebug.handle(app, params)
                 in AiDebug.PATHS -> AiDebug.handle(app, path, params)
                 in VideoDebug.PATHS -> VideoDebug.handle(app, path, params)
                 in JimakuDebug.PATHS -> JimakuDebug.handle(app, path, params) ?: JSONObject()
