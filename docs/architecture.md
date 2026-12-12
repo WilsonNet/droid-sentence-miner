@@ -71,7 +71,8 @@ MediaProjection ──► ScreenCaptureManager ──► AutoOcrController ─�
   + AI, and the reader prefetches the next pages. `PanelCropperDialog` crops the bitmap in memory via `PanelCropMath` before
   passing it to the card builder / Anki card flow.
 - **Matching**: the study language's module expands the OCR text into dictionary-form candidates
-  (Japanese: every substring through `JapaneseDeinflector`, Yomitan/Jiten rules; English: whole
+  (Japanese: every substring and its hiragana spelling through `JapaneseDeinflector`, Yomitan/Jiten rules,
+  plus its katakana spelling as written — `JapaneseKana`; English: whole
   words and phrases through suffix rules), a single batched SQL query resolves them, and longest-match-wins
   builds the clickable word list. Grammar-only single-kana matches are filtered as noise.
 - **Storage**: Room DB with `terms`, `kanji`, `tags`, `term_meta`, `kanji_meta`, `dictionaries` and

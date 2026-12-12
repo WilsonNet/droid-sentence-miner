@@ -409,6 +409,12 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   has an 8 s total budget. Stage timings: `adb logcat -s DSM-Mine`.
   Layout checked on the Pad 7 with `wm size 1080x2340` / `904x2316` / `1856x2160` + `wm density 420`
   (Galaxy phone, Fold cover, Fold inner) — always `wm size reset; wm density reset` after.
+- **Kana variants** (`lang/ja/JapaneseKana.kt`, unit-tested): Yomitan's `convertHiraganaToKatakana`
+  preprocessor — katakana-for-effect (ハナシ, issue #5) is deinflected in hiragana too (ー → the vowel
+  before it, o-row → う, like Yomitan's `getProlongedHiragana`), hiragana adds its katakana spelling
+  *undeinflected*: deinflecting that variant as well took a line's scan from 162 to 410 forms
+  (wordAt 43 → 89 ms on the Pad 7); now ~324 forms, 76 ms. Whole-line longest match still pairs
+  across words exactly as the hiragana spelling would (その+ハ → 広辞苑's そのは).
 - **Deinflection vs. rule-less terms** (`InflectionType.termMatches`, unit-tested): a candidate whose
   conditions are only stems (連用形/く/て…) never matches a term without rules (nouns; *every* entry
   of a monolingual dictionary) — `conditionsMatch` treated "no rules" as "anything", so 学校で,

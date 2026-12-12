@@ -266,7 +266,8 @@ Everything the app does, in detail. The short version is in the [README](../READ
   stop it), recommended installs and updates join the same queue, and banks are streamed, so big
   monolingual dictionaries (広辞苑, 大辞林, Pixiv) import without running out of memory.
 - **Deinflection & word scanning** — a full Japanese deconjugator drives longest-match scanning of
-  scanned text and tap-to-look-up, with the same rules Yomitan uses.
+  scanned text and tap-to-look-up, with the same rules Yomitan uses. Katakana is also looked up as
+  hiragana (ハナシ → 話) and hiragana as katakana (てれび → テレビ), as Yomitan does.
 - **Anki mining** — two backends:
   - **AnkiDroid API** (no network needed; cards, images and audio via the official API), and
   - **AnkiConnect** (desktop Anki with the AnkiConnect add-on; card + media upload over HTTP).

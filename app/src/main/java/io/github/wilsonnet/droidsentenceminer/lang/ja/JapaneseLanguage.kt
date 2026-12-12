@@ -38,7 +38,8 @@ object JapaneseLanguage : LanguageModule {
         return if (count == out.size) out else out.copyOf(count)
     }
 
-    override fun deinflect(surface: String): List<Candidate> = JapaneseDeinflector.deinflect(surface)
+    // Katakana for effect (ハナシ) and hiragana loanwords (てれび) are looked up in the other script too, like Yomitan.
+    override fun deinflect(surface: String): List<Candidate> = JapaneseKana.deinflectVariants(surface)
 
     override fun ruleMask(rules: String): Long = InflectionType.parseRules(rules)
 

@@ -6,6 +6,12 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Fixed
+- **Words written in katakana for effect are found** ([#5](https://github.com/WilsonNet/droid-sentence-miner/issues/5)).
+  Games and manga often write native words in katakana (ハナシ, カワイイ, スゴイ): tapping ハナシ
+  selected only ハ. Like Yomitan, katakana is now also looked up as hiragana (ハナシ → 話, ハナシテ →
+  話す, ー read as its vowel), and hiragana as katakana (てれび → テレビ).
+
 ## [0.16.0] — 2026-12-12
 
 ### Added
