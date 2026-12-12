@@ -6,6 +6,8 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+## [0.16.1] — 2026-12-12
+
 ### Fixed
 - **Words written in katakana for effect are found** ([#5](https://github.com/WilsonNet/droid-sentence-miner/issues/5)).
   Games and manga often write native words in katakana (ハナシ, カワイイ, スゴイ): tapping ハナシ
@@ -485,7 +487,8 @@ First release.
 - Microphone fallback for apps that block audio capture; typewriter-text handling for visual novels.
 - Tablet/landscape layout with a navigation rail.
 
-[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.16.1...HEAD
+[0.16.1]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.13.1...v0.14.0
