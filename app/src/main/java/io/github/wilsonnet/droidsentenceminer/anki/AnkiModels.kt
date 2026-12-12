@@ -3,7 +3,6 @@ package io.github.wilsonnet.droidsentenceminer.anki
 import android.graphics.Bitmap
 import io.github.wilsonnet.droidsentenceminer.audio.AudioSegment
 import io.github.wilsonnet.droidsentenceminer.dict.GlossaryHtml
-import io.github.wilsonnet.droidsentenceminer.dict.TermLookup
 import io.github.wilsonnet.droidsentenceminer.lang.LanguageModule
 import io.github.wilsonnet.droidsentenceminer.lang.Languages
 
@@ -41,6 +40,12 @@ data class AnkiCard(
     val gender: String = "",
     /** The popup's AI answer as HTML, for a field of its own ([CardFields.AI_EXPLANATION]); empty: none. */
     val aiExplanation: String = "",
+    /** Yomitan's `{frequencies}` list for the word ([CardFields.FREQUENCY]); empty without a frequency dictionary. */
+    val frequencyHtml: String = "",
+    /** Yomitan's `{frequency-harmonic-rank}` ([CardFields.FREQ_SORT]); empty when the card has no frequency content. */
+    val frequencySort: String = "",
+    /** Where [frequencyHtml] is also added (Settings → Anki → Frequency). */
+    val frequencyPlacement: FrequencyPlacement = FrequencyPlacement.NONE,
     /**
      * The contents this card carries ([CardFields] names: the study language's, minus the ones turned
      * off): our note type is created with these fields, other note types get only these filled.
@@ -51,8 +56,17 @@ data class AnkiCard(
     /** Dictionary images referenced by [meaningHtml] (`src="<name>"`), stored as Anki media on add. */
     val glossaryMedia: List<GlossaryMedia> = emptyList(),
 ) {
-    /** The contents field matching fills: [fields], plus the AI explanation when there is one. */
-    val mappedFields: List<String> get() = if (aiExplanation.isBlank()) fields else fields + CardFields.AI_EXPLANATION
+    /** The contents field matching fills: [fields], plus the AI explanation and frequencies when there are some. */
+    val mappedFields: List<String>
+        get() {
+            val extras =
+                listOf(
+                    CardFields.AI_EXPLANATION to aiExplanation,
+                    CardFields.FREQUENCY to frequencyHtml,
+                    CardFields.FREQ_SORT to frequencySort,
+                ).filter { it.second.isNotBlank() }
+            return fields + extras.map { it.first }
+        }
 
     override fun equals(other: Any?): Boolean = this === other
     override fun hashCode(): Int = System.identityHashCode(this)
@@ -104,6 +118,12 @@ object CardFields {
     /** The lookup popup's AI answer, when Settings → AI puts it in a field of its own (never part of our note types). */
     const val AI_EXPLANATION = "AiExplanation"
 
+    /** Yomitan's `{frequencies}`: one line per frequency dictionary (Lapis' *Frequency*). Never part of our note types. */
+    const val FREQUENCY = "Frequency"
+
+    /** Yomitan's `{frequency-harmonic-rank}`, a number to sort cards by (Lapis' *FreqSort*). Never part of our note types. */
+    const val FREQ_SORT = "FreqSort"
+
     /** Japanese cards (and the historic order of the "Droid Sentence Miner" note type). */
     val ORDER = listOf(EXPRESSION, READING, MEANING, SENTENCE, IMAGE, AUDIO, SOURCE, WORD_AUDIO, PITCH_GRAPH)
 
@@ -112,6 +132,12 @@ object CardFields {
 
     /** The fields of the study language's cards. */
     val current: List<String> get() = forLanguage(Languages.current)
+
+    /** Contents filled only when a field matches them by name or mapping: never fields of our note types. */
+    val EXTRAS = listOf(AI_EXPLANATION, FREQUENCY, FREQ_SORT)
+
+    /** Everything a field can be mapped to for the study language. */
+    val mappable: List<String> get() = current + EXTRAS
 
     /**
      * The fields cards of [language] have, in note-type order: Japanese = [ORDER] (kana reading,
@@ -131,7 +157,10 @@ object CardFields {
         forLanguage(language).filter { it in REQUIRED || it !in disabled }
 
     /** Names shown in the Fields editor. */
-    @Suppress("MultilineExpressionWrapping") // Legacy expression body; ktlint's wrapping rules disagree on these (dsm-lint skill).
+    @Suppress(
+        "MultilineExpressionWrapping", // Legacy expression body; ktlint's wrapping rules disagree on these (dsm-lint skill).
+        "CyclomaticComplexMethod", // One branch per card content.
+    )
     fun label(canonical: String): String = when (canonical) {
         EXPRESSION -> "Word"
         READING -> "Reading"
@@ -145,6 +174,8 @@ object CardFields {
         IPA -> "IPA pronunciation"
         GENDER -> "Gender (article)"
         AI_EXPLANATION -> "AI explanation"
+        FREQUENCY -> "Frequency list"
+        FREQ_SORT -> "Frequency sort rank"
         else -> "Nothing"
     }
 }
@@ -170,11 +201,8 @@ object CardHtml {
     }
 
     /** Wrapped like Yomitan's glossary so note types styled for Yomitan cards render it the same. */
-    fun meaning(entriesHtml: String, frequencyHtml: String? = null, styles: String? = null): String {
+    fun meaning(entriesHtml: String, styles: String? = null): String {
         val sb = StringBuilder("<div style=\"text-align: left;\" class=\"yomitan-glossary\">")
-        if (!frequencyHtml.isNullOrBlank()) {
-            sb.append("<div class=\"frequency\">").append(frequencyHtml).append("</div>")
-        }
         sb.append(entriesHtml)
         if (!styles.isNullOrBlank()) {
             sb.append("<style>.yomitan-glossary {\n").append(styles.trim()).append("\n}</style>")
@@ -203,25 +231,5 @@ object CardHtml {
         Regex("src=\"([^\"]+)\"").find(fieldText)?.let { return it.groupValues[1] }
         Regex("\\[sound:([^\\]]+)]").find(fieldText)?.let { return it.groupValues[1] }
         return fieldText.trim().takeIf { it.isNotEmpty() && !it.contains('<') }
-    }
-
-    fun frequencyLine(lookup: TermLookup.LookupDetails): String? {
-        val freqs = lookup.frequencies.filter { it.mode == "freq" }
-        if (freqs.isEmpty()) return null
-        val parts = freqs.take(3).map { meta ->
-            val readable = runCatching {
-                val element = kotlinx.serialization.json.Json.parseToJsonElement(meta.dataJson)
-                when (element) {
-                    is kotlinx.serialization.json.JsonPrimitive -> element.content
-                    is kotlinx.serialization.json.JsonObject ->
-                        element["displayValue"]?.toString()?.trim('"')
-                            ?: element["value"]?.toString()?.trim('"')
-                            ?: ""
-                    else -> ""
-                }
-            }.getOrDefault("")
-            if (readable.isBlank()) null else "${meta.dictionaryTitle}: $readable"
-        }.filterNotNull()
-        return parts.joinToString(" · ").ifBlank { null }
     }
 }

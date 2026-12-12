@@ -17,9 +17,10 @@ object AnkiFieldMapper {
     private val aliases: Map<String, List<String>> =
         mapOf(
             CardFields.EXPRESSION to listOf("expression", "word", "vocab", "vocabulary", "term", "targetword", "key"),
-            CardFields.READING to listOf("reading", "wordreading", "kana", "hiragana", "furigana"),
+            CardFields.READING to listOf("reading", "wordreading", "expressionreading", "kana", "hiragana", "furigana"),
             CardFields.MEANING to
-                listOf("meaning", "glossary", "definition", "definitions", "english", "translation", "explanation"),
+                // Lapis: MainDefinition holds the main dictionary (its Glossary is every dictionary).
+                listOf("meaning", "maindefinition", "glossary", "definition", "definitions", "english", "translation", "explanation"),
             CardFields.SENTENCE to
                 listOf("contextsentence", "sentence", "context", "example", "examplesentence", "sentencejp", "jpsentence"),
             CardFields.IMAGE to listOf("image", "picture", "snapshot", "screenshot", "photo"),
@@ -32,6 +33,9 @@ object AnkiFieldMapper {
             CardFields.IPA to listOf("ipa", "pronunciation", "phonetic", "phonetics", "transcription", "reading", "wordreading"),
             CardFields.GENDER to listOf("gender", "article", "artikel", "genus"),
             CardFields.AI_EXPLANATION to listOf("aiexplanation", "grammar", "grammarexplanation", "grammarnotes", "ai", "ainotes"),
+            // Lapis / Yomitan-style note types: Frequency = {frequencies}, FreqSort = {frequency-harmonic-rank}.
+            CardFields.FREQUENCY to listOf("frequency", "frequencies", "freq", "wordfrequency", "frequencylist", "freqlist"),
+            CardFields.FREQ_SORT to listOf("freqsort", "frequencysort", "sortfrequency", "freqrank", "frequencyrank", "harmonicrank"),
         )
 
     /** Fields that unambiguously hold the sentence clip (preferred over a plain "Audio"). */
@@ -71,7 +75,7 @@ object AnkiFieldMapper {
     /** The automatic choice as model field -> canonical field ("" = left empty), for the Fields editor. */
     fun automaticAssignment(
         fieldNames: List<String>,
-        canonicals: List<String> = CardFields.current,
+        canonicals: List<String> = CardFields.mappable,
     ): Map<String, String> {
         val mapping = canonicalToModelField(fieldNames = fieldNames, canonicals = canonicals)
         return fieldNames.associateWith { name -> mapping.entries.firstOrNull { it.value == name }?.key.orEmpty() }

@@ -134,6 +134,8 @@ data class TermMetaResult(
     val expression: String,
     val mode: String,
     val dataJson: String,
+    /** The dictionary's Yomitan `frequencyMode` (`rank-based`, `occurrence-based`), null when unset. */
+    val frequencyMode: String? = null,
 )
 
 /** A word that was found inside scanned text. [results] are headwords only (no glossary): see [TermLookup.scan]. */

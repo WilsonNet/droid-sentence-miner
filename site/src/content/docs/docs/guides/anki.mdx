@@ -43,8 +43,8 @@ The mapper uses aliases in preference order, not note-type field order. A card c
 | Content | Recognized field names (in preference order) |
 | --- | --- |
 | Word | Expression, Word, Vocab, Vocabulary, Term, Target Word, Key |
-| Reading | Reading, Word Reading, Kana, Hiragana, Furigana |
-| Glossary | Meaning, Glossary, Definition(s), English, Translation, Explanation |
+| Reading | Reading, Word Reading, Expression Reading, Kana, Hiragana, Furigana |
+| Glossary | Meaning, Main Definition, Glossary, Definition(s), English, Translation, Explanation |
 | Context sentence | Context Sentence, Sentence, Context, Example, Example Sentence, Sentence JP, JP Sentence |
 | Screenshot | Image, Picture, Snapshot, Screenshot, Photo |
 | Sentence audio | Audio, Sentence Audio, Voice, Sound, Audio Clip |
@@ -53,6 +53,8 @@ The mapper uses aliases in preference order, not note-type field order. A card c
 | IPA (English, German, French) | IPA, Pronunciation, Phonetic(s), Transcription, then Reading, Word Reading |
 | Gender (German, French) | Gender, Article, Artikel, Genus — the noun's article: der, die, das; un, une |
 | Source | Source, Origin, Title, URL |
+| Frequency list | Frequency, Frequencies, Freq, Word Frequency, Frequency List, Freq List |
+| Frequency sort rank | Freq Sort, Frequency Sort, Sort Frequency, Freq Rank, Frequency Rank, Harmonic Rank |
 
 Field names are normalized (lowercase, punctuation removed), so `Context Sentence` and
 `context_sentence` match. Only fields that exist on the chosen note type are filled; the rest are
@@ -143,6 +145,19 @@ The pitch graph is the same inline SVG Yomitan writes with `{pitch-accent-graphs
 into a pitch/graph field such as Anime Cards' **Graph**. It reads pitch data from any installed
 Yomitan pitch dictionary; Kanjium's accents are a one-tap install. If no pitch data exists for the
 word, the graph is skipped.
+
+## Word frequency
+
+With a frequency dictionary installed (JPDBv2㋕, Jiten and BCCWJ are one-tap installs in
+**Settings → Dictionaries**), the popup shows how common each word is and cards fill two fields the
+way Yomitan does:
+
+- **Frequency** gets `{frequencies}`: one line per dictionary value, such as `JPDBv2㋕: 184`.
+- **FreqSort** gets `{frequency-harmonic-rank}`: the harmonic mean of each dictionary's rank, the
+  number to sort new cards by (9999999 when no dictionary has the word).
+
+Lapis has both fields, so it needs no setup. For a note type without them, **Settings → Anki →
+Frequency** can add the list before or after the glossary, sentence, reading or source instead.
 
 ## Mining history
 

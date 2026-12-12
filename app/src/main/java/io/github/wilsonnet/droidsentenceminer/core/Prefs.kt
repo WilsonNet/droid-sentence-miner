@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import io.github.wilsonnet.droidsentenceminer.anki.FrequencyPlacement
 import io.github.wilsonnet.droidsentenceminer.audio.MicCalibration
 import io.github.wilsonnet.droidsentenceminer.audio.MicEqProfile
 import io.github.wilsonnet.droidsentenceminer.audio.MicFx
@@ -33,6 +34,8 @@ class DsmPrefs(private val context: Context) {
         val ankiIncludeImage = booleanPreferencesKey("anki_include_image")
         val ankiImageMaxHeight = intPreferencesKey("anki_image_max_height")
         val ankiFieldMaps = stringPreferencesKey("anki_field_maps")
+        val ankiFrequencyField = stringPreferencesKey("anki_frequency_field")
+        val ankiFrequencyBefore = booleanPreferencesKey("anki_frequency_before")
         val ankiAnkiDroidPermissionRequested = booleanPreferencesKey("anki_permission_requested")
 
         val ocrTwoPass = booleanPreferencesKey("ocr_two_pass")
@@ -161,6 +164,12 @@ class DsmPrefs(private val context: Context) {
             compressor = prefs[Keys.audioMicCompressor] ?: true,
         )
     }.distinctUntilChanged()
+
+    /** Where the card's frequency list also goes, besides a Frequency field (default: nowhere). */
+    val frequencyPlacement: Flow<FrequencyPlacement> =
+        context.dataStore.data.map { prefs ->
+            FrequencyPlacement(target = prefs[Keys.ankiFrequencyField].orEmpty(), isBefore = prefs[Keys.ankiFrequencyBefore] != false)
+        }
 
     /** Which dictionaries the card's glossary holds and whether it names them (Yomitan's glossary markers). */
     val glossaryMode: Flow<GlossaryMode> = context.dataStore.data.map { prefs ->
@@ -413,6 +422,14 @@ class DsmPrefs(private val context: Context) {
     suspend fun setWhatsNewSeen(value: String?) {
         edit { prefs ->
             if (value == null) prefs.remove(Keys.whatsNewSeen) else prefs[Keys.whatsNewSeen] = value
+        }
+    }
+
+    /** Saves where the frequency list also goes ([FrequencyPlacement.NONE]: only its own field). */
+    suspend fun setFrequencyPlacement(value: FrequencyPlacement) {
+        edit { prefs ->
+            prefs[Keys.ankiFrequencyField] = value.target
+            prefs[Keys.ankiFrequencyBefore] = value.isBefore
         }
     }
 

@@ -1,8 +1,11 @@
 package io.github.wilsonnet.droidsentenceminer.debug
 
 import android.app.Application
+import com.ichi2.anki.api.AddContentApi
 import io.github.wilsonnet.droidsentenceminer.AppContainer
+import io.github.wilsonnet.droidsentenceminer.anki.AnkiFieldMapper
 import io.github.wilsonnet.droidsentenceminer.anki.CardFields
+import io.github.wilsonnet.droidsentenceminer.anki.CardValues
 import io.github.wilsonnet.droidsentenceminer.lang.Languages
 import io.github.wilsonnet.droidsentenceminer.update.WhatsNew
 import kotlinx.coroutines.flow.first
@@ -16,7 +19,7 @@ import org.json.JSONObject
  */
 object DebugExtras {
     private val OWN_PATHS =
-        setOf("/whats_new", "/card_contents", "/card_fields", "/manga_ocr", "/manga_enhance", "/manga_volume")
+        setOf("/whats_new", "/card_contents", "/card_fields", "/manga_ocr", "/manga_enhance", "/manga_volume", "/preview_fields")
 
     /** Paths answered by [handle]. */
     val PATHS = OWN_PATHS + AiDebug.PATHS + VideoDebug.PATHS + JimakuDebug.PATHS
@@ -30,6 +33,7 @@ object DebugExtras {
                 "/card_fields" -> cardFields(app = app, word = params["word"].orEmpty(), sentence = params["sentence"].orEmpty())
                 "/manga_enhance" -> EnhanceDebug.handle(app, params)
                 "/manga_volume" -> VolumeDebug.handle(app, params)
+                "/preview_fields" -> previewFields(app, params)
                 in AiDebug.PATHS -> AiDebug.handle(app, path, params)
                 in VideoDebug.PATHS -> VideoDebug.handle(app, path, params)
                 in JimakuDebug.PATHS -> JimakuDebug.handle(app, path, params) ?: JSONObject()
@@ -85,6 +89,37 @@ object DebugExtras {
                 .put("gender", card.gender)
                 .put("wordAudio", card.wordAudioName ?: JSONObject.NULL)
                 .put("wordAudioBytes", card.wordAudioBytes?.size ?: 0)
+                .put("frequency", card.frequencyHtml)
+                .put("freqSort", card.frequencySort)
+        }
+    }
+
+    // `/preview_fields?word=&sentence=&model=`: the card for [word] mapped onto note type `model` (default:
+    // the configured one) the way the bridges map it, frequency placement included; nothing is added.
+    private fun previewFields(app: Application, params: Map<String, String>): JSONObject {
+        val container = AppContainer.from(app)
+        return runBlocking {
+            val word = params["word"].orEmpty()
+            val sentence = params["sentence"].orEmpty()
+            val details = container.lookup.lookup(word = word, sentence = sentence)
+            val card = container.miner.buildCard(word, sentence, details = details)
+            val model = params["model"] ?: container.prefs.ankiModel.first()
+            val api = AddContentApi(app)
+            val models = api.modelList.orEmpty()
+            val modelId = models.entries.firstOrNull { it.value == model }?.key
+            val fieldNames = modelId?.let { api.getFieldList(it)?.toList() } ?: card.fields
+            val media = CardValues.StoredMedia(image = "<img src=(screenshot)>", audio = "[sound:(sentence)]", wordAudio = "[sound:(word)]")
+            val values = CardValues.forCard(card = card, model = model, meaningHtml = card.meaningHtml, media = media)
+            val mapped =
+                AnkiFieldMapper.mapToNamedFields(
+                    fieldNames = fieldNames,
+                    values = values,
+                    custom = container.prefs.ankiFieldMap(model),
+                    canonicals = card.mappedFields,
+                )
+            val fields = JSONObject()
+            fieldNames.forEach { fields.put(it, mapped[it].orEmpty()) }
+            JSONObject().put("ok", true).put("model", model).put("fields", fields)
         }
     }
 }

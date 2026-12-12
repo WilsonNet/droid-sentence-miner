@@ -138,23 +138,13 @@ class AnkiConnectBridge(
                 storeMedia(media.name, media.bytes)
             }
 
-            val valueMap =
-                mapOf(
-                    CardFields.EXPRESSION to card.expression,
-                    CardFields.READING to card.reading,
-                    CardFields.MEANING to meaningHtml,
-                    // Our note type bolds the word; other note types (Anime Cards, Lapis...) get the sentence as
-                        // plain text like Yomitan's {sentence}.
-                        CardFields.SENTENCE to CardHtml.sentenceFor(model, card),
-                    CardFields.IMAGE to (imageField ?: ""),
-                    CardFields.AUDIO to (audioField ?: ""),
-                    CardFields.SOURCE to (card.sourceTitle ?: ""),
-                    CardFields.WORD_AUDIO to (wordAudioField ?: ""),
-                    CardFields.PITCH_GRAPH to card.pitchGraphHtml,
-                    CardFields.IPA to card.ipa,
-                    CardFields.GENDER to card.gender,
-                    CardFields.AI_EXPLANATION to card.aiExplanation,
+            val stored =
+                CardValues.StoredMedia(
+                    image = imageField.orEmpty(),
+                    audio = audioField.orEmpty(),
+                    wordAudio = wordAudioField.orEmpty(),
                 )
+            val valueMap = CardValues.forCard(card = card, model = model, meaningHtml = meaningHtml, media = stored)
             val modelFields = modelFieldNames(model) ?: card.fields
             val mappedFields =
                 AnkiFieldMapper.mapToNamedFields(

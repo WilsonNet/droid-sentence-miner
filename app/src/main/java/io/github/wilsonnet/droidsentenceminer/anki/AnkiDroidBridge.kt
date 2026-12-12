@@ -124,23 +124,13 @@ class AnkiDroidBridge(private val context: Context) : AnkiBridge {
                     CardHtml.mediaNameOf(addMedia(media.bytes, media.name, "image"))
                 }
 
-                val values =
-                    mapOf(
-                        CardFields.EXPRESSION to card.expression,
-                        CardFields.READING to card.reading,
-                        CardFields.MEANING to meaningHtml,
-                        // Our note type bolds the word; other note types (Anime Cards, Lapis...) get the sentence as
-                        // plain text like Yomitan's {sentence}.
-                        CardFields.SENTENCE to CardHtml.sentenceFor(model, card),
-                        CardFields.IMAGE to (imageHtml ?: ""),
-                        CardFields.AUDIO to (audioHtml ?: ""),
-                        CardFields.SOURCE to (card.sourceTitle ?: ""),
-                        CardFields.WORD_AUDIO to (wordAudioHtml ?: ""),
-                        CardFields.PITCH_GRAPH to card.pitchGraphHtml,
-                        CardFields.IPA to card.ipa,
-                        CardFields.GENDER to card.gender,
-                        CardFields.AI_EXPLANATION to card.aiExplanation,
+                val stored =
+                    CardValues.StoredMedia(
+                        image = imageHtml.orEmpty(),
+                        audio = audioHtml.orEmpty(),
+                        wordAudio = wordAudioHtml.orEmpty(),
                     )
+                val values = CardValues.forCard(card = card, model = model, meaningHtml = meaningHtml, media = stored)
                 val t2 = android.os.SystemClock.elapsedRealtime()
                 android.util.Log.i("DSM-Mine", "AnkiDroid: deck/model ${t1 - t0} ms, media ${t2 - t1} ms")
                 val fieldNames = api.getFieldList(modelId)?.toList() ?: card.fields

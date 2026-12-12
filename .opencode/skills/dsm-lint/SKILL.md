@@ -148,6 +148,9 @@ More shapes that bit the AI feature (2026-11-20, ~300 findings on first run):
 | `DocumentationOverPrivateFunction` on a private composable | `//` comment, not `/** */` — also on private top-level funs in legacy files |
 | `BooleanPropertyNaming` on **enum constructor params** | `enum class Kind(val isRetryable: Boolean, val hasSettingsFix: Boolean)` |
 | `FunctionNameMinLength` (3) | `AiFailure.from(…)`, not `of(…)` |
+| `--fix` leaves "Unexpected indentation" on a call nested as a named argument (`media = X(`…) or a reflowed `?.` chain | the CLI's wrapping and indentation fixes fight each other there: move the inner call / chain into a local `val` on one line (frequency work, 2026-12-12) |
+| A data class property named `field` with a custom getter on another property (`get() = field.isNotEmpty()`) | `field` in a getter is the backing-field keyword ("Property must be initialized"): name the property something else |
+| `ElseCaseInsteadOfExhaustiveWhen` on `when (json: JsonElement?)` | list the rest: `is JsonArray, null -> …` |
 | `OutdatedDocumentation` | a class KDoc with `@property` tags must also `@param` its plain constructor params |
 | `InstanceOfCheckForException` | separate `catch (e: AiException)` / `catch (e: IOException)` blocks, not `e is X` inside one |
 | `NullableToStringCall` | `"${e.message.orEmpty()}"` in templates and logs |

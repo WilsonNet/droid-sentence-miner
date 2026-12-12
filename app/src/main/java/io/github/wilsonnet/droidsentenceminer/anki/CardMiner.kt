@@ -10,10 +10,10 @@ import io.github.wilsonnet.droidsentenceminer.core.GlossaryMode
 import io.github.wilsonnet.droidsentenceminer.dict.DictArchive
 import io.github.wilsonnet.droidsentenceminer.dict.DictDatabase
 import io.github.wilsonnet.droidsentenceminer.dict.DictMedia
+import io.github.wilsonnet.droidsentenceminer.dict.Frequencies
 import io.github.wilsonnet.droidsentenceminer.dict.GlossaryHtml
 import io.github.wilsonnet.droidsentenceminer.dict.GlossaryParser
 import io.github.wilsonnet.droidsentenceminer.dict.Ipa
-import io.github.wilsonnet.droidsentenceminer.dict.PitchAccent
 import io.github.wilsonnet.droidsentenceminer.dict.TermLookup
 import io.github.wilsonnet.droidsentenceminer.dict.TermResult
 import io.github.wilsonnet.droidsentenceminer.lang.Languages
@@ -130,7 +130,7 @@ class CardMiner(
         val ipa = Ipa.of(resolved.frequencies, expression).firstOrNull()?.ipa.orEmpty()
         val reading = resolved.reading.orEmpty().ifBlank { ipa }
         val gender = CardContents.gender(terms)
-        val pitchGraph = pitchGraphs(resolved, word)
+        val pitchGraph = EntryHead.pitchGraphs(resolved, word)
         val tAudio = android.os.SystemClock.elapsedRealtime()
         val wordAudio = wordAudioJob.await()
         android.util.Log.i(TAG, "「$expression」: waited ${android.os.SystemClock.elapsedRealtime() - tAudio} ms for word audio (${wordAudio?.source})")
@@ -150,11 +150,11 @@ class CardMiner(
         }
 
         val on = CardContents(fields)
-        val frequency = CardHtml.frequencyLine(resolved).takeUnless { mode == GlossaryMode.FIRST }
+        val frequencies = Frequencies.forHeadword(metas = resolved.frequencies, expression = expression, reading = resolved.reading)
         AnkiCard(
             expression = resolved.baseForm.ifBlank { word },
             reading = on.text(field = CardFields.READING, value = reading),
-            meaningHtml = on.text(field = CardFields.MEANING) { CardHtml.meaning(sb.toString(), frequency, dictStyles) },
+            meaningHtml = on.text(field = CardFields.MEANING) { CardHtml.meaning(sb.toString(), dictStyles) },
             sentence = on.text(field = CardFields.SENTENCE, value = sentence),
             sentenceHtml = on.text(field = CardFields.SENTENCE) { CardHtml.highlightSentence(sentence, expression) },
             imageBytes = imageBytes.takeIf { CardFields.IMAGE in fields },
@@ -164,6 +164,9 @@ class CardMiner(
             pitchGraphHtml = on.text(field = CardFields.PITCH_GRAPH, value = pitchGraph),
             ipa = on.text(field = CardFields.IPA, value = ipa),
             gender = on.text(field = CardFields.GENDER, value = gender),
+            frequencyHtml = Frequencies.cardHtml(frequencies),
+            frequencySort = Frequencies.harmonicRank(frequencies).toString(),
+            frequencyPlacement = prefs.frequencyPlacement.first(),
             fields = fields,
             wordAudioBytes = wordAudio?.bytes.takeIf { CardFields.WORD_AUDIO in fields },
             wordAudioName = wordAudio?.let { "dsm_${sanitizeForFilename(expression)}_pron.${it.extension}" },
@@ -303,6 +306,7 @@ class CardMiner(
      * [cardPicker] the headers are buttons (`data-entry`, `data-dict`): a tap puts only that
      * dictionary on the entry's card (see WebViewBlock's `onCardPick`).
      */
+    @Suppress("MultilineExpressionWrapping") // Legacy expression body; ktlint's wrapping rules disagree on these (dsm-lint skill).
     suspend fun buildPopupHtml(
         word: String,
         details: TermLookup.LookupDetails,
@@ -326,44 +330,25 @@ class CardMiner(
                 entry.terms.first().deinflectionReasons.takeIf { it.isNotEmpty() }?.let {
                     sb.append("<div class=\"gloss-deinflection\">").append(GlossaryHtml.escape(it.joinToString(" « "))).append("</div>")
                 }
-                pitchGraphs(details.forEntry(index)).takeIf { it.isNotEmpty() }?.let {
+                EntryHead.pitchGraphs(details.forEntry(index)).takeIf { it.isNotEmpty() }?.let {
                     sb.append("<div class=\"dsm-pitch\">").append(it).append("</div>")
                 }
                 Ipa.of(details.frequencies, entry.expression).takeIf { it.isNotEmpty() }?.let {
                     sb.append("<div class=\"dsm-ipa\">").append(GlossaryHtml.escape(Ipa.line(it))).append("</div>")
                 }
-                CardHtml.frequencyLine(details.forEntry(index))?.let {
-                    sb.append("<div class=\"gloss-header\"><span class=\"gloss-frequency\">").append(GlossaryHtml.escape(it)).append("</span></div>")
-                }
+                sb.append(Frequencies.popupFor(metas = details.frequencies, expression = entry.expression, reading = entry.reading))
                 appendTerms(sb, entry.terms, dicts, tagCategories, cardDicts(entry.terms, mode), index, cardPicker)
                 sb.append("</div>")
             }
         } else {
             appendTerms(sb, details.terms, dicts, tagCategories, cardDicts(details.terms, mode), 0, cardPicker)
         }
-        val frequencies = CardHtml.frequencyLine(details).takeIf { entries.size <= 1 }
-        val freqHtml = if (frequencies != null) {
-            "<div class=\"gloss-header\"><span class=\"gloss-frequency\">${GlossaryHtml.escape(frequencies)}</span></div>"
-        } else {
-            ""
-        } + (pitchGraphs(details).takeIf { entries.size <= 1 && it.isNotEmpty() }?.let { "<div class=\"dsm-pitch\">$it</div>" } ?: "") +
-            (Ipa.of(details.frequencies, details.baseForm).takeIf { entries.size <= 1 && it.isNotEmpty() }
-                ?.let { "<div class=\"dsm-ipa\">${GlossaryHtml.escape(Ipa.line(it))}</div>" } ?: "")
+        val freqHtml = if (entries.size > 1) "" else EntryHead.html(details)
         val dictStyles = details.terms.mapNotNull { dicts[it.dictId] }.distinctBy { it.id }
             .mapNotNull { DictArchive.styles(context, it)?.takeIf { s -> s.isNotBlank() } }
             .joinToString("\n")
             .take(20_000)
         GlossaryHtml.wrapDocument(freqHtml + sb.toString(), styles = POPUP_CSS + "\n" + dictStyles, darkMode = darkMode)
-    }
-
-    /** Yomitan's pitch-accent graphs for the looked-up word: the card's pitch field and the popup. */
-    private fun pitchGraphs(details: TermLookup.LookupDetails, word: String = details.baseForm): String {
-        val expression = details.baseForm.ifBlank { word }
-        val reading = details.reading.orEmpty().ifBlank { expression }
-        return PitchAccent.ankiGraphs(
-            reading,
-            details.frequencies.filter { it.mode == "pitch" && it.expression == expression }.mapNotNull { PitchAccent.parse(it.dataJson) },
-        )
     }
 
     private fun appendTerms(
@@ -460,6 +445,14 @@ class CardMiner(
 .dsm-add[data-state=in-anki] { background: transparent; opacity: 0.7; }
 .dsm-add[data-state=failed] { background: #B3261E; color: #fff; }
 .dsm-pitch { margin: 2px 0 4px; font-size: 1.1em; }
+.dsm-freqs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.dsm-freq { display: inline-flex; align-items: stretch; font-size: 0.8em; line-height: 1.5; border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); overflow: hidden; white-space: nowrap; }
+.dsm-freq-dict { padding: 1px 7px; font-weight: 600; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.dsm-freq-value { padding: 1px 7px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.dsm-freq-mark, .dsm-freq-sep { opacity: 0.6; font-weight: 400; }
+.dsm-freq-mark { margin-left: 1px; font-size: 0.9em; }
 .dsm-pitch svg { margin-right: 6px; }
 .gloss-dictionary { display: flex; align-items: center; gap: 8px; }
 .gloss-dictionary[data-card="0"] { opacity: 0.6; }

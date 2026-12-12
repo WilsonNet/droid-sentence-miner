@@ -404,6 +404,8 @@ fun AnkiScreen(modifier: Modifier = Modifier) {
             }
         }
 
+        FrequencySettingsCard()
+
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("How cards are created", fontWeight = FontWeight.SemiBold)
@@ -434,7 +436,7 @@ private fun FieldMappingRow(field: String, canonical: String, onPick: (String) -
                 Icon(Icons.Default.ArrowDropDown, contentDescription = null)
             }
             DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                (listOf("") + CardFields.current + CardFields.AI_EXPLANATION).forEach { option ->
+                (listOf("") + CardFields.mappable).forEach { option ->
                     DropdownMenuItem(
                         text = { Text(CardFields.label(option)) },
                         onClick = {

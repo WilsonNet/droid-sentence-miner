@@ -6,6 +6,27 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Added
+- **Word frequency, like Yomitan** ([#4](https://github.com/WilsonNet/droid-sentence-miner/issues/4)).
+  Install a frequency dictionary and the lookup popup shows how common each word is, one chip per
+  dictionary under the pitch graph (*JPDBv2㋕ 184, 13390㋕*). Three free lists that Yomitan
+  recommends are now one-tap installs in *Settings → Dictionaries*: **JPDBv2㋕** (anime, dramas,
+  novels, games), **Jiten** (jiten.moe, updated regularly) and **BCCWJ** (written Japanese).
+  Any other Yomitan frequency dictionary works too. A row that has its own reading counts only for
+  that reading, as in Yomitan (方 read ほう and 方 read かた get different numbers).
+- **Frequency on cards.** Note types with a **Frequency** field get Yomitan's `{frequencies}` list,
+  and a **FreqSort** field gets `{frequency-harmonic-rank}`, the number to sort new cards by. This
+  is what Lapis and other recent decks use. *Settings → Anki → Fields* can also send them to fields
+  with other names (*Frequency list*, *Frequency sort rank*).
+- **Also add the frequency list to another field.** *Settings → Anki → Frequency* puts the list
+  before or after the glossary, sentence, reading or source, for note types without a frequency
+  field. It is off by default.
+- Lapis cards: the glossary now goes to **MainDefinition** and the reading to **ExpressionReading**.
+
+### Changed
+- In the *All dictionaries* glossary modes, the card's glossary no longer begins with a line of
+  frequencies. To keep a frequency list in the glossary, turn it on in *Settings → Anki → Frequency*.
+
 ## [0.14.0] — 2026-12-10
 
 ### Added

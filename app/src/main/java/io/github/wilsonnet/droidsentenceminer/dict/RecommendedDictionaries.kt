@@ -98,6 +98,35 @@ object RecommendedDictionaries {
             approximateSizeMb = 54.0,
             indexUrl = "https://github.com/MarvNC/pixiv-yomitan/releases/latest/download/pixiv_light_index.json",
         ),
+        // Frequency lists Yomitan recommends: the popup shows them, cards get Frequency / FreqSort fields.
+        RecommendedDictionary(
+            id = "jpdb-freq",
+            name = "JPDBv2㋕",
+            description = "Frequency: how common a word is across jpdb.io's corpus of anime, dramas, novels and games " +
+                "(㋕ = usually written in kana). The usual pick for a FreqSort field.",
+            url = "https://github.com/Kuuuube/yomitan-dictionaries/releases/download/yomitan-permalink/JPDB_v2.2_Frequency_Kana.zip",
+            approximateSizeMb = 5.7,
+            installedTitle = "JPDBv2㋕",
+        ),
+        RecommendedDictionary(
+            id = "jiten-freq",
+            name = "Jiten",
+            description = "Frequency from every work on jiten.moe (anime, visual novels, novels), updated regularly.",
+            url = "https://api.jiten.moe/api/frequency-list/download?downloadType=yomitan",
+            approximateSizeMb = 7.8,
+            indexUrl = "https://api.jiten.moe/api/frequency-list/index",
+            // Exact title: "Jiten" is also the start of "Jitendex".
+            installedTitle = "Jiten",
+        ),
+        RecommendedDictionary(
+            id = "bccwj-freq",
+            name = "BCCWJ",
+            description = "Frequency in written Japanese (books, magazines, newspapers, the web) from NINJAL's " +
+                "Balanced Corpus: short and long word units.",
+            url = "https://github.com/Kuuuube/yomitan-dictionaries/releases/download/yomitan-permalink/BCCWJ_SUW_LUW_combined.zip",
+            approximateSizeMb = 17.8,
+            installedTitle = "BCCWJ",
+        ),
         RecommendedDictionary(
             id = "jmnedict",
             name = "JMnedict",

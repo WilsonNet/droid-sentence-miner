@@ -277,7 +277,16 @@ Everything the app does, in detail. The short version is in the [README](../READ
   Context Sentence (Sentence stays empty so it stays a word card), Word Audio, Audio, Picture.
   **Settings → Anki → Fields** shows what goes into each field of the chosen note type and lets you
   pick the content per field (Word, Reading, Glossary, Sentence, Screenshot, Sentence/Word audio,
-  Pitch graph, Source or nothing); the mapping is saved per note type, *Reset to automatic* drops it.
+  Pitch graph, Source, AI explanation, Frequency list, Frequency sort rank or nothing); the mapping is
+  saved per note type, *Reset to automatic* drops it.
+- **Word frequency like Yomitan** — any Yomitan frequency dictionary (one-tap: JPDBv2㋕, Jiten,
+  BCCWJ) shows in the lookup popup as one chip per dictionary under the pitch graph (dictionary name,
+  then its values; a trailing mark such as JPDB's ㋕ is set apart). Rows with their own reading only
+  count for that reading. Cards fill a **Frequency** field with Yomitan's `{frequencies}` list
+  (`<ul><li>JPDBv2㋕: 184</li>…`) and a **FreqSort** field with `{frequency-harmonic-rank}` (harmonic
+  mean of each rank-based dictionary's first value, 9999999 when none), as Lapis expects.
+  *Settings → Anki → Frequency* can also put the list before or after the glossary, sentence,
+  reading or source (off by default).
 - **Word audio like Yomitan** — the word's pronunciation is fetched from the same sources Yomitan
   uses for Japanese, in the same order: JapanesePod101 (placeholder clip rejected by hash),
   JapanesePod101 dictionary search, Jisho; plus an optional custom URL (`{term}`/`{reading}`,

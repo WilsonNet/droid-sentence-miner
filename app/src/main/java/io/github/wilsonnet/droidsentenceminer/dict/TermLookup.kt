@@ -429,16 +429,19 @@ class TermLookup(
         forms.chunked(DB_CHUNK).forEach { chunk ->
             db.metaDao().findTermMeta(chunk).forEach { row ->
                 val dict = dicts[row.dictId] ?: return@forEach
-                result += TermMetaResult(
-                    dictId = row.dictId,
-                    dictionaryTitle = dict.title,
-                    expression = row.expression,
-                    mode = row.mode,
-                    dataJson = row.dataJson,
-                )
+                result +=
+                    TermMetaResult(
+                        dictId = row.dictId,
+                        dictionaryTitle = dict.title,
+                        expression = row.expression,
+                        mode = row.mode,
+                        dataJson = row.dataJson,
+                        frequencyMode = dict.frequencyMode,
+                    )
             }
         }
-        return result
+        // Dictionary order, as Yomitan lists frequencies.
+        return result.sortedBy { dicts[it.dictId]?.priority ?: Int.MAX_VALUE }
     }
 
     /** Tag name -> category per dictionary (only categorized tags), cached until the tags table changes. */

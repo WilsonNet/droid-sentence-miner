@@ -183,7 +183,7 @@ Endpoints: `/state`, `/scan`, `/frame.png`, `/ocr` (`l,t,r,b` crops the file fir
 `/word_audio?term=`, `/autoocr?on=1|0`, `/lines?limit=`, `/clip.wav?id=&trim=0|1`, `/line_shot.jpg?id=`, `/mine_line?id=&word=`,
 `/set_region?l=&t=&r=&b=&orientation=`, `/clear_lines`, `/add_line?text=&ago=&dur=`,
 `/quick?l=&t=&r=&b=` (bubble quick lookup of a box), `/whats_new?reset=1|show=1` (update dialog), `/manga_ocr?file=&engine=local|lens|lensreg|mlkit&raw=1` (manga page OCR; `?models=install|status` downloads the manga models), `/manga_enhance?file=&w=&h=&method=&ai=1` (manga page filter benchmark), `/manga_volume?import=|id=&page=&out=|delete=` (manga library: import `.cbz`/`.pdf`, decode a page),
-`/card_contents` (Anki contents the current field mapping receives), `/ai`, `/ai_ask`, `/ai_models`, `/ai_send` (AI explanations), `/card_fields?word=&sentence=` (a card's IPA/gender/lemma/word audio, not added), `/install_ocr_models` (meikiocr download), `/ocr?engine=meiki|mlkit`, `/select_areas` (opens the area editor),
+`/card_contents` (Anki contents the current field mapping receives), `/ai`, `/ai_ask`, `/ai_models`, `/ai_send` (AI explanations), `/card_fields?word=&sentence=` (a card's IPA/gender/lemma/word audio/frequency, not added), `/preview_fields?word=&model=` (every field of a note type as the bridges fill it), `/install_ocr_models` (meikiocr download), `/ocr?engine=meiki|mlkit`, `/select_areas` (opens the area editor),
 `/install_dict?id=jitendex|jmnedict|pixiv-light` (background install; progress in `/state.dictInstall`),
 `/drive_list?url=` (public Drive folder listing), `/install_drive?url=` (public Drive file, same progress),
 `/anki_notes?word=` (field-level card verification via the AnkiDroid provider),
@@ -793,6 +793,19 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   - **Drive:** goes through the Drive app in the system picker (the user's choice, no OAuth).
     Cloud URIs are copied, device URIs linked (`VideoImportQueue`). In the picker, the Drive
     *search* answered "can't load"; browse folders instead.
+- **Word frequency** (`dict/Frequencies.kt`, unit-tested; `anki/CardValues.kt`, `anki/EntryHead.kt`):
+  port of Yomitan's `_getFrequencyInfo` (number / string / `{value, displayValue}`, optionally under
+  `{reading, frequency}` — such a row counts only for that reading), `{frequencies}`
+  (`<ul style="text-align: left;"><li>Dict: display</li>…`, one `li` per row) and
+  `{frequency-harmonic-rank}` (each non-occurrence-based dictionary's first value, a display
+  value's leading number first; 9999999 = none). Meta rows come back in dictionary priority order
+  (`TermLookup.lookupTermMeta`). `CardFields.FREQUENCY`/`FREQ_SORT` are `EXTRAS` like the AI field:
+  never in our note types, filled only by name/mapping (Lapis: Frequency, FreqSort; its glossary
+  field is MainDefinition). Both bridges build field values with `CardValues.forCard`, which also
+  applies the *Settings → Anki → Frequency* placement (`FrequencyPlacement`, prefs
+  `anki_frequency_field`/`anki_frequency_before`). Recommended JPDBv2㋕/Jiten/BCCWJ use exact
+  `installedTitle`s: `matches` falls back to `contains`, and "Jiten" is the start of "Jitendex".
+  Lapis.apkg imports via AnkiDroid's *Import* menu only (a `file://` VIEW intent says "not an apkg").
 - **New debug endpoints go in `debug/DebugExtras.kt`** (routed by one `if` before `DebugApi`'s
   `when`): adding a `when` branch, or editing any branch, resurfaces ~90 baselined findings.
 
