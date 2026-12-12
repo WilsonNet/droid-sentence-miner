@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Card
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedButton
@@ -31,9 +32,9 @@ import kotlinx.coroutines.launch
 
 private val CARD_PADDING = 16.dp
 private val ITEM_GAP = 8.dp
+private val SECTION_GAP = 12.dp
 private const val EXPLANATION =
-    "With a frequency dictionary (JPDBv2㋕, Jiten, BCCWJ in Dictionaries), the popup shows how common a word is " +
-        "and cards fill fields named Frequency and FreqSort (Lapis and other Yomitan note types), or the ones you pick in Fields."
+    "Cards fill fields named Frequency and FreqSort (Lapis and other Yomitan note types), or the ones you pick in Fields."
 
 /**
  * Settings → Anki → Frequency: what frequency dictionaries put on cards, and whether the list also
@@ -55,6 +56,8 @@ fun FrequencySettingsCard(modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            FrequencyCardDictionaries(Modifier.padding(top = ITEM_GAP))
+            HorizontalDivider(Modifier.padding(vertical = SECTION_GAP))
             Text(text = "Also add the list to", style = MaterialTheme.typography.bodyLarge)
             TargetChoices(placement = placement, onPick = save)
             if (placement.isOn) PositionChoice(placement = placement, onPick = save)

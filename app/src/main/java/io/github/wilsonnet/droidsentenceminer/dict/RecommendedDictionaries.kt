@@ -71,6 +71,8 @@ object RecommendedDictionaries {
             description = "The classic Japanese → English dictionary generated from EDRDG's JMdict.",
             url = "https://github.com/yomidevs/jmdict-yomitan/releases/latest/download/JMdict_english.zip",
             approximateSizeMb = 15.6,
+            // Installed as "JMdict [<date>]": the name ("… English") isn't part of the title.
+            installedTitle = "JMdict",
         ),
         RecommendedDictionary(
             id = "kanjidic",
@@ -78,6 +80,8 @@ object RecommendedDictionaries {
             description = "Kanji readings, meanings, stroke counts and grades.",
             url = "https://github.com/yomidevs/jmdict-yomitan/releases/latest/download/KANJIDIC_english.zip",
             approximateSizeMb = 0.7,
+            // Installed as "KANJIDIC [<date>]": the name ("… English") isn't part of the title.
+            installedTitle = "KANJIDIC",
         ),
         RecommendedDictionary(
             id = PITCH_ID,

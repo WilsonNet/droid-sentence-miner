@@ -88,4 +88,15 @@ class FrequenciesTest {
         assertEquals("<ul></ul><div>gloss</div>", placed[CardFields.MEANING])
         assertEquals(values, CardValues.withFrequency(values = values, html = "<ul></ul>", placement = FrequencyPlacement.NONE))
     }
+
+    @Test
+    fun `cards keep only the picked dictionaries, by base title`() {
+        val rows = Frequencies.forHeadword(metas = metas, expression = "方", reading = "ほう")
+        val jpdbOnly = Frequencies.forCard(frequencies = rows, titles = setOf("JPDBv2㋕"))
+        assertEquals(listOf("67"), jpdbOnly.map { it.display })
+        assertEquals(67L, Frequencies.harmonicRank(jpdbOnly))
+        val dated = listOf(rows.first().copy(dictionary = "Jiten [2026-12-08]"))
+        assertEquals(dated, Frequencies.forCard(frequencies = dated, titles = setOf("Jiten")))
+        assertEquals(rows, Frequencies.forCard(frequencies = rows, titles = null))
+    }
 }

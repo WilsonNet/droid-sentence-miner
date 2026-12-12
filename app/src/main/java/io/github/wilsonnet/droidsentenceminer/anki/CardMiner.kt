@@ -150,7 +150,8 @@ class CardMiner(
         }
 
         val on = CardContents(fields)
-        val frequencies = Frequencies.forHeadword(metas = resolved.frequencies, expression = expression, reading = resolved.reading)
+        val headwordFrequencies = Frequencies.forHeadword(metas = resolved.frequencies, expression = expression, reading = resolved.reading)
+        val frequencies = Frequencies.forCard(frequencies = headwordFrequencies, titles = prefs.cardFrequencyDictionaries.first())
         AnkiCard(
             expression = resolved.baseForm.ifBlank { word },
             reading = on.text(field = CardFields.READING, value = reading),

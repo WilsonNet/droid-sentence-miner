@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import io.github.wilsonnet.droidsentenceminer.anki.FrequencyPlacement
 import io.github.wilsonnet.droidsentenceminer.audio.MicCalibration
@@ -36,6 +37,7 @@ class DsmPrefs(private val context: Context) {
         val ankiFieldMaps = stringPreferencesKey("anki_field_maps")
         val ankiFrequencyField = stringPreferencesKey("anki_frequency_field")
         val ankiFrequencyBefore = booleanPreferencesKey("anki_frequency_before")
+        val ankiCardFrequencyDicts = stringSetPreferencesKey("anki_card_frequency_dicts")
         val ankiAnkiDroidPermissionRequested = booleanPreferencesKey("anki_permission_requested")
 
         val ocrTwoPass = booleanPreferencesKey("ocr_two_pass")
@@ -170,6 +172,12 @@ class DsmPrefs(private val context: Context) {
         context.dataStore.data.map { prefs ->
             FrequencyPlacement(target = prefs[Keys.ankiFrequencyField].orEmpty(), isBefore = prefs[Keys.ankiFrequencyBefore] != false)
         }
+
+    /**
+     * Frequency dictionaries whose numbers go on cards (Frequency, FreqSort, the placed list), by
+     * base title (`YomitanImporter.baseDictionaryTitle`); null = every one, including ones installed later.
+     */
+    val cardFrequencyDictionaries: Flow<Set<String>?> = context.dataStore.data.map { it[Keys.ankiCardFrequencyDicts] }
 
     /** Which dictionaries the card's glossary holds and whether it names them (Yomitan's glossary markers). */
     val glossaryMode: Flow<GlossaryMode> = context.dataStore.data.map { prefs ->
@@ -430,6 +438,13 @@ class DsmPrefs(private val context: Context) {
         edit { prefs ->
             prefs[Keys.ankiFrequencyField] = value.target
             prefs[Keys.ankiFrequencyBefore] = value.isBefore
+        }
+    }
+
+    /** Saves the frequency dictionaries cards get; null = all of them. */
+    suspend fun setCardFrequencyDictionaries(value: Set<String>?) {
+        edit { prefs ->
+            if (value == null) prefs.remove(Keys.ankiCardFrequencyDicts) else prefs[Keys.ankiCardFrequencyDicts] = value
         }
     }
 

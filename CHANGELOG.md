@@ -6,6 +6,16 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Added
+- **Pick which frequency lists go on cards.** *Settings → Anki → Frequency → On cards* lists your
+  frequency dictionaries. Untick the ones you don't want: the card's Frequency, FreqSort and the
+  added list use only the ticked ones, while the lookup popup keeps showing every list. With all
+  ticked (the default), dictionaries you install later are included too.
+
+### Fixed
+- *Settings → Dictionaries* showed **JMdict English** and **KANJIDIC English** as not installed
+  after installing them (their dictionaries are titled *JMdict [date]* and *KANJIDIC [date]*).
+
 ## [0.15.0] — 2026-12-12
 
 ### Added

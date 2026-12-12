@@ -98,6 +98,16 @@ object Frequencies {
         return """<div class="dsm-freqs">$chips</div>"""
     }
 
+    /**
+     * [frequencies] from the dictionaries cards get: [titles] are base titles
+     * ([YomitanImporter.baseDictionaryTitle], so an updated Jiten stays picked); null = all.
+     */
+    fun forCard(frequencies: List<Frequency>, titles: Set<String>?): List<Frequency> {
+        if (titles == null) return frequencies
+        val picked = frequencies.filter { YomitanImporter.baseDictionaryTitle(it.dictionary) in titles }
+        return picked
+    }
+
     /** The popup's chips for headword [expression] read [reading] ([popupHtml] of [forHeadword]). */
     fun popupFor(metas: List<TermMetaResult>, expression: String, reading: String?): String =
         popupHtml(forHeadword(metas = metas, expression = expression, reading = reading))

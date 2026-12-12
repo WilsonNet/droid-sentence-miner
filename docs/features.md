@@ -286,7 +286,8 @@ Everything the app does, in detail. The short version is in the [README](../READ
   (`<ul><li>JPDBv2㋕: 184</li>…`) and a **FreqSort** field with `{frequency-harmonic-rank}` (harmonic
   mean of each rank-based dictionary's first value, 9999999 when none), as Lapis expects.
   *Settings → Anki → Frequency* can also put the list before or after the glossary, sentence,
-  reading or source (off by default).
+  reading or source (off by default). Its *On cards* checklist picks which frequency dictionaries
+  feed the card (all by default, later installs included); the popup always shows every one.
 - **Word audio like Yomitan** — the word's pronunciation is fetched from the same sources Yomitan
   uses for Japanese, in the same order: JapanesePod101 (placeholder clip rejected by hash),
   JapanesePod101 dictionary search, Jisho; plus an optional custom URL (`{term}`/`{reading}`,

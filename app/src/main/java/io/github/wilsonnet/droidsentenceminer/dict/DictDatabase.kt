@@ -291,6 +291,10 @@ interface MetaDao {
         """,
     )
     suspend fun findTermMeta(forms: List<String>): List<TermMetaEntity>
+
+    /** Ids of frequency dictionaries: their first metadata row is a `freq` one (a dictionary holds one kind). */
+    @Query("SELECT d.id FROM dictionaries d WHERE (SELECT m.mode FROM term_meta m WHERE m.dictId = d.id LIMIT 1) = 'freq'")
+    suspend fun frequencyDictionaryIds(): List<Long>
 }
 
 @Dao

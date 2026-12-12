@@ -803,8 +803,13 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   never in our note types, filled only by name/mapping (Lapis: Frequency, FreqSort; its glossary
   field is MainDefinition). Both bridges build field values with `CardValues.forCard`, which also
   applies the *Settings → Anki → Frequency* placement (`FrequencyPlacement`, prefs
-  `anki_frequency_field`/`anki_frequency_before`). Recommended JPDBv2㋕/Jiten/BCCWJ use exact
-  `installedTitle`s: `matches` falls back to `contains`, and "Jiten" is the start of "Jitendex".
+  `anki_frequency_field`/`anki_frequency_before`). *On cards* (`FrequencyCardDictionaries`, pref
+  `anki_card_frequency_dicts` = base titles, absent = all; `Frequencies.forCard`) filters only the
+  card — the popup shows every list. A frequency dictionary = its first `term_meta` row has mode
+  `freq` (`MetaDao.frequencyDictionaryIds`). Recommended JPDBv2㋕/Jiten/BCCWJ use exact
+  `installedTitle`s: `matches` falls back to `contains`, and "Jiten" is the start of "Jitendex";
+  JMdict/KANJIDIC install as "JMdict [date]"/"KANJIDIC [date]", so they need one too
+  (`RecommendedMatchTest` pins every real title).
   Lapis.apkg imports via AnkiDroid's *Import* menu only (a `file://` VIEW intent says "not an apkg").
 - **New debug endpoints go in `debug/DebugExtras.kt`** (routed by one `if` before `DebugApi`'s
   `when`): adding a `when` branch, or editing any branch, resurfaces ~90 baselined findings.
