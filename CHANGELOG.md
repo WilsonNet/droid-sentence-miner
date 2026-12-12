@@ -6,6 +6,8 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+## [0.16.0] — 2026-12-12
+
 ### Added
 - **Pick which frequency lists go on cards.** *Settings → Anki → Frequency → On cards* lists your
   frequency dictionaries. Untick the ones you don't want: the card's Frequency, FreqSort and the
@@ -477,7 +479,8 @@ First release.
 - Microphone fallback for apps that block audio capture; typewriter-text handling for visual novels.
 - Tablet/landscape layout with a navigation rail.
 
-[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.13.1...v0.14.0
 [0.13.1]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.13.0...v0.13.1
