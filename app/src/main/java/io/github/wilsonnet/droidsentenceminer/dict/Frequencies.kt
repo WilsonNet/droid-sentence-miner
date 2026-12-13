@@ -48,7 +48,7 @@ object Frequencies {
         val data = runCatching { json.parseToJsonElement(meta.dataJson) }.getOrNull()
         val rowReading = ((data as? JsonObject)?.get("reading") as? JsonPrimitive)?.takeIf { it.isString }?.content
         val frequency = if (rowReading != null) (data as JsonObject)["frequency"] else data
-        val isOtherReading = rowReading != null && rowReading != reading
+        val isOtherReading = rowReading != null && kanaKey(rowReading) != kanaKey(reading)
         val info = if (isOtherReading) null else info(frequency)
         return info?.let { (value, display) ->
             Frequency(

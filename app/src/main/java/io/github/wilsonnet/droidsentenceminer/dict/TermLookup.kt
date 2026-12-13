@@ -334,8 +334,17 @@ class TermLookup(
         val bodies = queryBodies(matches.map { it.head.id })
         val results = matches.map { it.head.toResult(it.dict, bodies[it.head.id], it.form, it.reasons) }
 
-        val ranked = rankTerms(word, results)
-        val frequencies = lookupTermMeta(formConditions.keys.toList(), dicts)
+        val metaForms = (formConditions.keys + results.map { it.expression }).distinct()
+        val frequencies = lookupTermMeta(metaForms, dicts)
+        val tags = tagCategories(results.map { it.dictId }.toSet())
+        val ranked =
+            TermRanker.rank(
+                surface = word,
+                terms = results,
+                frequencies = frequencies,
+                tagCategories = tags,
+                isSeparateHomographs = hasFeature(LookupFeature.SEPARATE_HOMOGRAPHS),
+            )
         val kanji = kanjiOf(word)
 
         LookupDetails(
@@ -461,24 +470,17 @@ class TermLookup(
         return dictIds.associateWith { loaded[it] ?: tagCache[it].orEmpty() }.filterValues { it.isNotEmpty() }
     }
 
-    @Suppress("FunctionExpressionBody") // Legacy block body; reshaping it resurfaces its baselined findings (dsm-lint skill).
     private fun rankTerms(surface: String, terms: List<TermResult>): List<TermResult> {
-        return terms
-            // wty numbers every row 0: without the glossary, "suis" (être, suivre, estre) collapsed into one row.
-            // Only for languages with LookupFeature.SEPARATE_HOMOGRAPHS (Japanese results stay as they were).
-            .distinctBy { "${it.dictId}:${it.expression}:${it.reading}:${it.sequence}:${it.definitionTags}:${glossaryKey(it)}" }
-            .sortedWith(
-                compareBy<TermResult> { it.dictionaryPriority }
-                    .thenByDescending { if (it.expression == surface) 1 else 0 }
-                    .thenByDescending { if (it.expression.equals(surface, ignoreCase = true)) 1 else 0 }
-                    .thenByDescending { if (it.reading == surface) 1 else 0 }
-                    .thenBy { it.deinflectionReasons.size }
-                    .thenByDescending { it.score },
+        val ranked =
+            TermRanker.rank(
+                surface = surface,
+                terms = terms,
+                frequencies = emptyList(),
+                tagCategories = tagCache,
+                isSeparateHomographs = hasFeature(LookupFeature.SEPARATE_HOMOGRAPHS),
             )
+        return ranked
     }
-
-    private fun glossaryKey(term: TermResult): String =
-        if (hasFeature(LookupFeature.SEPARATE_HOMOGRAPHS)) term.glossaryJson else ""
 
     private fun hasFeature(feature: LookupFeature): Boolean = feature in Languages.activeLookupFeatures()
 

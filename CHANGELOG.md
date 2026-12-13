@@ -6,6 +6,18 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Fixed
+- **Most common reading and word shown first in lookups.** Lookup results now group by headword
+  and rank headwords by shortest deinflection chain, your highest-priority frequency dictionary
+  (e.g., JPDBv2㋕), dictionary popularity/archaism tags (such as Jitendex's `★` and
+  `priority form`), secondary frequency dictionaries, exact form match, and per-dictionary
+  scores — matching Yomitan so monolingual dictionaries listed first (e.g. 広辞苑) no longer put
+  obscure 50-音 readings ahead of the common word (一人 → ひとり, 風 → かぜ, ある → 有る),
+  while still keeping your dictionary priority order inside each entry for `{glossary-first}`.
+- **Kana lookups show frequency and pitch metadata.** Looking up a word in kana (such as とる or
+  じゃきょうと) now fetches frequency and pitch rows keyed by the matched kanji headword (取る,
+  邪教徒) and matches katakana/hiragana readings equivalently.
+
 ## [0.17.1] — 2026-12-13
 
 ### Added

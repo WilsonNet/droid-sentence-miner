@@ -99,4 +99,11 @@ class FrequenciesTest {
         assertEquals(dated, Frequencies.forCard(frequencies = dated, titles = setOf("Jiten")))
         assertEquals(rows, Frequencies.forCard(frequencies = rows, titles = null))
     }
+
+    @Test
+    fun `matches katakana and hiragana readings equivalently`() {
+        val hiraganaRow = meta(dictionary = "JPDBv2㋕", expression = "取る", data = """{"reading":"とる","frequency":264}""")
+        val matched = Frequencies.forHeadword(metas = listOf(hiraganaRow), expression = "取る", reading = "トル")
+        assertEquals(listOf("264"), matched.map { it.display })
+    }
 }

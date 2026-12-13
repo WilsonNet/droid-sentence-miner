@@ -51,8 +51,9 @@ Ideas and known gaps, roughly in priority order. Shipped work moves to [CHANGELO
 - Hotkey toggle for the live/lookup overlay (gamepad button or volume key via an accessibility
   service), as meikidroid does — handy on Android handhelds.
 - Quick Settings tile to start/stop the overlay.
-- Per-dictionary frequency display modes, a frequency-sorted results order (Yomitan's *sort by
-  frequency dictionary*) and `{frequency-average-rank}` / occurrence-based markers on cards.
+- Per-dictionary frequency display modes, picking a specific sort frequency dictionary (today the
+  highest-priority enabled frequency list wins automatically), and `{frequency-average-rank}` /
+  occurrence-based markers on cards.
 - Emulator capture E2E: MediaProjection frames go black once video plays on the emulator, so
   auto OCR is only validated on real devices. Find a working GPU/rendering setup or a
   frame-injection test path.

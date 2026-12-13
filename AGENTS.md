@@ -409,6 +409,17 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   has an 8 s total budget. Stage timings: `adb logcat -s DSM-Mine`.
   Layout checked on the Pad 7 with `wm size 1080x2340` / `904x2316` / `1856x2160` + `wm density 420`
   (Galaxy phone, Fold cover, Fold inner) — always `wm size reset; wm density reset` after.
+- **Lookup ranking & kana metadata** (`dict/TermRanker.kt`, `dict/TermLookup.kt`, `dict/Frequencies.kt`):
+  `TermLookup.lookupDirect` queries `term_meta` for both `formConditions.keys` and matched
+  `results.map { it.expression }` so kana lookups (とる, じゃきょうと) get kanji-keyed
+  frequencies and pitch accents (`Frequencies.parse` compares readings with `kanaKey`). `TermRanker`
+  groups by `(expression, kanaKey(reading), deinflectionReasons)` and sorts headwords by
+  deinflection depth → primary (highest-priority) frequency dict → Jitendex/JMdict tag tiers
+  (`popular`/`frequent`/`archaism`) → secondary frequency dicts → exact form → min dict priority →
+  per-dictionary score vector → term count, keeping dictionary priority order inside each group.
+  Scores are compared per-dictionary (never raw `max(score)` across dicts: Pixiv Light's scores are
+  article counts up to 253k vs Jitendex's −105..200). `TermLookup.scan()` passes empty
+  frequencies + `tagCache` so scrolling/scanning does zero extra DB I/O.
 - **Kana variants** (`lang/ja/JapaneseKana.kt`, unit-tested): Yomitan's `convertHiraganaToKatakana`
   preprocessor — katakana-for-effect (ハナシ, issue #5) is deinflected in hiragana too (ー → the vowel
   before it, o-row → う, like Yomitan's `getProlongedHiragana`), hiragana adds its katakana spelling

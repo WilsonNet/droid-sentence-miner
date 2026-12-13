@@ -74,7 +74,11 @@ MediaProjection ──► ScreenCaptureManager ──► AutoOcrController ─�
   (Japanese: every substring and its hiragana spelling through `JapaneseDeinflector`, Yomitan/Jiten rules,
   plus its katakana spelling as written — `JapaneseKana`; English: whole
   words and phrases through suffix rules), a single batched SQL query resolves them, and longest-match-wins
-  builds the clickable word list. Grammar-only single-kana matches are filtered as noise.
+  builds the clickable word list. Lookups query `term_meta` for both deinflected surfaces and matched
+  headword expressions, and `TermRanker` groups hits by headword and ranks them by deinflection
+  depth, primary frequency dictionary, tag popularity tiers (`popular`/`frequent`/`archaism`),
+  secondary frequency dictionaries, exact-match flags, and per-dictionary scores. Grammar-only
+  single-kana matches are filtered as noise.
 - **Storage**: Room DB with `terms`, `kanji`, `tags`, `term_meta`, `kanji_meta`, `dictionaries` and
   `mined_cards` tables; indices on expression/reading for fast lookup.
 - **Overlay**: a foreground service draws the bubble, capture selector and a Compose result panel;
