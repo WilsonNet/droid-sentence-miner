@@ -1,0 +1,90 @@
+---
+title: Local audio
+description: Give cards word pronunciations from audio files on your own device — offline, instant, and shared with other apps, in the local-audio-yomichan folder format.
+---
+
+**Settings → Advanced → Local audio** takes a card's word audio from a folder of recordings on
+your device, before any online source. It works offline and answers in well under a second.
+
+The folder format comes from [local-audio-yomichan](https://github.com/yomidevs/local-audio-yomichan),
+the Anki add-on that inspired this feature. A folder built for that add-on works here unchanged, and
+other apps that read the format (the add-on, GoldenDict-ng…) can use the same copy.
+
+The app ships no recordings. You bring your own collection.
+
+## Folder structure
+
+The folder you pick is the add-on's `user_files` folder:
+
+```
+user_files/
+├── entries.db          index of every recording (SQLite)
+├── config.json         optional: custom folder paths and display names
+├── <source>_files/     one folder per source
+│   ├── <speaker>/<word>.opus
+│   └── media/<file>.mp3
+└── <source>_files/
+    └── …
+```
+
+- **`entries.db`** — an SQLite database with one table, `entries`:
+
+  | Column | Meaning |
+  | --- | --- |
+  | `expression` | The word as written. |
+  | `reading` | Its reading, or empty when the recording fits any reading. |
+  | `source` | The source's name: its files are in `<source>_files`. |
+  | `speaker` | Who speaks, when known. |
+  | `display` | A label for the recording. |
+  | `file` | The file's path inside its source folder. |
+
+- **Sources** — nothing is built in. The app uses every `source` the index lists, in the order the
+  index was built (that order is the priority: the first source with a recording wins).
+- **`config.json`** (optional) — the add-on's format:
+  `{"sources": [{"id": "…", "path": "user_files/…", "display": "… %s"}]}`. Listed sources come
+  first, in that order; `path` moves a source's folder, `display` names it (`%s` = the row's
+  `display`). Absolute desktop paths are ignored, the app falls back to `<source>_files`.
+- **Audio** — `.opus`, `.ogg`, `.mp3`, `.m4a`, `.aac`, `.flac` or `.wav`.
+
+Any language works. Each study language has its own folder, so a Japanese and a French collection
+can sit side by side; switch the study language and the app uses that language's folder.
+
+## Setting it up
+
+1. Copy the `user_files` folder to the device, for example to `Internal storage/local-audio`. On a
+   computer, the add-on keeps it in Anki's add-on folder.
+2. In **Settings → Advanced → Local audio**, tap **Choose folder** and pick it (or the add-on
+   folder above it). Android asks once for read access to that folder.
+3. The card lists each source and its number of recordings. Type a word in **Try a word** to hear
+   what a card would get.
+
+The audio is read where it is. Only `entries.db` is copied into the app, and copied again only when
+it changes.
+
+Copying a large collection with `adb push` is much faster than through a file manager: a
+collection of hundreds of thousands of small files can take an hour either way, mostly spent by
+Android creating the files.
+
+## On cards
+
+When a card is mined, the app looks the word up with its reading. Recordings with the same reading,
+or with no reading, match. The first readable file wins and goes into the card's word-audio field.
+A word with no local recording still gets one from the online sources. Turn **Use for word audio on
+cards** off to skip local audio without forgetting the folder.
+
+## Serving Yomitan
+
+**Serve to Yomitan on this device** answers the add-on's HTTP API on `127.0.0.1:5050`. In Yomitan
+(in a mobile browser), set **Audio → Custom URL (JSON)** to:
+
+```
+http://127.0.0.1:5050/?term={term}&reading={reading}
+```
+
+The server is read-only, listens on the device only, and runs while Droid Sentence Miner is open or
+its bubble is running. If another app already uses port 5050, the setting says so.
+
+## Forgetting the folder
+
+**Forget this folder** removes the folder and the copied index from the app. Your audio files are
+not touched.

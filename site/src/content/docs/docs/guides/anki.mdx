@@ -143,23 +143,9 @@ the word clip.
 
 ### Local audio (offline)
 
-**Settings → Advanced → Local audio** uses a
-[local-audio-yomichan](https://github.com/yomidevs/local-audio-yomichan) collection on your device,
-tried before the online sources. A card gets its word audio in well under a second, with no network.
-Any collection in that format works, for any language: each study language has its own folder.
-
-1. Copy the collection's `user_files` folder (the one with `entries.db` next to its source folders)
-   to the phone, for example to `Internal storage/local-audio`.
-2. Tap **Choose folder** and pick it. The app reads the audio where it is and copies only the index
-   (about 140 MB), so other apps can keep using the same folder.
-3. Type a word in **Try a word** to hear what a card would get.
-
-**Serve to Yomitan on this device** answers the Anki add-on's address. In Yomitan (in a mobile
-browser), set **Audio → Custom URL (JSON)** to
-`http://127.0.0.1:5050/?term={term}&reading={reading}`. It works while Droid Sentence Miner is open
-or its bubble is running.
-
-The recordings are not part of the app: get them from the local-audio-yomichan instructions.
+**Settings → Advanced → Local audio** takes word audio from recordings on your device, in the
+[local-audio-yomichan](https://github.com/yomidevs/local-audio-yomichan) folder format, before the
+online sources. Setup and folder structure: [Local audio](../local-audio/).
 
 ## Pitch accent graph
 
