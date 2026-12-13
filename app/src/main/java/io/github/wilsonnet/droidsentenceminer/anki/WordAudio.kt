@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit
  * Word pronunciation audio, fetched like Yomitan does for Japanese
  * (`getRequiredAudioSourceList('ja')` in yomitan/ext/js/media/audio-downloader.js):
  * JapanesePod101 direct link → JapanesePod101 dictionary search → Jisho, first hit wins.
- * An optional custom URL template (Yomitan's "custom" source, e.g. a local audio server)
+ * An optional custom URL template (Yomitan's "custom" source, e.g. a remote audio server)
  * is tried first.
  */
 class WordAudio(private val client: OkHttpClient = defaultClient) {

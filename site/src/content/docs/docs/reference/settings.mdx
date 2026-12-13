@@ -66,10 +66,17 @@ button or gesture returns to the list.
 - **Compressor** — evens out loud peaks before normalization.
 - **Normalize volume** — bring every clip to the same loudness.
 - **Word audio** — fetch pronunciation from JapanesePod101/Jisho.
-- **Custom audio URL (optional)** — tried first; `{term}` and `{reading}` are replaced.
+- **Custom audio URL (optional)** — tried before the online sources, after local audio; `{term}` and `{reading}` are replaced.
 - **Replay buffer** — 1–10 minutes (5 by default, about 2.9 MB of memory per minute).
 - **Start offset / End offset** — 0–3000 ms of audio kept around the line.
 - **Trim silence (experimental)** — VAD trim. Off by default because loud music can clip speech.
+
+## Advanced
+
+- **Local audio** — pick a local-audio-yomichan `user_files` folder; cards take word audio from it
+  before the online sources. **Use for word audio on cards**, **Try a word**, **Serve to Yomitan on
+  this device** (`127.0.0.1:5050`, the Anki add-on's API) and **Forget this folder**. See
+  [Anki → Local audio](../../guides/anki/#local-audio-offline).
 
 ## About
 

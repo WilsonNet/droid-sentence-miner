@@ -62,7 +62,7 @@ internal object LanguageSettings {
     /** The custom audio URL's help text, listing the placeholders this language fills. */
     fun customAudioHelp(language: LanguageModule): String {
         val fields = if (language.hasIpaReading) "{term} and {language}" else "{term}, {reading} and {language}"
-        return "Tried first, e.g. a local audio server. $fields are replaced."
+        return "Tried before the online sources, after Advanced → Local audio. $fields are replaced."
     }
 
     /**

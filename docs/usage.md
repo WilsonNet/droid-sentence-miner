@@ -59,7 +59,9 @@ Step by step from a fresh install. The website has the same flow with screenshot
 6. **Audio** — on by default; grant the microphone permission when asked (Android requires it for
    playback capture). *Settings* has the buffer length, start/end offsets, silence trimming and
    volume normalization. Apps that opt out of capture (DroidDeck, Netflix) record silence unless
-   you enable *Microphone fallback* (Settings or the bubble menu).
+   you enable *Microphone fallback* (Settings or the bubble menu). Offline word audio: copy a
+   local-audio-yomichan `user_files` folder to the phone and pick it in *Settings → Advanced →
+   Local audio*.
 7. **Books** — open the *Book* tab, *Take photo* of the page (flat, well lit, filling the frame),
    tap the paragraph on the photo, then tap a word in its text to look it up and *Anki* it
    (hold + drag to pick the exact characters yourself; tap words inside the definition to dig deeper).

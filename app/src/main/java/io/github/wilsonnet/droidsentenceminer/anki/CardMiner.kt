@@ -17,6 +17,7 @@ import io.github.wilsonnet.droidsentenceminer.dict.Ipa
 import io.github.wilsonnet.droidsentenceminer.dict.TermLookup
 import io.github.wilsonnet.droidsentenceminer.dict.TermResult
 import io.github.wilsonnet.droidsentenceminer.lang.Languages
+import io.github.wilsonnet.droidsentenceminer.localaudio.LocalAudio
 import io.github.wilsonnet.droidsentenceminer.textlog.TextLineEntity
 import io.github.wilsonnet.droidsentenceminer.textlog.TextLog
 import kotlinx.coroutines.Deferred
@@ -26,6 +27,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
+import java.io.IOException
 
 /**
  * Builds Anki cards from a lookup result and stores them in the mining history.
@@ -38,6 +40,7 @@ class CardMiner(
     private val prefs: DsmPrefs,
     private val textLog: TextLog,
     private val wordAudioFetcher: WordAudio = WordAudio(),
+    private val localAudio: LocalAudio? = null,
 ) {
     /**
      * The study language's card contents that the note type receives: with a mapping from
@@ -182,9 +185,28 @@ class CardMiner(
         if (!prefs.wordAudio.first() || CardFields.WORD_AUDIO !in cardFields()) return null
         val t0 = android.os.SystemClock.elapsedRealtime()
         val expression = details.baseForm.ifBlank { word }
-        return wordAudioFetcher.fetch(expression, details.reading.orEmpty(), prefs.wordAudioCustomUrl.first()).also {
+        // Languages whose "reading" is IPA match local audio by the word alone.
+        val localReading = details.reading.takeUnless { Languages.current.hasIpaReading }
+        val local = localWordAudio(expression = expression, reading = localReading)
+        return local ?: wordAudioFetcher.fetch(expression, details.reading.orEmpty(), prefs.wordAudioCustomUrl.first()).also {
             android.util.Log.i(TAG, "「$expression」: word audio fetch ${android.os.SystemClock.elapsedRealtime() - t0} ms (${it?.source})")
         }
+    }
+
+    // The local audio collection's first recording (Settings → Advanced), before any online source.
+    private suspend fun localWordAudio(expression: String, reading: String?): WordAudio.Clip? {
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        val clip =
+            try {
+                localAudio?.clipFor(term = expression, reading = reading)
+            } catch (e: IOException) {
+                android.util.Log.w(TAG, "local audio: $e")
+                null
+            }
+        if (clip != null) {
+            android.util.Log.i(TAG, "「$expression」: local audio ${android.os.SystemClock.elapsedRealtime() - t0} ms (${clip.name})")
+        }
+        return clip?.let { WordAudio.Clip(bytes = it.bytes, extension = it.extension, source = "local") }
     }
 
     /** Yomitan's duplicate tag: the looked-up word's base form already has a note. Null if unknown. */

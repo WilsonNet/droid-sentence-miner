@@ -30,6 +30,9 @@ The app makes a network request only for a feature you use:
 | Your AnkiConnect URL | When mining with the AnkiConnect backend. |
 | JapanesePod101, Jisho | Word audio lookup when **Word audio** is enabled. |
 | Your custom audio URL | If you configure one. |
+
+**Local audio** (Settings → Advanced) reads a folder you pick and makes no network request. Its
+optional Yomitan server listens on `127.0.0.1` only: other devices can't reach it.
 | Your AI provider (Gemini, OpenAI, Anthropic, OpenRouter, your own server…) | Only when you tap the AI button with an API key set: the prompt (the word, its sentence, dictionary form, reading and first definition) goes to that provider. The key is stored encrypted on the phone. Turn AI off in **Settings → AI explanations**. |
 
 In **AI app** mode the prompt is handed to the AI app you picked (Gemini, Claude…) through

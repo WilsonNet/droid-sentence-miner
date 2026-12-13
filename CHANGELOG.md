@@ -6,6 +6,19 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Added
+- **Local audio** (*Settings → Advanced*). Point the app at a
+  [local-audio-yomichan](https://github.com/yomidevs/local-audio-yomichan) collection (its
+  `user_files` folder: `entries.db` next to one `<source>_files` folder per source) and cards take
+  the word's pronunciation from it first, offline, in about 30–70 ms instead of 1–8 s from the web.
+  Sources are whatever the collection holds, in the order its index was built (a `config.json` in
+  the folder can rename or move them), so collections for any language work; each study language
+  has its own folder. The folder is read where it is (only its index is copied), so one copy serves
+  the Anki add-on, GoldenDict-ng and other apps. *Serve to Yomitan on this device* answers the
+  add-on's `http://127.0.0.1:5050/?term={term}&reading={reading}` URL, so Yomitan in a mobile
+  browser plays the same files. *Try a word* plays what a card would get. No recordings are
+  included with the app.
+
 ## [0.16.1] — 2026-12-12
 
 ### Fixed

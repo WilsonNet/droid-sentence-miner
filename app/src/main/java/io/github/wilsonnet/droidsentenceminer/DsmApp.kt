@@ -16,6 +16,7 @@ import io.github.wilsonnet.droidsentenceminer.dict.DictDownloader
 import io.github.wilsonnet.droidsentenceminer.dict.TermLookup
 import io.github.wilsonnet.droidsentenceminer.dict.YomitanImporter
 import io.github.wilsonnet.droidsentenceminer.lang.Languages
+import io.github.wilsonnet.droidsentenceminer.localaudio.LocalAudio
 import io.github.wilsonnet.droidsentenceminer.manga.MangaDatabase
 import io.github.wilsonnet.droidsentenceminer.manga.MangaImportQueue
 import io.github.wilsonnet.droidsentenceminer.manga.MangaLocalOcr
@@ -39,7 +40,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class DsmApp : Application() {
-
     lateinit var container: AppContainer
         private set
 
@@ -47,6 +47,7 @@ class DsmApp : Application() {
         super.onCreate()
         container = AppContainer(this)
         container.startLanguage()
+        container.localAudio.start()
         // Debug builds only: boot the loopback text API (see DebugApi in src/debug).
         runCatching {
             val apiClass = Class.forName("io.github.wilsonnet.droidsentenceminer.debug.DebugApi")
@@ -76,7 +77,23 @@ class AppContainer(private val context: Context) {
     val ankiConnect: AnkiConnectBridge by lazy { AnkiConnectBridge(prefs) }
     val ankiClient: AnkiClient by lazy { AnkiClient(ankiDroid, ankiConnect, prefs) }
     val textLog: TextLog by lazy { TextLog(context, TextLogDatabase.build(context), prefs) }
-    val miner: CardMiner by lazy { CardMiner(context, db, lookup, ankiClient, prefs, textLog) }
+
+    /** Local audio collection (Settings → Advanced) and its Yomitan server. */
+    val localAudio by lazy { LocalAudio(context, appScope) }
+
+    /** Builds cards and adds them to Anki. */
+    val miner: CardMiner by lazy {
+        CardMiner(
+            context = context,
+            db = db,
+            lookup = lookup,
+            ankiClient = ankiClient,
+            prefs = prefs,
+            textLog = textLog,
+            localAudio = localAudio,
+        )
+    }
+
     val bookOcr: BookOcr by lazy { BookOcr() }
 
     /** Room database for `.cbz` manga volumes and cached OCR blocks. */

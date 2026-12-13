@@ -163,6 +163,9 @@ This project stands on the shoulders of these projects — thank you:
 - **[GameSentenceMiner](https://github.com/bpwhelan/GameSentenceMiner)** (GPL-3.0) — the whole
   concept: OCR on untranslated games, popup lookups, one-press Anki cards with audio, the two-pass
   OCR pipeline and the sentence-audio editing workflow.
+- **[local-audio-yomichan](https://github.com/yomidevs/local-audio-yomichan)** by
+  Aquafina-water-bottle and contributors (MIT) — the local audio format and server API that
+  *Settings → Advanced → Local audio* reads and answers. No recordings ship with the app.
 - **[Yomitan](https://github.com/yomidevs/yomitan)** (GPL-3.0) — the dictionary format, deinflection
   approach, structured-content glossaries and popup UX that this app implements for Android.
 - **[Yomihon](https://github.com/yomihon/yomihon)** (Apache-2.0) — the Kotlin Japanese deinflector in

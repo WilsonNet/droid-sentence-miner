@@ -52,6 +52,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import io.github.wilsonnet.droidsentenceminer.ui.components.ReadableWidth
 import io.github.wilsonnet.droidsentenceminer.ui.components.WhatsNewOnUpdate
+import io.github.wilsonnet.droidsentenceminer.ui.screens.AdvancedSettingsScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.AiSettingsScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.AnkiScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.BookScreen
@@ -262,6 +263,7 @@ private fun AppTabContent(
                     PAGE_DICTIONARIES -> SettingsSubPage({ onOpenSettingsPage(null) }, inner) { DictionaryScreen(it) }
                     PAGE_ANKI -> SettingsSubPage({ onOpenSettingsPage(null) }, inner) { AnkiScreen(it) }
                     PAGE_AI -> SettingsSubPage({ onOpenSettingsPage(null) }, inner) { AiSettingsScreen(it) }
+                    PAGE_ADVANCED -> SettingsSubPage({ onOpenSettingsPage(null) }, inner) { AdvancedSettingsScreen(it) }
                     else -> SettingsScreen(inner, onOpen = { onOpenSettingsPage(it) })
                 }
             }
@@ -274,6 +276,9 @@ const val PAGE_ANKI = "anki"
 
 /** Settings → AI explanations. */
 const val PAGE_AI = "ai"
+
+/** Settings → Advanced (local audio). */
+const val PAGE_ADVANCED = "advanced"
 
 @Composable
 private fun SettingsSubPage(

@@ -134,10 +134,32 @@ The word's pronunciation is fetched from the same sources Yomitan uses for Japan
    placeholder clip is rejected by SHA-256.
 2. JapanesePod101 dictionary search. Results are split on the `dc-result-row` class.
 3. Jisho `audio_{term}:{reading}`.
-4. An optional custom URL tried first, with `{term}` and `{reading}` placeholders.
+4. An optional custom URL tried before them, with `{term}` and `{reading}` placeholders.
 
-A custom URL is useful for a local audio server or a paid source. If nothing is found, the card is
-still created without the word clip.
+Local audio (below) is tried before all of these.
+
+A custom URL is useful for a paid source. If nothing is found, the card is still created without
+the word clip.
+
+### Local audio (offline)
+
+**Settings → Advanced → Local audio** uses a
+[local-audio-yomichan](https://github.com/yomidevs/local-audio-yomichan) collection on your device,
+tried before the online sources. A card gets its word audio in well under a second, with no network.
+Any collection in that format works, for any language: each study language has its own folder.
+
+1. Copy the collection's `user_files` folder (the one with `entries.db` next to its source folders)
+   to the phone, for example to `Internal storage/local-audio`.
+2. Tap **Choose folder** and pick it. The app reads the audio where it is and copies only the index
+   (about 140 MB), so other apps can keep using the same folder.
+3. Type a word in **Try a word** to hear what a card would get.
+
+**Serve to Yomitan on this device** answers the Anki add-on's address. In Yomitan (in a mobile
+browser), set **Audio → Custom URL (JSON)** to
+`http://127.0.0.1:5050/?term={term}&reading={reading}`. It works while Droid Sentence Miner is open
+or its bubble is running.
+
+The recordings are not part of the app: get them from the local-audio-yomichan instructions.
 
 ## Pitch accent graph
 

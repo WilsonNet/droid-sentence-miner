@@ -292,7 +292,18 @@ Everything the app does, in detail. The short version is in the [README](../READ
 - **Word audio like Yomitan** — the word's pronunciation is fetched from the same sources Yomitan
   uses for Japanese, in the same order: JapanesePod101 (placeholder clip rejected by hash),
   JapanesePod101 dictionary search, Jisho; plus an optional custom URL (`{term}`/`{reading}`,
-  e.g. a local audio server) tried first.
+  e.g. a remote audio server) tried before them; local audio (below) before everything.
+- **Local audio** — *Settings → Advanced → Local audio* reads a
+  [local-audio-yomichan](https://github.com/yomidevs/local-audio-yomichan) collection in place:
+  the user picks its `user_files` folder (or the add-on folder above it) with the system folder
+  picker; only `entries.db` is copied into app storage, the audio stays in the shared folder so the
+  Anki add-on, GoldenDict-ng and other apps use the same copy. Nothing about the sources is built
+  in: they are the `source` values of `entries.db`, in the order the add-on indexed them (its
+  priority order), each read from `<source>_files` unless the folder's `config.json` gives another
+  path or a display name. One folder per study language. Cards try it before every online source,
+  first readable file wins (languages with IPA readings match by the word alone). *Serve to Yomitan
+  on this device* answers the add-on's HTTP API on `127.0.0.1:5050` (loopback only, read-only,
+  while the app runs). *Try a word* plays the first recording. No audio ships with the app.
 - **In-app updates** — release builds check GitHub Releases when the app opens (switch in
   *Settings → About*); *Update* on Home downloads the APK and opens Android's installer.
 - **Glossary like Yomitan's markers** — *Settings → Cards → Glossary*: only the first dictionary

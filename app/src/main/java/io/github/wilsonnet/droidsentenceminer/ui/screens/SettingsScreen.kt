@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.wilsonnet.droidsentenceminer.AppContainer
 import io.github.wilsonnet.droidsentenceminer.BuildConfig
+import io.github.wilsonnet.droidsentenceminer.PAGE_ADVANCED
 import io.github.wilsonnet.droidsentenceminer.PAGE_AI
 import io.github.wilsonnet.droidsentenceminer.audio.AudioCaptureManager
 import io.github.wilsonnet.droidsentenceminer.core.GlossaryMode
@@ -420,6 +421,8 @@ fun SettingsScreen(modifier: Modifier = Modifier, onOpen: (String) -> Unit = {})
             }
         }
 
+        AdvancedSettingsRow(onOpen = { onOpen(PAGE_ADVANCED) })
+
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("About", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -454,6 +457,7 @@ fun SettingsScreen(modifier: Modifier = Modifier, onOpen: (String) -> Unit = {})
                         "• Wiktionary contributors, kaikki.org and wty (CC BY-SA) — English, German and French dictionaries",
                         "• PaddleOCR by PaddlePaddle (Apache-2.0) — OCR models of the language packs",
                         "• Wikimedia Commons and Lingua Libre speakers — word recordings",
+                        "• local-audio-yomichan by Aquafina-water-bottle and contributors (MIT) — local audio format and server API",
                         "• Kanjium (CC BY-SA 4.0) — pitch accents. The pitch accent notation, verb particle data, " +
                             "phonetics, homonyms and other additions or modifications to EDICT, KANJIDIC or KRADFILE " +
                             "were provided by Uros O. through his free database.",

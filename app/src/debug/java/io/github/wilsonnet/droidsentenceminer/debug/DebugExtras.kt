@@ -22,7 +22,7 @@ object DebugExtras {
         setOf("/whats_new", "/card_contents", "/card_fields", "/manga_ocr", "/manga_enhance", "/manga_volume", "/preview_fields")
 
     /** Paths answered by [handle]. */
-    val PATHS = OWN_PATHS + AiDebug.PATHS + VideoDebug.PATHS + JimakuDebug.PATHS
+    val PATHS = OWN_PATHS + AiDebug.PATHS + VideoDebug.PATHS + JimakuDebug.PATHS + LocalAudioDebug.PATHS
 
     /** Answers one request for a path in [PATHS]. */
     fun handle(app: Application, path: String, params: Map<String, String>): JSONObject {
@@ -37,6 +37,7 @@ object DebugExtras {
                 in AiDebug.PATHS -> AiDebug.handle(app, path, params)
                 in VideoDebug.PATHS -> VideoDebug.handle(app, path, params)
                 in JimakuDebug.PATHS -> JimakuDebug.handle(app, path, params) ?: JSONObject()
+                in LocalAudioDebug.PATHS -> LocalAudioDebug.handle(app, params)
                 else -> MangaDebug.handle(app, params)
             }
         return response

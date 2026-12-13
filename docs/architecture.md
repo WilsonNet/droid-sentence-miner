@@ -206,6 +206,29 @@ VideoLibraryScreen ──► VideoPlayerActivity ──► VideoSession ──�
 - `video/jimaku/`: **`JimakuClient`** (raw key in `Authorization`, User-Agent set), **`JimakuFiles`**
   (zip extraction, episode filter) and **`JimakuPrefs`** (key encrypted with `AiKeyStore`).
 
+## Local audio (`localaudio/`)
+
+- **Read in place, index copied.** `LocalAudioLibrary` keeps a SAF tree grant on the picked folder
+  (`user_files`, or the add-on folder above it). SQLite needs a real file, so only `entries.db` is
+  copied to `noBackupFilesDir/local-audio/` (re-copied when its size/date change, `LocalAudioTree.copy`);
+  the audio is opened through `DocumentsContract`.
+- **No listing of big folders.** `ExternalStorageProvider` document ids are paths
+  (`primary:local-audio/<source>_files`), so a file id is `<folder id>/<file>` (`LocalAudioTree.fileId`);
+  other providers are walked level by level.
+- **No built-in sources.** `LocalAudioIndex.sources` reads the `source` values from `entries.db`
+  ordered by their first row id (the add-on indexes sources one at a time in its priority order);
+  `LocalAudioSources.resolve` gives each the add-on's `<id>_files` folder unless the folder's
+  `config.json` names a path/display template. Folder and copied index are per study language
+  (`LocalAudioPrefs.folder`, `no_backup/local-audio/<code>/`).
+- **Same query as the add-on** (`LocalAudioSources.query`, unit-tested): `expression = ? AND
+  (reading IS NULL OR reading = ?)`, ordered by source priority then reading.
+- **Cards** — `CardMiner.fetchWordAudio` asks `LocalAudio.clipFor` before `WordAudio` (online). The
+  clip keeps its extension; AnkiDroid stores Ogg Opus as `.oga` (named from the MIME type).
+- **Server** — `LocalAudioServer`: `ServerSocket` on `127.0.0.1:5050`, the add-on's routes
+  (`/?term=&reading=&sources=` → `audioSourceList` JSON, `/<source>/<file>` → bytes,
+  `safeRelativePath` refuses `..`). Started by `LocalAudio.start()` from `DsmApp.onCreate` while
+  a folder is set and its switch is on.
+
 ## AI explanations (`ai/`)
 
 - **Providers are data, protocols are code.** `AiProvider` rows (`AiProviders.ALL`) name a base URL,

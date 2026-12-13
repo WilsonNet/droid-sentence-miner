@@ -187,7 +187,7 @@ Endpoints: `/state`, `/scan`, `/frame.png`, `/ocr` (`l,t,r,b` crops the file fir
 `/install_dict?id=jitendex|jmnedict|pixiv-light` (background install; progress in `/state.dictInstall`),
 `/drive_list?url=` (public Drive folder listing), `/install_drive?url=` (public Drive file, same progress),
 `/anki_notes?word=` (field-level card verification via the AnkiDroid provider),
-`/anki_meta` (decks + note types), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`.
+`/anki_meta` (decks + note types), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`, `/local_audio?term=&reading=&load=1`.
 Regions are screen fractions.
 See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes.
 
@@ -817,6 +817,13 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   JMdict/KANJIDIC install as "JMdict [date]"/"KANJIDIC [date]", so they need one too
   (`RecommendedMatchTest` pins every real title).
   Lapis.apkg imports via AnkiDroid's *Import* menu only (a `file://` VIEW intent says "not an apkg").
+- **Local audio** (`localaudio/`, *Settings → Advanced*; `docs/architecture.md`): the user's
+  local-audio-yomichan `user_files` folder is read through a SAF tree grant, only `entries.db`
+  copied (SQLite needs a file). On the Pad 7 the collection lives in `/sdcard/local-audio` (with
+  `.nomedia`). Copying it there: never pipe `tar` through `adb shell` stdin (~110 KB/s); `adb push`
+  per-source tars to `/data/local/tmp` (37 MB/s) and extract on the device in parallel — FUSE file
+  creation (~65 files/s per stream) is then the limit, ~1 h for 380 k files. Measured: lookup +
+  read 59–71 ms, server answer 22 ms. AnkiDroid stores the Opus clips as `.oga`.
 - **New debug endpoints go in `debug/DebugExtras.kt`** (routed by one `if` before `DebugApi`'s
   `when`): adding a `when` branch, or editing any branch, resurfaces ~90 baselined findings.
 
@@ -847,6 +854,7 @@ app/src/main/java/io/github/wilsonnet/droidsentenceminer/
 ├── manga/     Manga .cbz/.pdf reader: CBZ archive, PdfPages (PdfRenderer), .mokuro parser, on-device manga OCR (models, region grouping), Lens/ML Kit + Manatan grouping, batch pre-OCR, Room DB (manga.db), Drive/local import queue
 ├── ui/        Compose screens, theme, lookup dialogs, audio editor, panel cropper, What's new dialog
 ├── video/     Video player: player/ (libmpv MpvPlayer, VideoSession, activity), subs/ (SRT/ASS/VTT), sync/ (VAD + FFT + split DP), media/ (headless-mpv and MediaCodec decode), library/ (video.db, import, EpisodeName), jimaku/
+├── localaudio/ Local audio: local-audio-yomichan folder (SAF), entries.db index copy, Yomitan-compatible server on 127.0.0.1:5050
 ├── ai/        AI explanations: provider presets, OpenAI/Anthropic/Gemini wire + SSE parsing, prompts, encrypted keys, app hand-off, answers for cards
 ├── update/    In-app updater (GitHub releases), What's new (bundled CHANGELOG.md)
 └── core/      Settings (DataStore)
