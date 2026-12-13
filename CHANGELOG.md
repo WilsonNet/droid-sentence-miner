@@ -6,6 +6,8 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+## [0.17.2] — 2026-12-13
+
 ### Fixed
 - **Most common reading and word shown first in lookups.** Lookup results now group by headword
   and rank headwords by shortest deinflection chain, your highest-priority frequency dictionary
@@ -514,7 +516,8 @@ First release.
 - Microphone fallback for apps that block audio capture; typewriter-text handling for visual novels.
 - Tablet/landscape layout with a navigation rail.
 
-[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.17.1...HEAD
+[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.17.2...HEAD
+[0.17.2]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.17.1...v0.17.2
 [0.17.1]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.16.1...v0.17.1
 [0.16.1]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.15.0...v0.16.0
