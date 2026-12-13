@@ -27,7 +27,8 @@ user_files/
     └── …
 ```
 
-- **`entries.db`** — an SQLite database with one table, `entries`:
+- **`entries.db`** — the index the add-on generates from the source folders (an SQLite database
+  with one table, `entries`). Rebuild it in the add-on after adding or changing audio:
 
   | Column | Meaning |
   | --- | --- |
@@ -51,11 +52,15 @@ can sit side by side; switch the study language and the app uses that language's
 
 ## Setting it up
 
-1. Copy the `user_files` folder to the device, for example to `Internal storage/local-audio`. On a
-   computer, the add-on keeps it in Anki's add-on folder.
-2. In **Settings → Advanced → Local audio**, tap **Choose folder** and pick it (or the add-on
+1. Set the collection up on a computer first, following the
+   [local-audio-yomichan instructions](https://github.com/yomidevs/local-audio-yomichan): the add-on
+   builds `entries.db` from the source folders the first time Anki starts with it. The app reads that
+   index and does not build it.
+2. Copy the `user_files` folder (now with `entries.db`) to the device, for example to
+   `Internal storage/local-audio`. The add-on keeps it in Anki's add-on folder.
+3. In **Settings → Advanced → Local audio**, tap **Choose folder** and pick it (or the add-on
    folder above it). Android asks once for read access to that folder.
-3. The card lists each source and its number of recordings. Type a word in **Try a word** to hear
+4. The card lists each source and its number of recordings. Type a word in **Try a word** to hear
    what a card would get.
 
 The audio is read where it is. Only `entries.db` is copied into the app, and copied again only when
