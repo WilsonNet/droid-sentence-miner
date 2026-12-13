@@ -19,3 +19,4 @@ local.properties
 .claude/worktrees/
 /out
 __pycache__/
+.gemini/
