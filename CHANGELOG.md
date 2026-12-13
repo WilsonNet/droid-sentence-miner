@@ -6,6 +6,14 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Changed
+- **Interactive setup guide on Home.** Replaced the static *Getting started* box with an
+  interactive *Setup guide* that tracks dictionaries, OCR model download, Anki connection and
+  overlay permission, with one-tap actions and a dedicated **Download game OCR model** step
+  (`meikiocr`, 31 MB for Japanese; `PaddleOCR` language pack for English/German/French) explaining
+  the precision improvement over the built-in reader. Once all steps finish, it collapses into a
+  compact *Setup complete* card at the bottom.
+
 ## [0.17.2] — 2026-12-13
 
 ### Fixed

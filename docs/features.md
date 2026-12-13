@@ -55,6 +55,10 @@ Everything the app does, in detail. The short version is in the [README](../READ
 - **What's new** — after an update a one-time dialog shows the new version's changelog (every
   release since the last one you saw, up to five); *Got it* dismisses it until the next update.
   Fresh installs don't see it.
+- **Interactive Home setup guide** — Home shows a live setup checklist (dictionaries, dedicated
+  high-precision OCR model download — `meikiocr` 31 MB for Japanese or the `PaddleOCR` pack for
+  spaced languages — Anki connection, and overlay permission) with one-tap actions and download
+  progress, collapsing to the bottom once complete.
 
 - **Auto OCR mode** — draw boxes over the game's text areas once (dialogue box, name box,
   subtitles; kept separately for portrait and landscape) and keep playing. The areas are read

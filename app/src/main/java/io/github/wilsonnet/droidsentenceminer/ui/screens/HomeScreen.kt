@@ -33,7 +33,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
@@ -194,6 +193,13 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         )
 
         io.github.wilsonnet.droidsentenceminer.ui.components.AppUpdateBanner(container.appUpdater)
+
+        HomeSetupCard(
+            language = language,
+            dictionaryCount = dictionaries.size,
+            hasOverlay = hasOverlay,
+            isCompleteSlot = false,
+        )
 
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -459,28 +465,12 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             }
         }
 
-        Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Getting started", fontWeight = FontWeight.SemiBold)
-                Text(
-                    "1. Install a dictionary (" + (if (language.code == "ja") "Jitendex or JMdict" else "the recommended one") + ") in Settings → Dictionaries",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                Text("2. Configure Anki in Settings → Anki", style = MaterialTheme.typography.bodySmall)
-                Text(
-                    "3. Select the Floating Bubble mode above and start the floating bubble",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                Text(
-                    "4. Switch to your game or app and tap the bubble over ${language.displayName} text",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                Text(
-                    "5. Hold (long-press) the floating bubble for more options (Auto OCR, text areas, live text window)",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        }
+        HomeSetupCard(
+            language = language,
+            dictionaryCount = dictionaries.size,
+            hasOverlay = hasOverlay,
+            isCompleteSlot = true,
+        )
     }
 
     lookupWord?.let { word ->
