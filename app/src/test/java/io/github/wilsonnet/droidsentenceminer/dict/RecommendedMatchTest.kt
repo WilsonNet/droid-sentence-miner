@@ -13,6 +13,7 @@ class RecommendedMatchTest {
     @Test
     fun `real installed titles match exactly one recommended dictionary`() {
         assertEquals(listOf("jitendex"), matching("Jitendex.org [2026-10-03]"))
+        assertEquals(listOf("supaidex"), matching("Supaidex"))
         assertEquals(listOf("jmdict"), matching("JMdict [2026-12-11]"))
         assertEquals(listOf("kanjidic"), matching("KANJIDIC [2026-345]"))
         assertEquals(listOf("jmnedict"), matching("JMnedict [2026-10-29]"))

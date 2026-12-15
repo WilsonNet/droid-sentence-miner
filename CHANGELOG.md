@@ -6,6 +6,14 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Added
+- **Supaidex** is now a one-tap dictionary under *Settings → Dictionaries* (Japanese): a
+  free, open-source monolingual Japanese dictionary made for learners, AI-generated from
+  Jitendex (211,900 entries, 37.5 MB), downloaded from the Supaidex site. Its description
+  explains that it is AI-generated and recommends pairing it with Jitendex or another
+  dictionary because AI definitions can be imprecise. The *Add more dictionaries* list now
+  shows each dictionary's description and size, not just its name.
+
 ### Changed
 - **Interactive setup guide on Home.** Replaced the static *Getting started* box with an
   interactive *Setup guide* that tracks dictionaries, OCR model download, Anki connection and

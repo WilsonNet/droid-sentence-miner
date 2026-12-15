@@ -299,6 +299,11 @@ fun DictionaryScreen(modifier: Modifier = Modifier) {
                                             dict.name,
                                             style = MaterialTheme.typography.bodyMedium,
                                         )
+                                        Text(
+                                            "${dict.description} (${dict.sizeLabel()})",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
                                         if (update != null) {
                                             Text(
                                                 "Update available: ${update.latestTitle} (rev ${update.latestRevision})",

@@ -66,6 +66,16 @@ object RecommendedDictionaries {
             recommended = true,
         ),
         RecommendedDictionary(
+            id = "supaidex",
+            name = "Supaidex",
+            description = "Japanese → Japanese for learners: a free and open-source (FOSS) monolingual dictionary. " +
+                "AI-generated from Jitendex, it rewrites all 211,900 entries in simple Japanese while keeping " +
+                "examples, tags, forms, cross-references and attribution. A rich, fun way to read definitions " +
+                "in Japanese — pair it with Jitendex or another dictionary, since AI definitions can be imprecise.",
+            url = "https://wilsonnet.github.io/supaidex/supaidex-full.zip",
+            approximateSizeMb = 37.5,
+        ),
+        RecommendedDictionary(
             id = "jmdict",
             name = "JMdict English",
             description = "The classic Japanese → English dictionary generated from EDRDG's JMdict.",

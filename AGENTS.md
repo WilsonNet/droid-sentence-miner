@@ -332,7 +332,11 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   `AnkiCard.glossaryMedia`; bridges store them and swap in the stored name (AnkiDroid's
   `addMediaFromUri` renames files). Real shapes: Pixiv = one 1em `assets/pixiv-logo.png` footer icon; 広辞苑 = unsized photos + 1em monochrome SVG gaiji; 三省堂 = 0.5em accent SVGs + collapsed pictures.
 - **Dictionary update checks, drag-and-drop ordering & JMnedict** (`dict/RecommendedDictionaries.kt`,
-  `dict/YomitanImporter.kt`, `dict/DictArchive.kt`, `ui/screens/DictionaryScreen.kt`): `DictDownloader.checkUpdates`
+  `dict/YomitanImporter.kt`, `dict/DictArchive.kt`, `ui/screens/DictionaryScreen.kt`):
+  `RecommendedDictionaries.ALL` also includes Supaidex (`id = "supaidex"`, Japanese monolingual,
+  37.5 MB, direct from `https://wilsonnet.github.io/supaidex/supaidex-full.zip`, no `indexUrl`).
+  The description must stay honest: AI-generated, for learners, pair with Jitendex because it
+  can be imprecise. `DictDownloader.checkUpdates`
   reads `index.json` from each installed dictionary's zip (`DictArchive.index`, falling back to
   `RecommendedDictionary.indexUrl` for Jitendex, JMnedict and Pixiv Light), fetches the remote `index.json`,
   and compares `revision` (`isNewerRevision`). Because Jitendex and JMnedict embed the release date

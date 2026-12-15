@@ -15,7 +15,7 @@ dictionary's `index.json` and offers newer revisions in place (priority and on/o
 
 | You study… | Install first | Add if you like |
 | --- | --- | --- |
-| Japanese | **Jitendex** (Japanese → English) + **Kanjium pitch accents** | JMnedict for names, Pixiv Light for anime/game terms, KANJIDIC for kanji, JPDBv2㋕ / Jiten / BCCWJ for word frequency |
+| Japanese | **Jitendex** (Japanese → English) + **Kanjium pitch accents** | Supaidex for learner-friendly monolingual definitions (pair it with Jitendex; AI-generated, can be imprecise), JMnedict for names, Pixiv Light for anime/game terms, KANJIDIC for kanji, JPDBv2㋕ / Jiten / BCCWJ for word frequency |
 | English | **Wiktionary English** + **Wiktionary English IPA** | a small English → *your language* glossary |
 | German | **Wiktionary German → English** + **Wiktionary German IPA** | Wiktionary German (monolingual, bigger), a German → *your language* glossary |
 | French | **Wiktionary French → English** + **Wiktionary French IPA** | Wiktionary French (monolingual, much bigger), a French → *your language* glossary |
@@ -31,6 +31,7 @@ is big.
 | Dictionary | What it is | Size | Updates |
 | --- | --- | --- | --- |
 | Jitendex ★ | Japanese → English, the best free Yomitan dictionary: rich formatting, examples, colored tags. | 37 MB | yes |
+| Supaidex | Japanese → Japanese for learners: a free and open-source (FOSS) monolingual dictionary, AI-generated from Jitendex — 211,900 entries rewritten in simple Japanese with examples, tags, forms, cross-references and attribution. A rich way to read definitions in Japanese; pair it with Jitendex since AI definitions can be imprecise. Downloaded directly from the Supaidex site. | 37.5 MB | — |
 | JMdict English | The classic EDRDG JMdict → English. Plainer than Jitendex (which is built from it). | 16 MB | — |
 | KANJIDIC English | Kanji readings, meanings, stroke counts and grades. | 0.7 MB | — |
 | Kanjium pitch accents | Pitch accent for 124,000 words, drawn as the card's pitch graph (Anime Cards *Graph*). Imported from Kanjium's `accents.txt`, not a Yomitan zip. | 3.2 MB | — |

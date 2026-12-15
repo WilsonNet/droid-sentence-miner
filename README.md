@@ -64,7 +64,7 @@ with AI upscaling (right). Pages: *Black Jack ni Yoroshiku* by Shuho Sato (free 
   for listening practice sit in one dock. Subtitles sync automatically to the audio or to another
   subtitle file, or by hand. Episodes come from the device or Google Drive, and subtitles from
   Jimaku (your own key).
-- **Yomitan dictionaries** — Jitendex, JMdict, monolingual dictionaries, pitch and frequency
+- **Yomitan dictionaries** — Jitendex, Supaidex (one-tap learner-friendly monolingual Japanese), JMdict, monolingual dictionaries, pitch and frequency
   dictionaries, with images and dictionary CSS. Install them with one tap, from files or from
   Google Drive; reorder by dragging.
 - **Anki cards like Yomitan/GSM make them** — through AnkiDroid or AnkiConnect: sentence,
@@ -201,6 +201,9 @@ This project stands on the shoulders of these projects — thank you:
   modifications to EDICT, KANJIDIC or KRADFILE were provided by Uros O. through his free database."
 - **[Jitendex](https://jitendex.org/)** and **[jmDict for Yomitan](https://github.com/yomidevs/jmdict-yomitan)**
   — the one-click recommended dictionaries (installed from their official releases).
+- **[Supaidex](https://github.com/WilsonNet/supaidex)** — one-click learner-friendly,
+  AI-generated monolingual Japanese dictionary (CC BY-SA 4.0 data); definitions can be
+  imprecise, so pair it with Jitendex.
 
 Droid Sentence Miner is not affiliated with Anki, AnkiDroid, Yomitan, Jiten or GameSentenceMiner.
 
