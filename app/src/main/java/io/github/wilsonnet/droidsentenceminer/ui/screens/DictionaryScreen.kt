@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import io.github.wilsonnet.droidsentenceminer.AppContainer
@@ -260,9 +261,11 @@ fun DictionaryScreen(modifier: Modifier = Modifier) {
                                     Column(Modifier.weight(1f)) {
                                         Text(dict.name, style = MaterialTheme.typography.bodyLarge)
                                         Text(
-                                            "${dict.description} (${dict.sizeLabel()})",
+                                            text = "${dict.description} (${dict.sizeLabel()})",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
                                         )
                                     }
                                     if (installingId == dict.id) {
@@ -300,9 +303,11 @@ fun DictionaryScreen(modifier: Modifier = Modifier) {
                                             style = MaterialTheme.typography.bodyMedium,
                                         )
                                         Text(
-                                            "${dict.description} (${dict.sizeLabel()})",
+                                            text = "${dict.description} (${dict.sizeLabel()})",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
                                         )
                                         if (update != null) {
                                             Text(

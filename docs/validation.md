@@ -314,10 +314,13 @@ opened **Settings → Dictionaries** and validated the new entries on the tablet
   the Supaidex entry (definition 秋に赤く熟す甘い果実。木になる果物。), `/lookup_bench`
   warm tap total ≈143 ms (wordAt 79 ms, lookup 12 ms, popup HTML 34 ms) with 19 dicts
   installed; spot-checked 掲示, 猫 and 約束 popup HTML also contain Supaidex entries.
-- **Descriptions**: all 45 researched descriptions checked in code, and rows rendered on
-  the tablet in Japanese, English, German and French lists (language switched with
-  `/language?set=` and restored to `ja`); rows show title, description and size with the
-  action button beside them, no truncation or overflow. `RecommendedMatchTest` now also
-  asserts no dictionary has a blank description (2 tests pass).
+- **Descriptions**: all 45 descriptions rewritten user-first (what the dictionary gives
+  you, then caveats) and capped at **2 lines with ellipsis** (`maxLines = 2`,
+  `TextOverflow.Ellipsis`) in both the empty-state card and *Add more dictionaries*;
+  verified on the tablet at standard font after reinstall: Jitendex, Supaidex, JMdict,
+  KANJIDIC, Kanjium, Pixiv Light and the rest render compact two-line rows, with key
+  info and size visible; also checked English, German and French lists render (language
+  switched back to `ja`). `RecommendedMatchTest` asserts no dictionary has a blank
+  description (2 tests pass).
 - Tablet left on the Dictionaries screen, unlocked: `stay_on_while_plugged_in=15`,
   `screen_off_timeout=2147483647` (user asked to keep it unlocked).

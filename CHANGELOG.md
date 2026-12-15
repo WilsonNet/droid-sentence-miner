@@ -15,7 +15,8 @@ versions are the `v*` tags that publish a signed APK on
   shows each dictionary's description and size, not just its name, and every dictionary's
   description was rewritten from its source documentation (EDRDG, Jitendex, wty,
   MarvNC/Pixiv, Jiten, Kuuube/JPDB & BCCWJ, Kanjium, EDRDG KANJIDIC2) instead of generic
-  one-liners.
+  one-liners. Dictionary descriptions are capped at two lines with an ellipsis so rows stay
+  compact on tablets.
 
 ### Changed
 - **Interactive setup guide on Home.** Replaced the static *Getting started* box with an
