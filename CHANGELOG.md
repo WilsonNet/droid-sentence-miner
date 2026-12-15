@@ -12,7 +12,10 @@ versions are the `v*` tags that publish a signed APK on
   Jitendex (211,900 entries, 37.5 MB), downloaded from the Supaidex site. Its description
   explains that it is AI-generated and recommends pairing it with Jitendex or another
   dictionary because AI definitions can be imprecise. The *Add more dictionaries* list now
-  shows each dictionary's description and size, not just its name.
+  shows each dictionary's description and size, not just its name, and every dictionary's
+  description was rewritten from its source documentation (EDRDG, Jitendex, wty,
+  MarvNC/Pixiv, Jiten, Kuuube/JPDB & BCCWJ, Kanjium, EDRDG KANJIDIC2) instead of generic
+  one-liners.
 
 ### Changed
 - **Interactive setup guide on Home.** Replaced the static *Getting started* box with an

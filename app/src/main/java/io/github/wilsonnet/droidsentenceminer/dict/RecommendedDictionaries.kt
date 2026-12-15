@@ -10,8 +10,8 @@ import java.util.concurrent.TimeUnit
 
 // Wiktionary dictionaries built by wty (yomidevs/wiktionary-to-yomitan) on Hugging Face.
 private const val WTY = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest"
-private const val PAIR_WITH_GERMAN_ENGLISH = "Pair it with Wiktionary German → English."
-private const val PAIR_WITH_FRENCH_ENGLISH = "Pair it with Wiktionary French → English."
+private const val PAIR_DE_EN = "Pair it with Wiktionary German → English for full coverage."
+private const val PAIR_FR_EN = "Pair it with Wiktionary French → English for full coverage."
 
 /** Downloadable Yomitan dictionaries offered as one-click installs. */
 data class RecommendedDictionary(
@@ -59,7 +59,9 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "jitendex",
             name = "Jitendex",
-            description = "Japanese → English. The best free Yomitan dictionary: rich formatting and examples. Recommended.",
+            description = "Japanese → English. The best free Yomitan dictionary: an enhanced JMdict build with example " +
+                "sentences, furigana, usage notes, cross-references, antonyms and clear tags. Free (CC BY-SA 4.0) and " +
+                "updated regularly. Recommended.",
             url = "https://github.com/stephenmk/stephenmk.github.io/releases/latest/download/jitendex-yomitan.zip",
             approximateSizeMb = 37.0,
             indexUrl = "https://jitendex.org/static/yomitan.json",
@@ -68,17 +70,19 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "supaidex",
             name = "Supaidex",
-            description = "Japanese → Japanese for learners: a free and open-source (FOSS) monolingual dictionary. " +
-                "AI-generated from Jitendex, it rewrites all 211,900 entries in simple Japanese while keeping " +
-                "examples, tags, forms, cross-references and attribution. A rich, fun way to read definitions " +
-                "in Japanese — pair it with Jitendex or another dictionary, since AI definitions can be imprecise.",
+            description = "Japanese → Japanese for learners: a free, open-source (FOSS) monolingual dictionary, AI-generated " +
+                "from Jitendex. It rewrites all 211,900 entries in simple Japanese while keeping Jitendex's examples, " +
+                "tags, forms, cross-references and attribution. A great way to read definitions in Japanese — pair it " +
+                "with Jitendex or another dictionary, since AI definitions can be imprecise.",
             url = "https://wilsonnet.github.io/supaidex/supaidex-full.zip",
             approximateSizeMb = 37.5,
         ),
         RecommendedDictionary(
             id = "jmdict",
             name = "JMdict English",
-            description = "The classic Japanese → English dictionary generated from EDRDG's JMdict.",
+            description = "Japanese → English. The classic EDRDG JMdict dictionary (over 200,000 entries): definitions, " +
+                "readings, parts of speech and forms, rebuilt daily for Yomitan. Plainer than Jitendex; choose " +
+                "Jitendex for richer formatting and examples.",
             url = "https://github.com/yomidevs/jmdict-yomitan/releases/latest/download/JMdict_english.zip",
             approximateSizeMb = 15.6,
             // Installed as "JMdict [<date>]": the name ("… English") isn't part of the title.
@@ -87,7 +91,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "kanjidic",
             name = "KANJIDIC English",
-            description = "Kanji readings, meanings, stroke counts and grades.",
+            description = "Kanji dictionary for single characters: on/kun readings, English meanings, stroke counts, school " +
+                "grades, newspaper frequency ranks and old JLPT levels for 13,108 kanji (EDRDG KANJIDIC2).",
             url = "https://github.com/yomidevs/jmdict-yomitan/releases/latest/download/KANJIDIC_english.zip",
             approximateSizeMb = 0.7,
             // Installed as "KANJIDIC [<date>]": the name ("… English") isn't part of the title.
@@ -96,8 +101,9 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = PITCH_ID,
             name = "Kanjium pitch accents",
-            description = "Pitch accent for 124,000 words (CC BY-SA 4.0), drawn into the card's pitch graph " +
-                "field (e.g. Anime Cards \"Graph\") like Yomitan does.",
+            description = "Pitch accent data for 124,137 words from Kanjium (CC BY-SA 4.0), drawn as pitch graphs in the popup " +
+                "and written to a card's Graph field (e.g. Anime Cards). Covers standard Tokyo accent; mostly " +
+                "compiled in 2022 and earlier.",
             url = "https://raw.githubusercontent.com/mifunetoshiro/kanjium/master/data/source_files/raw/accents.txt",
             approximateSizeMb = 3.2,
             kind = RecommendedDictionary.Kind.KANJIUM_ACCENTS,
@@ -105,9 +111,9 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "pixiv-light",
             name = "Pixiv Light",
-            description = "Japanese → Japanese encyclopedia: summaries of 700,000+ Pixiv encyclopedia (ピクシブ百科事典) " +
-                "articles — anime, games, characters, slang. Updated regularly by MarvNC.",
-            // Release zips carry their date; installs take the latest one's URL from indexUrl, this is the fallback.
+            description = "Japanese → Japanese encyclopedia of internet culture: short summaries from Pixiv Encyclopedia " +
+                "(ピクシブ百科事典) for 700,000+ anime, manga, game, VTuber and slang terms. A lightweight build with " +
+                "summaries only (no 概要 or related articles), rebuilt by MarvNC.",
             url = "https://github.com/MarvNC/pixiv-yomitan/releases/download/2026-10-31/PixivLight_2026-10-31.zip",
             approximateSizeMb = 54.0,
             indexUrl = "https://github.com/MarvNC/pixiv-yomitan/releases/latest/download/pixiv_light_index.json",
@@ -116,8 +122,9 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "jpdb-freq",
             name = "JPDBv2㋕",
-            description = "Frequency: how common a word is across jpdb.io's corpus of anime, dramas, novels and games " +
-                "(㋕ = usually written in kana). The usual pick for a FreqSort field.",
+            description = "Frequency ranks from jpdb.io's corpus of anime, dramas, light novels, visual novels and web novels. " +
+                "JPDB v2.2 covers 99.99% of the corpus up to rank 25,000; ㋕ marks the kana-spelling rank. A strong " +
+                "pick for FreqSort.",
             url = "https://github.com/Kuuuube/yomitan-dictionaries/releases/download/yomitan-permalink/JPDB_v2.2_Frequency_Kana.zip",
             approximateSizeMb = 5.7,
             installedTitle = "JPDBv2㋕",
@@ -125,7 +132,9 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "jiten-freq",
             name = "Jiten",
-            description = "Frequency from every work on jiten.moe (anime, visual novels, novels), updated regularly.",
+            description = "Frequency ranks from jiten.moe's library of 18,000+ anime, manga, dramas, movies, novels, visual " +
+                "novels and games. Favours words that appear across many titles; updated as the library grows (CC " +
+                "BY-SA 4.0).",
             url = "https://api.jiten.moe/api/frequency-list/download?downloadType=yomitan",
             approximateSizeMb = 7.8,
             indexUrl = "https://api.jiten.moe/api/frequency-list/index",
@@ -135,8 +144,9 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "bccwj-freq",
             name = "BCCWJ",
-            description = "Frequency in written Japanese (books, magazines, newspapers, the web) from NINJAL's " +
-                "Balanced Corpus: short and long word units.",
+            description = "Frequency ranks from NINJAL's Balanced Corpus of Contemporary Written Japanese (BCCWJ): books, " +
+                "magazines, newspapers, blogs and more (about 100 million words). Combines short-unit and long-unit " +
+                "counts for a balanced view of written Japanese.",
             url = "https://github.com/Kuuuube/yomitan-dictionaries/releases/download/yomitan-permalink/BCCWJ_SUW_LUW_combined.zip",
             approximateSizeMb = 17.8,
             installedTitle = "BCCWJ",
@@ -144,7 +154,9 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "jmnedict",
             name = "JMnedict",
-            description = "Japanese names dictionary: people, places, companies, and work titles from EDRDG's JMnedict.",
+            description = "Japanese proper-names dictionary from EDRDG: about 740,000 entries covering place names, surnames, " +
+                "given names, companies, stations, products and works. Installs below vocabulary dictionaries so " +
+                "names never shadow words.",
             url = "https://github.com/yomidevs/jmdict-yomitan/releases/latest/download/JMnedict.zip",
             approximateSizeMb = 10.9,
             indexUrl = "https://github.com/yomidevs/jmdict-yomitan/releases/latest/download/JMnedict.json",
@@ -153,8 +165,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-en-en",
             name = "Wiktionary English",
-            description = "English → English, from Wiktionary (wty-en-en): words, idioms and phrasal verbs with " +
-                "examples and inflected forms. The most complete free English dictionary for Yomitan. Recommended.",
+            description = "English → English from Wiktionary via wty: definitions, etymology, examples, idioms, phrasal verbs " +
+                "and inflected forms (went → go). The most complete free English dictionary for Yomitan. Recommended.",
             url = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/dict/en/en/wty-en-en.zip?download=true",
             approximateSizeMb = 110.0,
             indexUrl = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/index/wty-en-en-index.json?download=true",
@@ -165,7 +177,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-en-en-ipa",
             name = "Wiktionary English IPA",
-            description = "Pronunciation (IPA, UK and US) for English words, shown in the popup and on the card.",
+            description = "UK and US pronunciation (IPA) for English words, from Wiktionary via wty; shown under the headword " +
+                "in the popup and written to the card's IPA field.",
             url = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/dict/en/en/wty-en-en-ipa.zip?download=true",
             approximateSizeMb = 2.8,
             indexUrl = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/index/wty-en-en-ipa-index.json?download=true",
@@ -176,7 +189,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-en-pt",
             name = "Wiktionary English → Portuguese",
-            description = "English words glossed in Portuguese, from the Portuguese Wiktionary (wty-en-pt). Small; pair it with Wiktionary English.",
+            description = "English → Portuguese glosses from the Portuguese Wiktionary via wty. Compact and handy for " +
+                "Portuguese speakers; pair it with Wiktionary English for full definitions and examples.",
             url = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/dict/en/pt/wty-en-pt.zip?download=true",
             approximateSizeMb = 1.0,
             indexUrl = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/index/wty-en-pt-index.json?download=true",
@@ -186,7 +200,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-en-es",
             name = "Wiktionary English → Spanish",
-            description = "English words glossed in Spanish, from the Spanish Wiktionary (wty-en-es). Small; pair it with Wiktionary English.",
+            description = "English → Spanish glosses from the Spanish Wiktionary via wty. One of the larger translation " +
+                "glossaries here; pair it with Wiktionary English for full definitions and examples.",
             url = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/dict/en/es/wty-en-es.zip?download=true",
             approximateSizeMb = 1.6,
             indexUrl = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/index/wty-en-es-index.json?download=true",
@@ -196,7 +211,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-en-de",
             name = "Wiktionary English → German",
-            description = "English words glossed in German, from the German Wiktionary (wty-en-de). Small; pair it with Wiktionary English.",
+            description = "English → German glosses from the German Wiktionary via wty. A compact German glossary; pair it with " +
+                "Wiktionary English for definitions, examples and etymology.",
             url = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/dict/en/de/wty-en-de.zip?download=true",
             approximateSizeMb = 1.9,
             indexUrl = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/index/wty-en-de-index.json?download=true",
@@ -206,7 +222,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-en-fr",
             name = "Wiktionary English → French",
-            description = "English words glossed in French, from the French Wiktionary (wty-en-fr). Small; pair it with Wiktionary English.",
+            description = "English → French glosses from the French Wiktionary via wty. The largest English → Romance-language " +
+                "glossary here; pair it with Wiktionary English for full definitions and examples.",
             url = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/dict/en/fr/wty-en-fr.zip?download=true",
             approximateSizeMb = 6.8,
             indexUrl = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/index/wty-en-fr-index.json?download=true",
@@ -216,7 +233,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-en-it",
             name = "Wiktionary English → Italian",
-            description = "English words glossed in Italian, from the Italian Wiktionary (wty-en-it). Small; pair it with Wiktionary English.",
+            description = "English → Italian glosses from the Italian Wiktionary via wty. Small and quick for Italian readers; " +
+                "pair it with Wiktionary English for complete definitions.",
             url = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/dict/en/it/wty-en-it.zip?download=true",
             approximateSizeMb = 1.0,
             indexUrl = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/index/wty-en-it-index.json?download=true",
@@ -226,7 +244,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-en-ru",
             name = "Wiktionary English → Russian",
-            description = "English words glossed in Russian, from the Russian Wiktionary (wty-en-ru). Small; pair it with Wiktionary English.",
+            description = "English → Russian glosses from the Russian Wiktionary via wty. Covers a good share of common words; " +
+                "pair it with Wiktionary English for full definitions and examples.",
             url = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/dict/en/ru/wty-en-ru.zip?download=true",
             approximateSizeMb = 4.1,
             indexUrl = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/index/wty-en-ru-index.json?download=true",
@@ -236,7 +255,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-en-zh",
             name = "Wiktionary English → Chinese",
-            description = "English words glossed in Chinese, from the Chinese Wiktionary (wty-en-zh). Small; pair it with Wiktionary English.",
+            description = "English → Chinese glosses from the Chinese Wiktionary via wty. A sizeable glossary for Chinese " +
+                "readers; pair it with Wiktionary English for complete definitions and examples.",
             url = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/dict/en/zh/wty-en-zh.zip?download=true",
             approximateSizeMb = 5.0,
             indexUrl = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/index/wty-en-zh-index.json?download=true",
@@ -246,7 +266,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-en-ja",
             name = "Wiktionary English → Japanese",
-            description = "English words glossed in Japanese, from the Japanese Wiktionary (wty-en-ja). Small; pair it with Wiktionary English.",
+            description = "English → Japanese glosses from the Japanese Wiktionary via wty. A compact reverse glossary for " +
+                "Japanese speakers; pair it with Wiktionary English for full definitions.",
             url = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/dict/en/ja/wty-en-ja.zip?download=true",
             approximateSizeMb = 3.7,
             indexUrl = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/index/wty-en-ja-index.json?download=true",
@@ -256,7 +277,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-en-ko",
             name = "Wiktionary English → Korean",
-            description = "English words glossed in Korean, from the Korean Wiktionary (wty-en-ko). Small; pair it with Wiktionary English.",
+            description = "English → Korean glosses from the Korean Wiktionary via wty. Small and quick for Korean readers; " +
+                "pair it with Wiktionary English for complete definitions.",
             url = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/dict/en/ko/wty-en-ko.zip?download=true",
             approximateSizeMb = 1.2,
             indexUrl = "https://huggingface.co/datasets/daxida/wty-release/resolve/main/latest/index/wty-en-ko-index.json?download=true",
@@ -267,8 +289,9 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-de-en",
             name = "Wiktionary German → English",
-            description = "German words glossed in English, from the English Wiktionary (wty-de-en): 600,000 entries " +
-                "including inflected forms (ging → gehen, Häuser → Haus). Recommended.",
+            description = "German → English from the English Wiktionary via wty: 600,000 entries including inflected forms " +
+                "(ging → gehen, Häuser → Haus), with gender, examples and etymology. The main German dictionary. " +
+                "Recommended.",
             url = "$WTY/dict/de/en/wty-de-en.zip?download=true",
             approximateSizeMb = 17.3,
             indexUrl = "$WTY/index/wty-de-en-index.json?download=true",
@@ -279,7 +302,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-de-en-ipa",
             name = "Wiktionary German IPA",
-            description = "Pronunciation (IPA) for German words, from the English Wiktionary, shown in the popup and on the card.",
+            description = "IPA pronunciation for German words from the English Wiktionary via wty, shown in the popup and " +
+                "written to the card's IPA field.",
             url = "$WTY/dict/de/en/wty-de-en-ipa.zip?download=true",
             approximateSizeMb = 1.5,
             indexUrl = "$WTY/index/wty-de-en-ipa-index.json?download=true",
@@ -290,8 +314,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-de-de",
             name = "Wiktionary German",
-            description = "German → German, from the German Wiktionary (wty-de-de): definitions, examples and inflected " +
-                "forms. Bigger and more complete than the English one; pair them or pick one.",
+            description = "German → German from the German Wiktionary via wty: definitions, examples, etymology and inflected " +
+                "forms. Much larger than the English-side dictionary; use both or pick one.",
             url = "$WTY/dict/de/de/wty-de-de.zip?download=true",
             approximateSizeMb = 54.7,
             indexUrl = "$WTY/index/wty-de-de-index.json?download=true",
@@ -301,7 +325,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-de-de-ipa",
             name = "Wiktionary German IPA (German Wiktionary)",
-            description = "More IPA transcriptions, from the German Wiktionary (wty-de-de-ipa).",
+            description = "Additional IPA pronunciations from the German Wiktionary via wty, complementing the English " +
+                "Wiktionary IPA dictionary.",
             url = "$WTY/dict/de/de/wty-de-de-ipa.zip?download=true",
             approximateSizeMb = 12.8,
             indexUrl = "$WTY/index/wty-de-de-ipa-index.json?download=true",
@@ -311,7 +336,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-de-pt",
             name = "Wiktionary German → Portuguese",
-            description = "German words glossed in Portuguese, from the Portuguese Wiktionary (wty-de-pt). $PAIR_WITH_GERMAN_ENGLISH",
+            description = "German → Portuguese glosses from the Portuguese Wiktionary via wty. A small glossary. " +
+                PAIR_DE_EN,
             url = "$WTY/dict/de/pt/wty-de-pt.zip?download=true",
             approximateSizeMb = 0.3,
             indexUrl = "$WTY/index/wty-de-pt-index.json?download=true",
@@ -321,7 +347,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-de-es",
             name = "Wiktionary German → Spanish",
-            description = "German words glossed in Spanish, from the Spanish Wiktionary (wty-de-es). $PAIR_WITH_GERMAN_ENGLISH",
+            description = "German → Spanish glosses from the Spanish Wiktionary via wty. A small glossary. " +
+                PAIR_DE_EN,
             url = "$WTY/dict/de/es/wty-de-es.zip?download=true",
             approximateSizeMb = 0.2,
             indexUrl = "$WTY/index/wty-de-es-index.json?download=true",
@@ -331,7 +358,9 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-de-fr",
             name = "Wiktionary German → French",
-            description = "German words glossed in French, from the French Wiktionary (wty-de-fr). $PAIR_WITH_GERMAN_ENGLISH",
+            description = "German → French glosses from the French Wiktionary via wty. The largest German translation " +
+                "glossary here. " +
+                PAIR_DE_EN,
             url = "$WTY/dict/de/fr/wty-de-fr.zip?download=true",
             approximateSizeMb = 16.9,
             indexUrl = "$WTY/index/wty-de-fr-index.json?download=true",
@@ -341,7 +370,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-de-it",
             name = "Wiktionary German → Italian",
-            description = "German words glossed in Italian, from the Italian Wiktionary (wty-de-it). $PAIR_WITH_GERMAN_ENGLISH",
+            description = "German → Italian glosses from the Italian Wiktionary via wty. A small glossary. " +
+                PAIR_DE_EN,
             url = "$WTY/dict/de/it/wty-de-it.zip?download=true",
             approximateSizeMb = 0.5,
             indexUrl = "$WTY/index/wty-de-it-index.json?download=true",
@@ -351,7 +381,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-de-ru",
             name = "Wiktionary German → Russian",
-            description = "German words glossed in Russian, from the Russian Wiktionary (wty-de-ru). $PAIR_WITH_GERMAN_ENGLISH",
+            description = "German → Russian glosses from the Russian Wiktionary via wty. A useful glossary of common words. " +
+                PAIR_DE_EN,
             url = "$WTY/dict/de/ru/wty-de-ru.zip?download=true",
             approximateSizeMb = 5.1,
             indexUrl = "$WTY/index/wty-de-ru-index.json?download=true",
@@ -361,7 +392,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-de-zh",
             name = "Wiktionary German → Chinese",
-            description = "German words glossed in Chinese, from the Chinese Wiktionary (wty-de-zh). $PAIR_WITH_GERMAN_ENGLISH",
+            description = "German → Chinese glosses from the Chinese Wiktionary via wty. A sizeable translation glossary. " +
+                PAIR_DE_EN,
             url = "$WTY/dict/de/zh/wty-de-zh.zip?download=true",
             approximateSizeMb = 5.7,
             indexUrl = "$WTY/index/wty-de-zh-index.json?download=true",
@@ -371,7 +403,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-de-ja",
             name = "Wiktionary German → Japanese",
-            description = "German words glossed in Japanese, from the Japanese Wiktionary (wty-de-ja). $PAIR_WITH_GERMAN_ENGLISH",
+            description = "German → Japanese glosses from the Japanese Wiktionary via wty. A small glossary. " +
+                PAIR_DE_EN,
             url = "$WTY/dict/de/ja/wty-de-ja.zip?download=true",
             approximateSizeMb = 0.6,
             indexUrl = "$WTY/index/wty-de-ja-index.json?download=true",
@@ -381,7 +414,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-de-ko",
             name = "Wiktionary German → Korean",
-            description = "German words glossed in Korean, from the Korean Wiktionary (wty-de-ko). $PAIR_WITH_GERMAN_ENGLISH",
+            description = "German → Korean glosses from the Korean Wiktionary via wty. A small glossary. " +
+                PAIR_DE_EN,
             url = "$WTY/dict/de/ko/wty-de-ko.zip?download=true",
             approximateSizeMb = 0.2,
             indexUrl = "$WTY/index/wty-de-ko-index.json?download=true",
@@ -392,8 +426,9 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-fr-en",
             name = "Wiktionary French → English",
-            description = "French words glossed in English, from the English Wiktionary (wty-fr-en): 495,000 entries " +
-                "including conjugated and plural forms (mangeait → manger, chevaux → cheval). Recommended.",
+            description = "French → English from the English Wiktionary via wty: 495,000 entries including conjugated and " +
+                "plural forms (mangeait → manger, chevaux → cheval), with examples and etymology. The main French " +
+                "dictionary. Recommended.",
             url = "$WTY/dict/fr/en/wty-fr-en.zip?download=true",
             approximateSizeMb = 11.2,
             indexUrl = "$WTY/index/wty-fr-en-index.json?download=true",
@@ -404,7 +439,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-fr-en-ipa",
             name = "Wiktionary French IPA",
-            description = "Pronunciation (IPA) for French words, from the English Wiktionary, shown in the popup and on the card.",
+            description = "IPA pronunciation for French words from the English Wiktionary via wty, shown in the popup and " +
+                "written to the card's IPA field.",
             url = "$WTY/dict/fr/en/wty-fr-en-ipa.zip?download=true",
             approximateSizeMb = 1.9,
             indexUrl = "$WTY/index/wty-fr-en-ipa-index.json?download=true",
@@ -415,8 +451,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-fr-fr",
             name = "Wiktionary French",
-            description = "French → French, from the French Wiktionary (wty-fr-fr): definitions, examples and conjugated " +
-                "forms. Much bigger than the English one; pair them or pick one.",
+            description = "French → French from the French Wiktionary via wty: definitions, examples and conjugated forms. Much " +
+                "bigger than the English-side dictionary; use both or pick one.",
             url = "$WTY/dict/fr/fr/wty-fr-fr.zip?download=true",
             approximateSizeMb = 76.6,
             indexUrl = "$WTY/index/wty-fr-fr-index.json?download=true",
@@ -426,7 +462,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-fr-fr-ipa",
             name = "Wiktionary French IPA (French Wiktionary)",
-            description = "More IPA transcriptions, from the French Wiktionary (wty-fr-fr-ipa).",
+            description = "Additional IPA pronunciations from the French Wiktionary via wty, complementing the English " +
+                "Wiktionary IPA dictionary.",
             url = "$WTY/dict/fr/fr/wty-fr-fr-ipa.zip?download=true",
             approximateSizeMb = 19.2,
             indexUrl = "$WTY/index/wty-fr-fr-ipa-index.json?download=true",
@@ -436,7 +473,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-fr-pt",
             name = "Wiktionary French → Portuguese",
-            description = "French words glossed in Portuguese, from the Portuguese Wiktionary (wty-fr-pt). $PAIR_WITH_FRENCH_ENGLISH",
+            description = "French → Portuguese glosses from the Portuguese Wiktionary via wty. A small glossary. " +
+                PAIR_FR_EN,
             url = "$WTY/dict/fr/pt/wty-fr-pt.zip?download=true",
             approximateSizeMb = 0.3,
             indexUrl = "$WTY/index/wty-fr-pt-index.json?download=true",
@@ -446,7 +484,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-fr-es",
             name = "Wiktionary French → Spanish",
-            description = "French words glossed in Spanish, from the Spanish Wiktionary (wty-fr-es). $PAIR_WITH_FRENCH_ENGLISH",
+            description = "French → Spanish glosses from the Spanish Wiktionary via wty. A small glossary. " +
+                PAIR_FR_EN,
             url = "$WTY/dict/fr/es/wty-fr-es.zip?download=true",
             approximateSizeMb = 0.5,
             indexUrl = "$WTY/index/wty-fr-es-index.json?download=true",
@@ -456,7 +495,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-fr-de",
             name = "Wiktionary French → German",
-            description = "French words glossed in German, from the German Wiktionary (wty-fr-de). $PAIR_WITH_FRENCH_ENGLISH",
+            description = "French → German glosses from the German Wiktionary via wty. A small glossary. " +
+                PAIR_FR_EN,
             url = "$WTY/dict/fr/de/wty-fr-de.zip?download=true",
             approximateSizeMb = 0.9,
             indexUrl = "$WTY/index/wty-fr-de-index.json?download=true",
@@ -466,7 +506,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-fr-it",
             name = "Wiktionary French → Italian",
-            description = "French words glossed in Italian, from the Italian Wiktionary (wty-fr-it). $PAIR_WITH_FRENCH_ENGLISH",
+            description = "French → Italian glosses from the Italian Wiktionary via wty. A small glossary. " +
+                PAIR_FR_EN,
             url = "$WTY/dict/fr/it/wty-fr-it.zip?download=true",
             approximateSizeMb = 0.6,
             indexUrl = "$WTY/index/wty-fr-it-index.json?download=true",
@@ -476,7 +517,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-fr-ru",
             name = "Wiktionary French → Russian",
-            description = "French words glossed in Russian, from the Russian Wiktionary (wty-fr-ru). $PAIR_WITH_FRENCH_ENGLISH",
+            description = "French → Russian glosses from the Russian Wiktionary via wty. A moderate glossary. " +
+                PAIR_FR_EN,
             url = "$WTY/dict/fr/ru/wty-fr-ru.zip?download=true",
             approximateSizeMb = 1.7,
             indexUrl = "$WTY/index/wty-fr-ru-index.json?download=true",
@@ -486,7 +528,9 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-fr-zh",
             name = "Wiktionary French → Chinese",
-            description = "French words glossed in Chinese, from the Chinese Wiktionary (wty-fr-zh). $PAIR_WITH_FRENCH_ENGLISH",
+            description = "French → Chinese glosses from the Chinese Wiktionary via wty. The largest French translation " +
+                "glossary here. " +
+                PAIR_FR_EN,
             url = "$WTY/dict/fr/zh/wty-fr-zh.zip?download=true",
             approximateSizeMb = 3.0,
             indexUrl = "$WTY/index/wty-fr-zh-index.json?download=true",
@@ -496,7 +540,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-fr-ja",
             name = "Wiktionary French → Japanese",
-            description = "French words glossed in Japanese, from the Japanese Wiktionary (wty-fr-ja). $PAIR_WITH_FRENCH_ENGLISH",
+            description = "French → Japanese glosses from the Japanese Wiktionary via wty. A small glossary. " +
+                PAIR_FR_EN,
             url = "$WTY/dict/fr/ja/wty-fr-ja.zip?download=true",
             approximateSizeMb = 0.9,
             indexUrl = "$WTY/index/wty-fr-ja-index.json?download=true",
@@ -506,7 +551,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "wty-fr-ko",
             name = "Wiktionary French → Korean",
-            description = "French words glossed in Korean, from the Korean Wiktionary (wty-fr-ko). $PAIR_WITH_FRENCH_ENGLISH",
+            description = "French → Korean glosses from the Korean Wiktionary via wty. A small glossary. " +
+                PAIR_FR_EN,
             url = "$WTY/dict/fr/ko/wty-fr-ko.zip?download=true",
             approximateSizeMb = 0.3,
             indexUrl = "$WTY/index/wty-fr-ko-index.json?download=true",

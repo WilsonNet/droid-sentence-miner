@@ -1,6 +1,7 @@
 package io.github.wilsonnet.droidsentenceminer.dict
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RecommendedMatchTest {
@@ -21,5 +22,11 @@ class RecommendedMatchTest {
         assertEquals(listOf("jpdb-freq"), matching("JPDBv2㋕"))
         assertEquals(listOf("jiten-freq"), matching("Jiten"))
         assertEquals(listOf("bccwj-freq"), matching("BCCWJ"))
+    }
+
+    @Test
+    fun `every recommended dictionary has a description`() {
+        val missing = RecommendedDictionaries.ALL.filter { it.description.isBlank() }
+        assertTrue("missing descriptions: ${missing.map { it.id }}", missing.isEmpty())
     }
 }
