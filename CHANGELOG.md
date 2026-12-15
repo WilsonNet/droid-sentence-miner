@@ -6,6 +6,8 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+## [0.18.0] — 2026-12-15
+
 ### Added
 - **Supaidex** is now a one-tap dictionary under *Settings → Dictionaries* (Japanese): a
   free, open-source monolingual Japanese dictionary made for learners, AI-generated from
@@ -536,7 +538,8 @@ First release.
 - Microphone fallback for apps that block audio capture; typewriter-text handling for visual novels.
 - Tablet/landscape layout with a navigation rail.
 
-[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.17.2...HEAD
+[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.17.2...v0.18.0
 [0.17.2]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.17.1...v0.17.2
 [0.17.1]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.16.1...v0.17.1
 [0.16.1]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.16.0...v0.16.1
