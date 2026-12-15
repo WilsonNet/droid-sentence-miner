@@ -298,3 +298,26 @@ seconds against hand-checked ground truth.
 Against 20 hand-checked speech onsets the median error is 0.32 s. That is how far the captions
 themselves lead the speech, which no shift can remove.
 
+## One-tap dictionaries, Supaidex and descriptions (Xiaomi Pad 7 `c2bd6564`, 2026-12-15)
+
+Installed the debug APK over the existing app (`adb install -r`, data preserved),
+opened **Settings → Dictionaries** and validated the new entries on the tablet:
+
+- **Supaidex row**: shown for Japanese with the full FOSS/AI-generated/learner
+  description and `(~37 MB)`. Tapped **Install**: download from
+  `https://wilsonnet.github.io/supaidex/supaidex-full.zip` (39,287,863 bytes) and import
+  completed with logcat `DSM-Import: installed Supaidex: 437367 terms` (0 kanji).
+  After import `/dicts` reports `Supaidex`, revision `2026.12.15.2`, `enabled: true`,
+  `priority: 17` (above `JMnedict` at 18), `language: ja`; the UI shows
+  `Imported "Supaidex" (437367 terms, 0 kanji)` and the row switches to **Installed**.
+- **Lookup works**: `/lookup?word=柿` returns 12 terms; `/popup.html?word=柿` contains
+  the Supaidex entry (definition 秋に赤く熟す甘い果実。木になる果物。), `/lookup_bench`
+  warm tap total ≈143 ms (wordAt 79 ms, lookup 12 ms, popup HTML 34 ms) with 19 dicts
+  installed; spot-checked 掲示, 猫 and 約束 popup HTML also contain Supaidex entries.
+- **Descriptions**: all 45 researched descriptions checked in code, and rows rendered on
+  the tablet in Japanese, English, German and French lists (language switched with
+  `/language?set=` and restored to `ja`); rows show title, description and size with the
+  action button beside them, no truncation or overflow. `RecommendedMatchTest` now also
+  asserts no dictionary has a blank description (2 tests pass).
+- Tablet left on the Dictionaries screen, unlocked: `stay_on_while_plugged_in=15`,
+  `screen_off_timeout=2147483647` (user asked to keep it unlocked).
