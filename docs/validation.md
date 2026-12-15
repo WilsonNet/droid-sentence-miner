@@ -324,3 +324,26 @@ opened **Settings → Dictionaries** and validated the new entries on the tablet
   description (2 tests pass).
 - Tablet left on the Dictionaries screen, unlocked: `stay_on_while_plugged_in=15`,
   `screen_off_timeout=2147483647` (user asked to keep it unlocked).
+
+## Release v0.18.0 smoke test (Xiaomi Pad 7 `c2bd6564`, 2026-12-15)
+
+Tag `v0.18.0` pushed; Release workflow success; GitHub release published with
+`droid-sentence-miner-v0.18.0.apk` (214,832,064 bytes, `versionName=0.18.0`,
+`versionCode=145`). Installed the release APK next to the dev build (accepted HyperOS
+USB install prompt) and smoke-tested the fresh release app:
+
+- First run shows the language screen and the new interactive Home setup guide (`0 / 4`);
+  *Settings → Dictionaries* shows Supaidex in *Recommended dictionaries* with its 2-line
+  description and **Install** button.
+- Tapped **Install** on Supaidex: downloaded and imported 437,367 terms; row switched to
+  **Installed** and the dictionary appeared in *Dictionaries installed*.
+- *Home → Test OCR & lookup → Built-in sample*: ML Kit fallback read 46 words in 494 ms;
+  downloaded meikiocr (31 MB), then the sample read 44 words in 320 ms with ONNX Runtime
+  active under R8 (no crash). Tapped matched word 走れ → imperative lookup popup showed
+  Supaidex definitions (足を速く動かして、前に進む。 / 車や電車が…), tags, examples,
+  Close / + Anki / edit buttons.
+- After the smoke test uninstalled **only** the release package
+  (`pm uninstall io.github.wilsonnet.droidsentenceminer`); dev app
+  (`io.github.wilsonnet.droidsentenceminer.debug`) remains installed with Supaidex
+  (437,367 terms, enabled). Tablet left unlocked (`stay_on_while_plugged_in=15`,
+  `screen_off_timeout=2147483647`).
