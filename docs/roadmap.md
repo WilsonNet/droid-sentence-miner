@@ -57,6 +57,11 @@ Ideas and known gaps, roughly in priority order. Shipped work moves to [CHANGELO
 - Emulator capture E2E: MediaProjection frames go black once video plays on the emulator, so
   auto OCR is only validated on real devices. Find a working GPU/rendering setup or a
   frame-injection test path.
+- Kindle and KOReader: import highlights (`My Clippings.txt` over USB OTG, KOReader's highlight
+  export/sync) and mine their sentences. A stock Kindle has no network API.
+- Ebook reader: no in-book search, text-to-speech, custom fonts or sync between devices (ttsu syncs
+  through Google Drive); fixed-layout EPUBs are read as flowing text; DRM-protected books can't be
+  opened.
 - Optional ASR engines (e.g. whisper.cpp or Moonshine via JNI) as an alternative/complement to OCR
   for games with hard-to-read fonts.
 

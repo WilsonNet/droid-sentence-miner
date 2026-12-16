@@ -1,25 +1,44 @@
 ---
 title: Books and manga
-description: Photograph a Japanese page, read tategaki and horizontal print, and tap the printed text to look up words and mine the page.
+description: Read EPUB ebooks, photograph a Japanese page, read manga, and tap any word to look it up and mine it.
 ---
 
-The **Book** tab is for paper: light novels, manga, textbooks and anything else that is not on a
-screen. A photo is read with ML Kit, laid out as Japanese page text, and overlaid on the image so
-the printed characters themselves become tappable.
+Everything you read lives under **Read** on a phone (**Books** and **Manga** are separate in the
+tablet rail). **Snap**, the camera button in the navigation, is for paper: light novels, manga,
+textbooks and anything else that is not on a screen.
+
+## Ebooks (EPUB, HTMLZ)
+
+1. Open **Read → Books** (tablets: **Books**) and tap **+**. Pick one or more DRM-free EPUB or
+   calibre HTMLZ files, from the phone or Google Drive.
+2. Tap a cover to read. Swipe or tap near the page edge to turn the page.
+3. Tap the middle of the page to show the bars: the chapter, a bookmark, the contents, reader
+   settings, and a slider to jump anywhere in the book.
+4. Tap a word to look it up. **+ Anki** mines it with its sentence (furigana left out) and the
+   book's cover as the picture.
+
+*Reader settings* has the page theme (Paper, Sepia, Dusk, Night), text direction (the book's own,
+vertical or horizontal), pages or continuous scrolling, Mincho or Gothic, text size, line spacing,
+margins, furigana (show, faint until tapped, or hide) and page turning with the volume keys.
+
+Your place is kept as a character count, like [ttsu reader](https://github.com/ttu-ttu/ebook-reader),
+so it stays put when you change the font or the layout. The contents sheet shows time read,
+characters read and characters per hour; the library shows today's reading.
 
 ## Take a page photo
 
-1. Open the **Book** tab.
-2. Tap **Take photo** and photograph the page flat and well lit, filling as much of the frame as
-   possible. On Samsung phones this opens Samsung Camera; elsewhere it opens any camera app that
-   handles image capture.
-3. Wait for the page to be read. Paragraphs are outlined on the photo.
+1. Tap **Snap**: the camera button in the bottom bar on a phone, or at the top of the rail on a
+   tablet. It works from any screen.
+2. Photograph the page flat and well lit, filling as much of the frame as possible. On Samsung
+   phones this opens Samsung Camera; elsewhere it opens any camera app that handles image capture.
+3. Wait for the page to be read. Paragraphs are outlined on the photo. **Books** at the top goes
+   back to your library.
 
 The photo is decoded upright (EXIF is applied) and capped at 3000 px on the long edge. No camera
 permission is needed because the camera app returns the image.
 
 You can also pick a photo from the gallery with the image button, or share a photo from another
-app to **Droid Sentence Miner**: it opens in the Book tab and is read right away.
+app to **Droid Sentence Miner**: it opens as a paper page and is read right away.
 
 ## Layout
 
@@ -56,7 +75,7 @@ After a photo the page opens in an **overlay reader**:
 - ✕ or Back returns to the paragraph view.
 
 This is the closest thing to tapping a real manga page. The page stays alive across tab switches,
-so you can leave the Book tab and come back without taking another photo.
+so you can switch screens and come back without taking another photo.
 
 ## Limitations
 
@@ -71,7 +90,7 @@ tategaki page.
 
 ## Manga and comics (`.cbz`, `.pdf`)
 
-The **Manga** tab reads digital volumes: import `.cbz` or `.pdf` files from your phone or Google
+**Manga** (under **Read** on a phone) reads digital volumes: import `.cbz` or `.pdf` files from your phone or Google
 Drive and tap any word on the page to look it up. French, English and German comics read left to
 right; Japanese manga right to left (change it in *Reader settings*).
 

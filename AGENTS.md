@@ -187,7 +187,7 @@ Endpoints: `/state`, `/scan`, `/frame.png`, `/ocr` (`l,t,r,b` crops the file fir
 `/install_dict?id=jitendex|jmnedict|pixiv-light` (background install; progress in `/state.dictInstall`),
 `/drive_list?url=` (public Drive folder listing), `/install_drive?url=` (public Drive file, same progress),
 `/anki_notes?word=` (field-level card verification via the AnkiDroid provider),
-`/anki_meta` (decks + note types), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`, `/local_audio?term=&reading=&load=1`.
+`/anki_meta` (decks + note types), `/ebook?import=|delete=` (ebook library), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`, `/local_audio?term=&reading=&load=1`.
 Regions are screen fractions.
 See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes.
 
@@ -491,7 +491,13 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   sizes from `ScreenCaptureManager.screenMetrics`. Width: 420 dp portrait, 600 dp landscape.
   Test the YouTube flow like a user: pause, tap an empty spot to hide the player controls (they
   cover the subtitle and the layer re-reads them), then tap the word.
-- **Navigation**: Home · Video · Manga · Book · Texts · Settings. Dictionaries and Anki are Settings sub-pages
+- **Navigation** (`AppNavigation.kt`): phones = Home · Video · Read · **Snap** · Texts · Settings
+  (five destinations, Material's limit; Read = Books | Manga via `ReadSwitch`, opens the one used
+  last; Snap is an always-filled camera pill that launches the camera, not a tab). The tablet rail =
+  Snap in the header + Home · Video · Manga · Books · Texts · Settings. A photo from Snap goes
+  through `AppContainer.sharedBookPhoto` (like a share) and the Book tab opens it as a paper page.
+  The floating "Snap a page" FAB was rejected by the user (cluttered) — don't bring FABs back.
+  Dictionaries and Anki are Settings sub-pages
   (`MainActivity.SettingsSubPage`, back button/gesture returns to the list). At ≥600 dp width *and*
   ≥540 dp height (`NavLabels.isRail`; tablets) the tabs move to a `NavigationRail` and screens sit
   in a centered column ≤840 dp (`ReadableWidth`); cards are `fillMaxWidth` so they don't shrink to
@@ -839,6 +845,21 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   per-source tars to `/data/local/tmp` (37 MB/s) and extract on the device in parallel — FUSE file
   creation (~65 files/s per stream) is then the limit, ~1 h for 380 k files. Measured: lookup +
   read 59–71 ms, server answer 22 ms. AnkiDroid stores the Opus clips as `.oga`.
+- **Ebook reader** (`ebook/`, `assets/ebook/`, `ui/screens/Ebook*.kt`; `docs/architecture.md`): one
+  WebView per book on `https://ebook.invalid/` (intercepted). Two layout traps found on the Pad 7:
+  in this WebView `100vh` is 0 (and the layout viewport has 0 height, so `html, body {height:100%;
+  overflow:hidden}` clipped everything to nothing) — `reader.js` measures `innerWidth/innerHeight`
+  into `--vw/--vh` and `#book` is `position: fixed`. And `caretRangeFromPoint` returns the section
+  element inside vertical multicol, so taps and "first visible character" use range client rects
+  (binary search over text nodes) instead. The saved position is an anchor: open, relayout and
+  settings changes report it unchanged (`announce`), only page turns and user scrolls re-read the
+  first visible character (`reportPosition`) — re-reading on every open moved it back to its page
+  start each time (2499 → 1836 over five sizes). Seeks call `ReadingSession.jumped`, so jumps
+  don't count as characters read. In zsh, `for c in "a b"; do cmd $c` doesn't split — use `${=c}`.
+  Inspect the page with `scratchpad`-style CDP: forward
+  `localabstract:webview_devtools_remote_<pid>` and pick the attached page with the largest height.
+  `/ebook?import=<app-private path>` imports, `?delete=<id>` removes, no args lists books and
+  settings.
 - **New debug endpoints go in `debug/DebugExtras.kt`** (routed by one `if` before `DebugApi`'s
   `when`): adding a `when` branch, or editing any branch, resurfaces ~90 baselined findings.
 
@@ -866,6 +887,7 @@ app/src/main/java/io/github/wilsonnet/droidsentenceminer/
 ├── overlay/   Foreground service, bubble, region selector, Compose panel
 ├── anki/      AnkiDroid + AnkiConnect bridges, card builder/miner
 ├── book/      Book mode: page photo loading, ML Kit page OCR, tategaki layout
+├── ebook/     Ebook reader: EPUB/HTMLZ import (EpubPackage, EpubToc), ebooks.db, reader settings, WebView bridge (EbookWeb)
 ├── manga/     Manga .cbz/.pdf reader: CBZ archive, PdfPages (PdfRenderer), .mokuro parser, on-device manga OCR (models, region grouping), Lens/ML Kit + Manatan grouping, batch pre-OCR, Room DB (manga.db), Drive/local import queue
 ├── ui/        Compose screens, theme, lookup dialogs, audio editor, panel cropper, What's new dialog
 ├── video/     Video player: player/ (libmpv MpvPlayer, VideoSession, activity), subs/ (SRT/ASS/VTT), sync/ (VAD + FFT + split DP), media/ (headless-mpv and MediaCodec decode), library/ (video.db, import, EpisodeName), jimaku/

@@ -9,27 +9,14 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Subject
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,18 +31,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import io.github.wilsonnet.droidsentenceminer.ui.components.ReadableWidth
 import io.github.wilsonnet.droidsentenceminer.ui.components.WhatsNewOnUpdate
 import io.github.wilsonnet.droidsentenceminer.ui.screens.AdvancedSettingsScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.AiSettingsScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.AnkiScreen
-import io.github.wilsonnet.droidsentenceminer.ui.screens.BookScreen
+import io.github.wilsonnet.droidsentenceminer.ui.screens.BookTab
 import io.github.wilsonnet.droidsentenceminer.ui.screens.DictionaryScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.HomeScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.MangaScreen
@@ -87,35 +71,20 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private data class Tab(val label: String, val icon: ImageVector)
-
-private const val TAB_VIDEO = 1
-private const val TAB_MANGA = 2
-private const val TAB_BOOK = 3
-private const val TAB_TEXTS = 4
-private const val TAB_SETTINGS = 5
-
-private val TABS =
-    listOf(
-        Tab("Home", Icons.Default.Home),
-        Tab("Video", Icons.Default.Movie),
-        Tab("Manga", Icons.Default.AutoStories),
-        Tab("Book", Icons.AutoMirrored.Filled.MenuBook),
-        Tab("Texts", Icons.Default.Subject),
-        Tab("Settings", Icons.Default.Settings),
-    )
-
 @Suppress("FunctionName")
 @Composable
 private fun AppRoot() {
-    var tab by rememberSaveable { mutableIntStateOf(0) }
-    var isMangaReaderOpen by rememberSaveable { mutableStateOf(false) }
+    var tab by rememberSaveable { mutableIntStateOf(TAB_HOME) }
+    // Read (phones) opens the reader used last.
+    var readTab by rememberSaveable { mutableIntStateOf(TAB_BOOK) }
+    // A manga volume or an ebook is open: the tab's reader hides the navigation.
+    var isReaderOpen by rememberSaveable { mutableStateOf(false) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val container = remember { AppContainer.from(context) }
     val sharedPhoto by remember { container.sharedBookPhoto }.collectAsState()
     LaunchedEffect(sharedPhoto) {
         if (sharedPhoto != null) {
-            isMangaReaderOpen = false
+            isReaderOpen = false
             tab = TAB_BOOK
         }
     }
@@ -127,9 +96,13 @@ private fun AppRoot() {
     WhatsNewOnUpdate(container)
     MainTabsScaffold(
         tab = tab,
-        hideChrome = isMangaReaderOpen && tab == TAB_MANGA,
-        onTabChange = { tab = it },
-        onMangaReaderOpenChange = { isMangaReaderOpen = it },
+        hideChrome = isReaderOpen && isReadTab(tab),
+        readTab = readTab,
+        onTabChange = { index ->
+            tab = index
+            readTab = if (isReadTab(index)) index else readTab
+        },
+        onReaderOpenChange = { isReaderOpen = it },
     )
 }
 
@@ -138,8 +111,9 @@ private fun AppRoot() {
 private fun MainTabsScaffold(
     tab: Int,
     hideChrome: Boolean,
+    readTab: Int,
     onTabChange: (Int) -> Unit,
-    onMangaReaderOpenChange: (Boolean) -> Unit,
+    onReaderOpenChange: (Boolean) -> Unit,
 ) {
     var settingsPage by rememberSaveable { mutableStateOf<String?>(null) }
     OpenRequestedSettingsPage { page ->
@@ -148,28 +122,35 @@ private fun MainTabsScaffold(
     }
     // The rail needs height too: six items didn't fit a phone held sideways (Settings was cut off).
     val isRail = NavLabels.isRail(LocalConfiguration.current)
+    val isBarShown = !isRail && !hideChrome
+    val isRailShown = isRail && !hideChrome
     val select = { index: Int ->
-        if (index != TAB_MANGA) onMangaReaderOpenChange(false)
+        if (index != tab) onReaderOpenChange(false)
         if (index == TAB_SETTINGS && tab == TAB_SETTINGS) settingsPage = null
         onTabChange(index)
     }
+    val snap = rememberSnapAction()
 
     Scaffold(
-        bottomBar = { if (!isRail && !hideChrome) AppBottomBar(tab = tab, onSelect = select) },
+        bottomBar = {
+            if (isBarShown) AppBottomBar(tab = tab, readTab = readTab, onSelect = select, onSnap = snap)
+        },
     ) { padding ->
         // The keyboard shrinks the content (adjustResize + imePadding): panning the window pushed the
         // page's top bar under the status bar. The Scaffold's padding is consumed first so the bottom
         // bar isn't counted twice.
         val content = if (hideChrome) Modifier else Modifier.padding(padding).consumeWindowInsets(padding).imePadding()
         Row(content) {
-            if (isRail && !hideChrome) {
-                AppSideRail(tab = tab, onSelect = select)
+            if (isRailShown) {
+                AppSideRail(tab = tab, onSelect = select, onSnap = snap)
             }
             AppTabContent(
+                isReadSwitchShown = isBarShown,
+                onSelect = select,
                 tab = tab,
                 settingsPage = settingsPage,
                 onOpenSettingsPage = { settingsPage = it },
-                onMangaReaderOpenChange = onMangaReaderOpenChange,
+                onReaderOpenChange = onReaderOpenChange,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -178,62 +159,13 @@ private fun MainTabsScaffold(
 
 @Suppress("FunctionName")
 @Composable
-private fun AppBottomBar(tab: Int, onSelect: (Int) -> Unit) {
-    val mode = navLabelMode()
-    NavigationBar {
-        TABS.forEachIndexed { index, item ->
-            NavigationBarItem(
-                selected = tab == index,
-                onClick = { onSelect(index) },
-                icon = { Icon(item.icon, contentDescription = if (mode.isAlwaysShown) null else item.label) },
-                label = { NavLabel(label = item.label, mode = mode, anchor = NavLabels.anchor(index = index, count = TABS.size)) },
-                alwaysShowLabel = mode.isAlwaysShown,
-            )
-        }
-    }
-}
-
-// Whether the tab labels fit this width and font scale (see NavLabelMode).
-@Composable
-private fun navLabelMode(): NavLabelMode {
-    val measurer = rememberTextMeasurer()
-    val style = MaterialTheme.typography.labelSmall
-    val density = LocalDensity.current
-    val widthDp = LocalConfiguration.current.screenWidthDp
-    val mode =
-        remember(widthDp, style, density) {
-            val labelPx = with(density) { NavLabels.labelWidth(barWidth = widthDp.dp, count = TABS.size).toPx() }
-            NavLabels.mode(labels = TABS.map { it.label }, labelWidthPx = labelPx) { text, isTight ->
-                measurer.measure(text = text, style = NavLabels.style(base = style, isTight = isTight), density = density).size.width
-            }
-        }
-    return mode
-}
-
-@Suppress("FunctionName")
-@Composable
-private fun AppSideRail(tab: Int, onSelect: (Int) -> Unit) {
-    NavigationRail(windowInsets = WindowInsets(0)) {
-        Spacer(Modifier.weight(1f))
-        TABS.forEachIndexed { index, item ->
-            NavigationRailItem(
-                selected = tab == index,
-                onClick = { onSelect(index) },
-                icon = { Icon(item.icon, contentDescription = null) },
-                label = { Text(item.label) },
-            )
-        }
-        Spacer(Modifier.weight(1f))
-    }
-}
-
-@Suppress("FunctionName")
-@Composable
 private fun AppTabContent(
+    isReadSwitchShown: Boolean,
+    onSelect: (Int) -> Unit,
     tab: Int,
     settingsPage: String?,
     onOpenSettingsPage: (String?) -> Unit,
-    onMangaReaderOpenChange: (Boolean) -> Unit,
+    onReaderOpenChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when (tab) {
@@ -245,12 +177,15 @@ private fun AppTabContent(
             VideoTab(modifier)
         }
 
-        TAB_MANGA -> {
-            MangaScreen(modifier) { onMangaReaderOpenChange(it) }
-        }
-
-        TAB_BOOK -> {
-            BookScreen(modifier)
+        TAB_MANGA, TAB_BOOK -> {
+            Column(modifier) {
+                if (isReadSwitchShown) ReadSwitch(tab = tab, onSelect = onSelect)
+                if (tab == TAB_MANGA) {
+                    MangaScreen(Modifier.weight(1f)) { onReaderOpenChange(it) }
+                } else {
+                    BookTab(Modifier.weight(1f)) { onReaderOpenChange(it) }
+                }
+            }
         }
 
         TAB_TEXTS -> {
@@ -322,16 +257,3 @@ fun openAiSettings(context: Context) {
 }
 
 // Bottom-bar label: one line, small enough for six tabs on a 360 dp phone ("Settings" wrapped).
-@Suppress("FunctionName") // Composables are PascalCase.
-@Composable
-private fun NavLabel(label: String, mode: NavLabelMode, anchor: Alignment.Horizontal) {
-    // Only the selected label shows in SELECTED mode; it may be wider than its item.
-    val width = if (mode.isAlwaysShown) Modifier else Modifier.wrapContentWidth(align = anchor, unbounded = true)
-    Text(
-        text = label,
-        maxLines = 1,
-        softWrap = false,
-        style = NavLabels.style(base = MaterialTheme.typography.labelSmall, isTight = mode.isTight),
-        modifier = width,
-    )
-}

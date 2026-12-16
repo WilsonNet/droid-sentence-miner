@@ -189,8 +189,23 @@ Everything the app does, in detail. The short version is in the [README](../READ
     then live action.
   - Results are filtered to the episode, and `.zip` archives are unpacked.
   - The key is stored encrypted, under *Settings → Jimaku* or inline in the sheet.
-- **Book mode (paper books, manga)** — the *Book* tab takes a photo with Samsung Camera on Galaxy
-  phones (any camera app elsewhere) or picks one from the gallery, reads the page with ML Kit — vertical (tategaki, columns right to left)
+- **Ebook reader (EPUB, HTMLZ)** — the *Books* library (under *Read* on phones) imports DRM-free
+  EPUB 2/3 and calibre HTMLZ books from files or Google Drive, with covers, progress and a
+  *Continue reading* card. Modelled on ttsu reader:
+  - The whole book is one document, and the position is counted in characters (furigana left
+    out), so it survives font and layout changes.
+  - Vertical (tategaki) or horizontal text: the book's own direction or forced. Pages (swipe, tap
+    the page edge, or the volume keys) or continuous scrolling.
+  - Paper, Sepia, Dusk and Night themes; Mincho or Gothic; size 12–44, line spacing and margins.
+    Furigana shown, faint (tap reveals it) or hidden.
+  - Tap a word: the usual lookup popup opens at the word, which is highlighted. *+ Anki* mines it
+    with its sentence (furigana left out) and the cover as the picture.
+  - Bars in the page's own colours: chapter, percent, characters, pages, and a slider to jump
+    (right to left for tategaki). The contents sheet has the table of contents, a bookmark, and
+    reading statistics (time, characters, characters per hour). Today's reading is on the library.
+- **Book mode (paper books, manga)** — *Snap* in the navigation (phones: the camera button in the
+  bar; tablets: the top of the rail) takes a photo with Samsung Camera on Galaxy phones (any camera
+  app elsewhere), and the paper-page screen can also pick one from the gallery, reads the page with ML Kit — vertical (tategaki, columns right to left)
   and horizontal print — and outlines each paragraph on the photo. Tap a paragraph, tap a word,
   and mine it: the card gets the word's sentence (cut at 。！？, keeping closing quotes) and the
   paragraph cropped from the photo as its picture. Hold and drag over the text to force your own

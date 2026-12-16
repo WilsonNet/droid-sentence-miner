@@ -86,6 +86,7 @@ All GET, all JSON (except `frame.png`). Regions are screen fractions unless note
 | `/install_dict?id=jitendex` | Download + import a recommended dictionary in the background (`/state.dictInstall` shows progress; ids: jitendex, jmdict, kanjidic, kanjium, jmnedict, pixiv-light; zips with an `indexUrl` download its latest `downloadUrl`) |
 | `/anki_notes?word=&model=` | Find notes by first field via the AnkiDroid provider; returns every field name → value, plus tags. Defaults to the configured model |
 | `/anki_meta` | AnkiDroid decks and note types as id → name maps |
+| `/ebook?import=` · `?delete=` · (none) | Ebook library without the picker: import an EPUB/HTMLZ the app can read (copy it into `files/` with `run-as` first), delete a book by id, or list books (total/position/bookmark chars, time and characters read) and the reader settings |
 | `/startoverlay`, `/stopoverlay` | Start/stop the floating overlay service |
 | `/autoocr?on=1` / `?on=0` | Start/stop auto OCR on the saved region (if `captureReady` is already true, starts in place without bringing `MainActivity` to the front; otherwise starts the service and asks for consent) |
 | `/set_anki?provider=&deck=&model=&glossary=` | Set the Anki backend, target deck, note type, glossary mode (`glossary-first` default, `glossary-no-dictionary`, `glossary`; legacy `firstdict=1`) |

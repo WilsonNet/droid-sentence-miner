@@ -6,6 +6,32 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Added
+- **Ebook reader** for DRM-free EPUB and HTMLZ books, modelled on ttsu reader. Books are imported
+  from files or Google Drive (several at once) and kept in a library with covers, progress and a
+  *Continue reading* card.
+  - Vertical (tategaki) or horizontal text: the book's own direction, or forced either way.
+  - Page turning or continuous scrolling. Swipe or tap the page edge to turn; the volume keys can
+    turn pages too.
+  - Four page themes (Paper, Sepia, Dusk, Night), Mincho or Gothic, and text size (12–44),
+    line spacing and margin sliders. Furigana can be shown, faint (revealed on tap) or hidden.
+  - Tap any word to look it up in the same popup as everywhere else. *+ Anki* mines it with its
+    sentence (furigana left out) and the book's cover as the picture.
+  - Position is counted in characters, as in ttsu, so it survives font and layout changes. The
+    bars show percent, characters and pages, with a slider to jump anywhere.
+  - Contents sheet with the table of contents, a bookmark, and reading statistics: time read,
+    characters read and characters per hour. The library shows today's reading time and characters.
+
+### Changed
+- **Navigation, phones:** Home · Video · Read · **Snap** · Texts · Settings. *Read* holds Books
+  and Manga behind a switch at the top and opens the one used last. *Snap* is a camera button,
+  not a tab: one tap opens the camera, and the photo opens as a paper page to look words up and
+  mine them, so it works with one hand on a train.
+- **Navigation, tablets:** the rail keeps Manga and Books as separate destinations, with *Snap* at
+  the top of the rail.
+- The Book tab is now the ebook library. Photographing a paper page (the old Book mode) is the
+  *Snap* button, and *Books* takes you back to the library.
+
 ## [0.18.0] — 2026-12-15
 
 ### Added

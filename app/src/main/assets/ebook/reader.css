@@ -1,0 +1,88 @@
+/* Droid Sentence Miner ebook reader. Colors, size and margins come from the app as CSS variables. */
+/* Sized from measured variables, never 100% / vh: the WebView's layout viewport can be 0 tall
+   when the page loads before the view is laid out, and overflow: hidden then clips the book. */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: var(--vw);
+  height: var(--vh);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-text-size-adjust: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#book {
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--vw);
+  height: var(--vh);
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: var(--lh);
+  text-align: justify;
+  overflow-wrap: break-word;
+  line-break: strict;
+  font-kerning: normal;
+}
+
+.vertical #book { writing-mode: vertical-rl; text-orientation: mixed; }
+.horizontal #book { writing-mode: horizontal-tb; }
+
+/* Pages: CSS columns one screen long; the app scrolls the container one column (screen) at a time. */
+.paged #book {
+  overflow: hidden;
+  column-fill: auto;
+  column-gap: calc(var(--m) * 2);
+  padding: var(--m);
+}
+.paged.horizontal #book { column-width: calc(var(--vw) - var(--m) * 2); }
+.paged.vertical #book { column-width: calc(var(--vh) - var(--m) * 2); }
+
+.scrolled.horizontal #book { overflow-x: hidden; overflow-y: auto; padding: var(--m); }
+.scrolled.vertical #book { overflow-x: auto; overflow-y: hidden; padding: var(--m); }
+.scrolled.horizontal .dsm-chapter + .dsm-chapter { margin-top: 3em; }
+.scrolled.vertical .dsm-chapter + .dsm-chapter { margin-right: 3em; }
+#book::-webkit-scrollbar { display: none; }
+
+/* Each chapter starts a new page, like a printed book. */
+.paged .dsm-chapter { break-before: column; }
+.paged .dsm-chapter:first-child { break-before: auto; }
+
+/* Book markup the reader styles itself (the book's own CSS is not loaded). */
+#book p, #book div { margin: 0; }
+/* Books in spaced languages separate paragraphs and hyphenate; CJK books indent with a full-width space. */
+#book { hyphens: auto; }
+html:not(:lang(ja)):not(:lang(zh)):not(:lang(ko)) #book p { margin-block-end: 0.6em; }
+#book h1, #book h2, #book h3, #book h4, #book h5, #book h6 {
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-block: 1em;
+}
+#book img, #book svg {
+  max-width: calc(var(--vw) - var(--m) * 2);
+  max-height: calc(var(--vh) - var(--m) * 2);
+  object-fit: contain;
+  break-inside: avoid;
+}
+/* A chapter with no text (a cover, a frontispiece) is one centered page; an empty one is dropped. */
+#book .dsm-blank { display: none; }
+#book .dsm-picture { display: flex; align-items: center; justify-content: center; }
+.horizontal #book .dsm-picture { block-size: calc(var(--vh) - var(--m) * 2); }
+.vertical #book .dsm-picture { block-size: calc(var(--vw) - var(--m) * 2); }
+#book .dsm-picture * { margin: 0; }
+#book a { color: inherit; text-decoration: none; }
+#book .dsm-link { text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 0.2em; }
+#book table { border-collapse: collapse; }
+
+rt { font-size: 0.5em; }
+.furi-faint rt { opacity: 0.35; }
+.furi-hide rt { visibility: hidden; }
+.furi-hide ruby.dsm-shown rt { visibility: visible; }
+
+::selection { background: var(--sel); color: var(--fg); }
+::highlight(dsm) { background-color: var(--hl); color: var(--fg); }

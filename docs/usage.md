@@ -62,13 +62,17 @@ Step by step from a fresh install. The website has the same flow with screenshot
    you enable *Microphone fallback* (Settings or the bubble menu). Offline word audio: copy a
    local-audio-yomichan `user_files` folder to the phone and pick it in *Settings → Advanced →
    Local audio*.
-7. **Books** — open the *Book* tab, *Take photo* of the page (flat, well lit, filling the frame),
+7. **Ebooks** — open *Read* → *Books* (tablets: *Books*), tap **+** and pick EPUB or HTMLZ files.
+   Tap a cover to read; tap the middle of the page to show the bars (contents, bookmark, reader
+   settings, progress slider). Tap a word to look it up and *+ Anki* it.
+8. **Paper books** — tap **Snap** (phones: the camera button in the bottom bar; tablets: the top
+   of the rail) and photograph the page (flat, well lit, filling the frame),
    tap the paragraph on the photo, then tap a word in its text to look it up and *Anki* it
    (hold + drag to pick the exact characters yourself; tap words inside the definition to dig deeper).
    After a photo the page opens in the overlay reader: tap the printed text itself to look it up,
    pinch to zoom; ✕ or Back returns to the paragraph view (*Read on the photo* reopens it).
    Arrows step through paragraphs; ✎ corrects the OCR text.
-8. **Manga (`.cbz`, `.pdf`)** — open the *Manga* tab and import `.cbz` or `.pdf` comics (a `.cbz`
+9. **Manga (`.cbz`, `.pdf`)** — open *Read* → *Manga* (tablets: *Manga*) and import `.cbz` or `.pdf` comics (a `.cbz`
    optionally paired with a `.mokuro` file of the same name) via *From files* or *Google Drive* (*Browse my Drive* or public Drive
    links/folders). Use the volume card menu (`⋮`) → *Prepare OCR (all pages)* to pre-OCR an entire
    volume in the background, or tap any volume to read on the go. For the best offline OCR open
@@ -79,7 +83,7 @@ Step by step from a fresh install. The website has the same flow with screenshot
    open *Reader settings* to pick *Single page / Double page / Vertical scroll* and *Auto / Manga OCR / Google
    Lens / ML Kit*. For mokuro-quality text, run `mokuro volume.cbz` on a PC and import the
    `volume.mokuro` it writes together with the `.cbz`.
-9. **AI explanations (optional, off by default)** — switch on *AI explanations* on Home; the card
+10. **AI explanations (optional, off by default)** — switch on *AI explanations* on Home; the card
    shows what's left to set up. Then tap ✦ in any lookup popup for a grammar breakdown of the
    sentence. In *AI app* mode it opens Gemini (if installed) with the prompt typed: tap send. For
    answers inside the popup, open *Settings → AI explanations → Answers → API key*, pick a provider,
@@ -88,7 +92,7 @@ Step by step from a fresh install. The website has the same flow with screenshot
    (`:free` models; default `openrouter/free`) — both work as soon as the key is pasted. An
    **Ollama Cloud** key is free too, but its API answers needed credits when tested (2026-11-20). Edit or add prompts there, and choose where answers go on cards. Switch AI off again
    on Home or in Settings: every AI button disappears.
-10. **Test drive** — the Home tab has a built-in sample (a public-domain Aozora Bunko passage) and
+11. **Test drive** — the Home tab has a built-in sample (a public-domain Aozora Bunko passage) and
    an image picker to test OCR + lookup without a game.
 
 ## Watching videos and mining from subtitles

@@ -146,12 +146,17 @@ DSM auto OCR + mic fallback on it): see the `dsm-nightshade` skill.
   (1068, 676), English row (1068, 914), *Continue* (1068, 1174). Reshow with `/language?setup=1`.
 - **Settings → Language** is the first card of Settings (rail `Settings` at (110, 1880) portrait).
 
-- **Navigation**: `Home` · `Video` · `Manga` · `Book` · `Texts` · `Settings`.
+- **Navigation** (`AppNavigation.kt`):
   - Width `< 600 dp` or height `< 540 dp` (phones either way up, or tablet in `wm size 1080x2340`):
-    bottom navigation bar. Below ~360 dp (or with a large font) only the selected tab has a label,
-    so tap by `content-desc` (the icons carry the tab name then), not by text.
-  - Otherwise (tablet portrait/landscape): left `NavigationRail`; screen content sits in a
-    centered `≤ 840 dp` column. Rail `Video` at (110, 830) in landscape.
+    bottom bar `Home` · `Video` · `Read` · `Snap` · `Texts` · `Settings`. `Read` opens Books or
+    Manga (the last used), switched by the `Books | Manga` segmented row at the top. `Snap` opens
+    the camera (content-desc `Snap a page to read` when labels are hidden). Below ~360 dp (or with a
+    large font) only the selected tab has a label, so tap by `content-desc`, not by text.
+  - Otherwise (tablet portrait/landscape): left `NavigationRail` with `Snap` in its header, then
+    `Home` · `Video` · `Manga` · `Books` · `Texts` · `Settings`; content sits in a centered
+    `≤ 840 dp` column. Tap items by text with a `uiautomator dump` (positions moved with the header).
+  - Ebook reader: tap the page centre (or `dsm.blank()` over CDP) to show the bars; content-descs
+    `Back to your books`, `Contents and bookmark`, `Bookmark this page`, `Reader settings`.
 - **Video player controls** (tablet landscape 3200×2136, controls shown — tap the picture first,
   they hide after 3.5 s while playing): top bar `Subtitle lines` (2859, 77), dock above the seek
   bar `Replay line` (1386, 1883), `Previous line` (1529, 1883), `Next line` (1672, 1883),

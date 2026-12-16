@@ -156,7 +156,7 @@ fun BookScreen(modifier: Modifier = Modifier) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Book", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text("Paper page", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(
             "Photograph a page of a book or manga, tap a paragraph, then tap a word to look it up and mine it. " +
                 "Vertical and horizontal text both work.",

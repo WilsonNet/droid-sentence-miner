@@ -71,6 +71,8 @@ with AI upscaling (right). Pages: *Black Jack ni Yoroshiku* by Shuho Sato (free 
   screenshot, sentence audio, word audio, pitch graph, mapped to your existing note type.
 - **Sentence audio** — a replay buffer of the app's audio, a waveform editor, loudness
   normalization, and a calibrated microphone fallback for apps that block capture.
+- **Ebooks (EPUB, HTMLZ)** — a ttsu-style reader: vertical or horizontal, pages or scroll, themes,
+  furigana options, bookmark and reading stats; tap any word to look it up and mine it.
 - **Books and manga (`.cbz`, `.pdf`)** — read `.cbz` manga and `.pdf` comics from local files or Google Drive with
   `.mokuro` overlays, on-device manga OCR (PP-OCRv6_manga + a bubble detector) or Google Lens (plus
   background volume pre-OCR, single/double-page/vertical modes, text re-lettered like print (sound effects left as art), a page filter
@@ -147,6 +149,9 @@ This project stands on the shoulders of these projects — thank you:
   are the subtitle-sync methods ours builds on and is measured against.
   **[Jimaku](https://jimaku.cc)** provides the subtitle search.
 
+- **[ttsu reader](https://github.com/ttu-ttu/ebook-reader)** — the ebook reader's model: one
+  document per book, positions counted in characters without furigana, vertical paged layout and
+  reading statistics (idea source; no code copied).
 - **[Manatan](https://github.com/KolbyML/Manatan)**, **[Mokuro](https://github.com/kha-white/mokuro)**,
   and **[Mokuro Reader](https://github.com/ZXY101/mokuro-reader)** — the manga reading UX, `.mokuro`
   JSON schema, Google Lens + `merge.rs` speech-bubble filtering/clustering pipeline, overlay style

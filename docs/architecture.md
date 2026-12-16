@@ -36,6 +36,22 @@ MediaProjection ──► ScreenCaptureManager ──► AutoOcrController ─�
   blocks are kept as paragraphs; `PageLayout` decides vertical vs horizontal from line shapes,
   orders columns right→left (lines top→bottom when horizontal), drops thin kana-only ruby lines
   and non-Japanese blocks, and joins a block that ends mid-sentence with the adjacent one.
+- **Ebook reader** (`ebook/`, `assets/ebook/reader.{js,css}`, `ui/screens/Ebook*.kt`, `BookTab.kt`):
+  `EbookLibrary` unzips an EPUB/HTMLZ into `files/ebooks/<uuid>/book/` (zip-slip guarded), parses it
+  with `EpubPackage` (container.xml → OPF; HTMLZ `metadata.opf` + `index.html`) and `EpubToc` (EPUB 3
+  nav read with a tolerant tokenizer, else NCX), saves a 480 px cover, and stores rows, progress and
+  per-day reading in `ebooks.db` (`EbookDao`, `ReadingDayDao`; separate from `dict.db`). The page
+  is one WebView (`EbookPage`) loaded from `https://ebook.invalid/` and answered by
+  `EbookWeb.intercept` (`book/…` from the folder, `reader/…` from assets). `reader.js` fetches every
+  spine document into one `#book`, counts characters without `rt`/`rp` (ttsu's position model),
+  and lays pages out as CSS columns one screen long (vertical-rl columns overflow downward). Taps
+  send the line text, index and character rect over the `dsm` bridge; Kotlin runs
+  `TermLookup.wordAt`, highlights the word with the CSS Custom Highlight API and opens
+  `WordLookupPopup`. Settings are JSON in SharedPreferences `ebook_reader`.
+- **Navigation** (`AppNavigation.kt`): phones get five destinations (Read = Books + Manga behind
+  `ReadSwitch`) plus the Snap action in the bar; the tablet rail keeps Manga and Books separate,
+  with Snap in its header. Snap launches `TakePagePhoto` and hands the photo over through
+  `AppContainer.sharedBookPhoto`, like a shared image.
 - **Manga `.cbz` / `.pdf` reader** (`manga/`, `ui/screens/Manga*.kt`, `ui/components/PanelCropper.kt`,
   `ocr/ChromeLensOcr.kt`): volumes copy into `files/manga/` (`<uuid>.cbz` or `<uuid>.pdf`). A PDF
   is sniffed by its `%PDF-` header and handed to `PdfPages` inside `CbzArchive`, so every caller
