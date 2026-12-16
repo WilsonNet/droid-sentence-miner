@@ -354,7 +354,8 @@ private fun MangaHeader(
             ) {
                 Icon(Icons.Default.Cloud, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Google Drive", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                // "Google Drive" was cut to "Google …" at 320 dp / large font; the cloud icon says Google.
+                Text("Drive", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         if (importState.isRunning) ImportProgressCard(importState)

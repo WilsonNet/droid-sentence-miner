@@ -29,6 +29,8 @@ versions are the `v*` tags that publish a signed APK on
   mine them, so it works with one hand on a train.
 - **Navigation, tablets:** the rail keeps Manga and Books as separate destinations, with *Snap* at
   the top of the rail.
+- The manga library's import button says *Drive* (with the cloud icon): "Google Drive" was cut
+  to "Google …" on small phones and with large text.
 - The Book tab is now the ebook library. Photographing a paper page (the old Book mode) is the
   *Snap* button, and *Books* takes you back to the library.
 

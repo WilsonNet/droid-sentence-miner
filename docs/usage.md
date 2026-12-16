@@ -73,7 +73,7 @@ Step by step from a fresh install. The website has the same flow with screenshot
    pinch to zoom; ✕ or Back returns to the paragraph view (*Read on the photo* reopens it).
    Arrows step through paragraphs; ✎ corrects the OCR text.
 9. **Manga (`.cbz`, `.pdf`)** — open *Read* → *Manga* (tablets: *Manga*) and import `.cbz` or `.pdf` comics (a `.cbz`
-   optionally paired with a `.mokuro` file of the same name) via *From files* or *Google Drive* (*Browse my Drive* or public Drive
+   optionally paired with a `.mokuro` file of the same name) via *From files* or *Drive* (*Browse my Drive* or public Drive
    links/folders). Use the volume card menu (`⋮`) → *Prepare OCR (all pages)* to pre-OCR an entire
    volume in the background, or tap any volume to read on the go. For the best offline OCR open
    *Reader settings* (⚙) → *Download manga OCR models* (34 MB) once; *Auto* then reads pages
