@@ -22,6 +22,7 @@ object FrenchLanguage : LanguageModule {
     override val sample = "Lire en français"
     override val usesSpaces = true
     override val supportsMeikiOcr = false
+    override val library = FRENCH_LIBRARY
     override val maxTermLength = 64
     override val linguaLibrePrefix = "LL-Q150 (fra)"
     override val linguaLibreArticles = listOf("le", "la", "les", "un", "une")
@@ -40,7 +41,8 @@ object FrenchLanguage : LanguageModule {
             language = "fr",
             version = 1,
             name = "French OCR models",
-            description = "PaddleOCR (PP-OCRv5 detector + PP-OCRv6 recognizer, reads accents, œ and « »): more accurate " +
+            description =
+            "PaddleOCR (PP-OCRv5 detector + PP-OCRv6 recognizer, reads accents, œ and « »): more accurate " +
                 "than the built-in reader on game and subtitle text.",
             url = "https://github.com/WilsonNet/droid-sentence-miner/releases/download/lang-en-1/dsm-lang-en-1.zip",
             sha256 = "068d48a7590871c297bd17a41774c7ad7ea53d4f8c59ff905638211b77b17813",

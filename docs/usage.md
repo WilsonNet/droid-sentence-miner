@@ -65,6 +65,9 @@ Step by step from a fresh install. The website has the same flow with screenshot
 7. **Ebooks** — open *Read* → *Books* (tablets: *Books*), tap **+** and pick EPUB or HTMLZ files.
    Tap a cover to read; tap the middle of the page to show the bars (contents, bookmark, reader
    settings, progress slider). Tap a word to look it up and *+ Anki* it.
+   **Public library**: in *Books*, tap the *Public library* card. Pick a level, an author or
+   today's pick, tap a book and *Get*; *Open* reads it. The search icon also searches the whole
+   source (Aozora Bunko, Project Gutenberg, Wikisource).
 8. **Paper books** — tap **Snap** (phones: the camera button in the bottom bar; tablets: the top
    of the rail) and photograph the page (flat, well lit, filling the frame),
    tap the paragraph on the photo, then tap a word in its text to look it up and *Anki* it

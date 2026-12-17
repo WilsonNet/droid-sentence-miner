@@ -10,6 +10,8 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -32,6 +34,7 @@ import kotlinx.coroutines.flow.Flow
  * @property charsRead characters read forward in this book (rereads and skips left out).
  * @property addedAt epoch ms of the import.
  * @property lastReadAt epoch ms of the last reading session or import.
+ * @property sourceKey the Public Library source key (`gutenberg:1342`) of a downloaded book, null for imports.
  */
 @Entity(tableName = "ebooks")
 data class EbookEntity(
@@ -51,6 +54,7 @@ data class EbookEntity(
     val charsRead: Int = 0,
     val addedAt: Long,
     val lastReadAt: Long,
+    val sourceKey: String? = null,
 )
 
 /**
@@ -129,7 +133,7 @@ interface ReadingDayDao {
 }
 
 /** `ebooks.db`, separate from `dict.db` (destructive migrations) like the manga library. */
-@Database(entities = [EbookEntity::class, ReadingDayEntity::class], version = 1, exportSchema = false)
+@Database(entities = [EbookEntity::class, ReadingDayEntity::class], version = 2, exportSchema = false)
 abstract class EbookDatabase : RoomDatabase() {
     /** The library DAO. */
     abstract fun dao(): EbookDao
@@ -139,10 +143,18 @@ abstract class EbookDatabase : RoomDatabase() {
 
     /** Opens the database. */
     companion object {
+        // 2: books downloaded from the Public Library remember their source key.
+        private val ADD_SOURCE_KEY =
+            object : Migration(1, 2) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    db.execSQL("ALTER TABLE ebooks ADD COLUMN sourceKey TEXT")
+                }
+            }
+
         /** Opens or creates `ebooks.db`. */
         fun build(context: Context): EbookDatabase {
             val builder = Room.databaseBuilder(context.applicationContext, EbookDatabase::class.java, "ebooks.db")
-            return builder.build()
+            return builder.addMigrations(ADD_SOURCE_KEY).build()
         }
     }
 }

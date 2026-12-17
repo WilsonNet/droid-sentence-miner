@@ -37,6 +37,7 @@ object EnglishLanguage : LanguageModule {
     override val sample = "Read English"
     override val usesSpaces = true
     override val supportsMeikiOcr = false
+    override val library = ENGLISH_LIBRARY
     override val maxTermLength = 48
     override val linguaLibrePrefix = "LL-Q1860 (eng)"
     override val wordAudioSources = listOf(WordAudioSource.WIKTIONARY, WordAudioSource.LINGUA_LIBRE)

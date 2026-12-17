@@ -6,6 +6,21 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Added
+- **Public library** in the Books tab: free classics written in your study language, picked by
+  hand and sorted in five levels, from your first native book to the great masterpieces. Tap
+  *Get* and the book is downloaded, turned into an ebook and added to your library in a few
+  seconds. Only originals, never translations.
+  - Japanese: 55 books from Aozora Bunko (vertical text, furigana, old kanji fixed). English: 65,
+    German: 33, French: 51, from Project Gutenberg and Wikisource.
+  - Levels show a JLPT or CEFR hint (N4 to N1+, A2 to C2). Each book says why it sits at its
+    level: sentence length, how many words are common ones (kanji load for Japanese), length and
+    reading time.
+  - A pick of the day, author pages with each author's works from easiest to hardest, women
+    authors in every language, and summaries in the language and in English.
+  - Search covers the curated books and the whole of Aozora Bunko, Gutenberg or Wikisource.
+  - Catalogs update from the website without an app update.
+
 ## [0.19.0] — 2026-12-17
 
 ### Added

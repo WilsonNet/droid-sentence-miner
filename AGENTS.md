@@ -187,7 +187,7 @@ Endpoints: `/state`, `/scan`, `/frame.png`, `/ocr` (`l,t,r,b` crops the file fir
 `/install_dict?id=jitendex|jmnedict|pixiv-light` (background install; progress in `/state.dictInstall`),
 `/drive_list?url=` (public Drive folder listing), `/install_drive?url=` (public Drive file, same progress),
 `/anki_notes?word=` (field-level card verification via the AnkiDroid provider),
-`/anki_meta` (decks + note types), `/ebook?import=|delete=|pinch=` (ebook library, pinch injection), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`, `/local_audio?term=&reading=&load=1`.
+`/anki_meta` (decks + note types), `/ebook?import=|delete=|pinch=` (ebook library, pinch injection), `/library?lang=&get=&wait=1&search=&source=&refresh=1` (public library), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`, `/local_audio?term=&reading=&load=1`.
 Regions are screen fractions.
 See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes.
 
@@ -873,6 +873,18 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   paragraph `dsm.tap` sends took 709 ms in `wordAt` (manga bubbles are short, hence "slower than
   manga"). `EbookTapWords` scans a `TapWindow` with `TermLookup.wordAtTap` (stops at the tap) from
   finger-down: 10–30 ms left after finger-up. Measure stages with `/lookup_bench?text=&index=`.
+- **Public library** (`library/`, `LanguageModule.library`, `tools/library/README.md`): catalogs are
+  generated from `tools/library/seed/<lang>.json` by `build_catalog.py` — never edit
+  `assets/library/*.json` by hand; the site serves them (`site` `library` script copies them).
+  Wikisource's ws-export answered 503 or timed out at 3 min: both app and builder use the parse
+  API (<1 s a page) and follow subpages in link order; a short subpage with deeper links is a
+  contents page. Aozora XHTML is cp932 (`windows-31j`), gaiji `1-84-77` map through
+  `jisx0213.tsv`, and Aozora's 著作権なし follows Japan (life + 50 for deaths ≤ 1967:
+  `homeLastDeathYear`), so `LibraryCatalogTest` checks that, not life + 70. Gutenberg ids
+  without an EPUB 404 (20050, 20972): pick another edition. Search hides curated keys and
+  same-title repeats. Jacket type is sized in dp (font scale 1.3 broke words mid-word) and shrinks
+  to fit the longest word. Adding the library to a language: `dsm-language` skill. Drive it with
+  `/library` (`dsm-debug-api`).
 - **New debug endpoints go in `debug/DebugExtras.kt`** (routed by one `if` before `DebugApi`'s
   `when`): adding a `when` branch, or editing any branch, resurfaces ~90 baselined findings.
 
@@ -901,6 +913,7 @@ app/src/main/java/io/github/wilsonnet/droidsentenceminer/
 ├── anki/      AnkiDroid + AnkiConnect bridges, card builder/miner
 ├── book/      Book mode: page photo loading, ML Kit page OCR, tategaki layout
 ├── ebook/     Ebook reader: EPUB/HTMLZ import (EpubPackage, EpubToc), ebooks.db, reader settings, WebView bridge (EbookWeb)
+├── library/   Public library: catalogs (bundled + site refresh), LibrarySource (Gutenberg, Wikisource; Aozora in lang/ja), EpubWriter, downloads
 ├── manga/     Manga .cbz/.pdf reader: CBZ archive, PdfPages (PdfRenderer), .mokuro parser, on-device manga OCR (models, region grouping), Lens/ML Kit + Manatan grouping, batch pre-OCR, Room DB (manga.db), Drive/local import queue
 ├── ui/        Compose screens, theme, lookup dialogs, audio editor, panel cropper, What's new dialog
 ├── video/     Video player: player/ (libmpv MpvPlayer, VideoSession, activity), subs/ (SRT/ASS/VTT), sync/ (VAD + FFT + split DP), media/ (headless-mpv and MediaCodec decode), library/ (video.db, import, EpisodeName), jimaku/
@@ -912,6 +925,7 @@ app/src/main/java/io/github/wilsonnet/droidsentenceminer/
 tools/detekt.sh   detekt CLI (+ ktlint wrapper, Compose rules) on chosen/changed files: --fix auto-corrects, ~10 s
 tools/lang-packs/ builds per-language data zips (OCR models) for GitHub Releases `lang-<code>-<n>`
 tools/ocr-eval/   OCR benchmark scripts (desktop meikiocr, on-device runner/A-B timing, scorer, subtitle burner, hand GT)
+tools/library/    Public Library catalog builder (seeds → assets/library/<lang>.json), gaiji table
 tools/manga-eval/ manga OCR benchmark: hand-checked bubble GT (data/gt.json), scorer, PP-OCRv6_manga/bubble-detector/manga-ocr host runners, Manatan merge port, region-grouping prototype, device runner
 tools/mic-eval/   microphone fallback scoring (LTAS/PESQ/STOI vs clean speech) + Python port of the EQ fit
 tools/sub-sync-eval/ subtitle sync benchmark vs alass/ffsubsync (ground truth, synthetic cases, scorer)

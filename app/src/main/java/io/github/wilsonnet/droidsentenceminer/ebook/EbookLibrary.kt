@@ -70,8 +70,11 @@ class EbookLibrary private constructor(
         }
     }
 
-    /** Imports one archive file the app can read; throws [IOException] / [IllegalArgumentException] on a bad book. */
-    suspend fun importFile(file: File, displayName: String): EbookEntity {
+    /**
+     * Imports one archive file the app can read; throws [IOException] / [IllegalArgumentException] on a bad book.
+     * [sourceKey] tags a book downloaded from the Public Library.
+     */
+    suspend fun importFile(file: File, displayName: String, sourceKey: String? = null): EbookEntity {
         val result =
             withContext(io) {
                 val root = File(context.filesDir, "$LIBRARY_DIR/${UUID.randomUUID()}")
@@ -100,6 +103,7 @@ class EbookLibrary private constructor(
                             isRightToLeft = book.isRightToLeft,
                             addedAt = now,
                             lastReadAt = now,
+                            sourceKey = sourceKey,
                         )
                     val saved = entity.copy(id = db.dao().insert(entity))
                     isImported = true

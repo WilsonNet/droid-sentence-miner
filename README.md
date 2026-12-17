@@ -73,6 +73,9 @@ with AI upscaling (right). Pages: *Black Jack ni Yoroshiku* by Shuho Sato (free 
   normalization, and a calibrated microphone fallback for apps that block capture.
 - **Ebooks (EPUB, HTMLZ)** — a ttsu-style reader: vertical or horizontal, pages or scroll, themes,
   furigana options, bookmark and reading stats; tap any word to look it up and mine it.
+- **Public library** — hand-picked public-domain classics in your study language, in five levels
+  from first native book to masterpiece; one tap downloads and opens them (Aozora Bunko, Project
+  Gutenberg, Wikisource).
 - **Books and manga (`.cbz`, `.pdf`)** — read `.cbz` manga and `.pdf` comics from local files or Google Drive with
   `.mokuro` overlays, on-device manga OCR (PP-OCRv6_manga + a bubble detector) or Google Lens (plus
   background volume pre-OCR, single/double-page/vertical modes, text re-lettered like print (sound effects left as art), a page filter
@@ -149,6 +152,9 @@ This project stands on the shoulders of these projects — thank you:
   are the subtitle-sync methods ours builds on and is measured against.
   **[Jimaku](https://jimaku.cc)** provides the subtitle search.
 
+- **[Aozora Bunko](https://www.aozora.gr.jp)**, **[Project Gutenberg](https://www.gutenberg.org)**
+  and **[Wikisource](https://wikisource.org)** — the public library's books, transcribed by
+  volunteers.
 - **[ttsu reader](https://github.com/ttu-ttu/ebook-reader)** — the ebook reader's model: one
   document per book, positions counted in characters without furigana, vertical paged layout and
   reading statistics (idea source; no code copied).

@@ -25,6 +25,7 @@ object GermanLanguage : LanguageModule {
     override val sample = "Deutsch lesen"
     override val usesSpaces = true
     override val supportsMeikiOcr = false
+    override val library = GERMAN_LIBRARY
     override val maxTermLength = 64
     override val linguaLibrePrefix = "LL-Q188 (deu)"
     override val linguaLibreArticles = listOf("der", "die", "das")
@@ -38,13 +39,15 @@ object GermanLanguage : LanguageModule {
             LookupOption(
                 feature = LookupFeature.SEPARABLE_VERBS,
                 title = "Join separable verbs",
-                description = "\"Ich stehe früh auf\": tapping stehe also shows aufstehen when the clause ends in its particle. " +
+                description =
+                "\"Ich stehe früh auf\": tapping stehe also shows aufstehen when the clause ends in its particle. " +
                     "Only verbs the dictionary lists are offered.",
             ),
             LookupOption(
                 feature = LookupFeature.SPLIT_COMPOUNDS,
                 title = "Split unknown compounds",
-                description = "A compound no dictionary lists (Fensterputzmittel) shows its parts (Fenster + Putzmittel). " +
+                description =
+                "A compound no dictionary lists (Fensterputzmittel) shows its parts (Fenster + Putzmittel). " +
                     "Sometimes picks an odd split.",
             ),
         )
@@ -59,7 +62,8 @@ object GermanLanguage : LanguageModule {
             language = "de",
             version = 1,
             name = "German OCR models",
-            description = "PaddleOCR (PP-OCRv5 detector + PP-OCRv6 recognizer, reads äöüß): more accurate than the " +
+            description =
+            "PaddleOCR (PP-OCRv5 detector + PP-OCRv6 recognizer, reads äöüß): more accurate than the " +
                 "built-in reader on game and subtitle text.",
             url = "https://github.com/WilsonNet/droid-sentence-miner/releases/download/lang-en-1/dsm-lang-en-1.zip",
             sha256 = "068d48a7590871c297bd17a41774c7ad7ea53d4f8c59ff905638211b77b17813",

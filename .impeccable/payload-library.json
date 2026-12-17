@@ -1,0 +1,49 @@
+{
+  "title": "Pick a layout for your Public Library",
+  "question": "Three ways to lay out the Public Library in the Books tab (Japanese shown). Lock one, steer it, or ask for three more.",
+  "options": [
+    {
+      "id": "search-first",
+      "kind": "assigned",
+      "kicker": "THE ROLL",
+      "label": "Search first, picks beside",
+      "thesis": "A search field and level chips lead; every row shows its level as five pips.",
+      "palette": ["#F7FAF8", "#1B5E4A", "#CFE8DD", "#F4E2BB"],
+      "materials": ["Material search bar", "filter chips", "list rows"],
+      "viewport": "Search bar, level chips 1-5, a short picks strip, then result rows with level pips.",
+      "risk": "Curated picks can feel secondary to the raw catalog.",
+      "html": ".impeccable/mocks/decision/search-first.html",
+      "htmlFrame": "390x844",
+      "comp": ".impeccable/mocks/decision/search-first.webp"
+    },
+    {
+      "id": "level-ladder",
+      "kind": "dealt",
+      "label": "The level ladder",
+      "thesis": "Five stacked shelves from Starter to Native, each a row of book jackets at that level.",
+      "palette": ["#F7FAF8", "#1B5E4A", "#B8EBD9", "#6B5E3E"],
+      "materials": ["typographic jackets", "horizontal shelves", "level headers"],
+      "viewport": "A pick of the day jacket, then shelf 1 Starter, shelf 2 Easy, scrolling down the ladder.",
+      "risk": "Long scroll before reaching hard books.",
+      "html": ".impeccable/mocks/decision/level-ladder.html",
+      "htmlFrame": "390x844",
+      "comp": ".impeccable/mocks/decision/level-ladder.webp"
+    },
+    {
+      "id": "author-shelves",
+      "kind": "dealt",
+      "label": "Authors first",
+      "thesis": "Browse by writer: each author card lists their works from easiest to hardest.",
+      "palette": ["#F7FAF8", "#1B5E4A", "#F4E2BB", "#3E6B5D"],
+      "materials": ["author monograms", "work staircases", "level pips"],
+      "viewport": "Search, an author carousel of monograms, then one author's works laid out as a staircase.",
+      "risk": "Learners who do not know the authors yet need the levels elsewhere.",
+      "html": ".impeccable/mocks/decision/author-shelves.html",
+      "htmlFrame": "390x844",
+      "comp": ".impeccable/mocks/decision/author-shelves.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": false },
+  "steer": true
+}

@@ -63,6 +63,32 @@ when a user studies that language. Architecture table: `docs/architecture.md` �
 8. Unit tests in `app/src/test/.../lang/` (see `GermanLanguageTest`); `LanguagePropertiesTest`
    checks every registered module's invariants automatically. Lint: `dsm-lint`. Docs pass (`dsm-docs`).
 
+## Public Library for a language
+
+Every study language can have a Public Library: a curated, graded shelf of public-domain books in
+that language, downloaded and converted to EPUB in one tap (Books tab). The goal is that a learner
+in any language can read real native books from their first week. Steps for a new language:
+
+1. **Profile** — `lang/<code>/<Name>Library.kt`: `val X_LIBRARY = LibraryProfile(sources = …,
+   bands = listOf(5 labels: CEFR or the language's own scale), isVerticalTitle, pacePerMinute,
+   homeLastDeathYear)` and `override val library = X_LIBRARY` in the module. `null` (default)
+   hides the library.
+2. **Sources** — reuse `library/sources/ProjectGutenberg` and `Wikisource` (both take the language
+   code). A language-specific source (like `lang/ja/AozoraBunko`) implements `LibrarySource`
+   (`search`, `fetchEpub`, `pageOf`) and converts its texts with `library/EpubWriter`. Measure the
+   download on the device; anything over 10 s needs a cache or a better endpoint.
+3. **Seed** — `tools/library/seed/<code>.json` (format and rules in `tools/library/README.md`).
+   Originals only, the language's masters first, women authors at every level, every level filled,
+   summaries in the language and in English.
+4. **Build** — `tools/library/build_catalog.py --lang <code> --report`; it needs a frequency list
+   for coverage (wordfreq covers 40+ languages) or, for logographic scripts, a character list with
+   levels. Add the language's sentence ends to the splitter.
+5. **Review** — spawn a cheap-model agent per language with the metrics and level descriptions; it
+   proposes level moves, you apply the ones you agree with.
+6. **Test** — `LibraryCatalogTest` checks every language: parses, levels filled, unique keys,
+   public domain. On the device: `/library?lang=<code>` (counts), `/library?lang=<code>&get=<id>&wait=1`
+   (download + import time), then open the book and look up a word.
+
 ## Publishing a language pack
 
 ```bash

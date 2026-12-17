@@ -23,13 +23,14 @@
   "packageManager": "pnpm@12.15.0",
   "private": true,
   "scripts": {
-    "build": "astro build",
+    "build": "pnpm run library && astro build",
     "check": "astro check && biome check --error-on-warnings .",
     "check:fix": "biome check --write --error-on-warnings .",
     "check:lint": "biome check --error-on-warnings .",
     "check:types": "astro check",
     "dev": "astro dev",
     "format": "biome format --write .",
+    "library": "mkdir -p public/library && cp ../app/src/main/assets/library/*.json public/library/",
     "preview": "astro preview",
     "verify": "astro check && biome check --error-on-warnings . && astro build"
   },

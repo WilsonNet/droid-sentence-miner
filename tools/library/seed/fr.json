@@ -1,0 +1,778 @@
+{
+ "language": "fr",
+ "authors": [
+  {
+   "id": "hugo",
+   "name": "Victor Hugo",
+   "searchName": "Hugo",
+   "born": 1802,
+   "died": 1885,
+   "master": true,
+   "bio": "Poète, romancier, dramaturge et homme politique, exilé pendant dix-neuf ans pour s'être opposé à Napoléon III. Deux millions de personnes ont suivi ses funérailles.",
+   "bioEn": "Poet, novelist, playwright and politician, exiled for nineteen years for opposing Napoleon III. Two million people followed his funeral; Les Misérables and Notre-Dame de Paris are his."
+  },
+  {
+   "id": "verne",
+   "name": "Jules Verne",
+   "searchName": "Verne",
+   "born": 1828,
+   "died": 1905,
+   "master": true,
+   "bio": "Le père des « Voyages extraordinaires » : sous-marins, ballons, fusées vers la Lune. L'un des auteurs les plus traduits au monde.",
+   "bioEn": "Creator of the 'Extraordinary Voyages': submarines, balloons, rockets to the Moon. One of the most translated authors in the world, in clear, lively French."
+  },
+  {
+   "id": "maupassant",
+   "name": "Guy de Maupassant",
+   "searchName": "Maupassant",
+   "born": 1850,
+   "died": 1893,
+   "master": true,
+   "bio": "Élève de Flaubert, maître de la nouvelle : plus de trois cents récits courts, précis et souvent cruels, sur les paysans normands, les bourgeois et les employés de Paris.",
+   "bioEn": "Flaubert's pupil and the master of the short story: over three hundred precise, often cruel tales of Norman peasants, Paris clerks and the middle class."
+  },
+  {
+   "id": "sand",
+   "name": "George Sand",
+   "searchName": "Sand",
+   "born": 1804,
+   "died": 1876,
+   "master": true,
+   "bio": "Aurore Dupin prit un nom d'homme, porta des pantalons et vécut libre. Elle écrivit plus de soixante-dix romans, dont des romans champêtres d'une grande simplicité.",
+   "bioEn": "Aurore Dupin took a man's name, wore trousers and lived as she pleased. She wrote over seventy novels; her country novels of the Berry region are simple, warm and very readable."
+  },
+  {
+   "id": "segur",
+   "name": "Comtesse de Ségur",
+   "searchName": "Ségur",
+   "born": 1799,
+   "died": 1874,
+   "bio": "Née Sophie Rostopchine à Saint-Pétersbourg, elle commença à écrire à cinquante-huit ans pour ses petits-enfants. Les Malheurs de Sophie racontent sa propre enfance.",
+   "bioEn": "Born Sophie Rostopchine in St Petersburg, she began writing at fifty-eight for her grandchildren. The Misfortunes of Sophie is her own childhood."
+  },
+  {
+   "id": "beaumont",
+   "name": "Jeanne-Marie Leprince de Beaumont",
+   "searchName": "Beaumont",
+   "born": 1711,
+   "died": 1780,
+   "bio": "Gouvernante et pédagogue à Londres, elle écrivit la version de La Belle et la Bête que le monde entier connaît.",
+   "bioEn": "A governess and teacher in London, she wrote the version of Beauty and the Beast the whole world knows."
+  },
+  {
+   "id": "perrault",
+   "name": "Charles Perrault",
+   "searchName": "Perrault",
+   "born": 1628,
+   "died": 1703,
+   "bio": "Académicien qui mit par écrit les contes populaires : Cendrillon, le Petit Chaperon rouge, le Chat botté.",
+   "bioEn": "Member of the Académie française who wrote down the folk tales: Cinderella, Little Red Riding Hood, Puss in Boots."
+  },
+  {
+   "id": "aulnoy",
+   "name": "Madame d'Aulnoy",
+   "searchName": "Aulnoy",
+   "born": 1651,
+   "died": 1705,
+   "bio": "C'est elle qui inventa le mot « conte de fées ». Ses contes sont pleins d'aventures et d'humour.",
+   "bioEn": "She coined the term 'fairy tale' (conte de fées). Her tales are longer and wittier than Perrault's."
+  },
+  {
+   "id": "lafontaine",
+   "name": "Jean de La Fontaine",
+   "searchName": "La Fontaine",
+   "born": 1621,
+   "died": 1695,
+   "bio": "Le poète des Fables : la Cigale et la Fourmi, le Corbeau et le Renard. Chaque écolier français en apprend par cœur.",
+   "bioEn": "Poet of the Fables (The Grasshopper and the Ant, The Crow and the Fox) that every French schoolchild learns by heart."
+  },
+  {
+   "id": "daudet",
+   "name": "Alphonse Daudet",
+   "searchName": "Daudet",
+   "born": 1840,
+   "died": 1897,
+   "bio": "Provençal plein de tendresse et d'humour, auteur des Lettres de mon moulin.",
+   "bioEn": "Provençal writer of tenderness and humour, author of Letters from My Windmill."
+  },
+  {
+   "id": "renard",
+   "name": "Jules Renard",
+   "searchName": "Renard",
+   "born": 1864,
+   "died": 1910,
+   "bio": "Écrivain des phrases courtes et justes. Poil de Carotte raconte son enfance malheureuse.",
+   "bioEn": "Master of the short, exact sentence. Carrot Top tells his own unhappy childhood."
+  },
+  {
+   "id": "malot",
+   "name": "Hector Malot",
+   "searchName": "Malot",
+   "born": 1830,
+   "died": 1907,
+   "bio": "Son roman Sans famille, sur un enfant trouvé qui parcourt la France, a fait pleurer des générations.",
+   "bioEn": "His Nobody's Boy, about a foundling travelling across France, made generations cry; it is also a famous anime."
+  },
+  {
+   "id": "pergaud",
+   "name": "Louis Pergaud",
+   "searchName": "Pergaud",
+   "born": 1882,
+   "died": 1915,
+   "bio": "Instituteur du Jura, tué à la guerre en 1915. La Guerre des boutons est écrite dans la langue des enfants de la campagne.",
+   "bioEn": "A village schoolteacher from the Jura, killed in the war in 1915. The War of the Buttons is written in country children's slang."
+  },
+  {
+   "id": "leroux",
+   "name": "Gaston Leroux",
+   "searchName": "Leroux",
+   "born": 1868,
+   "died": 1927,
+   "bio": "Journaliste et romancier populaire, créateur du reporter Rouletabille et du Fantôme de l'Opéra.",
+   "bioEn": "Journalist and popular novelist, creator of the boy reporter Rouletabille and of The Phantom of the Opera."
+  },
+  {
+   "id": "leblanc",
+   "name": "Maurice Leblanc",
+   "searchName": "Leblanc",
+   "born": 1864,
+   "died": 1941,
+   "bio": "Le créateur d'Arsène Lupin, le gentleman-cambrioleur.",
+   "bioEn": "Creator of Arsène Lupin, the gentleman thief, the inspiration for Lupin III."
+  },
+  {
+   "id": "dumas",
+   "name": "Alexandre Dumas",
+   "searchName": "Dumas",
+   "born": 1802,
+   "died": 1870,
+   "bio": "Petit-fils d'une esclave de Saint-Domingue, il écrivit, avec ses collaborateurs, les plus grands romans d'aventures de France.",
+   "bioEn": "Grandson of an enslaved woman from Saint-Domingue, he wrote, with his collaborators, France's greatest adventure novels."
+  },
+  {
+   "id": "flaubert",
+   "name": "Gustave Flaubert",
+   "searchName": "Flaubert",
+   "born": 1821,
+   "died": 1880,
+   "bio": "Il cherchait « le mot juste » et lisait ses phrases à voix haute. Madame Bovary lui valut un procès.",
+   "bioEn": "He searched for 'le mot juste' and shouted his sentences aloud to test them. Madame Bovary got him taken to court."
+  },
+  {
+   "id": "zola",
+   "name": "Émile Zola",
+   "searchName": "Zola",
+   "born": 1840,
+   "died": 1902,
+   "bio": "Chef du naturalisme : vingt romans sur une famille sous le Second Empire, et le célèbre « J'accuse… ! ».",
+   "bioEn": "Leader of naturalism: twenty novels about one family under the Second Empire, and the famous 'J'accuse…!'."
+  },
+  {
+   "id": "voltaire",
+   "name": "Voltaire",
+   "searchName": "Voltaire",
+   "born": 1694,
+   "died": 1778,
+   "bio": "Philosophe des Lumières, ennemi de l'intolérance, maître de l'ironie.",
+   "bioEn": "Enlightenment philosopher, enemy of intolerance, master of irony."
+  },
+  {
+   "id": "merimee",
+   "name": "Prosper Mérimée",
+   "searchName": "Mérimée",
+   "born": 1803,
+   "died": 1870,
+   "bio": "Inspecteur des monuments historiques et nouvelliste au style sec et rapide.",
+   "bioEn": "Inspector of historic monuments and writer of brisk, dry novellas; Bizet's Carmen comes from him."
+  },
+  {
+   "id": "moliere",
+   "name": "Molière",
+   "searchName": "Molière",
+   "born": 1622,
+   "died": 1673,
+   "bio": "Acteur et auteur de comédies : le français s'appelle souvent « la langue de Molière ».",
+   "bioEn": "Actor and writer of comedies; French is often called 'the language of Molière'."
+  },
+  {
+   "id": "balzac",
+   "name": "Honoré de Balzac",
+   "searchName": "Balzac",
+   "born": 1799,
+   "died": 1850,
+   "bio": "Il voulait peindre toute la société française dans La Comédie humaine, plus de quatre-vingt-dix romans.",
+   "bioEn": "He set out to paint all of French society in The Human Comedy, over ninety novels, fuelled by coffee."
+  },
+  {
+   "id": "stendhal",
+   "name": "Stendhal",
+   "searchName": "Stendhal",
+   "born": 1783,
+   "died": 1842,
+   "bio": "Henri Beyle, officier de Napoléon, écrivit des romans de l'ambition et de l'amour.",
+   "bioEn": "Henri Beyle, an officer under Napoleon, wrote novels of ambition and love."
+  },
+  {
+   "id": "alain-fournier",
+   "name": "Alain-Fournier",
+   "searchName": "Alain-Fournier",
+   "born": 1886,
+   "died": 1914,
+   "bio": "Il n'écrivit qu'un roman avant d'être tué en 1914 : Le Grand Meaulnes.",
+   "bioEn": "He wrote one novel, Le Grand Meaulnes, before he was killed in the first weeks of the war."
+  },
+  {
+   "id": "lafayette",
+   "name": "Madame de La Fayette",
+   "searchName": "La Fayette",
+   "born": 1634,
+   "died": 1693,
+   "bio": "Son roman La Princesse de Clèves, publié sans nom d'auteur, est considéré comme le premier roman psychologique moderne.",
+   "bioEn": "Her The Princess of Clèves, published anonymously, is considered the first modern psychological novel."
+  },
+  {
+   "id": "colette",
+   "name": "Colette",
+   "searchName": "Colette",
+   "born": 1873,
+   "died": 1954,
+   "bio": "Romancière, actrice de music-hall, première femme présidente de l'Académie Goncourt. Une langue sensuelle et vive.",
+   "bioEn": "Novelist, music-hall performer and the first woman to preside over the Académie Goncourt. Her French is vivid and sensual; her work entered the public domain in 2025."
+  },
+  {
+   "id": "desbordes",
+   "name": "Marceline Desbordes-Valmore",
+   "searchName": "Desbordes-Valmore",
+   "born": 1786,
+   "died": 1859,
+   "bio": "Comédienne et poétesse, admirée par Verlaine et Rimbaud. Ses poèmes sont simples et musicaux.",
+   "bioEn": "Actress and poet admired by Verlaine and Rimbaud; her poems are simple, musical and deeply felt."
+  },
+  {
+   "id": "stael",
+   "name": "Germaine de Staël",
+   "searchName": "Staël",
+   "born": 1766,
+   "died": 1817,
+   "bio": "Femme de lettres et opposante à Napoléon, qui l'exila. Son roman Corinne fit le tour de l'Europe.",
+   "bioEn": "Writer, salon hostess and opponent of Napoleon, who exiled her. Her novel Corinne was read all over Europe."
+  },
+  {
+   "id": "proust",
+   "name": "Marcel Proust",
+   "searchName": "Proust",
+   "born": 1871,
+   "died": 1922,
+   "bio": "Auteur d'À la recherche du temps perdu, aux phrases parmi les plus longues de la littérature.",
+   "bioEn": "Author of In Search of Lost Time, with some of the longest sentences in literature."
+  },
+  {
+   "id": "rostand",
+   "name": "Edmond Rostand",
+   "searchName": "Rostand",
+   "born": 1868,
+   "died": 1918,
+   "bio": "Poète dramatique, auteur de Cyrano de Bergerac, l'une des pièces les plus jouées en France.",
+   "bioEn": "Verse playwright whose Cyrano de Bergerac is one of the most performed plays in France."
+  },
+  {
+   "id": "baudelaire",
+   "name": "Charles Baudelaire",
+   "searchName": "Baudelaire",
+   "born": 1821,
+   "died": 1867,
+   "bio": "Le poète de Paris et de la modernité, condamné pour Les Fleurs du mal.",
+   "bioEn": "Poet of Paris and modernity, prosecuted for The Flowers of Evil."
+  }
+ ],
+ "books": [
+  {
+   "id": "malheurs-sophie",
+   "title": "Les Malheurs de Sophie",
+   "author": "segur",
+   "genre": "children",
+   "level": 1,
+   "pick": true,
+   "summary": "Sophie, quatre ans, fait bêtise sur bêtise : elle coupe ses cheveux, mange le pain des chevaux, fait fondre sa poupée de cire.",
+   "summaryEn": "Four-year-old Sophie gets into one scrape after another: she cuts her hair, melts her wax doll, lets the fish die. Short chapters in simple French."
+  },
+  {
+   "id": "petites-filles",
+   "title": "Les Petites Filles modèles",
+   "author": "segur",
+   "genre": "children",
+   "level": 1,
+   "summary": "Camille et Madeleine, deux petites filles sages, accueillent Sophie, qui est maltraitée par sa belle-mère.",
+   "summaryEn": "Two well-behaved sisters take in poor Sophie, mistreated by her stepmother. Lots of simple dialogue."
+  },
+  {
+   "id": "belle-bete",
+   "title": "La Belle et la Bête",
+   "author": "beaumont",
+   "genre": "fairy-tale",
+   "level": 2,
+   "pick": true,
+   "summary": "Pour sauver son père, Belle va vivre dans le château d'une Bête effrayante, qui lui demande chaque soir de l'épouser.",
+   "summaryEn": "To save her father, Beauty goes to live in the castle of a terrifying Beast, who asks her every evening to marry him. The original, short and simple.",
+   "source": "wikisource",
+   "sourceId": "Contes moraux pour l’instruction de la jeunesse/La Belle et la Bête"
+  },
+  {
+   "id": "contes-perrault",
+   "title": "Contes de Perrault",
+   "author": "perrault",
+   "genre": "fairy-tale",
+   "level": 2,
+   "summary": "Cendrillon, le Petit Chaperon rouge, la Barbe bleue, le Chat botté : les contes et leurs morales en vers.",
+   "summaryEn": "Cinderella, Little Red Riding Hood, Bluebeard, Puss in Boots, each ending with a moral in verse. Short tales in 17th-century French (passé simple).",
+   "sourceId": "Contes de Perrault (éd. 1902)",
+   "source": "wikisource"
+  },
+  {
+   "id": "contes-aulnoy",
+   "title": "Contes, tome I",
+   "author": "aulnoy",
+   "genre": "fairy-tale",
+   "level": 4,
+   "summary": "L'Oiseau bleu, la Chatte blanche, la Belle aux cheveux d'or : des princesses courageuses et des fées capricieuses.",
+   "summaryEn": "The Blue Bird, The White Cat, Beauty with the Golden Hair: brave princesses and capricious fairies, by the woman who named the genre.",
+   "sourceId": "18367"
+  },
+  {
+   "id": "fables",
+   "title": "Fables",
+   "author": "lafontaine",
+   "genre": "poetry",
+   "level": 4,
+   "summary": "Des animaux qui parlent pour montrer les défauts des hommes. Chaque fable est courte, mais le vocabulaire est classique.",
+   "summaryEn": "Talking animals that show human faults. Each fable is short; the verse and vocabulary are 17th-century."
+  },
+  {
+   "id": "poil-carotte",
+   "title": "Poil de carotte",
+   "author": "renard",
+   "genre": "novel",
+   "level": 2,
+   "summary": "François, surnommé Poil de Carotte à cause de ses cheveux roux, est le mal-aimé de sa famille. Des chapitres très courts, drôles et tristes.",
+   "summaryEn": "François, nicknamed Carrot Top for his red hair, is the unloved child of his family. Very short chapters, funny and sad, with short sentences."
+  },
+  {
+   "id": "lettres-moulin",
+   "title": "Lettres de mon moulin",
+   "author": "daudet",
+   "genre": "short-story",
+   "level": 3,
+   "pick": true,
+   "summary": "Depuis un vieux moulin de Provence, Daudet raconte des histoires : la chèvre de monsieur Seguin, le secret de maître Cornille.",
+   "summaryEn": "From an old windmill in Provence, Daudet tells stories: Monsieur Seguin's goat who wants to be free, the miller's secret. Each tale is a few pages."
+  },
+  {
+   "id": "petit-chose",
+   "title": "Le Petit Chose",
+   "author": "daudet",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Daniel, que tout le monde appelle « le Petit Chose », devient surveillant dans un collège puis tente sa chance à Paris.",
+   "summaryEn": "Daniel, whom everyone calls 'the Little Thing', becomes a school supervisor at sixteen and then tries his luck in Paris. Daudet's own youth."
+  },
+  {
+   "id": "mare-diable",
+   "title": "La Mare au diable",
+   "author": "sand",
+   "genre": "novel",
+   "level": 3,
+   "pick": true,
+   "summary": "Germain, jeune veuf, part demander une femme en mariage, accompagné de la petite Marie. Perdus la nuit près de la mare au diable, ils se découvrent.",
+   "summaryEn": "Germain, a young widowed farmer, sets off to court a widow, taking young Marie along. Lost at night by the Devil's Pond, they find each other. Short and simple."
+  },
+  {
+   "id": "petite-fadette",
+   "title": "La Petite Fadette",
+   "author": "sand",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Landry, l'un de deux jumeaux, tombe amoureux de Fadette, une fille sauvage que tout le village croit sorcière.",
+   "summaryEn": "Landry, one of two twins, falls for Fadette, a wild girl the village thinks is a witch. A country love story."
+  },
+  {
+   "id": "tour-monde",
+   "title": "Le Tour du monde en quatre-vingts jours",
+   "author": "verne",
+   "genre": "adventure",
+   "level": 3,
+   "pick": true,
+   "summary": "Phileas Fogg parie qu'il peut faire le tour du monde en quatre-vingts jours, avec son domestique Passepartout et un détective à ses trousses.",
+   "summaryEn": "Phileas Fogg bets he can travel around the world in eighty days, with his servant Passepartout and a detective on his heels. Fast, funny, clear.",
+   "sourceId": "800"
+  },
+  {
+   "id": "centre-terre",
+   "title": "Voyage au centre de la Terre",
+   "author": "verne",
+   "genre": "adventure",
+   "level": 3,
+   "summary": "Le professeur Lidenbrock et son neveu Axel descendent dans un volcan d'Islande jusqu'au centre de la Terre.",
+   "summaryEn": "Professor Lidenbrock and his nephew Axel climb down an Icelandic volcano towards the centre of the Earth."
+  },
+  {
+   "id": "vingt-mille",
+   "title": "Vingt mille lieues sous les mers",
+   "author": "verne",
+   "genre": "adventure",
+   "level": 4,
+   "summary": "Le professeur Aronnax est prisonnier du Nautilus, le sous-marin du mystérieux capitaine Nemo.",
+   "summaryEn": "Professor Aronnax becomes a prisoner aboard the Nautilus, the submarine of the mysterious Captain Nemo. Long passages of scientific vocabulary."
+  },
+  {
+   "id": "terre-lune",
+   "title": "De la Terre à la Lune",
+   "author": "verne",
+   "genre": "science-fiction",
+   "level": 3,
+   "summary": "Après la guerre de Sécession, les membres du Gun-Club de Baltimore décident d'envoyer un obus habité sur la Lune.",
+   "summaryEn": "After the Civil War, the gunmen of the Baltimore Gun Club decide to fire a manned shell to the Moon."
+  },
+  {
+   "id": "strogoff",
+   "title": "Michel Strogoff",
+   "author": "verne",
+   "genre": "adventure",
+   "level": 3,
+   "summary": "Courrier du tsar, Michel Strogoff traverse la Sibérie envahie pour porter un message secret à Irkoutsk.",
+   "summaryEn": "A courier of the Tsar crosses invaded Siberia to deliver a secret message to Irkutsk."
+  },
+  {
+   "id": "chambre-jaune",
+   "title": "Le Mystère de la chambre jaune",
+   "author": "leroux",
+   "genre": "mystery",
+   "level": 3,
+   "summary": "Une jeune femme est attaquée dans une chambre fermée à clé de l'intérieur. Le jeune reporter Rouletabille enquête.",
+   "summaryEn": "A young woman is attacked in a room locked from the inside. Boy reporter Rouletabille investigates. A famous locked-room mystery."
+  },
+  {
+   "id": "fantome-opera",
+   "title": "Le Fantôme de l'Opéra",
+   "author": "leroux",
+   "genre": "mystery",
+   "level": 3,
+   "summary": "Un fantôme masqué hante l'Opéra de Paris et fait de la jeune chanteuse Christine une étoile.",
+   "summaryEn": "A masked phantom haunts the Paris Opera and makes the young singer Christine a star."
+  },
+  {
+   "id": "lupin",
+   "title": "Arsène Lupin, gentleman-cambrioleur",
+   "author": "leblanc",
+   "genre": "mystery",
+   "level": 3,
+   "pick": true,
+   "summary": "Neuf aventures du plus élégant des voleurs, qui se moque de la police et même de Herlock Sholmès.",
+   "summaryEn": "Nine adventures of the most elegant of thieves, who mocks the police and even 'Herlock Sholmes'. Short episodes, lively dialogue."
+  },
+  {
+   "id": "guerre-boutons",
+   "title": "La Guerre des boutons",
+   "author": "pergaud",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Les enfants de deux villages se font la guerre et coupent les boutons des prisonniers. Écrit dans l'argot des enfants.",
+   "summaryEn": "Boys from two rival villages wage war and cut the buttons off their prisoners' clothes. Full of children's slang and swearing."
+  },
+  {
+   "id": "boule-suif",
+   "title": "Boule de suif",
+   "author": "maupassant",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Pendant la guerre de 1870, des bourgeois fuient Rouen en diligence avec une prostituée, qu'ils méprisent puis utilisent.",
+   "summaryEn": "During the war of 1870, respectable citizens flee Rouen in a coach with a prostitute, whom they despise, then use. Maupassant's first masterpiece."
+  },
+  {
+   "id": "horla",
+   "title": "Le Horla",
+   "author": "maupassant",
+   "genre": "horror",
+   "level": 3,
+   "summary": "Dans son journal, un homme raconte qu'un être invisible boit son eau la nuit et prend possession de lui.",
+   "summaryEn": "In his diary, a man records that an invisible being drinks his water at night and is taking over his mind. A short diary-format horror story."
+  },
+  {
+   "id": "contes-maupassant",
+   "title": "Contes du jour et de la nuit",
+   "author": "maupassant",
+   "genre": "short-story",
+   "level": 3,
+   "pick": true,
+   "summary": "Des récits courts et frappants, dont La Parure : une femme emprunte un collier de diamants pour un bal, et le perd.",
+   "summaryEn": "Short, striking tales, including The Necklace: a clerk's wife borrows a diamond necklace for a ball, and loses it."
+  },
+  {
+   "id": "bel-ami",
+   "title": "Bel-Ami",
+   "author": "maupassant",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Georges Duroy, ancien soldat sans argent, fait carrière dans le journalisme parisien grâce aux femmes.",
+   "summaryEn": "Georges Duroy, a penniless ex-soldier, climbs Parisian journalism and society by seducing women.",
+   "source": "wikisource",
+   "sourceId": "Bel-Ami/Édition Ollendorff, 1901"
+  },
+  {
+   "id": "claude-gueux",
+   "title": "Claude Gueux",
+   "author": "hugo",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Un ouvrier vole du pain pour sa famille et va en prison, où un directeur cruel le pousse au crime. Un plaidoyer contre la peine de mort.",
+   "summaryEn": "A poor worker steals bread for his family and goes to prison, where a cruel director drives him to murder. A short plea against the death penalty.",
+   "source": "wikisource",
+   "sourceId": "Claude Gueux"
+  },
+  {
+   "id": "dernier-jour",
+   "title": "Le Dernier Jour d'un condamné",
+   "author": "hugo",
+   "genre": "novella",
+   "level": 3,
+   "summary": "Les dernières pensées d'un homme condamné à mort, écrites heure par heure jusqu'à l'exécution.",
+   "summaryEn": "The last thoughts of a man condemned to death, written hour by hour until his execution. Short chapters, first person."
+  },
+  {
+   "id": "notre-dame",
+   "title": "Notre-Dame de Paris",
+   "author": "hugo",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Dans le Paris de 1482, le sonneur bossu Quasimodo, le prêtre Frollo et le capitaine Phœbus aiment tous la belle Esmeralda.",
+   "summaryEn": "In the Paris of 1482, the hunchbacked bell-ringer Quasimodo, the priest Frollo and the captain Phoebus all love Esmeralda. Long descriptive chapters."
+  },
+  {
+   "id": "miserables",
+   "title": "Les Misérables",
+   "searchTitle": "Les misérables Tome I",
+   "author": "hugo",
+   "genre": "novel",
+   "level": 5,
+   "pick": true,
+   "summary": "L'ancien forçat Jean Valjean, poursuivi par l'inspecteur Javert, cherche à devenir un homme bon. Premier tome : Fantine.",
+   "summaryEn": "Ex-convict Jean Valjean, hunted by Inspector Javert, tries to become a good man. Volume one: Fantine. Huge, and a monument of French."
+  },
+  {
+   "id": "mousquetaires",
+   "title": "Les Trois Mousquetaires",
+   "author": "dumas",
+   "genre": "adventure",
+   "level": 4,
+   "pick": true,
+   "summary": "Le jeune d'Artagnan arrive à Paris et se lie avec Athos, Porthos et Aramis contre le cardinal de Richelieu et Milady.",
+   "summaryEn": "Young d'Artagnan comes to Paris and joins Athos, Porthos and Aramis against Cardinal Richelieu and the deadly Milady. Lots of quick dialogue."
+  },
+  {
+   "id": "monte-cristo",
+   "title": "Le Comte de Monte-Cristo, tome I",
+   "author": "dumas",
+   "genre": "adventure",
+   "level": 4,
+   "summary": "Trahi le jour de ses fiançailles, Edmond Dantès passe quatorze ans en prison, puis revient, immensément riche, pour se venger.",
+   "summaryEn": "Betrayed on his wedding day, Edmond Dantès spends fourteen years in prison, then returns as a fabulously rich count to take revenge.",
+   "sourceId": "17989"
+  },
+  {
+   "id": "coeur-simple",
+   "title": "Trois contes",
+   "author": "flaubert",
+   "genre": "short-story",
+   "level": 4,
+   "summary": "Dont Un cœur simple : la vie entière de Félicité, servante dévouée, et de son perroquet Loulou.",
+   "summaryEn": "Includes A Simple Heart: the whole life of Félicité, a devoted servant, and her parrot Loulou. Flaubert's most perfect prose, in short form."
+  },
+  {
+   "id": "bovary",
+   "title": "Madame Bovary",
+   "author": "flaubert",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Emma, femme d'un médecin de campagne, rêve de passion et de luxe comme dans ses romans, et se ruine.",
+   "summaryEn": "Emma, a country doctor's wife, dreams of the passion and luxury of her novels, and ruins herself. Every sentence weighed."
+  },
+  {
+   "id": "candide",
+   "title": "Candide",
+   "author": "voltaire",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Chassé du château, le naïf Candide traverse guerres, tremblements de terre et naufrages en répétant que tout est au mieux.",
+   "summaryEn": "Thrown out of the castle, naive Candide survives wars, earthquakes and shipwrecks while repeating that all is for the best. Short, fast, funny satire."
+  },
+  {
+   "id": "mateo",
+   "title": "Quatre contes",
+   "author": "merimee",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Quatre nouvelles, dont Mateo Falcone : en Corse, un petit garçon trahit un bandit pour une montre, et son père ne pardonne pas la trahison. Et Tamango, révolte sur un navire négrier.",
+   "summaryEn": "Four short stories, including Mateo Falcone: in Corsica a little boy betrays a bandit for a watch, and his father does not forgive betrayal. Also Tamango, a revolt aboard a slave ship. Brief and brutal.",
+   "sourceId": "14115"
+  },
+  {
+   "id": "therese-raquin",
+   "title": "Thérèse Raquin",
+   "author": "zola",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Thérèse et son amant Laurent tuent son mari Camille. Ensuite, le remords les dévore.",
+   "summaryEn": "Thérèse and her lover Laurent murder her husband, then are eaten alive by guilt. A short, dark thriller."
+  },
+  {
+   "id": "germinal",
+   "title": "Germinal",
+   "author": "zola",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Étienne Lantier arrive dans un pays de mines du Nord et mène la grève des mineurs.",
+   "summaryEn": "Étienne Lantier arrives in the coal country of the North and leads the miners' strike. Mining vocabulary and dialect."
+  },
+  {
+   "id": "bonheur-dames",
+   "title": "Au Bonheur des Dames",
+   "author": "zola",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Denise, jeune vendeuse, entre dans un grand magasin parisien qui écrase les petits commerces.",
+   "summaryEn": "Denise, a young shop girl, joins a huge Paris department store that is crushing the small shops around it."
+  },
+  {
+   "id": "grandet",
+   "title": "Eugénie Grandet",
+   "author": "balzac",
+   "genre": "novel",
+   "level": 4,
+   "summary": "La fille d'un avare de Saumur tombe amoureuse de son cousin ruiné.",
+   "summaryEn": "The daughter of a miser in a provincial town falls in love with her ruined cousin from Paris."
+  },
+  {
+   "id": "goriot",
+   "title": "Le Père Goriot",
+   "author": "balzac",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Dans une pension de Paris, le jeune Rastignac voit le vieux Goriot se ruiner pour ses filles.",
+   "summaryEn": "In a shabby Paris boarding house, young Rastignac watches old Goriot ruin himself for his ungrateful daughters.",
+   "source": "wikisource",
+   "sourceId": "Le Père Goriot (1855)"
+  },
+  {
+   "id": "rouge-noir",
+   "title": "Le Rouge et le Noir",
+   "author": "stendhal",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Julien Sorel, fils de charpentier, veut réussir dans la France de la Restauration par l'Église et par l'amour.",
+   "summaryEn": "Julien Sorel, a carpenter's son, tries to rise in post-Napoleonic France through the Church and through love."
+  },
+  {
+   "id": "meaulnes",
+   "title": "Le Grand Meaulnes",
+   "author": "alain-fournier",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Augustin Meaulnes se perd dans la campagne et découvre une fête mystérieuse dans un domaine où il rencontre une jeune fille.",
+   "summaryEn": "Schoolboy Augustin Meaulnes gets lost and stumbles on a mysterious party at a strange estate, where he meets a girl he will spend years looking for."
+  },
+  {
+   "id": "princesse-cleves",
+   "title": "La Princesse de Clèves",
+   "author": "lafayette",
+   "genre": "novel",
+   "level": 5,
+   "summary": "À la cour d'Henri II, une jeune femme mariée aime le duc de Nemours et refuse de céder à cet amour.",
+   "summaryEn": "At the court of Henri II, a young married woman loves the Duke of Nemours and refuses to give in. Elegant 17th-century French."
+  },
+  {
+   "id": "corinne",
+   "title": "Corinne ou l'Italie",
+   "author": "stael",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Un lord écossais voyage en Italie et s'éprend de Corinne, poétesse célèbre et libre.",
+   "summaryEn": "A Scottish lord travelling in Italy falls in love with Corinne, a famous and independent poet. A novel that is also a guide to Italy."
+  },
+  {
+   "id": "avare",
+   "title": "L'Avare",
+   "author": "moliere",
+   "genre": "drama",
+   "level": 4,
+   "summary": "Harpagon aime son argent plus que ses enfants, et veut épouser la jeune femme que son fils aime.",
+   "summaryEn": "Harpagon loves his money more than his children, and wants to marry the girl his son loves. A comedy in prose."
+  },
+  {
+   "id": "cyrano",
+   "title": "Cyrano de Bergerac",
+   "author": "rostand",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Cyrano, poète et bretteur au grand nez, écrit des lettres d'amour à Roxane pour un autre.",
+   "summaryEn": "Cyrano, a poet and swordsman with a huge nose, writes love letters to Roxane for another man. Dazzling verse."
+  },
+  {
+   "id": "swann",
+   "title": "Du côté de chez Swann",
+   "author": "proust",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Le goût d'une madeleine trempée dans le thé ramène toute l'enfance du narrateur à Combray.",
+   "summaryEn": "The taste of a madeleine dipped in tea brings back the narrator's whole childhood. Some of the longest, most beautiful sentences in French."
+  },
+  {
+   "id": "fleurs-mal",
+   "title": "Les Fleurs du mal",
+   "author": "baudelaire",
+   "genre": "poetry",
+   "level": 5,
+   "summary": "Le spleen, l'idéal, Paris, l'amour et la mort : le recueil qui ouvre la poésie moderne.",
+   "summaryEn": "Spleen and ideal, Paris, love and death: the collection that opened modern poetry."
+  },
+  {
+   "id": "en-famille",
+   "title": "En famille",
+   "author": "malot",
+   "sourceId": "13793",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Orpheline, la jeune Perrine arrive à pied à Maraucourt, où son grand-père dirige de grandes usines. Elle y travaille sans dire qui elle est.",
+   "summaryEn": "Orphaned on the road, young Perrine walks to the factory town in Picardy run by her grandfather, and goes to work there without telling him who she is. Clear and moving; it became the anime Perrine Monogatari."
+  },
+  {
+   "id": "colomba",
+   "title": "Colomba",
+   "author": "merimee",
+   "sourceId": "16239",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Orso revient en Corse, où sa sœur Colomba veut qu'il venge la mort de leur père.",
+   "summaryEn": "Orso, a young officer, comes home to Corsica, where his sister Colomba is determined that he avenge their father's murder. A vendetta story with a formidable heroine."
+  },
+  {
+   "id": "maison-claudine",
+   "title": "La Maison de Claudine",
+   "author": "colette",
+   "sourceId": "13703",
+   "genre": "short-story",
+   "level": 3,
+   "pick": true,
+   "summary": "Colette se souvient de son enfance dans un village de Bourgogne, et surtout de sa mère, Sido, qui savait regarder les fleurs, les bêtes et le ciel.",
+   "summaryEn": "Colette remembers her childhood in a Burgundy village, and above all her mother Sido, who taught her to look at flowers, animals and the sky. Short chapters, vivid and warm."
+  },
+  {
+   "id": "livre-meres",
+   "title": "Le Livre des Mères et des Enfants, tome I",
+   "author": "desbordes",
+   "sourceId": "14258",
+   "genre": "poetry",
+   "level": 2,
+   "summary": "Des poèmes et des contes pour les enfants et leurs mères, simples, tendres et musicaux.",
+   "summaryEn": "Poems and little stories for children and their mothers, simple, tender and musical, by the poet Verlaine admired."
+  }
+ ]
+}

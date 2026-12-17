@@ -1,0 +1,560 @@
+{
+ "language": "de",
+ "authors": [
+  {
+   "id": "goethe",
+   "name": "Johann Wolfgang von Goethe",
+   "searchName": "Goethe",
+   "born": 1749,
+   "died": 1832,
+   "master": true,
+   "bio": "Dichter, Naturforscher und Minister in Weimar. Mit dem Werther wurde er über Nacht berühmt, am Faust schrieb er sein ganzes Leben.",
+   "bioEn": "Poet, scientist and statesman in Weimar, the central figure of German literature. Werther made him famous overnight; he worked on Faust for sixty years."
+  },
+  {
+   "id": "kafka",
+   "name": "Franz Kafka",
+   "searchName": "Kafka",
+   "born": 1883,
+   "died": 1924,
+   "master": true,
+   "bio": "Prager Versicherungsangestellter, der nachts schrieb. Seine klaren, ruhigen Sätze erzählen von Albträumen, Schuld und Behörden.",
+   "bioEn": "An insurance clerk in Prague who wrote at night. His calm, clear German describes nightmares, guilt and endless bureaucracy; he asked for his manuscripts to be burned."
+  },
+  {
+   "id": "grimm",
+   "name": "Brüder Grimm",
+   "searchName": "Grimm",
+   "born": 1785,
+   "died": 1863,
+   "master": true,
+   "bio": "Jacob und Wilhelm Grimm sammelten Märchen, die man sich in Hessen erzählte, und begannen das große Deutsche Wörterbuch.",
+   "bioEn": "Jacob and Wilhelm Grimm collected the fairy tales told in their region (Snow White, Hansel and Gretel) and began the great German dictionary."
+  },
+  {
+   "id": "droste",
+   "name": "Annette von Droste-Hülshoff",
+   "searchName": "Droste-Hülshoff",
+   "born": 1797,
+   "died": 1848,
+   "master": true,
+   "bio": "Die größte deutsche Dichterin des 19. Jahrhunderts, aus Westfalen. Ihre Novelle Die Judenbuche gehört zu den ersten deutschen Kriminalgeschichten.",
+   "bioEn": "The greatest German woman poet of the 19th century, from the moors of Westphalia. Her novella The Jew's Beech is one of the first German crime stories; she was on the 20-mark note."
+  },
+  {
+   "id": "mann",
+   "name": "Thomas Mann",
+   "searchName": "Mann",
+   "born": 1875,
+   "died": 1955,
+   "master": true,
+   "bio": "Nobelpreisträger aus Lübeck. Lange, ironische, kunstvoll gebaute Sätze über Bürger, Künstler und Verfall.",
+   "bioEn": "Nobel laureate from Lübeck whose long, ironic, beautifully built sentences describe merchants, artists and decline. His work entered the public domain in 2026."
+  },
+  {
+   "id": "hoffmann-h",
+   "name": "Heinrich Hoffmann",
+   "searchName": "Hoffmann, Heinrich",
+   "born": 1809,
+   "died": 1894,
+   "bio": "Frankfurter Arzt, der für seinen Sohn ein Bilderbuch zeichnete und reimte, weil er im Laden kein gutes fand.",
+   "bioEn": "A Frankfurt doctor who drew and rhymed a picture book for his son because he found none good enough in the shops."
+  },
+  {
+   "id": "busch",
+   "name": "Wilhelm Busch",
+   "searchName": "Busch",
+   "born": 1832,
+   "died": 1908,
+   "bio": "Zeichner und Dichter, Großvater des Comics. Seine gereimten Bildergeschichten kennt in Deutschland jedes Kind.",
+   "bioEn": "Poet and cartoonist, a grandfather of the comic strip. Every German child knows his rhymed picture stories."
+  },
+  {
+   "id": "spyri",
+   "name": "Johanna Spyri",
+   "searchName": "Spyri",
+   "born": 1827,
+   "died": 1901,
+   "bio": "Schweizer Schriftstellerin aus der Gegend von Zürich. Ihre Heidi ist eines der meistgelesenen Kinderbücher der Welt.",
+   "bioEn": "Swiss writer from near Zurich. Her Heidi is one of the most-read children's books in the world, and a famous anime in Japan."
+  },
+  {
+   "id": "rhoden",
+   "name": "Emmy von Rhoden",
+   "searchName": "Rhoden",
+   "born": 1829,
+   "died": 1885,
+   "bio": "Sie schrieb mit dem Trotzkopf den Klassiker des Mädchenbuchs; er erschien kurz nach ihrem Tod.",
+   "bioEn": "She wrote The Little Rebel, the classic German girls' boarding-school story; it came out just after her death."
+  },
+  {
+   "id": "sapper",
+   "name": "Agnes Sapper",
+   "searchName": "Sapper",
+   "born": 1852,
+   "died": 1929,
+   "bio": "Kinderbuchautorin aus Württemberg. Die Familie Pfäffling erzählt vom Alltag einer großen, armen, glücklichen Familie.",
+   "bioEn": "Children's author from Württemberg; The Pfäffling Family follows a big, poor and happy family through one school year."
+  },
+  {
+   "id": "bonsels",
+   "name": "Waldemar Bonsels",
+   "searchName": "Bonsels",
+   "born": 1880,
+   "died": 1952,
+   "bio": "Reiseschriftsteller, dessen Biene Maja (1912) ein Welterfolg wurde.",
+   "bioEn": "Travel writer whose Maya the Bee (1912) became a world success, and in the 1970s a Japanese anime."
+  },
+  {
+   "id": "ebner",
+   "name": "Marie von Ebner-Eschenbach",
+   "searchName": "Ebner-Eschenbach",
+   "born": 1830,
+   "died": 1916,
+   "bio": "Österreichische Erzählerin aus Mähren, Meisterin der psychologischen Novelle und des Aphorismus. Erste Ehrendoktorin der Universität Wien.",
+   "bioEn": "Austrian storyteller from Moravia, a master of the psychological novella and of the aphorism, and the first woman to receive an honorary doctorate from the University of Vienna."
+  },
+  {
+   "id": "suttner",
+   "name": "Bertha von Suttner",
+   "searchName": "Suttner",
+   "born": 1843,
+   "died": 1914,
+   "bio": "Ihr Roman Die Waffen nieder! machte sie zur Stimme der Friedensbewegung. 1905 erhielt sie als erste Frau den Friedensnobelpreis.",
+   "bioEn": "Her novel Lay Down Your Arms! made her the voice of the peace movement; in 1905 she was the first woman to win the Nobel Peace Prize."
+  },
+  {
+   "id": "marlitt",
+   "name": "E. Marlitt",
+   "searchName": "Marlitt",
+   "born": 1825,
+   "died": 1887,
+   "bio": "Eugenie John war die erfolgreichste Autorin ihrer Zeit; ihre Fortsetzungsromane machten die Zeitschrift Die Gartenlaube groß.",
+   "bioEn": "Eugenie John, the bestselling German author of her time, whose serialised romances made the magazine Die Gartenlaube a mass success."
+  },
+  {
+   "id": "storm",
+   "name": "Theodor Storm",
+   "searchName": "Storm",
+   "born": 1817,
+   "died": 1888,
+   "bio": "Dichter der Nordseeküste aus Husum. Seine Novellen erzählen von Erinnerung, Liebe und dem Meer.",
+   "bioEn": "Poet of the North Sea coast from Husum; his novellas are about memory, lost love and the sea."
+  },
+  {
+   "id": "eichendorff",
+   "name": "Joseph von Eichendorff",
+   "searchName": "Eichendorff",
+   "born": 1788,
+   "died": 1857,
+   "bio": "Der Dichter der Romantik: Wälder, Mondnächte, Wanderlust.",
+   "bioEn": "The poet of German Romanticism: forests, moonlit nights and the urge to wander."
+  },
+  {
+   "id": "hoffmann-eta",
+   "name": "E. T. A. Hoffmann",
+   "searchName": "Hoffmann, E. T. A.",
+   "born": 1776,
+   "died": 1822,
+   "bio": "Jurist, Komponist und Erzähler unheimlicher Geschichten, in denen Traum und Wirklichkeit verschwimmen.",
+   "bioEn": "Judge, composer and writer of uncanny tales where dream and reality blur; The Nutcracker comes from him."
+  },
+  {
+   "id": "hauff",
+   "name": "Wilhelm Hauff",
+   "searchName": "Hauff",
+   "born": 1802,
+   "died": 1827,
+   "bio": "Er schrieb in seinem kurzen Leben orientalische und schwäbische Märchen voller Abenteuer.",
+   "bioEn": "In a life of only twenty-four years he wrote adventurous fairy tales set in the Orient and the Black Forest."
+  },
+  {
+   "id": "schiller",
+   "name": "Friedrich Schiller",
+   "searchName": "Schiller",
+   "born": 1759,
+   "died": 1805,
+   "bio": "Dramatiker der Freiheit und Freund Goethes. Die Ode an die Freude ist sein Text.",
+   "bioEn": "Playwright of freedom and Goethe's friend; the Ode to Joy in Beethoven's Ninth is his poem."
+  },
+  {
+   "id": "fontane",
+   "name": "Theodor Fontane",
+   "searchName": "Fontane",
+   "born": 1819,
+   "died": 1898,
+   "bio": "Apotheker, Journalist und mit fast sechzig Jahren Romancier. Meister des Gesprächs und der Berliner Gesellschaft.",
+   "bioEn": "Pharmacist and journalist who became a novelist near sixty; a master of conversation and of Berlin society."
+  },
+  {
+   "id": "kleist",
+   "name": "Heinrich von Kleist",
+   "searchName": "Kleist",
+   "born": 1777,
+   "died": 1811,
+   "bio": "Seine Novellen sind berühmt für dramatische Wendungen und sehr lange, verschachtelte Sätze.",
+   "bioEn": "His novellas are famous for violent twists and very long, nested sentences."
+  },
+  {
+   "id": "schnitzler",
+   "name": "Arthur Schnitzler",
+   "searchName": "Schnitzler",
+   "born": 1862,
+   "died": 1931,
+   "bio": "Wiener Arzt und Schriftsteller, der als erster auf Deutsch den inneren Monolog nutzte.",
+   "bioEn": "Viennese doctor and writer, the first to use the interior monologue in German."
+  },
+  {
+   "id": "buechner",
+   "name": "Georg Büchner",
+   "searchName": "Büchner",
+   "born": 1813,
+   "died": 1837,
+   "bio": "Revolutionär und Mediziner, der mit 23 Jahren starb und das moderne Drama vorwegnahm.",
+   "bioEn": "Revolutionary and medical scientist who died at twenty-three, having anticipated modern drama."
+  },
+  {
+   "id": "heine",
+   "name": "Heinrich Heine",
+   "searchName": "Heine",
+   "born": 1797,
+   "died": 1856,
+   "bio": "Der ironischste Dichter der deutschen Romantik. Seine Lieder wurden von Schubert und Schumann vertont.",
+   "bioEn": "The most ironic poet of German Romanticism, set to music by Schubert and Schumann."
+  },
+  {
+   "id": "huch",
+   "name": "Ricarda Huch",
+   "searchName": "Huch",
+   "born": 1864,
+   "died": 1947,
+   "bio": "Eine der ersten Frauen mit Doktortitel in Deutschland, Historikerin, Dichterin und Romanautorin. Sie trat 1933 aus Protest aus der Akademie der Künste aus.",
+   "bioEn": "One of the first women in Germany to earn a doctorate: historian, poet and novelist, who resigned from the Prussian Academy of Arts in 1933 in protest against the Nazis."
+  }
+ ],
+ "books": [
+  {
+   "id": "struwwelpeter",
+   "title": "Der Struwwelpeter",
+   "author": "hoffmann-h",
+   "genre": "children",
+   "level": 1,
+   "pick": true,
+   "summary": "Lustige und schaurige Geschichten in Reimen über Kinder, die nicht hören wollen: der Suppen-Kaspar, Paulinchen mit den Streichhölzern.",
+   "summaryEn": "Funny, grisly rhymes about children who won't behave. Very short, very rhythmic: a classic first read."
+  },
+  {
+   "id": "max-moritz",
+   "title": "Max und Moritz",
+   "author": "busch",
+   "genre": "children",
+   "level": 1,
+   "summary": "Zwei freche Jungen spielen in sieben Streichen ihren Nachbarn übel mit, bis sie selbst in der Mühle landen.",
+   "summaryEn": "Two naughty boys play seven pranks on their neighbours, until they end up in the mill. Rhymed couplets, short and funny."
+  },
+  {
+   "id": "maerchen",
+   "title": "Deutsche Märchen gesammelt durch die Brüder Grimm",
+   "author": "grimm",
+   "genre": "fairy-tale",
+   "level": 2,
+   "pick": true,
+   "summary": "Hänsel und Gretel, Rotkäppchen, Schneewittchen, Rapunzel: die Märchen, wie die Brüder Grimm sie aufschrieben. Jedes nur ein paar Seiten lang.",
+   "summaryEn": "Hansel and Gretel, Little Red Riding Hood, Snow White: the tales as the Grimms wrote them down. A few pages each, simple and repetitive.",
+   "sourceId": "77905",
+   "source": "gutenberg"
+  },
+  {
+   "id": "heidi",
+   "title": "Heidis Lehr- und Wanderjahre",
+   "searchTitle": "Heidi",
+   "author": "spyri",
+   "genre": "children",
+   "level": 2,
+   "pick": true,
+   "summary": "Heidi lebt glücklich beim Großvater auf der Alm, bis sie nach Frankfurt muss, zu der kranken Klara.",
+   "summaryEn": "Heidi is happy with her grandfather in the Alps, until she is sent to Frankfurt as a companion for sick Klara. Clear, warm storytelling."
+  },
+  {
+   "id": "biene-maja",
+   "title": "Die Biene Maja und ihre Abenteuer",
+   "author": "bonsels",
+   "genre": "children",
+   "level": 2,
+   "summary": "Die junge Biene Maja verlässt ihren Stock, um die Welt kennenzulernen, und begegnet Käfern, Spinnen und Hornissen.",
+   "summaryEn": "Young Maya leaves her hive to see the world and meets beetles, spiders and dangerous hornets.",
+   "sourceId": "21021"
+  },
+  {
+   "id": "trotzkopf",
+   "title": "Der Trotzkopf",
+   "author": "rhoden",
+   "genre": "children",
+   "level": 2,
+   "summary": "Die wilde Ilse vom Gutshof kommt ins Mädchenpensionat und muss lernen, mit anderen zu leben.",
+   "summaryEn": "Wild Ilse from a country estate is sent to a girls' boarding school and has to learn to get along. The model for every boarding-school story."
+  },
+  {
+   "id": "pfaeffling",
+   "title": "Die Familie Pfäffling",
+   "author": "sapper",
+   "genre": "children",
+   "level": 2,
+   "summary": "Ein Jahr mit Musiklehrer Pfäffling, seiner Frau und sieben Kindern in einer kleinen Stadt: wenig Geld, viel Herz.",
+   "summaryEn": "A year with a music teacher, his wife and their seven children in a small town: little money, lots of warmth and everyday adventures.",
+   "sourceId": "10917"
+  },
+  {
+   "id": "hauff-maerchen",
+   "title": "Märchen",
+   "searchTitle": "Märchen Almanach",
+   "author": "hauff",
+   "genre": "fairy-tale",
+   "level": 3,
+   "summary": "Der kleine Muck, Kalif Storch, Zwerg Nase, Das kalte Herz: Märchen voller Zauber und Abenteuer.",
+   "summaryEn": "Little Muck, Caliph Stork, Dwarf Longnose and The Cold Heart: adventurous fairy tales, longer and richer than the Grimms'."
+  },
+  {
+   "id": "verwandlung",
+   "title": "Die Verwandlung",
+   "author": "kafka",
+   "genre": "novella",
+   "level": 3,
+   "pick": true,
+   "summary": "Als Gregor Samsa eines Morgens aus unruhigen Träumen erwacht, ist er in ein ungeheueres Ungeziefer verwandelt. Und er sorgt sich, dass er den Zug verpasst.",
+   "summaryEn": "Gregor Samsa wakes up as a giant insect, and worries mostly about missing his train. Clear, calm sentences about an impossible situation."
+  },
+  {
+   "id": "urteil",
+   "title": "Das Urteil",
+   "author": "kafka",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Georg schreibt einem Freund in Russland von seiner Verlobung. Dann spricht sein Vater ein Urteil über ihn.",
+   "summaryEn": "Georg writes to a friend in Russia about his engagement; then his old father pronounces a terrible judgement. Written in one night."
+  },
+  {
+   "id": "landarzt",
+   "title": "Ein Landarzt",
+   "author": "kafka",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Kurze Erzählungen, darunter Vor dem Gesetz: Ein Mann vom Lande wartet sein ganzes Leben vor einer offenen Tür.",
+   "summaryEn": "Very short stories, including Before the Law: a man waits his whole life at an open door he is not allowed to pass."
+  },
+  {
+   "id": "process",
+   "title": "Der Prozess",
+   "author": "kafka",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Josef K. wird an seinem dreißigsten Geburtstag verhaftet, ohne zu wissen warum, und gerät in ein unendliches Gericht.",
+   "summaryEn": "Josef K. is arrested on his thirtieth birthday without knowing why, and is drawn into an endless, invisible court.",
+   "sourceId": "69327"
+  },
+  {
+   "id": "judenbuche",
+   "title": "Die Judenbuche",
+   "author": "droste",
+   "genre": "novella",
+   "level": 4,
+   "pick": true,
+   "summary": "In einem westfälischen Dorf wird ein jüdischer Händler unter einer Buche ermordet. Achtundzwanzig Jahre später kehrt ein Mann zurück.",
+   "summaryEn": "In a remote Westphalian village a Jewish trader is murdered under a beech tree. Twenty-eight years later a man comes back. An early, haunting crime story."
+  },
+  {
+   "id": "waffen-nieder",
+   "title": "Die Waffen nieder!",
+   "author": "suttner",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Martha erlebt, wie Kriege ihr den ersten Mann nehmen und ihr Leben zerstören, und wird zur Gegnerin des Krieges.",
+   "summaryEn": "Countess Martha loses her first husband to war and lives through four more, and becomes a passionate opponent of war. The novel that inspired the Nobel Peace Prize.",
+   "source": "wikisource",
+   "sourceId": "Die Waffen nieder!"
+  },
+  {
+   "id": "goldelse",
+   "title": "Goldelse",
+   "author": "marlitt",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Die arme Elisabeth zieht mit ihrer Familie in einen alten Turm im Thüringer Wald und verliebt sich in den stolzen Gutsherrn.",
+   "summaryEn": "Poor Elisabeth moves with her family into an old tower in the Thuringian Forest and meets the proud lord of the manor. A page-turning romance of its time.",
+   "source": "wikisource",
+   "sourceId": "Goldelse"
+  },
+  {
+   "id": "immensee",
+   "title": "Immensee",
+   "author": "storm",
+   "genre": "novella",
+   "level": 3,
+   "summary": "Ein alter Mann erinnert sich an Elisabeth, die Liebe seiner Jugend, die einen anderen heiratete.",
+   "summaryEn": "An old man remembers Elisabeth, the love of his youth, who married someone else. Short, gentle and melancholy."
+  },
+  {
+   "id": "schimmelreiter",
+   "title": "Der Schimmelreiter",
+   "author": "storm",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Hauke Haien baut an der Nordsee einen neuen Deich, gegen den Widerstand des Dorfes. In der Sturmnacht reitet er auf seinem Schimmel.",
+   "summaryEn": "Hauke Haien builds a new dyke on the North Sea coast against the village's will. On the night of the great storm he rides out on his white horse."
+  },
+  {
+   "id": "taugenichts",
+   "title": "Aus dem Leben eines Taugenichts",
+   "author": "eichendorff",
+   "genre": "novella",
+   "level": 3,
+   "summary": "Ein junger Müllerssohn zieht mit seiner Geige in die Welt, nach Wien und Italien, und verliebt sich in eine schöne Dame.",
+   "summaryEn": "A miller's son wanders off with his violin to Vienna and Italy and falls in love. Light, musical and full of Romantic song."
+  },
+  {
+   "id": "sandmann",
+   "title": "Nachtstücke",
+   "author": "hoffmann-eta",
+   "genre": "horror",
+   "level": 4,
+   "summary": "Unheimliche Erzählungen, an erster Stelle Der Sandmann: Nathanael kann die Angst vor dem Sandmann seiner Kindheit nicht vergessen und verliebt sich in die seltsame Olimpia.",
+   "summaryEn": "Uncanny night pieces, opening with The Sandman: Nathanael cannot forget the Sandman who terrified him as a child, and falls for the strangely stiff Olimpia.",
+   "sourceId": "6341"
+  },
+  {
+   "id": "werther",
+   "title": "Die Leiden des jungen Werther",
+   "author": "goethe",
+   "genre": "novel",
+   "level": 4,
+   "pick": true,
+   "summary": "In Briefen an einen Freund erzählt Werther von seiner Liebe zu Lotte, die einen anderen heiraten wird.",
+   "summaryEn": "In letters to a friend, Werther describes his hopeless love for Lotte, who is engaged to another man. The bestseller that started Europe's 'Werther fever'."
+  },
+  {
+   "id": "faust",
+   "title": "Faust: Der Tragödie erster Teil",
+   "searchTitle": "Faust",
+   "author": "goethe",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Der Gelehrte Faust schließt einen Pakt mit dem Teufel Mephisto, um zu erkennen, was die Welt im Innersten zusammenhält.",
+   "summaryEn": "The scholar Faust makes a pact with the devil Mephisto to know 'what holds the world together at its core'. The most quoted text in German, in verse."
+  },
+  {
+   "id": "tell",
+   "title": "Wilhelm Tell",
+   "author": "schiller",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Die Schweizer erheben sich gegen den Tyrannen Gessler, und Tell muss einen Apfel vom Kopf seines Sohnes schießen.",
+   "summaryEn": "The Swiss rise against the tyrant Gessler, and Tell must shoot an apple off his son's head. Schiller's last finished play, in verse."
+  },
+  {
+   "id": "effi",
+   "title": "Effi Briest",
+   "author": "fontane",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Mit siebzehn heiratet Effi den viel älteren Baron Innstetten. Jahre später entdeckt er alte Briefe.",
+   "summaryEn": "At seventeen, Effi marries a baron twice her age and is lonely in a gloomy coastal town. Years later he finds old letters. Germany's Madame Bovary, full of dialogue."
+  },
+  {
+   "id": "gustl",
+   "title": "Lieutenant Gustl",
+   "author": "schnitzler",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Ein junger Offizier wird nach einem Konzert von einem Bäcker beleidigt und glaubt, er müsse sich jetzt erschießen. Eine Nacht in seinem Kopf.",
+   "summaryEn": "A young officer is insulted by a baker after a concert and thinks he must now shoot himself. One night inside his head, in Viennese colloquial German.",
+   "source": "wikisource",
+   "sourceId": "Lieutenant Gustl"
+  },
+  {
+   "id": "woyzeck",
+   "title": "Woyzeck",
+   "author": "buechner",
+   "genre": "drama",
+   "level": 4,
+   "summary": "Der arme Soldat Woyzeck wird von seinem Hauptmann und einem Arzt ausgenutzt und von seiner Geliebten betrogen.",
+   "summaryEn": "A poor soldier, exploited by his captain and used by a doctor for experiments, is driven to murder. Short fragmented scenes, unfinished at Büchner's death."
+  },
+  {
+   "id": "tonio",
+   "title": "Tonio Kröger",
+   "author": "mann",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Tonio, ein Künstler aus bürgerlicher Familie, fühlt sich zwischen Kunst und Leben verloren, und sehnt sich nach den blonden, einfachen Menschen.",
+   "summaryEn": "A writer from a merchant family feels he belongs neither to art nor to ordinary life. Mann's most personal novella, short and lyrical."
+  },
+  {
+   "id": "tod-venedig",
+   "title": "Der Tod in Venedig",
+   "author": "mann",
+   "genre": "novella",
+   "level": 5,
+   "summary": "Der berühmte Schriftsteller Aschenbach reist nach Venedig, wo die Cholera ausbricht und er einen schönen Jungen nicht vergessen kann.",
+   "summaryEn": "The celebrated writer Aschenbach travels to Venice as cholera spreads, obsessed with a beautiful boy. Dense, rhythmic, classical prose."
+  },
+  {
+   "id": "buddenbrooks",
+   "title": "Buddenbrooks",
+   "author": "mann",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Vier Generationen einer reichen Lübecker Kaufmannsfamilie und ihr langsamer Verfall.",
+   "summaryEn": "Four generations of a rich Lübeck merchant family and their slow decline. The novel that won Mann the Nobel Prize; long and endlessly detailed."
+  },
+  {
+   "id": "buch-lieder",
+   "title": "Buch der Lieder",
+   "author": "heine",
+   "genre": "poetry",
+   "level": 4,
+   "summary": "Liebesgedichte voller Ironie, darunter die Lorelei: Ich weiß nicht, was soll es bedeuten.",
+   "summaryEn": "Love poems full of irony, including Die Lorelei. Short lines, simple words, a bitter twist."
+  },
+  {
+   "id": "vorzugsschueler",
+   "title": "Ein Buch, das gern ein Volksbuch werden möchte",
+   "author": "ebner",
+   "sourceId": "40012",
+   "genre": "short-story",
+   "level": 4,
+   "pick": true,
+   "summary": "Fünf Erzählungen, darunter Der Vorzugsschüler: Georg soll für seinen ehrgeizigen Vater immer der Erste der Klasse sein, und zerbricht daran. Und Er laßt die Hand küssen, über die Grausamkeit gegen Leibeigene.",
+   "summaryEn": "Five stories, including The Top Pupil: young Georg must be first in his class for his ambitious father, and breaks under the pressure. Also He Sends His Respects, on the cruelty of serfdom. Ebner-Eschenbach at her sharpest."
+  },
+  {
+   "id": "moni",
+   "title": "Moni der Geißbub",
+   "author": "spyri",
+   "sourceId": "9860",
+   "genre": "children",
+   "level": 1,
+   "summary": "Moni hütet die Ziegen und singt den ganzen Tag, bis ihn eine Sorge so sehr drückt, dass er nicht mehr singen kann.",
+   "summaryEn": "Moni the goat boy sings all day on the mountain, until a worry weighs on him so much that he stops singing. A short, simple story by the author of Heidi."
+  },
+  {
+   "id": "goldner-topf",
+   "title": "Der Goldene Topf",
+   "author": "hoffmann-eta",
+   "sourceId": "17362",
+   "genre": "fairy-tale",
+   "level": 4,
+   "summary": "Der ungeschickte Student Anselmus verliebt sich in eine goldgrüne Schlange und gerät zwischen das Dresden der Bürger und ein Reich der Geister.",
+   "summaryEn": "Clumsy student Anselmus falls in love with a little golden-green snake and is torn between bourgeois Dresden and a world of spirits. 'A fairy tale of modern times'."
+  },
+  {
+   "id": "deruga",
+   "title": "Der Fall Deruga",
+   "author": "huch",
+   "sourceId": "17169",
+   "genre": "mystery",
+   "level": 3,
+   "summary": "Ein Münchner Arzt wird angeklagt, seine geschiedene Frau vergiftet zu haben, die ihm ihr Vermögen vermacht hat. Ein spannender Gerichtsroman.",
+   "summaryEn": "A Munich doctor is accused of poisoning the ex-wife who left him her fortune. A gripping courtroom novel by one of Germany's leading women intellectuals."
+  }
+ ]
+}

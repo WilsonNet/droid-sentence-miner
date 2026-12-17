@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T20:23:32.146549+00:00",
+  "title": "Design System: Droid Sentence Miner",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Forest Green",
+        "canonical": "Color(0xFF1B5E4A)",
+        "tonalRamp": [
+          "#001008",
+          "#022d21",
+          "#1a4c3d",
+          "#336e5a",
+          "#55907b",
+          "#7fb29f",
+          "#a9d4c4",
+          "#d4f8ea"
+        ]
+      },
+      "primary-container": {
+        "role": "primary",
+        "displayName": "Pale Jade",
+        "canonical": "Color(0xFFB8EBD9)",
+        "tonalRamp": [
+          "#001008",
+          "#022d21",
+          "#1a4c3d",
+          "#336e5a",
+          "#55907b",
+          "#7fb29f",
+          "#a9d4c4",
+          "#d4f8ea"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Sage",
+        "canonical": "Color(0xFF3E6B5D)",
+        "tonalRamp": [
+          "#000f0a",
+          "#0f2b23",
+          "#274a3f",
+          "#416b5e",
+          "#628d7f",
+          "#89afa2",
+          "#b1d2c6",
+          "#dbf6ec"
+        ]
+      },
+      "secondary-container": {
+        "role": "secondary",
+        "displayName": "Sage Container",
+        "canonical": "Color(0xFFCFE8DD)",
+        "tonalRamp": [
+          "#000f0a",
+          "#0f2b23",
+          "#274a3f",
+          "#416b5e",
+          "#628d7f",
+          "#89afa2",
+          "#b1d2c6",
+          "#dbf6ec"
+        ]
+      },
+      "tertiary": {
+        "role": "tertiary",
+        "displayName": "Olive",
+        "canonical": "Color(0xFF6B5E3E)",
+        "tonalRamp": [
+          "#100a01",
+          "#2c2411",
+          "#4b4128",
+          "#6c6042",
+          "#8e8162",
+          "#afa489",
+          "#d2c8b0",
+          "#f6eeda"
+        ]
+      },
+      "tertiary-container": {
+        "role": "tertiary",
+        "displayName": "Cream",
+        "canonical": "Color(0xFFF4E2BB)",
+        "tonalRamp": [
+          "#100a01",
+          "#2c2411",
+          "#4b4128",
+          "#6c6042",
+          "#8e8162",
+          "#afa489",
+          "#d2c8b0",
+          "#f6eeda"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "Color(0xFFF7FAF8)",
+        "tonalRamp": [
+          "#080c0b",
+          "#212624",
+          "#3d4441",
+          "#5b6360",
+          "#7c8581",
+          "#9fa7a4",
+          "#c4cbc8",
+          "#eaf0ed"
+        ]
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "Color(0xFF171D1A)",
+        "tonalRamp": [
+          "#080c0b",
+          "#212624",
+          "#3d4441",
+          "#5b6360",
+          "#7c8581",
+          "#9fa7a4",
+          "#c4cbc8",
+          "#eaf0ed"
+        ]
+      },
+      "on-surface-variant": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "Color(0xFF404945)",
+        "tonalRamp": [
+          "#080c0b",
+          "#212624",
+          "#3d4441",
+          "#5b6360",
+          "#7c8581",
+          "#9fa7a4",
+          "#c4cbc8",
+          "#eaf0ed"
+        ]
+      },
+      "surface-container-highest": {
+        "role": "neutral",
+        "displayName": "Grey Board",
+        "canonical": "Color(0xFFDFE7E3)",
+        "tonalRamp": [
+          "#080c0b",
+          "#212624",
+          "#3d4441",
+          "#5b6360",
+          "#7c8581",
+          "#9fa7a4",
+          "#c4cbc8",
+          "#eaf0ed"
+        ]
+      },
+      "dark-primary": {
+        "role": "primary",
+        "displayName": "Mint (dark primary)",
+        "canonical": "Color(0xFF4CD9B4)",
+        "tonalRamp": [
+          "#001008",
+          "#022d21",
+          "#1a4c3d",
+          "#336e5a",
+          "#55907b",
+          "#7fb29f",
+          "#a9d4c4",
+          "#d4f8ea"
+        ]
+      },
+      "dark-primary-container": {
+        "role": "primary",
+        "displayName": "Pale Jade (dark)",
+        "canonical": "Color(0xFF194D3E)",
+        "tonalRamp": [
+          "#001008",
+          "#022d21",
+          "#1a4c3d",
+          "#336e5a",
+          "#55907b",
+          "#7fb29f",
+          "#a9d4c4",
+          "#d4f8ea"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Paper (dark)",
+        "canonical": "Color(0xFF101613)",
+        "tonalRamp": [
+          "#080c0b",
+          "#212624",
+          "#3d4441",
+          "#5b6360",
+          "#7c8581",
+          "#9fa7a4",
+          "#c4cbc8",
+          "#eaf0ed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "level-numeral": {
+        "displayName": "Level Numeral",
+        "purpose": "Rung marker in level headers only."
+      },
+      "book-title-sheet": {
+        "displayName": "Book Title Sheet",
+        "purpose": "Book sheet and author page headings."
+      },
+      "book-title-pick": {
+        "displayName": "Book Title Pick",
+        "purpose": "Today's pick title."
+      },
+      "jacket-title": {
+        "displayName": "Jacket Title",
+        "purpose": "Title on a 96dp jacket; scales with jacket width and the whole-word fit."
+      },
+      "jacket-author": {
+        "displayName": "Jacket Author",
+        "purpose": "Surname at the foot of a jacket."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Library top bar title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings and Level · band in headers."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Summaries and level expectations."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Expectations, reasons, source note."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "LevelLine and monogram names."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Shelf captions and author years."
+      }
+    },
+    "shadows": [
+      {
+        "name": "jacket-lift",
+        "value": "Material shadowElevation 1dp",
+        "purpose": "Every typographic jacket."
+      }
+    ],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "rail",
+        "value": "width >= 600dp and height >= 540dp"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Typographic Jacket",
+      "kind": "custom",
+      "refersTo": "jacket",
+      "description": "Type-only book cover on a rotating tonal fill.",
+      "html": "<div class=\"ds-jacket\" style=\"background:#F4E2BB;color:#241A04\"><div class=\"ds-jacket-frame\"><span class=\"ds-jacket-title\">The Tale of Peter Rabbit</span><span class=\"ds-jacket-author\">Potter</span></div></div>",
+      "css": ":host{--p:#1B5E4A;--op:#fff;--pc:#B8EBD9;--opc:#0B201A;--sc:#CFE8DD;--osc:#0A2019;--tc:#F4E2BB;--otc:#241A04;--s:#F7FAF8;--os:#171D1A;--osv:#404945;font-family:Roboto,system-ui,sans-serif;}.ds-jacket{box-sizing:border-box;width:96px;height:144px;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.2);padding:6px;display:flex}.ds-jacket-frame{flex:1;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:2px;padding:10px 6px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}.ds-jacket-title{font-family:'Noto Serif',Georgia,serif;font-weight:600;font-size:13px;line-height:15px}.ds-jacket-author{font-size:9px;letter-spacing:.08em}"
+    },
+    {
+      "name": "Pick Card",
+      "kind": "card",
+      "refersTo": "pick-card",
+      "description": "Today's pick: the one primaryContainer card, jacket inverted to surface.",
+      "html": "<div class=\"ds-pick\"><div class=\"ds-jacket\" style=\"background:#F7FAF8;color:#171D1A;width:120px;height:180px\"><div class=\"ds-jacket-frame\"><span class=\"ds-jacket-title\">A Christmas Carol</span><span class=\"ds-jacket-author\">Dickens</span></div></div><div class=\"ds-pick-head\"><div class=\"ds-pick-title\">A Christmas Carol</div><div>Charles Dickens</div><div class=\"ds-line\"><span class=\"ds-pips\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i></span><span class=\"ds-label\">Advanced&nbsp;&middot;&nbsp;C1</span></div><button class=\"ds-btn-get\">Get</button></div></div>",
+      "css": ":host{--p:#1B5E4A;--op:#fff;--pc:#B8EBD9;--opc:#0B201A;--sc:#CFE8DD;--osc:#0A2019;--tc:#F4E2BB;--otc:#241A04;--s:#F7FAF8;--os:#171D1A;--osv:#404945;font-family:Roboto,system-ui,sans-serif;}.ds-jacket{box-sizing:border-box;width:96px;height:144px;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.2);padding:6px;display:flex}.ds-jacket-frame{flex:1;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:2px;padding:10px 6px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}.ds-jacket-title{font-family:'Noto Serif',Georgia,serif;font-weight:600;font-size:13px;line-height:15px}.ds-jacket-author{font-size:9px;letter-spacing:.08em}.ds-pick{display:flex;gap:16px;padding:16px;border-radius:20px;background:var(--pc);color:var(--opc);cursor:pointer}.ds-pick-head{display:flex;flex-direction:column;gap:6px;font-size:14px}.ds-pick-title{font-family:'Noto Serif',Georgia,serif;font-weight:600;font-size:22px;line-height:28px}.ds-line{display:flex;align-items:center;gap:8px}.ds-pips{display:flex;gap:3px}.ds-pips i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--p) 22%,transparent)}.ds-pips i.on{background:var(--p)}.ds-label{font-size:12px;font-weight:500;letter-spacing:.5px}.ds-btn-get{align-self:flex-start;margin-top:4px;height:40px;padding:0 24px;border:none;border-radius:20px;background:var(--p);color:var(--op);font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px;cursor:pointer}.ds-btn-get:hover{box-shadow:0 1px 3px rgba(0,0,0,.3)}.ds-btn-get:focus-visible{outline:2px solid var(--p);outline-offset:2px}.ds-btn-get:active{filter:brightness(1.15)}"
+    },
+    {
+      "name": "Level Header",
+      "kind": "custom",
+      "refersTo": "level-numeral",
+      "description": "A ladder rung: light serif numeral, Level · band, one-line expectation, All n.",
+      "html": "<div class=\"ds-rung\"><span class=\"ds-num\">1</span><div class=\"ds-rung-text\"><div class=\"ds-rung-title\">Starter &middot; A2</div><div class=\"ds-rung-desc\">Children's stories, fables and picture books: short, simple sentences. Your first native book.</div></div><button class=\"ds-btn-text\">All 3</button></div>",
+      "css": ":host{--p:#1B5E4A;--op:#fff;--pc:#B8EBD9;--opc:#0B201A;--sc:#CFE8DD;--osc:#0A2019;--tc:#F4E2BB;--otc:#241A04;--s:#F7FAF8;--os:#171D1A;--osv:#404945;font-family:Roboto,system-ui,sans-serif;}.ds-rung{display:flex;align-items:center;padding:0 8px 0 16px;background:var(--s);color:var(--os)}.ds-num{font-family:'Noto Serif',Georgia,serif;font-weight:300;font-size:44px;line-height:44px;color:var(--p);padding-right:14px}.ds-rung-text{flex:1}.ds-rung-title{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px}.ds-rung-desc{font-size:12px;line-height:16px;letter-spacing:.4px;color:var(--osv)}.ds-btn-text{border:none;background:none;color:var(--p);font:500 14px/20px Roboto,sans-serif;padding:10px 12px;border-radius:20px;cursor:pointer}.ds-btn-text:hover{background:color-mix(in srgb,var(--p) 8%,transparent)}.ds-btn-text:focus-visible{outline:2px solid var(--p)}.ds-btn-text:active{background:color-mix(in srgb,var(--p) 12%,transparent)}"
+    },
+    {
+      "name": "Get Button",
+      "kind": "button",
+      "refersTo": "button-get",
+      "description": "Filled primary pill that downloads a book.",
+      "html": "<button class=\"ds-btn-get\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z\"/></svg>Get</button>",
+      "css": ":host{--p:#1B5E4A;--op:#fff;--pc:#B8EBD9;--opc:#0B201A;--sc:#CFE8DD;--osc:#0A2019;--tc:#F4E2BB;--otc:#241A04;--s:#F7FAF8;--os:#171D1A;--osv:#404945;font-family:Roboto,system-ui,sans-serif;}.ds-btn-get{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 24px 0 16px;border:none;border-radius:20px;background:var(--p);color:var(--op);font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px;cursor:pointer}.ds-btn-get:hover{box-shadow:0 1px 3px rgba(0,0,0,.3)}.ds-btn-get:focus-visible{outline:2px solid var(--p);outline-offset:2px}.ds-btn-get:active{filter:brightness(1.15)}"
+    },
+    {
+      "name": "Open Button",
+      "kind": "button",
+      "refersTo": "button-open",
+      "description": "Filled tonal pill that opens a downloaded book.",
+      "html": "<button class=\"ds-btn-open\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M21 5c-1.1-.35-2.3-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c1.45-1.1 3.55-1.5 5.5-1.5s4.05.4 5.5 1.5c1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5V5z\"/></svg>Open</button>",
+      "css": ":host{--p:#1B5E4A;--op:#fff;--pc:#B8EBD9;--opc:#0B201A;--sc:#CFE8DD;--osc:#0A2019;--tc:#F4E2BB;--otc:#241A04;--s:#F7FAF8;--os:#171D1A;--osv:#404945;font-family:Roboto,system-ui,sans-serif;}.ds-btn-open{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 24px 0 16px;border:none;border-radius:20px;background:var(--sc);color:var(--osc);font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px;cursor:pointer}.ds-btn-open:hover{box-shadow:0 1px 3px rgba(0,0,0,.2)}.ds-btn-open:focus-visible{outline:2px solid var(--p);outline-offset:2px}.ds-btn-open:active{filter:brightness(.95)}"
+    },
+    {
+      "name": "Level Line",
+      "kind": "chip",
+      "refersTo": "level-numeral",
+      "description": "Five pips plus Name · band joined with non-breaking spaces.",
+      "html": "<span class=\"ds-line\"><span class=\"ds-pips\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i></span><span class=\"ds-label\">Intermediate&nbsp;&middot;&nbsp;B2</span></span>",
+      "css": ":host{--p:#1B5E4A;--op:#fff;--pc:#B8EBD9;--opc:#0B201A;--sc:#CFE8DD;--osc:#0A2019;--tc:#F4E2BB;--otc:#241A04;--s:#F7FAF8;--os:#171D1A;--osv:#404945;font-family:Roboto,system-ui,sans-serif;}.ds-line{display:inline-flex;align-items:center;gap:8px;color:var(--osv)}.ds-pips{display:flex;gap:3px}.ds-pips i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--p) 22%,transparent)}.ds-pips i.on{background:var(--p)}.ds-label{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.5px}"
+    },
+    {
+      "name": "Monogram",
+      "kind": "custom",
+      "refersTo": "monogram",
+      "description": "Author initial in serif on the jacket rotation, with name and years.",
+      "html": "<div class=\"ds-author\"><span class=\"ds-mono\">J</span><span class=\"ds-name\">Jules Verne</span><span class=\"ds-years\">1828–1905</span></div>",
+      "css": ":host{--p:#1B5E4A;--op:#fff;--pc:#B8EBD9;--opc:#0B201A;--sc:#CFE8DD;--osc:#0A2019;--tc:#F4E2BB;--otc:#241A04;--s:#F7FAF8;--os:#171D1A;--osv:#404945;font-family:Roboto,system-ui,sans-serif;}.ds-author{width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;box-sizing:border-box;cursor:pointer;color:var(--os)}.ds-author:focus-visible{outline:2px solid var(--p)}.ds-mono{width:56px;height:56px;border-radius:50%;background:var(--tc);color:var(--otc);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif',Georgia,serif;font-weight:600;font-size:23.5px}.ds-name{font-size:12px;font-weight:500;text-align:center}.ds-years{font-size:11px;color:var(--osv)}"
+    },
+    {
+      "name": "Public Library Entry Card",
+      "kind": "card",
+      "refersTo": "library-entry-card",
+      "description": "Books tab card leading into the library.",
+      "html": "<div class=\"ds-entry\" tabindex=\"0\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 11.55C9.64 9.35 6.48 8 3 8v11c3.48 0 6.64 1.35 9 3.55 2.36-2.19 5.52-3.55 9-3.55V8c-3.48 0-6.64 1.35-9 3.55zM12 8c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z\"/></svg><div class=\"ds-entry-text\"><div class=\"ds-entry-title\">Public library</div><div class=\"ds-entry-sub\">Free classics written in French, sorted from first book to masterpiece</div></div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z\"/></svg></div>",
+      "css": ":host{--p:#1B5E4A;--op:#fff;--pc:#B8EBD9;--opc:#0B201A;--sc:#CFE8DD;--osc:#0A2019;--tc:#F4E2BB;--otc:#241A04;--s:#F7FAF8;--os:#171D1A;--osv:#404945;font-family:Roboto,system-ui,sans-serif;}.ds-entry{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--pc);color:var(--opc);cursor:pointer}.ds-entry:hover{filter:brightness(.97)}.ds-entry:focus-visible{outline:2px solid var(--p)}.ds-entry:active{filter:brightness(.94)}.ds-entry-text{flex:1}.ds-entry-title{font-size:16px;line-height:24px;font-weight:500}.ds-entry-sub{font-size:12px;line-height:16px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Reading Ladder",
+    "overview": "A Material 3 Compose app in its own green scheme, where the Public Library is a ladder of five levels the learner climbs, not a store wall ranked by popularity. Each rung is announced by a large, light serif numeral in primary, then the level's name and its CEFR or JLPT band, one plain sentence of what to expect, and a row of books. The books have no cover art at their sources, so every one wears an authored typographic jacket: a serif title on one of the theme's tonal fills, framed by a thin rule, the author's surname at the foot. Japanese titles stand vertically, like a spine.\n\nThe page is quiet on purpose. Everything sits on the bare surface except one thing: today's pick, the single filled card, whose jacket turns to the surface tone so it reads as the hero against the green. Copy is plain and factual; levels are guidance with the measured reasons shown, never ratings or popularity counts.\n\nRejected: an undifferentiated cover grid, invented cover art, floating action buttons, and Material's baseline purple leaking into any role.",
+    "keyCharacteristics": [
+      "One green scheme with every Material role set, light and dark.",
+      "Typographic jackets in rotating tonal fills, never images.",
+      "Serif for book voices (titles, numerals, monograms); platform sans for the interface.",
+      "Flat tonal layering; the jacket's 1dp shadow is the only lift.",
+      "Type that is part of a picture is sized in dp; interface type follows the user's font scale."
+    ],
+    "rules": [
+      {
+        "name": "The Every Role Rule",
+        "body": "The scheme sets every Material role in both modes; a role left out falls back to baseline purple. Keep secondaryContainer visibly distinct from surfaceContainerHighest, or tonal buttons vanish on cards.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Filled Card Rule",
+        "body": "On the library home, today's pick is the only primaryContainer surface. Shelves, headers and author rows sit on the bare surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Jacket Rotation Rule",
+        "body": "A jacket's fill is a stable pick, by the book's id hash, among six pairs: primaryContainer, tertiaryContainer, secondaryContainer, surfaceContainerHighest, primary and tertiary, each with its matching on-color. Monograms use the same rotation keyed by author id.",
+        "section": "colors"
+      },
+      {
+        "name": "The Picture Type Rule",
+        "body": "Type on jackets and monograms is part of the image: it is sized in dp, so font scale never overflows the jacket. Its content description carries the title and author for accessibility.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whole Word Rule",
+        "body": "A title never breaks mid-word. Horizontal jacket titles shrink by 7.5 divided by the longest space-separated word's length (capped at 1); author names under monograms by 9 over the longest word. Up to five title lines, then ellipsis.",
+        "section": "typography"
+      },
+      {
+        "name": "The Unbroken Band Rule",
+        "body": "\"Level · band\" labels in the LevelLine join with non-breaking spaces, so at large font scales they wrap whole, never \"Advanced ·\" / \"C1\".",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** give every book a typographic jacket from the six-pair rotation, keyed by book id.",
+      "**Do** size jacket and monogram type in dp, and set the jacket's content description to \"title, author\".",
+      "**Do** shrink titles so the longest word fits (7.5 / longest word length on jackets) instead of breaking it.",
+      "**Do** mark each rung with the 44sp Light serif numeral in primary.",
+      "**Do** join \"Level · band\" with non-breaking spaces.",
+      "**Do** keep today's pick the only primaryContainer card on the library home, its jacket in surface.",
+      "**Do** set every Material role when touching the theme, in light and dark."
+    ],
+    "donts": [
+      "**Don't** add floating action buttons.",
+      "**Don't** fill shelves, headers or author rows with containers; they sit on the surface.",
+      "**Don't** repeat the title under a jacket that already shows it whole.",
+      "**Don't** use invented cover art, ratings, reader counts or popularity ordering.",
+      "**Don't** let a role fall back to Material's baseline purple.",
+      "**Don't** add shadows beyond the jacket's 1dp lift."
+    ]
+  }
+}

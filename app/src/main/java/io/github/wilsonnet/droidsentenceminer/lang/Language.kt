@@ -4,6 +4,7 @@ import io.github.wilsonnet.droidsentenceminer.lang.de.GermanLanguage
 import io.github.wilsonnet.droidsentenceminer.lang.en.EnglishLanguage
 import io.github.wilsonnet.droidsentenceminer.lang.fr.FrenchLanguage
 import io.github.wilsonnet.droidsentenceminer.lang.ja.JapaneseLanguage
+import io.github.wilsonnet.droidsentenceminer.library.LibraryProfile
 
 /**
  * Everything that differs between study languages, behind one small interface.
@@ -81,6 +82,9 @@ interface LanguageModule {
 
     /** Lookup behaviors the user may switch off in Settings (on by default), on top of [lookupFeatures]. */
     val lookupOptions: List<LookupOption> get() = emptyList()
+
+    /** The Public Library's sources and level bands for this language; null when it has none yet. */
+    val library: LibraryProfile? get() = null
 
     /** Longest surface, in characters, tried at one position while scanning. */
     val maxTermLength: Int

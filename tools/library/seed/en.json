@@ -1,0 +1,943 @@
+{
+ "language": "en",
+ "authors": [
+  {
+   "id": "austen",
+   "name": "Jane Austen",
+   "searchName": "Austen",
+   "born": 1775,
+   "died": 1817,
+   "master": true,
+   "bio": "She wrote six novels about money, marriage and good sense in country-house England, and made irony an art. Her sentences are long but perfectly balanced, and her dialogue still feels alive."
+  },
+  {
+   "id": "dickens",
+   "name": "Charles Dickens",
+   "searchName": "Dickens",
+   "born": 1812,
+   "died": 1870,
+   "master": true,
+   "bio": "The great storyteller of Victorian London, who worked in a factory as a boy and never forgot it. His books were published in monthly parts and read aloud to whole families: orphans, villains, comedy and outrage."
+  },
+  {
+   "id": "twain",
+   "name": "Mark Twain",
+   "searchName": "Twain",
+   "born": 1835,
+   "died": 1910,
+   "master": true,
+   "bio": "Samuel Clemens, a Mississippi riverboat pilot turned humorist, gave American literature its own voice: plain, funny, and full of real speech and dialect."
+  },
+  {
+   "id": "shakespeare",
+   "name": "William Shakespeare",
+   "searchName": "Shakespeare",
+   "born": 1564,
+   "died": 1616,
+   "master": true,
+   "bio": "Playwright and poet whose words still fill everyday English: 'break the ice', 'wild-goose chase', 'to be or not to be'. Early Modern English in verse: hard, and worth every line."
+  },
+  {
+   "id": "carroll",
+   "name": "Lewis Carroll",
+   "searchName": "Carroll",
+   "born": 1832,
+   "died": 1898,
+   "bio": "An Oxford mathematician who made up stories for a girl named Alice on a boat trip, full of logic games, puns and nonsense verse."
+  },
+  {
+   "id": "potter",
+   "name": "Beatrix Potter",
+   "searchName": "Potter",
+   "born": 1866,
+   "died": 1943,
+   "bio": "Naturalist, illustrator and farmer who wrote and painted small books about Peter Rabbit and his friends, in clear, precise English that never talks down to children."
+  },
+  {
+   "id": "baum",
+   "name": "L. Frank Baum",
+   "searchName": "Baum",
+   "born": 1856,
+   "died": 1919,
+   "bio": "He set out to write a modern American fairy tale and created the Land of Oz, then thirteen sequels for the children who wrote to him."
+  },
+  {
+   "id": "barrie",
+   "name": "J. M. Barrie",
+   "searchName": "Barrie",
+   "born": 1860,
+   "died": 1937,
+   "bio": "Scottish playwright who created Peter Pan, the boy who would not grow up, and gave the rights to a children's hospital."
+  },
+  {
+   "id": "nesbit",
+   "name": "Edith Nesbit",
+   "searchName": "Nesbit",
+   "born": 1858,
+   "died": 1924,
+   "bio": "She invented the modern children's adventure: ordinary siblings, real family troubles and a touch of magic, told with warmth and jokes."
+  },
+  {
+   "id": "burnett",
+   "name": "Frances Hodgson Burnett",
+   "searchName": "Burnett",
+   "born": 1849,
+   "died": 1924,
+   "bio": "Born in Manchester, raised in Tennessee, she wrote bestsellers for children and adults; The Secret Garden was her favourite."
+  },
+  {
+   "id": "montgomery",
+   "name": "L. M. Montgomery",
+   "searchName": "Montgomery",
+   "born": 1874,
+   "died": 1942,
+   "bio": "Canadian author from Prince Edward Island whose talkative red-haired orphan Anne has been loved in dozens of languages, Japanese especially."
+  },
+  {
+   "id": "alcott",
+   "name": "Louisa May Alcott",
+   "searchName": "Alcott",
+   "born": 1832,
+   "died": 1888,
+   "bio": "She supported her family by writing, from thrillers under a pen name to Little Women, based on her own sisters."
+  },
+  {
+   "id": "kipling",
+   "name": "Rudyard Kipling",
+   "searchName": "Kipling",
+   "born": 1865,
+   "died": 1936,
+   "bio": "Born in Bombay, he wrote stories and poems of India and Empire, and for his own children the playful Just So Stories."
+  },
+  {
+   "id": "lofting",
+   "name": "Hugh Lofting",
+   "searchName": "Lofting",
+   "born": 1886,
+   "died": 1947,
+   "bio": "He began Doctor Dolittle as illustrated letters to his children from the trenches of the First World War."
+  },
+  {
+   "id": "grahame",
+   "name": "Kenneth Grahame",
+   "searchName": "Grahame",
+   "born": 1859,
+   "died": 1932,
+   "bio": "Secretary of the Bank of England who wrote bedtime stories for his son about Mole, Rat, Badger and the dreadful Mr. Toad."
+  },
+  {
+   "id": "wilde",
+   "name": "Oscar Wilde",
+   "searchName": "Wilde",
+   "born": 1854,
+   "died": 1900,
+   "bio": "Dublin-born wit of Victorian London: fairy tales, one novel, and comedies made of epigrams."
+  },
+  {
+   "id": "doyle",
+   "name": "Arthur Conan Doyle",
+   "searchName": "Doyle",
+   "born": 1859,
+   "died": 1930,
+   "bio": "A doctor who, while waiting for patients, created Sherlock Holmes, the detective who reasons from tiny details."
+  },
+  {
+   "id": "stevenson",
+   "name": "Robert Louis Stevenson",
+   "searchName": "Stevenson",
+   "born": 1850,
+   "died": 1894,
+   "bio": "Scottish adventurer and stylist: pirates, doubles, treasure maps, all in fast, clean prose."
+  },
+  {
+   "id": "london",
+   "name": "Jack London",
+   "searchName": "London",
+   "born": 1876,
+   "died": 1916,
+   "bio": "Sailor, gold-seeker and socialist who wrote about survival in the wild in direct, physical English."
+  },
+  {
+   "id": "wells",
+   "name": "H. G. Wells",
+   "searchName": "Wells",
+   "born": 1866,
+   "died": 1946,
+   "bio": "A draper's apprentice turned scientist who invented much of science fiction: time travel, alien invasion, invisibility."
+  },
+  {
+   "id": "shelley",
+   "name": "Mary Shelley",
+   "searchName": "Shelley",
+   "born": 1797,
+   "died": 1851,
+   "bio": "She began Frankenstein at eighteen, on a stormy night by Lake Geneva, and gave the world its first great science-fiction novel."
+  },
+  {
+   "id": "cbronte",
+   "name": "Charlotte Brontë",
+   "searchName": "Brontë",
+   "born": 1816,
+   "died": 1855,
+   "bio": "The eldest Brontë sister published Jane Eyre as 'Currer Bell': a passionate first-person voice that shocked and thrilled her readers."
+  },
+  {
+   "id": "ebronte",
+   "name": "Emily Brontë",
+   "searchName": "Brontë",
+   "born": 1818,
+   "died": 1848,
+   "bio": "Poet of the Yorkshire moors, who wrote one novel, Wuthering Heights, before dying at thirty."
+  },
+  {
+   "id": "abronte",
+   "name": "Anne Brontë",
+   "searchName": "Brontë",
+   "born": 1820,
+   "died": 1849,
+   "bio": "The youngest Brontë, a governess herself, wrote the plainest and most direct prose of the three sisters."
+  },
+  {
+   "id": "eliot",
+   "name": "George Eliot",
+   "searchName": "Eliot",
+   "born": 1819,
+   "died": 1880,
+   "bio": "Mary Ann Evans took a man's name to be taken seriously, and wrote Middlemarch, often called the greatest novel in English."
+  },
+  {
+   "id": "gaskell",
+   "name": "Elizabeth Gaskell",
+   "searchName": "Gaskell",
+   "born": 1810,
+   "died": 1865,
+   "bio": "A minister's wife in industrial Manchester who wrote about factory workers, small-town ladies and the North of England."
+  },
+  {
+   "id": "chopin",
+   "name": "Kate Chopin",
+   "searchName": "Chopin",
+   "born": 1850,
+   "died": 1904,
+   "bio": "Writer of Louisiana Creole life whose stories of women wanting freedom were condemned in her time and admired ever since."
+  },
+  {
+   "id": "gilman",
+   "name": "Charlotte Perkins Gilman",
+   "searchName": "Gilman",
+   "born": 1860,
+   "died": 1935,
+   "bio": "Feminist thinker and writer; her story The Yellow Wallpaper came from the 'rest cure' that nearly broke her."
+  },
+  {
+   "id": "wharton",
+   "name": "Edith Wharton",
+   "searchName": "Wharton",
+   "born": 1862,
+   "died": 1937,
+   "bio": "Born into old New York society, she wrote its sharpest portrait and was the first woman to win the Pulitzer Prize for fiction."
+  },
+  {
+   "id": "cather",
+   "name": "Willa Cather",
+   "searchName": "Cather",
+   "born": 1873,
+   "died": 1947,
+   "bio": "She grew up among immigrant farmers on the Nebraska prairie and wrote their lives in calm, clear, beautiful prose."
+  },
+  {
+   "id": "woolf",
+   "name": "Virginia Woolf",
+   "searchName": "Woolf",
+   "born": 1882,
+   "died": 1941,
+   "bio": "Modernist who followed thoughts as they flow; also a great essayist on women and writing."
+  },
+  {
+   "id": "mansfield",
+   "name": "Katherine Mansfield",
+   "searchName": "Mansfield",
+   "born": 1888,
+   "died": 1923,
+   "bio": "New Zealand-born master of the short story: small moments, sharp feelings, perfect details."
+  },
+  {
+   "id": "melville",
+   "name": "Herman Melville",
+   "searchName": "Melville",
+   "born": 1819,
+   "died": 1891,
+   "bio": "Former sailor whose whaling epic failed in his lifetime and is now one of the great American novels."
+  },
+  {
+   "id": "hawthorne",
+   "name": "Nathaniel Hawthorne",
+   "searchName": "Hawthorne",
+   "born": 1804,
+   "died": 1864,
+   "bio": "New England writer haunted by his Puritan ancestors; sin, guilt and secrets in rich, formal prose."
+  },
+  {
+   "id": "poe",
+   "name": "Edgar Allan Poe",
+   "searchName": "Poe",
+   "born": 1809,
+   "died": 1849,
+   "bio": "Inventor of the detective story and master of horror: short tales, unreliable narrators and dark music."
+  },
+  {
+   "id": "fitzgerald",
+   "name": "F. Scott Fitzgerald",
+   "searchName": "Fitzgerald",
+   "born": 1896,
+   "died": 1940,
+   "bio": "Voice of the Jazz Age: parties, money and longing, in some of the most beautiful sentences in American English."
+  },
+  {
+   "id": "stoker",
+   "name": "Bram Stoker",
+   "searchName": "Stoker",
+   "born": 1847,
+   "died": 1912,
+   "bio": "Irish theatre manager who told the vampire story in letters and diaries, and created Dracula."
+  },
+  {
+   "id": "swift",
+   "name": "Jonathan Swift",
+   "searchName": "Swift",
+   "born": 1667,
+   "died": 1745,
+   "bio": "Dean of St Patrick's in Dublin and the fiercest satirist in English; Gulliver's Travels mocks everyone."
+  },
+  {
+   "id": "joyce",
+   "name": "James Joyce",
+   "searchName": "Joyce",
+   "born": 1882,
+   "died": 1941,
+   "bio": "The Dubliner who remade the novel; Dubliners, his first book, shows ordinary lives in plain, precise prose."
+  },
+  {
+   "id": "ohenry",
+   "name": "O. Henry",
+   "searchName": "Henry",
+   "born": 1862,
+   "died": 1910,
+   "bio": "William Sydney Porter wrote hundreds of short stories about New York's ordinary people, each with a twist at the end."
+  },
+  {
+   "id": "hardy",
+   "name": "Thomas Hardy",
+   "searchName": "Hardy",
+   "born": 1840,
+   "died": 1928,
+   "bio": "Novelist and poet of rural Wessex, where fate is cruel and the countryside is drawn with love."
+  },
+  {
+   "id": "conrad",
+   "name": "Joseph Conrad",
+   "searchName": "Conrad",
+   "born": 1857,
+   "died": 1924,
+   "bio": "A Polish sailor who learned English in his twenties and became one of its great stylists."
+  }
+ ],
+ "books": [
+  {
+   "id": "peter-rabbit",
+   "title": "The Tale of Peter Rabbit",
+   "author": "potter",
+   "sourceId": "14838",
+   "genre": "children",
+   "level": 1,
+   "pick": true,
+   "summary": "Peter disobeys his mother and squeezes into Mr. McGregor's garden. A few hundred words, but every one is the right word: the perfect very first book."
+  },
+  {
+   "id": "benjamin-bunny",
+   "title": "The Tale of Benjamin Bunny",
+   "author": "potter",
+   "sourceId": "14407",
+   "genre": "children",
+   "level": 1,
+   "summary": "Peter's cousin Benjamin takes him back to the garden to get his lost clothes. Short, funny and beautifully exact."
+  },
+  {
+   "id": "dolittle",
+   "title": "The Story of Doctor Dolittle",
+   "author": "lofting",
+   "sourceId": "501",
+   "genre": "children",
+   "level": 1,
+   "summary": "A kind doctor learns to talk to animals and sails to Africa to cure the sick monkeys. Simple sentences, gentle humour."
+  },
+  {
+   "id": "just-so",
+   "title": "Just So Stories",
+   "author": "kipling",
+   "sourceId": "2781",
+   "genre": "children",
+   "level": 2,
+   "summary": "How the Elephant got his trunk, how the Camel got his hump. Playful stories made to be read aloud, full of invented words."
+  },
+  {
+   "id": "oz",
+   "title": "The Wonderful Wizard of Oz",
+   "author": "baum",
+   "sourceId": "55",
+   "genre": "children",
+   "level": 2,
+   "pick": true,
+   "summary": "A cyclone carries Dorothy from Kansas to Oz, where she follows the yellow brick road with a Scarecrow, a Tin Woodman and a Cowardly Lion. Plain, clear storytelling."
+  },
+  {
+   "id": "alice",
+   "title": "Alice's Adventures in Wonderland",
+   "author": "carroll",
+   "sourceId": "11",
+   "genre": "children",
+   "level": 2,
+   "pick": true,
+   "summary": "Alice follows a White Rabbit down a hole into a world of shrinking, growing, mad tea parties and a furious Queen. Easy sentences; the puns and logic games are the challenge."
+  },
+  {
+   "id": "railway-children",
+   "title": "The Railway Children",
+   "author": "nesbit",
+   "sourceId": "1874",
+   "genre": "children",
+   "level": 2,
+   "summary": "When their father is taken away, three children move to the country beside a railway line and find adventure and friendship."
+  },
+  {
+   "id": "peter-pan",
+   "title": "Peter Pan",
+   "author": "barrie",
+   "sourceId": "16",
+   "genre": "children",
+   "level": 2,
+   "summary": "Wendy, John and Michael fly to Neverland with Peter Pan to meet the Lost Boys, mermaids and Captain Hook."
+  },
+  {
+   "id": "secret-garden",
+   "title": "The Secret Garden",
+   "author": "burnett",
+   "sourceId": "113",
+   "genre": "children",
+   "level": 2,
+   "summary": "A spoiled, lonely orphan finds a locked garden on a Yorkshire estate and brings it, and herself, back to life. Some Yorkshire dialect."
+  },
+  {
+   "id": "little-princess",
+   "title": "A Little Princess",
+   "author": "burnett",
+   "sourceId": "146",
+   "genre": "children",
+   "level": 2,
+   "summary": "Sara is the richest girl at a London boarding school, until her father dies and she becomes a servant in the attic."
+  },
+  {
+   "id": "anne",
+   "title": "Anne of Green Gables",
+   "author": "montgomery",
+   "sourceId": "45",
+   "genre": "novel",
+   "level": 3,
+   "pick": true,
+   "summary": "An elderly brother and sister want a boy to help on their farm and get Anne Shirley instead: talkative, imaginative and always in trouble."
+  },
+  {
+   "id": "little-women",
+   "title": "Little Women",
+   "author": "alcott",
+   "sourceId": "514",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Meg, Jo, Beth and Amy grow up during the American Civil War while their father is away. Warm, funny and sad."
+  },
+  {
+   "id": "happy-prince",
+   "title": "The Happy Prince and Other Tales",
+   "author": "wilde",
+   "sourceId": "902",
+   "genre": "fairy-tale",
+   "level": 2,
+   "summary": "A golden statue and a swallow give away everything to the poor. Five fairy tales, simple on the surface and deeply moving."
+  },
+  {
+   "id": "tom-sawyer",
+   "title": "The Adventures of Tom Sawyer",
+   "author": "twain",
+   "sourceId": "74",
+   "genre": "novel",
+   "level": 3,
+   "pick": true,
+   "summary": "Tom paints fences, skips school, witnesses a murder and gets lost in a cave in a little town on the Mississippi."
+  },
+  {
+   "id": "huck-finn",
+   "title": "Adventures of Huckleberry Finn",
+   "author": "twain",
+   "sourceId": "76",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Huck escapes his father and floats down the Mississippi on a raft with Jim, who is escaping slavery. Told entirely in Huck's dialect."
+  },
+  {
+   "id": "christmas-carol",
+   "title": "A Christmas Carol",
+   "author": "dickens",
+   "sourceId": "46",
+   "genre": "novella",
+   "level": 4,
+   "pick": true,
+   "summary": "Three ghosts visit the miser Scrooge on Christmas Eve. Dickens at his shortest: the best door into his world."
+  },
+  {
+   "id": "oliver-twist",
+   "title": "Oliver Twist",
+   "author": "dickens",
+   "sourceId": "730",
+   "genre": "novel",
+   "level": 4,
+   "summary": "An orphan runs away from the workhouse to London and falls in with Fagin's gang of child pickpockets."
+  },
+  {
+   "id": "great-expectations",
+   "title": "Great Expectations",
+   "author": "dickens",
+   "sourceId": "1400",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Pip, a poor village boy, is given money by a secret benefactor to become a gentleman, and learns what really matters."
+  },
+  {
+   "id": "two-cities",
+   "title": "A Tale of Two Cities",
+   "author": "dickens",
+   "sourceId": "98",
+   "genre": "novel",
+   "level": 5,
+   "summary": "'It was the best of times, it was the worst of times.' London and Paris during the French Revolution."
+  },
+  {
+   "id": "pride",
+   "title": "Pride and Prejudice",
+   "author": "austen",
+   "sourceId": "1342",
+   "genre": "novel",
+   "level": 4,
+   "pick": true,
+   "summary": "Elizabeth Bennet and the proud Mr. Darcy misjudge each other completely. The most loved novel in English, and its sharpest dialogue."
+  },
+  {
+   "id": "emma",
+   "title": "Emma",
+   "author": "austen",
+   "sourceId": "158",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Emma Woodhouse is rich, clever and sure she knows who should marry whom. She is wrong about almost everything."
+  },
+  {
+   "id": "persuasion",
+   "title": "Persuasion",
+   "author": "austen",
+   "sourceId": "105",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Eight years after she was persuaded to refuse him, Anne Elliot meets Captain Wentworth again. Austen's most tender book."
+  },
+  {
+   "id": "northanger",
+   "title": "Northanger Abbey",
+   "author": "austen",
+   "sourceId": "121",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Catherine loves Gothic horror novels and expects mysteries everywhere at Northanger Abbey. Austen's funniest book, and her shortest."
+  },
+  {
+   "id": "sense",
+   "title": "Sense and Sensibility",
+   "author": "austen",
+   "sourceId": "161",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Two sisters, calm Elinor and passionate Marianne, face love and money troubles after their father dies."
+  },
+  {
+   "id": "treasure-island",
+   "title": "Treasure Island",
+   "author": "stevenson",
+   "sourceId": "120",
+   "genre": "adventure",
+   "level": 3,
+   "summary": "Young Jim Hawkins finds a pirate's treasure map and sails with Long John Silver, a cook who may be something worse."
+  },
+  {
+   "id": "jekyll",
+   "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+   "author": "stevenson",
+   "sourceId": "43",
+   "genre": "novella",
+   "level": 4,
+   "summary": "A lawyer investigates the link between his respected friend Dr. Jekyll and the violent Mr. Hyde. Short and gripping."
+  },
+  {
+   "id": "sherlock",
+   "title": "The Adventures of Sherlock Holmes",
+   "author": "doyle",
+   "sourceId": "1661",
+   "genre": "mystery",
+   "level": 3,
+   "pick": true,
+   "summary": "Twelve cases for Holmes and Watson. Each story is about an hour: a perfect unit for learners."
+  },
+  {
+   "id": "hound",
+   "title": "The Hound of the Baskervilles",
+   "author": "doyle",
+   "sourceId": "2852",
+   "genre": "mystery",
+   "level": 3,
+   "summary": "A legendary hound haunts a family on the foggy Devon moors. Holmes's most famous case."
+  },
+  {
+   "id": "call-wild",
+   "title": "The Call of the Wild",
+   "author": "london",
+   "sourceId": "215",
+   "genre": "adventure",
+   "level": 3,
+   "summary": "Buck, a pet dog in California, is stolen and sold as a sled dog in the Klondike gold rush, and slowly answers the call of the wild."
+  },
+  {
+   "id": "white-fang",
+   "title": "White Fang",
+   "author": "london",
+   "sourceId": "910",
+   "genre": "adventure",
+   "level": 3,
+   "summary": "The other way round: a wild wolf-dog in the Yukon slowly learns to trust people."
+  },
+  {
+   "id": "time-machine",
+   "title": "The Time Machine",
+   "author": "wells",
+   "sourceId": "35",
+   "genre": "science-fiction",
+   "level": 3,
+   "summary": "A Victorian inventor travels to the year 802,701 and finds humanity split into two strange races. Short and clear."
+  },
+  {
+   "id": "war-worlds",
+   "title": "The War of the Worlds",
+   "author": "wells",
+   "sourceId": "36",
+   "genre": "science-fiction",
+   "level": 4,
+   "summary": "Martians land in the English countryside and destroy everything in their way. The first alien invasion story."
+  },
+  {
+   "id": "gift-magi",
+   "title": "The Four Million",
+   "author": "ohenry",
+   "sourceId": "2776",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Twenty-five New York stories, including The Gift of the Magi: a poor young couple each sells their treasure to buy the other a Christmas present."
+  },
+  {
+   "id": "yellow-wallpaper",
+   "title": "The Yellow Wallpaper",
+   "author": "gilman",
+   "sourceId": "1952",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "A woman confined to a room 'for her nerves' begins to see something moving behind the wallpaper. Short, simple sentences, and chilling."
+  },
+  {
+   "id": "herland",
+   "title": "Herland",
+   "author": "gilman",
+   "sourceId": "32",
+   "genre": "science-fiction",
+   "level": 3,
+   "summary": "Three American men discover a hidden country of women only, and find their ideas about women tested at every turn. A funny utopia."
+  },
+  {
+   "id": "awakening",
+   "title": "The Awakening",
+   "author": "chopin",
+   "sourceId": "160",
+   "genre": "novel",
+   "level": 4,
+   "summary": "On holiday on the Gulf Coast, Edna Pontellier wakes up to her own desires and refuses to go back to the life expected of her."
+  },
+  {
+   "id": "ethan-frome",
+   "title": "Ethan Frome",
+   "author": "wharton",
+   "sourceId": "4517",
+   "genre": "novella",
+   "level": 3,
+   "summary": "A poor farmer in snowbound New England, trapped in a cold marriage, falls in love with his wife's young cousin. Short and stark."
+  },
+  {
+   "id": "age-innocence",
+   "title": "The Age of Innocence",
+   "author": "wharton",
+   "sourceId": "541",
+   "genre": "novel",
+   "level": 4,
+   "summary": "A young lawyer engaged to a perfect society girl falls for her unconventional cousin. Old New York's rules, drawn with razor-sharp irony."
+  },
+  {
+   "id": "antonia",
+   "title": "My Ántonia",
+   "author": "cather",
+   "sourceId": "242",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Jim remembers growing up on the Nebraska prairie with Ántonia, a Bohemian immigrant girl. Calm, clear prose full of landscape."
+  },
+  {
+   "id": "o-pioneers",
+   "title": "O Pioneers!",
+   "author": "cather",
+   "sourceId": "24",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Alexandra Bergson, a Swedish immigrant's daughter, makes the hard Nebraska land prosper when her brothers want to give up."
+  },
+  {
+   "id": "agnes-grey",
+   "title": "Agnes Grey",
+   "author": "abronte",
+   "sourceId": "767",
+   "genre": "novel",
+   "level": 4,
+   "summary": "A clergyman's daughter becomes a governess to spoiled, cruel children. Based on Anne's own life, in plain, direct English."
+  },
+  {
+   "id": "jane-eyre",
+   "title": "Jane Eyre",
+   "author": "cbronte",
+   "sourceId": "1260",
+   "genre": "novel",
+   "level": 4,
+   "pick": true,
+   "summary": "An orphan governess falls in love with her mysterious employer, Mr. Rochester, at Thornfield Hall, which hides a secret."
+  },
+  {
+   "id": "wuthering",
+   "title": "Wuthering Heights",
+   "author": "ebronte",
+   "sourceId": "768",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Heathcliff and Catherine's wild love, and Heathcliff's revenge across two generations, on the Yorkshire moors. Some thick Yorkshire dialect."
+  },
+  {
+   "id": "frankenstein",
+   "title": "Frankenstein",
+   "author": "shelley",
+   "sourceId": "84",
+   "genre": "science-fiction",
+   "level": 4,
+   "summary": "A young scientist creates life and abandons his creature, who learns to speak, read and hate. Told in letters and confessions."
+  },
+  {
+   "id": "cranford",
+   "title": "Cranford",
+   "author": "gaskell",
+   "sourceId": "394",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Gentle comedy about the ladies of a small English town who live by strict rules of elegant economy."
+  },
+  {
+   "id": "north-south",
+   "title": "North and South",
+   "author": "gaskell",
+   "sourceId": "4276",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Margaret Hale moves from the green South to a smoky mill town and clashes with the mill owner John Thornton."
+  },
+  {
+   "id": "middlemarch",
+   "title": "Middlemarch",
+   "author": "eliot",
+   "sourceId": "145",
+   "genre": "novel",
+   "level": 5,
+   "summary": "The lives, marriages and ambitions of a whole provincial town, centred on idealistic Dorothea Brooke. Long and wise."
+  },
+  {
+   "id": "silas-marner",
+   "title": "Silas Marner",
+   "author": "eliot",
+   "sourceId": "550",
+   "genre": "novel",
+   "level": 4,
+   "summary": "A lonely weaver loses his gold and finds a little girl on his doorstep. George Eliot's shortest novel."
+  },
+  {
+   "id": "garden-party",
+   "title": "The Garden Party, and Other Stories",
+   "author": "mansfield",
+   "sourceId": "1429",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "On the day of her family's party, Laura learns that a poor neighbour has died. Fifteen short stories of small, sharp moments."
+  },
+  {
+   "id": "dorian-gray",
+   "title": "The Picture of Dorian Gray",
+   "author": "wilde",
+   "sourceId": "174",
+   "genre": "novel",
+   "level": 4,
+   "summary": "A beautiful young man stays young while his portrait grows old and ugly with his sins. Witty, dark and full of epigrams."
+  },
+  {
+   "id": "earnest",
+   "title": "The Importance of Being Earnest",
+   "author": "wilde",
+   "sourceId": "844",
+   "genre": "drama",
+   "level": 3,
+   "summary": "Two young men invent false identities to escape their duties, and both call themselves Ernest. The funniest play in English."
+  },
+  {
+   "id": "dracula",
+   "title": "Dracula",
+   "author": "stoker",
+   "sourceId": "345",
+   "genre": "horror",
+   "level": 4,
+   "summary": "A young lawyer visits a count in Transylvania and discovers what he really is. Told in diaries, letters and newspaper clippings."
+  },
+  {
+   "id": "tell-tale",
+   "title": "The Works of Edgar Allan Poe, Volume 2",
+   "author": "poe",
+   "sourceId": "2148",
+   "genre": "horror",
+   "level": 4,
+   "summary": "The Tell-Tale Heart, The Fall of the House of Usher, The Masque of the Red Death and more: Poe's most famous tales of terror."
+  },
+  {
+   "id": "gatsby",
+   "title": "The Great Gatsby",
+   "author": "fitzgerald",
+   "sourceId": "64317",
+   "genre": "novel",
+   "level": 4,
+   "pick": true,
+   "summary": "Nick moves next door to the mysterious millionaire Jay Gatsby, who throws enormous parties to win back his lost love Daisy. Short, and every sentence shines."
+  },
+  {
+   "id": "dubliners",
+   "title": "Dubliners",
+   "author": "joyce",
+   "sourceId": "2814",
+   "genre": "short-story",
+   "level": 4,
+   "summary": "Fifteen stories of ordinary Dubliners, from childhood to old age, ending with The Dead."
+  },
+  {
+   "id": "mrs-dalloway",
+   "title": "Mrs Dalloway",
+   "author": "woolf",
+   "sourceId": "71865",
+   "genre": "novel",
+   "level": 5,
+   "summary": "One June day in London: Clarissa Dalloway prepares a party, and a war veteran struggles with his memories. Thoughts flow from mind to mind."
+  },
+  {
+   "id": "gulliver",
+   "title": "Gulliver's Travels",
+   "author": "swift",
+   "sourceId": "829",
+   "genre": "adventure",
+   "level": 5,
+   "summary": "A ship's surgeon is shipwrecked among tiny Lilliputians, giants, flying philosophers and wise horses. Adventure on top, satire underneath."
+  },
+  {
+   "id": "heart-darkness",
+   "title": "Heart of Darkness",
+   "author": "conrad",
+   "sourceId": "526",
+   "genre": "novella",
+   "level": 5,
+   "summary": "Marlow travels up the Congo River to find Kurtz, an ivory trader who has gone beyond all limits. Short, dense and dark."
+  },
+  {
+   "id": "tess",
+   "title": "Tess of the d'Urbervilles",
+   "author": "hardy",
+   "sourceId": "110",
+   "genre": "novel",
+   "level": 5,
+   "summary": "A poor country girl learns her family was once noble, and her life is ruined by the men around her and by fate."
+  },
+  {
+   "id": "scarlet-letter",
+   "title": "The Scarlet Letter",
+   "author": "hawthorne",
+   "sourceId": "25344",
+   "genre": "novel",
+   "level": 5,
+   "summary": "In Puritan Boston, Hester Prynne must wear a red A for adultery, and refuses to name the father of her child."
+  },
+  {
+   "id": "bartleby",
+   "title": "Bartleby, the Scrivener",
+   "author": "melville",
+   "sourceId": "11231",
+   "genre": "short-story",
+   "level": 4,
+   "summary": "A copyist in a Wall Street office answers every request with 'I would prefer not to.' Strange, funny and sad."
+  },
+  {
+   "id": "moby-dick",
+   "title": "Moby-Dick; or, The Whale",
+   "author": "melville",
+   "sourceId": "2701",
+   "genre": "novel",
+   "level": 5,
+   "pick": true,
+   "summary": "'Call me Ishmael.' Captain Ahab hunts the white whale that took his leg. Adventure, philosophy and encyclopedia of whaling in one huge book."
+  },
+  {
+   "id": "romeo",
+   "title": "Romeo and Juliet",
+   "author": "shakespeare",
+   "sourceId": "1513",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Two young lovers from feuding families in Verona. The best-known love story in English, in verse."
+  },
+  {
+   "id": "macbeth",
+   "title": "Macbeth",
+   "author": "shakespeare",
+   "sourceId": "1533",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Three witches tell a Scottish general he will be king, and his wife helps him make it happen. Shakespeare's shortest tragedy."
+  },
+  {
+   "id": "hamlet",
+   "title": "Hamlet, Prince of Denmark",
+   "author": "shakespeare",
+   "sourceId": "1524",
+   "genre": "drama",
+   "level": 5,
+   "summary": "The prince's father's ghost asks for revenge on his uncle, now king. Doubt, madness and the most quoted lines in English."
+  }
+ ]
+}

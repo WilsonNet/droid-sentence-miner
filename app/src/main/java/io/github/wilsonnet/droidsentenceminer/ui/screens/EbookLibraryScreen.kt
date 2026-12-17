@@ -80,7 +80,8 @@ data class EbookList(
 )
 
 /**
- * The ebook library: today's reading, the book to continue, and every book as a cover.
+ * The ebook library: today's reading, the book to continue, the way into the Public Library
+ * ([publicLibraryLanguage] names the study language; null when it has none), and every book as a cover.
  */
 @Suppress("FunctionName") // Composables are PascalCase.
 @Composable
@@ -89,6 +90,8 @@ fun EbookLibraryScreen(
     isLoading: Boolean,
     onOpen: (EbookEntity) -> Unit,
     modifier: Modifier = Modifier,
+    publicLibraryLanguage: String? = null,
+    onOpenPublicLibrary: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val library = remember { EbookLibrary.from(context) }
@@ -128,6 +131,11 @@ fun EbookLibraryScreen(
             item(span = {
                 GridItemSpan(maxLineSpan)
             }) { ContinueReading(book = continueBook, onOpen = { onOpen(continueBook) }) }
+        }
+        if (publicLibraryLanguage != null) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                PublicLibraryCard(languageName = publicLibraryLanguage, onOpen = onOpenPublicLibrary)
+            }
         }
         if (books.items.isEmpty() && !isLoading && !importState.isRunning) {
             item(span = { GridItemSpan(maxLineSpan) }) { EmptyLibrary(onAdd = addBooks) }

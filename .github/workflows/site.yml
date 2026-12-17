@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "app/src/main/assets/library/*.json"
       - ".github/workflows/site.yml"
   workflow_dispatch:
 

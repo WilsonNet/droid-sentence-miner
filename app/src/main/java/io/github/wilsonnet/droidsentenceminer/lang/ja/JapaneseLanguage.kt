@@ -17,6 +17,7 @@ object JapaneseLanguage : LanguageModule {
     override val sample = "日本語を読む"
     override val usesSpaces = false
     override val supportsMeikiOcr = true
+    override val library = JAPANESE_LIBRARY
     override val wordAudioSources =
         listOf(WordAudioSource.JAPANESE_POD_101, WordAudioSource.JAPANESE_POD_101_SEARCH, WordAudioSource.JISHO)
     override val maxTermLength = 16

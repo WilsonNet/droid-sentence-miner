@@ -30,10 +30,12 @@ import androidx.core.content.FileProvider
 import io.github.wilsonnet.droidsentenceminer.AppContainer
 import io.github.wilsonnet.droidsentenceminer.book.TakePagePhoto
 import io.github.wilsonnet.droidsentenceminer.ebook.EbookLibrary
+import io.github.wilsonnet.droidsentenceminer.lang.Languages
 import java.io.File
 
 /**
- * The Book tab: the ebook library, an open book, or the paper-page photo reader ([BookScreen]).
+ * The Book tab: the ebook library, the Public Library of free classics in the study language
+ * ([PublicLibraryScreen]), an open book, or the paper-page photo reader ([BookScreen]).
  * [onReaderOpenChange] tells the app to hide its navigation while a book is open.
  *
  * Paper pages come from the navigation's Snap action (see [rememberPageCamera]): the photo arrives in
@@ -48,6 +50,9 @@ fun BookTab(modifier: Modifier = Modifier, onReaderOpenChange: (Boolean) -> Unit
     val books by remember { library.db.dao().observeBooks() }.collectAsState(initial = null)
     var openBookId by rememberSaveable { mutableStateOf<Long?>(null) }
     var isPaperOpen by rememberSaveable { mutableStateOf(false) }
+    var isPublicLibraryOpen by rememberSaveable { mutableStateOf(false) }
+    val languageCode by container.languageChoice.collectAsState()
+    val language = Languages.byCode(languageCode)
     val sharedPhoto by container.sharedBookPhoto.collectAsState()
     val readerOpenChange by rememberUpdatedState(onReaderOpenChange)
 
@@ -69,12 +74,23 @@ fun BookTab(modifier: Modifier = Modifier, onReaderOpenChange: (Boolean) -> Unit
             PaperPage(onBack = { isPaperOpen = false }, modifier = modifier)
         }
 
+        isPublicLibraryOpen && language.library != null -> {
+            PublicLibraryScreen(
+                language = language,
+                onBack = { isPublicLibraryOpen = false },
+                onOpenBook = { openBookId = it },
+                modifier = modifier,
+            )
+        }
+
         else -> {
             EbookLibraryScreen(
                 books = EbookList(books.orEmpty()),
                 isLoading = books == null,
                 onOpen = { openBookId = it.id },
                 modifier = modifier,
+                publicLibraryLanguage = language.displayName.takeIf { language.library != null },
+                onOpenPublicLibrary = { isPublicLibraryOpen = true },
             )
         }
     }
