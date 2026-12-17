@@ -1,4 +1,5 @@
 ---
+import heroManga from "../assets/screenshots/hero-manga.jpg";
 import libraryHome from "../assets/screenshots/library-home.jpg";
 import libraryLadder from "../assets/screenshots/library-ladder.jpg";
 import mangaAfter from "../assets/screenshots/manga-after.jpg";
@@ -237,7 +238,7 @@ const installationSteps = [
             </p>
           </div>
 
-          <div class="relative mx-auto w-full max-w-[38rem]">
+          <div class="relative mx-auto w-full max-w-[34rem]">
             <div
               class="absolute top-1/2 left-1/2 size-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-pine-300/30 blur-3xl"
               aria-hidden="true"
@@ -246,7 +247,7 @@ const installationSteps = [
 
             <div class="relative flex justify-center">
               <div
-                class="glass-card animate-float absolute -top-10 -left-6 z-20 hidden w-52 rounded-2xl p-4 sm:block"
+                class="glass-card animate-float absolute top-[22rem] -left-4 z-20 hidden w-52 rounded-2xl p-4 sm:block"
                 aria-hidden="true"
               >
                 <div class="flex items-center gap-2.5">
@@ -265,31 +266,15 @@ const installationSteps = [
                 </div>
               </div>
 
-              <figure class="relative z-10 w-full">
-                <div
-                  class="overflow-hidden rounded-[1.6rem] border border-line bg-ink shadow-lift ring-1 ring-black/5"
-                >
-                  <video
-                    class="aspect-[3/2] w-full"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="auto"
-                    poster={withBase("media/nightshade-mining-poster.jpg")}
-                    data-demo-video
-                    aria-label="Mining the word 手薄 from Nightshade, a PC visual novel running through DroidDeck on a Xiaomi Pad 7"
-                  >
-                    <source src={withBase("media/nightshade-mining.mp4")} type="video/mp4" />
-                  </video>
-                </div>
-                <figcaption class="mt-4 text-xs text-muted">
-                  Nightshade (PC) in DroidDeck on a Xiaomi Pad 7: tap 手薄 → definition → Anki → ✓ In Anki
-                </figcaption>
-              </figure>
+              <PhoneFrame
+                image={heroManga}
+                alt="Droid Sentence Miner reading Black Jack ni Yoroshiku in the manga reader: 実験 in a speech bubble is highlighted and its definitions from 広辞苑 and Supaidex are open, already in Anki."
+                class="relative z-10"
+                priority
+              />
 
               <div
-                class="glass-card animate-float-slow absolute -right-6 bottom-2 z-20 hidden w-56 rounded-2xl p-4 sm:block"
+                class="glass-card animate-float-slow absolute right-0 bottom-10 z-20 hidden w-56 rounded-2xl p-4 sm:block"
                 style="animation-delay: -4s"
                 aria-hidden="true"
               >
@@ -335,6 +320,56 @@ const installationSteps = [
             </ul>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="visual-novels" class="scroll-mt-24 overflow-hidden border-t border-line bg-ink py-20 text-white sm:py-28">
+      <div class="shell grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div data-reveal>
+          <p class="text-[0.7rem] font-semibold tracking-[0.18em] text-pine-300 uppercase">
+            Made for DroidDeck
+          </p>
+          <h2 class="mt-4 text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl">
+            Your PC visual novels, mined on Android.
+          </h2>
+          <p class="mt-5 text-lg leading-8 text-white/65">
+            Run a Steam visual novel through DroidDeck and Droid Sentence Miner reads every line in the
+            dialogue box as it settles. Tap a word on the game itself, and the card gets the sentence, a
+            screenshot and the character's voice, recorded through the microphone fallback because
+            DroidDeck blocks audio capture.
+          </p>
+          <a
+            href={withBase("games-and-video/")}
+            class="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-pine-200 transition-colors hover:text-white"
+          >
+            Games and video
+            <Icon
+              name="arrow-right"
+              size={15}
+              class="transition-transform duration-300 ease-apple group-hover:translate-x-1"
+            />
+          </a>
+        </div>
+        <figure data-reveal>
+          <div class="overflow-hidden rounded-[1.6rem] border border-white/10 bg-black shadow-lift">
+            <video
+              class="aspect-video w-full"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster={withBase("media/nightshade-mining-poster.jpg")}
+              data-demo-video
+              aria-label="Mining the word 手薄 from Nightshade, a PC visual novel running through DroidDeck on a Xiaomi Pad 7"
+            >
+              <source src={withBase("media/nightshade-mining.mp4")} type="video/mp4" />
+            </video>
+          </div>
+          <figcaption class="mt-4 text-xs text-white/50">
+            Nightshade (PC) in DroidDeck on a Xiaomi Pad 7: tap 手薄 → definition → Anki → ✓ In Anki
+          </figcaption>
+        </figure>
       </div>
     </section>
 

@@ -77,6 +77,18 @@ Commons, one SRT cue per TTS line. Stage it with `run-as … cat > files/videos/
 `cmd uimode night no`, then restore `yes` (the app follows the system theme). The marketing site is
 light, so feature-page heroes use light shots; the landing's dark pine band keeps dark ones.
 
+No black bars on the website: the manga hero (`hero-manga.jpg`) is the manga reader in *Scroll*
+layout (pages edge to edge; *Single* letterboxes a page on a phone; set the user's layout back
+after), scrolled so the page's white top margin sits under the status bar. Photo-reader and
+DroidDeck recordings carry UI bands (reader hint header; DroidDeck's black status strip and
+Steam/keyboard/⋯ bar): crop them (`nightshade-mining.mp4` = `crop=1280:718:0:68`, 16:9).
+Pick a lookup whose header is clean: 昨日 came back "volitional", 勝ちだ "past".
+
+`public/og.png` (1200×630 social card) is an HTML page rendered with headless Chrome
+(`--window-size=1200,630 --allow-file-access-from-files`): Inter from `@fontsource-variable`,
+the logo, `hero-manga.jpg` in a CSS phone frame, the landing's two glass cards. Refresh it
+whenever the hero shot changes.
+
 ## Demo videos
 
 `screenrecord` has no audio and stops on static screens — script the taps so something moves.
