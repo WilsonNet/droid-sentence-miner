@@ -187,7 +187,7 @@ Endpoints: `/state`, `/scan`, `/frame.png`, `/ocr` (`l,t,r,b` crops the file fir
 `/install_dict?id=jitendex|jmnedict|pixiv-light` (background install; progress in `/state.dictInstall`),
 `/drive_list?url=` (public Drive folder listing), `/install_drive?url=` (public Drive file, same progress),
 `/anki_notes?word=` (field-level card verification via the AnkiDroid provider),
-`/anki_meta` (decks + note types), `/ebook?import=|delete=` (ebook library), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`, `/local_audio?term=&reading=&load=1`.
+`/anki_meta` (decks + note types), `/ebook?import=|delete=|pinch=` (ebook library, pinch injection), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`, `/local_audio?term=&reading=&load=1`.
 Regions are screen fractions.
 See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes.
 
@@ -859,7 +859,16 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   Inspect the page with `scratchpad`-style CDP: forward
   `localabstract:webview_devtools_remote_<pid>` and pick the attached page with the largest height.
   `/ebook?import=<app-private path>` imports, `?delete=<id>` removes, no args lists books and
-  settings.
+  settings, `?pinch=<scale>&hold=&span=` runs a two-finger pinch (adb has no multitouch,
+  `sendevent` is SELinux-denied, `Instrumentation` needs INJECT_EVENTS: it dispatches into the
+  root view). Page drag traps (`reader.js`): a `transform` on `#book` (the whole book is one
+  layer) froze the WebView's frames for ~18 s — move it with `scrollLeft` (tiled, 120 Hz); re-read
+  `scrollLeft` before trusting `R.x`, a relayout clamps it. A WebView at `alpha 0` gets no frames
+  (Android skips drawing it), so anything waiting on rAF stalls — `PinchSize` covers it at 0.02
+  and `dsmApply` lays out synchronously. Touches reach a scaled view in its own (scaled)
+  coordinates — `EbookPinch` multiplies spans by `scaleX`, and doesn't use `ScaleGestureDetector`
+  (ignores spans < 27 mm). Appending chapters between `await fetch`es re-laid the growing book
+  every frame (5.8 s → 115 ms with `Promise.all` + one fragment; `R.timings` has the steps).
 - **New debug endpoints go in `debug/DebugExtras.kt`** (routed by one `if` before `DebugApi`'s
   `when`): adding a `when` branch, or editing any branch, resurfaces ~90 baselined findings.
 

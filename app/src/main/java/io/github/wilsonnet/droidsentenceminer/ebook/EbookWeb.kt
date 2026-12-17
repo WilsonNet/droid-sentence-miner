@@ -196,6 +196,9 @@ interface EbookEvents {
 
     /** The page moved: close the lookup popup. */
     fun onScrolled()
+
+    /** New settings are laid out and drawn. */
+    fun onRelaid()
 }
 
 /** The `dsm` object of the reader page: forwards its calls to [events] on the main thread. */
@@ -234,5 +237,11 @@ class EbookBridge(private val events: EbookEvents) {
     @JavascriptInterface
     fun scrolled() {
         main.post { events.onScrolled() }
+    }
+
+    /** `dsm.relaid()`. */
+    @JavascriptInterface
+    fun relaid() {
+        main.post { events.onRelaid() }
     }
 }

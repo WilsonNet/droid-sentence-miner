@@ -44,7 +44,12 @@ MediaProjection ──► ScreenCaptureManager ──► AutoOcrController ─�
   is one WebView (`EbookPage`) loaded from `https://ebook.invalid/` and answered by
   `EbookWeb.intercept` (`book/…` from the folder, `reader/…` from assets). `reader.js` fetches every
   spine document into one `#book`, counts characters without `rt`/`rp` (ttsu's position model),
-  and lays pages out as CSS columns one screen long (vertical-rl columns overflow downward). Taps
+  and lays pages out as one horizontal strip of screen-sized pages: CSS columns for horizontal text,
+  and for vertical-rl one column per row with `column-wrap: wrap` + `column-height`, so rows (pages)
+  wrap right to left. A drag scrolls the strip (`scrollLeft`, negative for tategaki) under the
+  finger and a rAF cubic ease settles it; the edge pull is a `translateX` on `body`. Pinch is
+  native (`EbookPinch` on the WebView, `PinchSize`): the view is scaled as a preview, the new size
+  goes through `dsmApply`, which relays out synchronously and calls `dsm.relaid()`. Taps
   send the line text, index and character rect over the `dsm` bridge; Kotlin runs
   `TermLookup.wordAt`, highlights the word with the CSS Custom Highlight API and opens
   `WordLookupPopup`. Settings are JSON in SharedPreferences `ebook_reader`.

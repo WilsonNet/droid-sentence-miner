@@ -11,8 +11,16 @@ versions are the `v*` tags that publish a signed APK on
   from files or Google Drive (several at once) and kept in a library with covers, progress and a
   *Continue reading* card.
   - Vertical (tategaki) or horizontal text: the book's own direction, or forced either way.
-  - Page turning or continuous scrolling. Swipe or tap the page edge to turn; the volume keys can
-    turn pages too.
+  - Page turning or continuous scrolling. Drag a page and it follows your finger, the next one
+    sliding in beside it, also in vertical text, where pages lie right to left. Let go past a fifth
+    of the page or flick to turn; anything less springs back. A touch on a sliding page catches
+    it. A long press then a drag turns the page too (it no longer selects text). Pulling past the
+    first or last page gives a little and springs back. Tapping the page edge or the volume keys
+    slides the page as well.
+  - **Pinch to change the text size**, in pages or scrolling: the page grows or shrinks under
+    your fingers with the size it will land on shown at the top (a light tick per step), and on
+    release the book is laid out at that size, still at the same place.
+  - Books open in about a second (a 300,000-character novel took about 6 s).
   - Four page themes (Paper, Sepia, Dusk, Night), Mincho or Gothic, and text size (12–44),
     line spacing and margin sliders. Furigana can be shown, faint (revealed on tap) or hidden.
   - Tap any word to look it up in the same popup as everywhere else. *+ Anki* mines it with its

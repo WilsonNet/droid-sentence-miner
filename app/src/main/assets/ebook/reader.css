@@ -32,15 +32,30 @@ html, body {
 .vertical #book { writing-mode: vertical-rl; text-orientation: mixed; }
 .horizontal #book { writing-mode: horizontal-tb; }
 
-/* Pages: CSS columns one screen long; the app scrolls the container one column (screen) at a time. */
+/* Pages: one strip of screen-sized pages that reader.js scrolls under the finger. Horizontal text:
+   columns, left to right. Tategaki: one column per row and rows wrapping right to left
+   (column-wrap), so its pages also sit side by side and a horizontal drag turns them. */
 .paged #book {
   overflow: hidden;
+  overflow-anchor: none;
   column-fill: auto;
   column-gap: calc(var(--m) * 2);
   padding: var(--m);
 }
 .paged.horizontal #book { column-width: calc(var(--vw) - var(--m) * 2); }
-.paged.vertical #book { column-width: calc(var(--vh) - var(--m) * 2); }
+.paged.vertical #book {
+  column-width: calc(var(--vh) - var(--m) * 2);
+  column-height: calc(var(--vw) - var(--m) * 2);
+  column-wrap: wrap;
+  row-gap: calc(var(--m) * 2);
+}
+
+/* Paged: every touch is the reader's (drag, tap). Scrolled: the browser pans along the book.
+   Pinch is handled by the app. No text selection: a long press then a drag turns the page. */
+html { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.paged, .paged body { touch-action: none; }
+.scrolled.horizontal, .scrolled.horizontal body { touch-action: pan-y; }
+.scrolled.vertical, .scrolled.vertical body { touch-action: pan-x; }
 
 .scrolled.horizontal #book { overflow-x: hidden; overflow-y: auto; padding: var(--m); }
 .scrolled.vertical #book { overflow-x: auto; overflow-y: hidden; padding: var(--m); }

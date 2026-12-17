@@ -6,6 +6,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -28,6 +29,7 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -167,6 +169,7 @@ fun EbookReaderScreen(book: EbookEntity, onClose: () -> Unit, modifier: Modifier
     }
 
     val pageHolder = remember { arrayOfNulls<EbookPage>(1) }
+    val pinchHolder = remember { arrayOfNulls<PinchSize>(1) }
     val events =
         remember(book.id) {
             object : EbookEvents {
@@ -223,6 +226,10 @@ fun EbookReaderScreen(book: EbookEntity, onClose: () -> Unit, modifier: Modifier
                     lookup = null
                     isHudVisible = false
                 }
+
+                override fun onRelaid() {
+                    pinchHolder[0]?.onRelaid()
+                }
             }
         }
     val page =
@@ -235,6 +242,21 @@ fun EbookReaderScreen(book: EbookEntity, onClose: () -> Unit, modifier: Modifier
             pageHolder[0] = created
             created
         }
+    val pinch =
+        remember(page) {
+            val created =
+                PinchSize(view = page.webView) { size ->
+                    lookup = null
+                    page.clearHighlight()
+                    settings = settings.copy(fontSize = size)
+                    EbookSettings.save(context, settings)
+                    page.apply(EbookWeb.config(settings = settings, isVertical = settings.isVertical(current)))
+                }
+            page.setPinch(created)
+            pinchHolder[0] = created
+            created
+        }
+    pinch.baseSize = settings.fontSize
 
     DisposableEffect(page) {
         onDispose {
@@ -256,7 +278,16 @@ fun EbookReaderScreen(book: EbookEntity, onClose: () -> Unit, modifier: Modifier
     Box(modifier.fillMaxSize().background(pageColor)) {
         AndroidView(
             factory = { page.webView },
-            modifier = Modifier.fillMaxSize().onGloballyPositioned { pageOrigin = it.positionInWindow() },
+            modifier =
+            Modifier
+                .fillMaxSize()
+                .onGloballyPositioned { pageOrigin = it.positionInWindow() }
+                .pageTurnEdges(density = density),
+        )
+        PinchSizeBadge(
+            pinch = pinch,
+            theme = settings.theme,
+            modifier = Modifier.align(Alignment.TopCenter).padding(top = 48.dp),
         )
         if (!isLoaded) {
             CircularProgressIndicator(color = Color(settings.theme.muted), modifier = Modifier.align(Alignment.Center))

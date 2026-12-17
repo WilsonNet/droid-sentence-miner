@@ -194,8 +194,16 @@ Everything the app does, in detail. The short version is in the [README](../READ
   *Continue reading* card. Modelled on ttsu reader:
   - The whole book is one document, and the position is counted in characters (furigana left
     out), so it survives font and layout changes.
-  - Vertical (tategaki) or horizontal text: the book's own direction or forced. Pages (swipe, tap
-    the page edge, or the volume keys) or continuous scrolling.
+  - Vertical (tategaki) or horizontal text: the book's own direction or forced. Pages or
+    continuous scrolling. A dragged page follows the finger with the next one beside it (tategaki
+    pages lie right to left, so they turn the same way); release past 18 % of the page or flick
+    (> 0.35 px/ms) to turn, else it springs back; touching a sliding page catches it; a long press
+    then a drag also turns (no text selection); the first/last page gives a little and springs
+    back. Tapping the page edge and the volume keys slide too. The middle of both screen edges is
+    excluded from the Back gesture, so a tategaki swipe from the left edge turns the page.
+  - Pinch changes the text size (12–44): the page scales live under the fingers with a badge
+    showing the size it lands on (haptic tick per step), then the book is laid out again at that
+    size, keeping the reading position.
   - Paper, Sepia, Dusk and Night themes; Mincho or Gothic; size 12–44, line spacing and margins.
     Furigana shown, faint (tap reveals it) or hidden.
   - Tap a word: the usual lookup popup opens at the word, which is highlighted. *+ Anki* mines it

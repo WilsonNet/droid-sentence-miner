@@ -15,6 +15,7 @@ import io.github.wilsonnet.droidsentenceminer.ebook.EbookEvents
 import io.github.wilsonnet.droidsentenceminer.ebook.EbookWeb
 import org.json.JSONObject
 import java.io.File
+import java.lang.ref.WeakReference
 
 /**
  * The reader's WebView and the calls into `reader.js`. Created once per open book; [onReady]
@@ -29,6 +30,7 @@ internal class EbookPage(context: Context, bookDir: File, events: EbookEvents, o
     var isVolumeKeyPaging: Boolean = false
 
     init {
+        current = WeakReference(webView)
         webView.setBackgroundColor(Color.TRANSPARENT)
         webView.isVerticalScrollBarEnabled = false
         webView.isHorizontalScrollBarEnabled = false
@@ -59,6 +61,12 @@ internal class EbookPage(context: Context, bookDir: File, events: EbookEvents, o
 
     /** Turns [delta] pages (or screens, when scrolling). */
     fun turn(delta: Int) = run("dsmTurn($delta)")
+
+    /** Hands two-finger pinches over the page to [listener] instead of the WebView. */
+    @SuppressLint("ClickableViewAccessibility") // Takes only pinches; taps and clicks stay the WebView's.
+    fun setPinch(listener: EbookPinch.Listener) {
+        webView.setOnTouchListener(EbookPinch(listener = listener))
+    }
 
     /** Removes the looked-up word's highlight. */
     fun clearHighlight() = run("dsmClearHighlight()")
@@ -103,11 +111,16 @@ internal class EbookPage(context: Context, bookDir: File, events: EbookEvents, o
         }
     }
 
-    private companion object {
-        const val FULL_ZOOM = 100
+    /** The open reader's page, for the debug API's gesture injection. */
+    internal companion object {
+        private const val FULL_ZOOM = 100
 
-        // `evaluateJavascript` hands back the returned string JSON-encoded (a quoted string), or "null".
-        fun parseRect(result: String?): Rect? {
+        /** The last reader page created (the open book while one is open). */
+        var current: WeakReference<WebView> = WeakReference(null)
+            private set
+
+        /** The box `dsmHighlight` returned: `evaluateJavascript` hands it back JSON-encoded (a quoted string), or "null". */
+        internal fun parseRect(result: String?): Rect? {
             val quoted = result?.takeIf { it.length > 2 && it != "null" }
             val inner = quoted?.let { JSONObject("{\"v\":$it}").optString("v") }
             val json = inner?.let { runCatching { JSONObject(it) }.getOrNull() }

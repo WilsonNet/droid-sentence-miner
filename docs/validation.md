@@ -347,3 +347,23 @@ USB install prompt) and smoke-tested the fresh release app:
   (`io.github.wilsonnet.droidsentenceminer.debug`) remains installed with Supaidex
   (437,367 terms, enabled). Tablet left unlocked (`stay_on_while_plugged_in=15`,
   `screen_off_timeout=2147483647`).
+
+## Ebook reader gestures (Xiaomi Pad 7 `c2bd6564`, WebView 159, 2026-12-17)
+
+Books: 吾輩は猫である (296,309 characters, tategaki) and Alice's Adventures in Wonderland
+(123,531, horizontal). Frame times are `requestAnimationFrame` deltas recorded over DevTools
+(`localabstract:webview_devtools_remote_<pid>`) during `adb shell input swipe`.
+
+- **Drag**: strip moved by `scrollLeft` — no frame over 40 ms during drags in either direction
+  (120 Hz, 8–9 ms frames). The first attempt (a `transform` on `#book`) got no frame for ~18 s
+  after the first move.
+- **Turn decisions** (`input swipe`, page 3): 700 px in 300 ms → next page; 300 px in 700 ms →
+  springs back; 100 px in 80 ms (flick) → next; reverse 700 px → previous; 700 px in 1200 ms →
+  next; DOWN, 1 s hold, then drag → next page, no selection, no popup.
+- **Edge**: pulling back on the first page moves the page 42 CSS px for a 600 px drag and springs
+  back.
+- **Pinch** (`/ebook?pinch=`): 27 → 34 (×1.25), 34 → 20 (×0.6), 20 → 26 (×1.3); after each
+  relayout the saved character is on screen. Scroll mode: same, position kept.
+- **Layout**: vertical relayout 187–192 ms with `column-wrap` vs 250–292 ms with the old stacked
+  columns; open (`R.timings`): load 5,824 → 115 ms, index 67–75 ms, fonts 425–831 ms.
+- Tap on a word still opens the lookup popup (先達, highlighted).

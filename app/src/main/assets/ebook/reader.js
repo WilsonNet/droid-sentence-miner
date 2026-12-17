@@ -6,8 +6,21 @@ const COUNTABLE = /[\p{L}\p{N}]/gu;
 const BLOCKS = 'p,li,h1,h2,h3,h4,h5,h6,blockquote,td,th,dd,dt,figcaption,div,section';
 const CONTEXT_CHARS = 160;
 const QUIET_MS = 400;
-const SWIPE_PX = 40;
 const EDGE_ZONE = 0.18;
+// Page drag: movement before a touch becomes a drag, share of a page or finger speed (px/ms) that
+// turns it, pull past the first/last page, and the settle animation.
+const SLOP_PX = 8;
+const TURN_SHARE = 0.18;
+const FLING_SPEED = 0.35;
+const EDGE_PULL = 0.28;
+const VELOCITY_WINDOW_MS = 90;
+const TURN_MS = 240;
+const SETTLE_MIN_MS = 140;
+const SETTLE_MAX_MS = 330;
+// The settle eases out cubically, so it leaves at 3× its average speed: it lasts long enough to
+// start at the finger's speed.
+const SETTLE_SLOPE = 3;
+const NO_CLICK_MS = 350;
 
 const R = {
   root: null,
@@ -19,7 +32,13 @@ const R = {
   page: 0,
   position: 0,
   tap: null,
-  touch: null,
+  drag: null,
+  x: 0,
+  pages: 0,
+  settleToken: 0,
+  animating: false,
+  noClickUntil: 0,
+  scrollNotified: false,
   scrollTimer: 0,
   ready: false,
 };
@@ -40,29 +59,30 @@ function encodePath(path) {
 
 // ---- Loading ---------------------------------------------------------------------------------
 
+// Fetches every chapter at once and adds them to the page in one go: appending them one by one
+// between fetches let a frame lay out the growing book after each (5.8 s for a 300 k-character novel).
 async function loadBook(spine) {
   const paths = new Map(spine.map((p, i) => [p, i]));
+  const urls = spine.map((p) => new URL('book/' + encodePath(p), location.origin + '/'));
+  const texts = await Promise.all(urls.map((url) => fetch(url).then((r) => r.text()).catch(() => null)));
+  const book = document.createDocumentFragment();
   for (let i = 0; i < spine.length; i++) {
-    const url = new URL('book/' + encodePath(spine[i]), location.origin + '/');
-    let text = '';
-    try {
-      text = await (await fetch(url)).text();
-    } catch (e) {
-      continue;
-    }
+    const text = texts[i];
+    if (text === null) continue;
     let doc = new DOMParser().parseFromString(text, 'application/xhtml+xml');
     if (doc.querySelector('parsererror') || !doc.body) doc = new DOMParser().parseFromString(text, 'text/html');
     const body = doc.body || doc.documentElement;
     body.querySelectorAll('script,style,link,meta,title').forEach((n) => n.remove());
-    rewrite(body, url, i, paths);
+    rewrite(body, urls[i], i, paths);
     const section = document.createElement('section');
     section.className = 'dsm-chapter';
     section.id = 'dsm-s' + i;
     while (body.firstChild) section.appendChild(document.adoptNode(body.firstChild));
     const hasPicture = !!section.querySelector('img,svg,image');
     if (countIn(section.textContent) === 0) section.classList.add(hasPicture ? 'dsm-picture' : 'dsm-blank');
-    R.root.appendChild(section);
+    book.appendChild(section);
   }
+  R.root.appendChild(book);
 }
 
 // Resolves pictures against their document, prefixes ids per chapter and turns book links into jumps.
@@ -166,18 +186,28 @@ function rectOf(node, offset) {
 function isVertical() { return R.cfg.vertical; }
 function isPaged() { return R.cfg.paged; }
 function margin() { return R.cfg.margin; }
-function step() { return isVertical() ? window.innerHeight : window.innerWidth; }
+
+// Pages lie side by side in one strip that moves under a fixed screen: leftwards for horizontal
+// text (columns), rightwards for tategaki (column rows wrapping right to left). [forward] is the
+// direction the strip moves to bring the next page in; x is how far it has moved (the negated
+// scrollLeft, which tategaki counts from 0 down).
+function step() { return window.innerWidth; }
+function forward() { return isVertical() ? 1 : -1; }
+function restX(page) { return forward() * page * step(); }
 
 function pageCount() {
-  const extent = isVertical() ? R.root.scrollHeight : R.root.scrollWidth;
-  return Math.max(1, Math.ceil((extent - 2) / step()));
+  if (!R.pages) R.pages = Math.max(1, Math.ceil((R.root.scrollWidth - 2) / step()));
+  return R.pages;
 }
+
+function invalidatePages() { R.pages = 0; }
 
 // Viewport units are 0 in a WebView that was laid out before it had a size: measure instead.
 function measureViewport() {
   const s = document.documentElement.style;
   s.setProperty('--vw', window.innerWidth + 'px');
   s.setProperty('--vh', window.innerHeight + 'px');
+  invalidatePages();
 }
 
 function applyConfig(cfg) {
@@ -200,13 +230,69 @@ function applyConfig(cfg) {
   s.setProperty('--lh', String(cfg.lineHeight));
   s.setProperty('--m', cfg.margin + 'px');
   s.setProperty('--font', cfg.font);
+  R.settleToken++;
+  R.animating = false;
+  if (cfg.paged) R.root.scrollTop = 0;
+  setPull(0);
 }
 
-function setPage(page, report) {
+// Moves the strip by its scroll offset. A transform on the book would be cheaper in theory, but a
+// layer the size of the whole book stalled the compositor for seconds; scrolling is tiled.
+function setX(x) {
+  R.x = x;
+  R.root.scrollLeft = -x;
+}
+
+// A pull past the first or last page moves the whole page (the scroll offset stops at its ends).
+function setPull(px) {
+  const st = document.body.style;
+  st.transform = px ? 'translateX(' + px + 'px)' : '';
+}
+
+// Eases the strip to [x] over [ms] (cubic ease-out, one scroll write per frame), then reports.
+function settle(x, ms, report) {
+  const token = ++R.settleToken;
+  const from = R.x;
+  const pull = R.pull || 0;
+  const t0 = performance.now();
+  const done = () => {
+    R.animating = false;
+    R.pull = 0;
+    setPull(0);
+    setX(x);
+    if (report) reportPosition();
+  };
+  if (!(ms > 0) || (from === x && !pull)) {
+    done();
+    return;
+  }
+  R.animating = true;
+  const frame = (now) => {
+    if (token !== R.settleToken) return;
+    const p = Math.min(1, (now - t0) / ms);
+    const k = 1 - Math.pow(1 - p, 3);
+    if (p >= 1) {
+      done();
+      return;
+    }
+    setX(from + (x - from) * k);
+    R.pull = pull * (1 - k);
+    setPull(R.pull);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+function setPage(page, report, ms) {
   R.page = Math.max(0, Math.min(page, pageCount() - 1));
-  if (isVertical()) R.root.scrollTop = R.page * step();
-  else R.root.scrollLeft = R.page * step();
-  if (report) reportPosition();
+  settle(restX(R.page), ms || 0, report);
+}
+
+// Where x lies between the first and last page.
+function stripBounds() {
+  const a = restX(0);
+  const b = restX(pageCount() - 1);
+  return [Math.min(a, b), Math.max(a, b)];
 }
 
 function goTo(chars, report) {
@@ -214,8 +300,12 @@ function goTo(chars, report) {
   if (!loc) return;
   const rect = rectOf(loc.node, loc.offset);
   if (isPaged()) {
-    const along = isVertical() ? rect.top + rect.height / 2 + R.root.scrollTop : rect.left + rect.width / 2 + R.root.scrollLeft;
-    setPage(Math.floor(along / step()), false);
+    // The character's place in the strip, as if it stood still. A relayout moves the scroll
+    // offset itself (it is clamped to the new width), so read it rather than trust R.x.
+    R.x = -R.root.scrollLeft;
+    const x0 = rect.left + rect.width / 2 - R.x;
+    const along = isVertical() ? step() - x0 : x0;
+    setPage(Math.floor(along / step()), false, 0);
   } else if (isVertical()) {
     R.root.scrollLeft += rect.right - (window.innerWidth - margin());
   } else {
@@ -242,26 +332,30 @@ function nodeRects(node) {
   return range.getClientRects();
 }
 
-// Whether a box lies wholly before / after the screen in reading order.
+// Whether a box lies wholly before / after the screen in reading order. Tategaki reads right to
+// left in both layouts; horizontal pages lie left to right, a horizontal scroll top to bottom.
 function isBefore(r) {
-  if (isPaged()) return isVertical() ? r.bottom <= 0 : r.right <= 0;
-  return isVertical() ? r.left >= window.innerWidth : r.bottom <= 0;
+  if (isVertical()) return r.left >= window.innerWidth;
+  return isPaged() ? r.right <= 0 : r.bottom <= 0;
 }
 
 function isAfter(r) {
-  if (isPaged()) return isVertical() ? r.top >= window.innerHeight : r.left >= window.innerWidth;
-  return isVertical() ? r.right <= 0 : r.top >= window.innerHeight;
+  if (isVertical()) return r.right <= 0;
+  return isPaged() ? r.left >= window.innerWidth : r.top >= window.innerHeight;
 }
 
-// Index of the first text node that is not wholly before the screen (binary search: nodes are in order).
+// Index of the first text node that is not wholly before the screen (binary search: nodes are in
+// order). Nodes with no box (collapsed whitespace, hidden chapters) take the next drawn node's.
 function firstVisibleNode() {
   let lo = 0;
   let hi = R.nodes.length;
   while (lo < hi) {
     const mid = (lo + hi) >> 1;
-    const rects = nodeRects(R.nodes[mid]);
-    const last = rects.length ? rects[rects.length - 1] : null;
-    if (!last || isBefore(last)) lo = mid + 1;
+    let j = mid;
+    let rects = nodeRects(R.nodes[j]);
+    while (!rects.length && j + 1 < hi) rects = nodeRects(R.nodes[++j]);
+    if (!rects.length) hi = mid;
+    else if (isBefore(rects[rects.length - 1])) lo = j + 1;
     else hi = mid;
   }
   return lo;
@@ -353,7 +447,7 @@ function contextOf(hit) {
 }
 
 function onClick(e) {
-  if (!R.ready) return;
+  if (!R.ready || performance.now() < R.noClickUntil) return;
   const link = e.target.closest && e.target.closest('.dsm-link');
   if (link) {
     e.preventDefault();
@@ -397,34 +491,122 @@ function clearHighlight() {
 function turn(delta) {
   clearHighlight();
   dsm.scrolled();
-  setPage(R.page + delta, true);
+  setPage(R.page + delta, true, TURN_MS);
 }
 
-function onTouchStart(e) {
-  const t = e.touches[0];
-  R.touch = t ? { x: t.clientX, y: t.clientY } : null;
+// ---- Page drag ---------------------------------------------------------------------------------
+
+// The strip follows the finger; a pull past the first or last page gives way less.
+function dragTo(dx) {
+  const x = R.drag.startX + dx;
+  const [lo, hi] = stripBounds();
+  const inside = Math.max(lo, Math.min(x, hi));
+  R.pull = (x - inside) * EDGE_PULL;
+  setX(inside);
+  setPull(R.pull);
 }
 
-function onTouchEnd(e) {
-  const start = R.touch;
-  const t = e.changedTouches[0];
-  R.touch = null;
-  if (!start || !t || !isPaged()) return;
-  const dx = t.clientX - start.x;
-  const dy = t.clientY - start.y;
-  if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-  // Tategaki pages advance leftwards: a swipe to the right turns forward.
-  const forward = isVertical() ? dx > 0 : dx < 0;
-  turn(forward ? 1 : -1);
+function onPointerDown(e) {
+  if (!R.ready || !isPaged() || !e.isPrimary) return;
+  const isCaught = R.animating;
+  if (isCaught) {
+    // A touch on a moving page holds it where it is.
+    R.settleToken++;
+    R.animating = false;
+    R.noClickUntil = performance.now() + NO_CLICK_MS;
+  } else {
+    R.x = -R.root.scrollLeft;
+  }
+  const startX = R.x + (R.pull || 0) / EDGE_PULL;
+  R.drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, startX, isActive: false, isCaught, samples: [] };
+}
+
+function onPointerMove(e) {
+  const d = R.drag;
+  if (!d || e.pointerId !== d.id) return;
+  const dx = e.clientX - d.x0;
+  const dy = e.clientY - d.y0;
+  if (!d.isActive) {
+    if (Math.abs(dx) < SLOP_PX || Math.abs(dx) < Math.abs(dy)) return;
+    d.isActive = true;
+    // Start from the finger, not from where the slop was crossed.
+    d.x0 = e.clientX - Math.sign(dx) * SLOP_PX * 0.5;
+    clearHighlight();
+    dsm.scrolled();
+  }
+  const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  for (const c of events.length ? events : [e]) d.samples.push([c.timeStamp, c.clientX]);
+  const cut = e.timeStamp - VELOCITY_WINDOW_MS;
+  while (d.samples.length > 2 && d.samples[0][0] < cut) d.samples.shift();
+  dragTo(e.clientX - d.x0);
+}
+
+// Finger speed along x in px/ms over the last few samples.
+function velocity(d) {
+  const s = d.samples;
+  if (s.length < 2) return 0;
+  const first = s[0];
+  const last = s[s.length - 1];
+  const dt = last[0] - first[0];
+  return dt > 0 ? (last[1] - first[1]) / dt : 0;
+}
+
+// The page a release lands on: a flick turns whatever the distance, a slow drag past a share of the
+// page turns, anything shorter springs back.
+function releasePage(d) {
+  const at = R.page + (R.x - restX(R.page)) / (forward() * step());
+  const speed = velocity(d) * forward();
+  let page;
+  if (speed > FLING_SPEED) page = Math.floor(at) + 1;
+  else if (speed < -FLING_SPEED) page = Math.ceil(at) - 1;
+  else if (at - R.page > TURN_SHARE) page = Math.ceil(at - TURN_SHARE);
+  else if (R.page - at > TURN_SHARE) page = Math.floor(at + TURN_SHARE);
+  else page = R.page;
+  return Math.max(0, Math.min(page, pageCount() - 1));
+}
+
+function settleMs(d, page) {
+  const distance = Math.abs(restX(page) - R.x - (R.pull || 0));
+  const speed = Math.abs(velocity(d));
+  const byDistance = SETTLE_MIN_MS + (SETTLE_MAX_MS - SETTLE_MIN_MS) * Math.min(1, distance / step());
+  const bySpeed = speed > 0 ? (SETTLE_SLOPE * distance) / speed : byDistance;
+  return Math.max(SETTLE_MIN_MS, Math.min(byDistance, bySpeed, SETTLE_MAX_MS));
+}
+
+function onPointerUp(e) {
+  const d = R.drag;
+  if (!d || e.pointerId !== d.id) return;
+  R.drag = null;
+  if (!d.isActive && !d.isCaught) return;
+  R.noClickUntil = performance.now() + NO_CLICK_MS;
+  const page = releasePage(d);
+  const hasMoved = page !== R.page;
+  R.page = page;
+  settle(restX(page), settleMs(d, page), hasMoved || d.isCaught);
+}
+
+// The system took the touch (a pinch, a back gesture): the page goes back where it was.
+function onPointerCancel(e) {
+  const d = R.drag;
+  if (!d || e.pointerId !== d.id) return;
+  R.drag = null;
+  if (d.isActive || d.isCaught) settle(restX(R.page), SETTLE_MIN_MS, d.isCaught);
 }
 
 function onScroll() {
   // Scrolls that goTo makes itself are not reading.
   if (isPaged() || performance.now() < R.quietUntil) return;
-  clearHighlight();
-  dsm.scrolled();
+  // Once per scroll, not per frame: each call crosses to the app.
+  if (!R.scrollNotified) {
+    R.scrollNotified = true;
+    clearHighlight();
+    dsm.scrolled();
+  }
   clearTimeout(R.scrollTimer);
-  R.scrollTimer = setTimeout(reportPosition, 250);
+  R.scrollTimer = setTimeout(() => {
+    R.scrollNotified = false;
+    reportPosition();
+  }, 250);
 }
 
 // ---- App interface -----------------------------------------------------------------------------
@@ -434,33 +616,50 @@ async function dsmInit(cfg) {
   R.root = document.getElementById('book');
   if (cfg.lang) document.documentElement.lang = cfg.lang;
   applyConfig(cfg);
+  // How long each step of opening took, in ms (read over DevTools: R.timings).
+  const lap = (() => { let t = performance.now(); R.timings = {}; return (k) => { const n = performance.now(); R.timings[k] = Math.round(n - t); t = n; }; })();
   await loadBook(cfg.spine);
+  lap('load');
   buildIndex();
+  lap('index');
   const toc = cfg.toc.map((href) => {
     const el = document.getElementById(href);
     if (!el) return -1;
     const i = nodeIndexFrom(el);
     return i < R.nodes.length ? R.starts[i] : R.total;
   });
+  lap('toc');
   await document.fonts.ready;
+  lap('fonts');
   // Lay out only once the WebView has a size (a 0×0 page reads every position as 0).
   while (!window.innerWidth || !window.innerHeight) await new Promise((done) => requestAnimationFrame(done));
   measureViewport();
   R.ready = true;
   R.root.addEventListener('scroll', onScroll, { passive: true });
+  // Pictures that finish loading can add pages.
+  R.root.addEventListener('load', invalidatePages, true);
   document.addEventListener('click', onClick);
-  document.addEventListener('touchstart', onTouchStart, { passive: true });
-  document.addEventListener('touchend', onTouchEnd, { passive: true });
+  document.addEventListener('pointerdown', onPointerDown, { passive: true });
+  document.addEventListener('pointermove', onPointerMove, { passive: true });
+  document.addEventListener('pointerup', onPointerUp, { passive: true });
+  document.addEventListener('pointercancel', onPointerCancel, { passive: true });
+  // A long press neither selects text nor opens a menu: holding and then dragging turns the page.
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('selectstart', (e) => e.preventDefault());
   window.addEventListener('resize', relayout);
   goTo(cfg.position, false);
+  lap('layout');
   dsm.loaded(R.total, JSON.stringify(toc));
   announce();
 }
 
+// Lays the book out again at once (reading a box forces the layout) and tells the app: it may be
+// covering the page, and a covered WebView gets no animation frames to wait for.
 function dsmApply(cfg) {
   const keep = R.position;
   applyConfig(Object.assign({}, R.cfg, cfg));
-  requestAnimationFrame(() => requestAnimationFrame(() => goTo(keep, true)));
+  goTo(keep, true);
+  dsm.relaid();
 }
 
 function dsmGoTo(chars) { clearHighlight(); goTo(chars, true); }

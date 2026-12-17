@@ -26,6 +26,7 @@ internal object EbookDebug {
         val library = EbookLibrary.from(app)
         val importPath = params["import"]
         val deleteId = params["delete"]?.toLongOrNull()
+        if (params.containsKey("pinch")) return PinchDebug.pinch(params)
         return runBlocking {
             when {
                 importPath != null -> {

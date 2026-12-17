@@ -87,6 +87,7 @@ All GET, all JSON (except `frame.png`). Regions are screen fractions unless note
 | `/anki_notes?word=&model=` | Find notes by first field via the AnkiDroid provider; returns every field name → value, plus tags. Defaults to the configured model |
 | `/anki_meta` | AnkiDroid decks and note types as id → name maps |
 | `/ebook?import=` · `?delete=` · (none) | Ebook library without the picker: import an EPUB/HTMLZ the app can read (copy it into `files/` with `run-as` first), delete a book by id, or list books (total/position/bookmark chars, time and characters read) and the reader settings |
+| `/ebook?pinch=<scale>&hold=<ms>&span=<px>&x=&y=` | Two-finger pinch dispatched into the open reader's window (fingers `span` px apart, default 400, around `x,y`, ending `scale`× apart, down `hold` ms): changes the text size like real fingers. Screenshot during `hold` to see the preview badge |
 | `/startoverlay`, `/stopoverlay` | Start/stop the floating overlay service |
 | `/autoocr?on=1` / `?on=0` | Start/stop auto OCR on the saved region (if `captureReady` is already true, starts in place without bringing `MainActivity` to the front; otherwise starts the service and asks for consent) |
 | `/set_anki?provider=&deck=&model=&glossary=` | Set the Anki backend, target deck, note type, glossary mode (`glossary-first` default, `glossary-no-dictionary`, `glossary`; legacy `firstdict=1`) |
