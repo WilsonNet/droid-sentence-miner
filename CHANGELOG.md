@@ -6,6 +6,8 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+## [0.20.0] — 2026-12-17
+
 ### Added
 - **Public library** in the Books tab: free classics written in your study language, picked by
   hand and sorted in five levels, from your first native book to the great masterpieces. Tap
@@ -594,7 +596,8 @@ First release.
 - Microphone fallback for apps that block audio capture; typewriter-text handling for visual novels.
 - Tablet/landscape layout with a navigation rail.
 
-[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.19.0...HEAD
+[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.20.0...HEAD
+[0.20.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.17.2...v0.18.0
 [0.17.2]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.17.1...v0.17.2
