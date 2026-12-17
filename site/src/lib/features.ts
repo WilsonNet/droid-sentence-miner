@@ -10,6 +10,13 @@ export interface FeaturePage {
 
 export const featurePages: readonly FeaturePage[] = [
   {
+    blurb:
+      "PC visual novels in DroidDeck, any game or video: tap the line, mine it with the voice.",
+    icon: "scan",
+    name: "Games and video",
+    slug: "games-and-video",
+  },
+  {
     blurb: "Free classics in your study language, graded in five levels, one tap to read.",
     icon: "library",
     name: "Public library",
@@ -32,11 +39,5 @@ export const featurePages: readonly FeaturePage[] = [
     icon: "subtitles",
     name: "Video player",
     slug: "video-player",
-  },
-  {
-    blurb: "OCR any game or video, tap the line, mine it with the character's voice.",
-    icon: "scan",
-    name: "Games and video",
-    slug: "games-and-video",
   },
 ];

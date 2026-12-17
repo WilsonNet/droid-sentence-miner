@@ -1,5 +1,4 @@
 ---
-import bookReader from "../assets/screenshots/book-reader.jpg";
 import libraryHome from "../assets/screenshots/library-home.jpg";
 import libraryLadder from "../assets/screenshots/library-ladder.jpg";
 import mangaAfter from "../assets/screenshots/manga-after.jpg";
@@ -170,7 +169,7 @@ const installationSteps = [
               class="hero-rise inline-flex items-center gap-2 rounded-full border border-pine-200/80 bg-white/55 px-3.5 py-1.5 text-[0.7rem] font-medium tracking-[0.02em] text-pine-800 shadow-sm backdrop-blur-sm"
             >
               <span class="size-1.5 rounded-full bg-pine-500 animate-pulse-soft"></span>
-              Android · Yomitan dictionaries · Anki
+              PC visual novels on Android · DroidDeck · Anki
             </p>
 
             <h1
@@ -184,9 +183,9 @@ const installationSteps = [
               class="hero-rise mt-7 max-w-xl text-lg leading-8 text-muted sm:text-xl sm:leading-9"
               style="animation-delay: 120ms"
             >
-              Droid Sentence Miner reads the text in your games, videos and manga, gives you
-              Yomitan dictionaries in one tap, and sends sentence cards — with the character's
-              voice and a screenshot — straight to Anki.
+              Play your PC visual novels on Android with DroidDeck, tap any word in the dialogue box,
+              and send a sentence card — with the character's voice and a screenshot — straight to
+              Anki. Games, videos, manga and books work the same way, with your Yomitan dictionaries.
             </p>
 
             <div
@@ -238,7 +237,7 @@ const installationSteps = [
             </p>
           </div>
 
-          <div class="relative mx-auto w-full max-w-[34rem]">
+          <div class="relative mx-auto w-full max-w-[38rem]">
             <div
               class="absolute top-1/2 left-1/2 size-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-pine-300/30 blur-3xl"
               aria-hidden="true"
@@ -247,7 +246,7 @@ const installationSteps = [
 
             <div class="relative flex justify-center">
               <div
-                class="glass-card animate-float absolute top-24 -left-4 z-20 hidden w-52 rounded-2xl p-4 sm:block"
+                class="glass-card animate-float absolute -top-10 -left-6 z-20 hidden w-52 rounded-2xl p-4 sm:block"
                 aria-hidden="true"
               >
                 <div class="flex items-center gap-2.5">
@@ -266,15 +265,31 @@ const installationSteps = [
                 </div>
               </div>
 
-              <PhoneFrame
-                image={bookReader}
-                alt="Droid Sentence Miner reading a manga page: the word お願い is selected and its Yomitan definition is open beside it, with an Anki button."
-                class="relative z-10"
-                priority
-              />
+              <figure class="relative z-10 w-full">
+                <div
+                  class="overflow-hidden rounded-[1.6rem] border border-line bg-ink shadow-lift ring-1 ring-black/5"
+                >
+                  <video
+                    class="aspect-[3/2] w-full"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    poster={withBase("media/nightshade-mining-poster.jpg")}
+                    data-demo-video
+                    aria-label="Mining the word 手薄 from Nightshade, a PC visual novel running through DroidDeck on a Xiaomi Pad 7"
+                  >
+                    <source src={withBase("media/nightshade-mining.mp4")} type="video/mp4" />
+                  </video>
+                </div>
+                <figcaption class="mt-4 text-xs text-muted">
+                  Nightshade (PC) in DroidDeck on a Xiaomi Pad 7: tap 手薄 → definition → Anki → ✓ In Anki
+                </figcaption>
+              </figure>
 
               <div
-                class="glass-card animate-float-slow absolute right-0 bottom-24 z-20 hidden w-56 rounded-2xl p-4 sm:block"
+                class="glass-card animate-float-slow absolute -right-6 bottom-2 z-20 hidden w-56 rounded-2xl p-4 sm:block"
                 style="animation-delay: -4s"
                 aria-hidden="true"
               >
@@ -943,12 +958,11 @@ const installationSteps = [
               Real sessions
             </p>
             <h2 class="mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
-              Watch a card get made.
+              The same tap on YouTube.
             </h2>
             <p class="mt-5 text-lg leading-8 text-muted">
-              Two recordings on a Xiaomi Pad 7. Tap a word in a visual novel, then in a burned-in
-              YouTube subtitle. Both cards get the sentence, a screenshot, word audio and the
-              character's voice.
+              Not only games. Here a burned-in YouTube subtitle on a Xiaomi Pad 7: pause, tap the
+              word, and the card gets the sentence, a screenshot, word audio and the speaker's voice.
             </p>
           </div>
           <a
@@ -966,36 +980,7 @@ const installationSteps = [
           </a>
         </div>
 
-        <div class="mt-12 grid gap-6 lg:grid-cols-2">
-          <figure class="reveal" data-reveal>
-            <div
-              class="overflow-hidden rounded-[1.6rem] border border-line bg-ink shadow-lift ring-1 ring-black/5"
-            >
-              <video
-                class="aspect-[3/2] w-full"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster={withBase("media/nightshade-mining-poster.jpg")}
-                data-demo-video
-                aria-label="Mining the word 手薄 from Nightshade, a visual novel running through DroidDeck"
-              >
-                <source src={withBase("media/nightshade-mining.mp4")} type="video/mp4" />
-              </video>
-            </div>
-            <figcaption class="mt-4 flex flex-col gap-1 sm:flex-row sm:justify-between">
-              <div>
-                <p class="text-sm font-semibold">Visual novel · Nightshade</p>
-                <p class="mt-1 text-xs text-muted">
-                  Tap 手薄 in the dialogue box → definition → Anki → ✓ In Anki
-                </p>
-              </div>
-              <span class="text-[0.65rem] text-muted">DroidDeck · Xiaomi Pad 7</span>
-            </figcaption>
-          </figure>
-
+        <div class="mt-12 mx-auto max-w-4xl">
           <figure class="reveal" style="--reveal-delay: 80ms" data-reveal>
             <div
               class="overflow-hidden rounded-[1.6rem] border border-line bg-ink shadow-lift ring-1 ring-black/5"
