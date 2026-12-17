@@ -188,6 +188,9 @@ interface EbookEvents {
     /** The reading position moved to [chars]; [page] of [pages] in page mode ([pages] = 0 when scrolling). */
     fun onPosition(chars: Int, page: Int, pages: Int)
 
+    /** A finger landed on character [index] of [text] (the line `onTap` will send if it lifts there). */
+    fun onPress(text: String, index: Int)
+
     /** A character was tapped. */
     fun onTap(tap: EbookTap)
 
@@ -225,6 +228,12 @@ class EbookBridge(private val events: EbookEvents) {
     fun tap(text: String, index: Int, left: Float, top: Float, width: Float, height: Float) {
         val tap = EbookTap(text = text, index = index, left = left, top = top, width = width, height = height)
         main.post { events.onTap(tap) }
+    }
+
+    /** `dsm.press(text, index)`. */
+    @JavascriptInterface
+    fun press(text: String, index: Int) {
+        main.post { events.onPress(text = text, index = index) }
     }
 
     /** `dsm.blank()`. */

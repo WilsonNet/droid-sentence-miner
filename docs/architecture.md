@@ -49,7 +49,10 @@ MediaProjection ──► ScreenCaptureManager ──► AutoOcrController ─�
   wrap right to left. A drag scrolls the strip (`scrollLeft`, negative for tategaki) under the
   finger and a rAF cubic ease settles it; the edge pull is a `translateX` on `body`. Pinch is
   native (`EbookPinch` on the WebView, `PinchSize`): the view is scaled as a preview, the new size
-  goes through `dsmApply`, which relays out synchronously and calls `dsm.relaid()`. Taps
+  goes through `dsmApply`, which relays out synchronously and calls `dsm.relaid()`. A finger-down
+  on text sends `dsm.press(line, index)`; `EbookTapWords` starts `TermLookup.wordAtTap` on the
+  `TapWindow` around it (wordAt's answer, scanning only positions up to the tap) and the tap
+  awaits that same job. Taps
   send the line text, index and character rect over the `dsm` bridge; Kotlin runs
   `TermLookup.wordAt`, highlights the word with the CSS Custom Highlight API and opens
   `WordLookupPopup`. Settings are JSON in SharedPreferences `ebook_reader`.

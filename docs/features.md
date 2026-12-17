@@ -204,6 +204,9 @@ Everything the app does, in detail. The short version is in the [README](../READ
   - Pinch changes the text size (12–44): the page scales live under the fingers with a badge
     showing the size it lands on (haptic tick per step), then the book is laid out again at that
     size, keeping the reading position.
+  - Tap lookups search only the tapped character's neighbourhood (`TapWindow`: the longest term
+    length either side, not past the sentence start) and start on finger-down (`dsm.press`), so the
+    word is known about when the finger lifts.
   - Paper, Sepia, Dusk and Night themes; Mincho or Gothic; size 12–44, line spacing and margins.
     Furigana shown, faint (tap reveals it) or hidden.
   - Tap a word: the usual lookup popup opens at the word, which is highlighted. *+ Anki* mines it

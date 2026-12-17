@@ -21,6 +21,9 @@ versions are the `v*` tags that publish a signed APK on
     your fingers with the size it will land on shown at the top (a light tick per step), and on
     release the book is laid out at that size, still at the same place.
   - Books open in about a second (a 300,000-character novel took about 6 s).
+  - Looking up a word is quicker: the popup is ready about 0.3 s after the finger lifts, where it
+    took about a second. The word under the finger is found while it is still on the page, and
+    only the text around it is searched instead of the whole paragraph.
   - Four page themes (Paper, Sepia, Dusk, Night), Mincho or Gothic, and text size (12–44),
     line spacing and margin sliders. Furigana can be shown, faint (revealed on tap) or hidden.
   - Tap any word to look it up in the same popup as everywhere else. *+ Anki* mines it with its

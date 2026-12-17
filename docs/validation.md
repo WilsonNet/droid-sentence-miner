@@ -367,3 +367,20 @@ Books: 吾輩は猫である (296,309 characters, tategaki) and Alice's Adventur
 - **Layout**: vertical relayout 187–192 ms with `column-wrap` vs 250–292 ms with the old stacked
   columns; open (`R.timings`): load 5,824 → 115 ms, index 67–75 ms, fonts 425–831 ms.
 - Tap on a word still opens the lookup popup (先達, highlighted).
+
+### Tap → popup (same day)
+
+Stage times from temporary `SystemClock.uptimeMillis` logs (touch-up → JS bridge → word found →
+popup lookup → popup HTML → popup `onPageFinished`), 吾輩は猫である at size 44, five taps each.
+`/lookup_bench` on one tapped paragraph (242 characters, word まま): `wordAt` 709 ms warm; on 48
+characters around the tap 208 ms, 32 characters 150 ms.
+
+| Build | word found after touch-up | popup page loaded after touch-up |
+| --- | --- | --- |
+| Whole paragraph (before) | ~700 ms | ~1,000 ms (adb tap → popup text, ~1.1 s) |
+| `TapWindow` (32 chars) + `wordAt` | 200–290 ms | 430–560 ms |
+| + `wordAtTap` (stops at the tap) | 95–200 ms | 460–700 ms |
+| + lookup from finger-down (100 ms press) | 11–29 ms | 300–610 ms (median ~340) |
+
+What is left is the popup itself (window + composition 50–100 ms, HTML 40–210 ms, page load
+60–240 ms), shared with the manga reader and the other popups.

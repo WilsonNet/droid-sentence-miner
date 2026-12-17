@@ -506,6 +506,16 @@ function dragTo(dx) {
   setPull(R.pull);
 }
 
+// The word under a landing finger is looked up at once: by the time it lifts (a tap), the app has
+// most of the dictionary scan done. A press that becomes a drag only cost a scan.
+function onPressLookup(e) {
+  if (!R.ready || !e.isPrimary || R.animating) return;
+  const hit = hitChar(e.clientX, e.clientY);
+  if (!hit) return;
+  const context = contextOf(hit);
+  dsm.press(context.text, context.index);
+}
+
 function onPointerDown(e) {
   if (!R.ready || !isPaged() || !e.isPrimary) return;
   const isCaught = R.animating;
@@ -639,6 +649,7 @@ async function dsmInit(cfg) {
   // Pictures that finish loading can add pages.
   R.root.addEventListener('load', invalidatePages, true);
   document.addEventListener('click', onClick);
+  document.addEventListener('pointerdown', onPressLookup, { passive: true });
   document.addEventListener('pointerdown', onPointerDown, { passive: true });
   document.addEventListener('pointermove', onPointerMove, { passive: true });
   document.addEventListener('pointerup', onPointerUp, { passive: true });

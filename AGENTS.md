@@ -869,6 +869,10 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   coordinates — `EbookPinch` multiplies spans by `scaleX`, and doesn't use `ScaleGestureDetector`
   (ignores spans < 27 mm). Appending chapters between `await fetch`es re-laid the growing book
   every frame (5.8 s → 115 ms with `Promise.all` + one fragment; `R.timings` has the steps).
+  Tap lookup cost is the dictionary scan, per character of the text it gets: the 242-character
+  paragraph `dsm.tap` sends took 709 ms in `wordAt` (manga bubbles are short, hence "slower than
+  manga"). `EbookTapWords` scans a `TapWindow` with `TermLookup.wordAtTap` (stops at the tap) from
+  finger-down: 10–30 ms left after finger-up. Measure stages with `/lookup_bench?text=&index=`.
 - **New debug endpoints go in `debug/DebugExtras.kt`** (routed by one `if` before `DebugApi`'s
   `when`): adding a `when` branch, or editing any branch, resurfaces ~90 baselined findings.
 

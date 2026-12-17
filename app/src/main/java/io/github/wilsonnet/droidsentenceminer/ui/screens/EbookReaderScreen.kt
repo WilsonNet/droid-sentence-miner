@@ -169,6 +169,7 @@ fun EbookReaderScreen(book: EbookEntity, onClose: () -> Unit, modifier: Modifier
     }
 
     val pageHolder = remember { arrayOfNulls<EbookPage>(1) }
+    val tapWords = remember { EbookTapWords(lookup = container.lookup, scope = scope) }
     val pinchHolder = remember { arrayOfNulls<PinchSize>(1) }
     val events =
         remember(book.id) {
@@ -205,12 +206,17 @@ fun EbookReaderScreen(book: EbookEntity, onClose: () -> Unit, modifier: Modifier
                     session.touch()
                     lookupWord(
                         tap = tap,
+                        words = tapWords,
                         onLookup = { lookup = it },
                         page = pageHolder[0],
                         container = container,
                         origin = pageOrigin,
                         density = density,
                     )
+                }
+
+                override fun onPress(text: String, index: Int) {
+                    tapWords.prefetch(text = text, index = index)
                 }
 
                 override fun onBlank() {
@@ -351,6 +357,7 @@ fun EbookReaderScreen(book: EbookEntity, onClose: () -> Unit, modifier: Modifier
 @Suppress("LongParameterList") // The tap, where to report, and what turns page px into window px.
 private fun lookupWord(
     tap: EbookTap,
+    words: EbookTapWords,
     onLookup: (EbookLookup?) -> Unit,
     page: EbookPage?,
     container: AppContainer,
@@ -358,7 +365,7 @@ private fun lookupWord(
     density: Float,
 ) {
     container.appScope.launch(Dispatchers.Main) {
-        val range = container.lookup.wordAt(text = tap.text, index = tap.index)
+        val range = words.wordAt(text = tap.text, index = tap.index)
         if (range.isEmpty() || page == null) {
             onLookup(null)
         } else {
