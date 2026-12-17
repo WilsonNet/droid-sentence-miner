@@ -28,6 +28,12 @@ export const featurePages: readonly FeaturePage[] = [
     slug: "manga-reader",
   },
   {
+    blurb: "Your episodes with tappable subtitles, audio cut per line and sync in seconds.",
+    icon: "subtitles",
+    name: "Video player",
+    slug: "video-player",
+  },
+  {
     blurb: "OCR any game or video, tap the line, mine it with the character's voice.",
     icon: "scan",
     name: "Games and video",

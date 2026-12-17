@@ -53,7 +53,7 @@ slash) and headless Chrome; its window is at least 500 px wide.
 
 ```
 src/pages/index.astro              landing page
-src/pages/<feature>.astro          feature pages (public-library, ebook-reader, manga-reader, games-and-video)
+src/pages/<feature>.astro          feature pages (public-library, ebook-reader, manga-reader, video-player, games-and-video)
 src/layouts/FeatureLayout.astro    feature page shell: breadcrumbs, hero, FAQ (FAQPage JSON-LD), related pages
 src/lib/features.ts                the feature pages list (header, footer, landing grid, related cards)
 src/lib/library.ts                 public library numbers, read from app/src/main/assets/library/*.json

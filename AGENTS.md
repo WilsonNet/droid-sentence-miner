@@ -158,7 +158,7 @@ pnpm build    # static output in site/dist
 ```
 
 Big features have their own pages (`src/pages/<feature>.astro` on `FeatureLayout`, listed in
-`src/lib/features.ts`: public library, ebook reader, manga reader, games and video); library numbers
+`src/lib/features.ts`: public library, ebook reader, manga reader, video player, games and video); library numbers
 come from the app's catalogs via `src/lib/library.ts`. Local Node must be ≥ 22.23 (see `site/README.md`).
 
 Deployed by `.github/workflows/site.yml` (GitHub Pages, source = GitHub Actions) on pushes touching

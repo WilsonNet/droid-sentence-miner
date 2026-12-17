@@ -141,8 +141,11 @@ const faqs = [
         <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Every line, kept.</h2>
         <p class="mt-5 text-lg leading-8 text-muted">
           The Texts log keeps each line with its time, screenshot and audio, so you can mine after the
-          scene. In the Video tab your own episodes play with tappable .srt or .ass subtitles, each line's
-          audio cut from the file, subtitles synced to the speech in seconds and a Jimaku search.
+          scene. Watching your own episodes? The
+          <a class="font-semibold text-pine-800 underline-offset-4 hover:underline" href={withBase("video-player/")}>
+            video player
+          </a>{" "}
+          plays them with tappable subtitles and cuts each line's audio from the file.
         </p>
       </div>
       <div class="flex justify-center gap-5 sm:gap-8" data-reveal>

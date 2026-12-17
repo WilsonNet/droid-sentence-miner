@@ -69,6 +69,14 @@ Public library shots (2026-12-17) were taken in the dev app: ja library home, a 
 (蜘蛛の糸), 太宰治's author page, the Easy level, en home/sheet, fr search, a lookup in 走れメロス
 (word rect from CDP × devicePixelRatio 2.625 at 1080×2400 @420).
 
+Video player media (`video-player.mp4`, `video-lookup|lines|sync.jpg`) use a clip made for the
+site, never a real episode (TV footage is copyrighted): 蜘蛛の糸's opening read by `say -v Kyoko`
+(kana readings substituted for 蕊, 御佇み…) over Hiroshige's public-domain *Shinobu ga oka* from
+Commons, one SRT cue per TTS line. Stage it with `run-as … cat > files/videos/x.mp4` and
+`/video_open` (it does not add a library entry); delete it afterwards. Light-theme app shots:
+`cmd uimode night no`, then restore `yes` (the app follows the system theme). The marketing site is
+light, so feature-page heroes use light shots; the landing's dark pine band keeps dark ones.
+
 ## Demo videos
 
 `screenrecord` has no audio and stops on static screens — script the taps so something moves.

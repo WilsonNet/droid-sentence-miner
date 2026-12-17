@@ -1,0 +1,183 @@
+---
+import { Picture } from "astro:assets";
+import videoLines from "../assets/screenshots/video-lines.jpg";
+import videoLookup from "../assets/screenshots/video-lookup.jpg";
+import videoSync from "../assets/screenshots/video-sync.jpg";
+import FeatureLayout from "../layouts/FeatureLayout.astro";
+import { withBase } from "../lib/url.ts";
+
+const title =
+  "Anime sentence mining video player for Android: tap subtitles, sync, Anki | Droid Sentence Miner";
+const description =
+  "Watch your own episodes with Japanese .srt or .ass subtitles on Android. Tap any word for Yomitan definitions, mine Anki cards with the line's audio and frame, sync subtitles to the speech in seconds, and find subtitles on Jimaku. subs2srs, mpvacious and asbplayer in your hand.";
+
+const faqs = [
+  {
+    answer:
+      "Anything mpv plays: .mkv, .mp4, .webm and more, with hardware decoding. Subtitles can be .srt, .ass or .vtt files picked with the episode, or a text track inside the file.",
+    question: "Which files does it play?",
+  },
+  {
+    answer:
+      "Sync to audio matches the lines to the speech in the episode in a few seconds; decoding a 24-minute episode's audio takes about 2.5 seconds on a Xiaomi Pad 7. It fixes a constant offset, a different framerate and the jumps left by commercial breaks. You can also sync to a correctly timed subtitle, or move lines by hand.",
+    question: "My subtitles are out of sync. Can it fix them?",
+  },
+  {
+    answer:
+      "The word, its reading and definitions from your Yomitan dictionaries, the subtitle line as the sentence, the line's audio cut from the file (150 ms before, 350 ms after by default) and the paused frame without subtitles or controls.",
+    question: "What goes on the card?",
+  },
+  {
+    answer:
+      "Yes. Pick them from Google Drive in the system picker: they are copied to the phone first, so seeking is instant. Files already on the phone play where they are.",
+    question: "Can I watch episodes from Google Drive?",
+  },
+  {
+    answer:
+      "Use the episode's menu and Find subtitles on Jimaku with a free API key from jimaku.cc. The key is stored encrypted on the phone.",
+    question: "I have no subtitle file. Where do I get one?",
+  },
+];
+
+const features = [
+  {
+    body: "Subtitles are drawn by the app, so every character is a tap target. Playback pauses while you read and resumes when the popup closes.",
+    title: "Tap the subtitle",
+  },
+  {
+    body: "Replay the line, step to the previous or next one, or stop at the end of each line with Auto-pause.",
+    title: "Line by line",
+  },
+  {
+    body: "Turn subtitles off and just listen. Step back a line when a word escapes you; they stay off until you want them.",
+    title: "Listening practice",
+  },
+  {
+    body: "A series shelf, Continue watching, episode thumbnails, progress and watched marks, and each episode's subtitle status.",
+    title: "Your episodes, sorted",
+  },
+] as const;
+---
+
+<FeatureLayout
+  title={title}
+  description={description}
+  slug="video-player"
+  eyebrow="Video player"
+  heading="Your episodes, every line a card."
+  lead="Open an episode with its Japanese subtitles and tap any word. The dictionary answers in the popup, and one tap mines the word with the line as the sentence, the line's audio cut from the file and the frame you paused on."
+  faqs={faqs}
+  docsPath="guides/video/"
+>
+  <figure slot="hero">
+    <div class="overflow-hidden rounded-[1.6rem] border border-line bg-ink shadow-lift ring-1 ring-black/5">
+      <video
+        class="aspect-[3/2] w-full"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={withBase("media/video-player-poster.jpg")}
+        data-demo-video
+        aria-label="Tapping 咲いている in a subtitle: playback pauses and the popup shows 咲く with its definitions, then playback resumes."
+      >
+        <source src={withBase("media/video-player.mp4")} type="video/mp4" />
+      </video>
+    </div>
+    <figcaption class="mt-4 text-xs leading-5 text-muted">
+      Xiaomi Pad 7: tap 咲いている → 咲く. Demo clip made for this page: Akutagawa's 蜘蛛の糸 read by a
+      speech synthesizer over Hiroshige's Shinobazu pond, both public domain.
+    </figcaption>
+  </figure>
+
+  <section class="border-t border-line bg-paper py-24 sm:py-28">
+    <div class="shell">
+      <h2 class="max-w-2xl text-4xl font-semibold tracking-[-0.04em] sm:text-5xl" data-reveal>
+        Made for mining, not just watching.
+      </h2>
+      <ul class="mt-14 grid gap-x-10 gap-y-9 text-sm sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        {
+          features.map((feature) => (
+            <li>
+              <strong class="block font-semibold text-ink">{feature.title}</strong>
+              <span class="mt-1.5 block leading-6 text-muted">{feature.body}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28">
+    <div class="shell grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div data-reveal>
+        <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Every line in reach.</h2>
+        <p class="mt-5 text-lg leading-8 text-muted">
+          The Lines panel slides in beside the picture with the whole episode's script. It follows the
+          current line; tap any line to jump there and mine it.
+        </p>
+      </div>
+      <figure data-reveal>
+        <Picture
+          src={videoLines}
+          alt="The player with the Lines panel open: every subtitle line with its time, the current one highlighted."
+          widths={[800, 1200, 1600]}
+          sizes="(min-width: 1024px) 640px, 100vw"
+          formats={["avif", "webp"]}
+          class="w-full rounded-[1.4rem] border border-line shadow-lift"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-paper py-24 sm:py-28">
+    <div class="shell grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <figure class="lg:order-first" data-reveal>
+        <Picture
+          src={videoSync}
+          alt="The Sync tab: Sync to audio, Sync to another subtitle, and Find on Jimaku."
+          widths={[800, 1200, 1600]}
+          sizes="(min-width: 1024px) 640px, 100vw"
+          formats={["avif", "webp"]}
+          class="w-full rounded-[1.4rem] border border-line shadow-lift"
+        />
+      </figure>
+      <div data-reveal>
+        <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Subtitles in sync, in seconds.</h2>
+        <p class="mt-5 text-lg leading-8 text-muted">
+          Fan subtitles rarely match your file. Sync to audio listens to the episode and moves the lines
+          onto the speech in a few seconds. It handles a constant offset, a
+          different framerate and commercial breaks, and every sync can be undone.
+        </p>
+        <ul class="mt-8 space-y-3 text-sm leading-6 text-muted">
+          <li><strong class="font-semibold text-ink">Another subtitle.</strong> Use a correctly timed track, such as an English one, as the reference.</li>
+          <li><strong class="font-semibold text-ink">By hand.</strong> ±100 ms and ±1 s steps, or move the current line to now.</li>
+          <li><strong class="font-semibold text-ink">Jimaku.</strong> No subtitle file? Search Jimaku from the episode's menu.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28">
+    <div class="shell grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div data-reveal>
+        <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Your dictionaries, over the picture.</h2>
+        <p class="mt-5 text-lg leading-8 text-muted">
+          The popup is the same one as in the rest of the app: deinflection, every Yomitan dictionary you
+          installed, frequency lists and pitch accent, and a check mark when the word is already in Anki.
+        </p>
+      </div>
+      <figure data-reveal>
+        <Picture
+          src={videoLookup}
+          alt="The lookup popup over a paused frame: 咲く from 咲いている, with frequency lists, 広辞苑 and Supaidex entries, already in Anki."
+          widths={[800, 1200, 1600]}
+          sizes="(min-width: 1024px) 640px, 100vw"
+          formats={["avif", "webp"]}
+          class="w-full rounded-[1.4rem] border border-line shadow-lift"
+        />
+      </figure>
+    </div>
+  </section>
+</FeatureLayout>
