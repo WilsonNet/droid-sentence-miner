@@ -1,7 +1,23 @@
 ---
 import logoUrl from "../assets/logo.svg?url";
+import { featurePages } from "../lib/features.ts";
 import { docsUrl, releasesUrl, repoUrl, withBase } from "../lib/url.ts";
 import Icon from "./Icon.astro";
+
+const shortNames: Readonly<Record<string, string>> = {
+  "ebook-reader": "Books",
+  "games-and-video": "Games & video",
+  "manga-reader": "Manga",
+  "public-library": "Library",
+};
+const links = [
+  ...featurePages.map((page) => ({
+    href: withBase(`${page.slug}/`),
+    label: shortNames[page.slug] ?? page.name,
+  })),
+  { href: docsUrl, label: "Docs" },
+];
+const current = Astro.url.pathname;
 ---
 
 <header
@@ -24,37 +40,18 @@ import Icon from "./Icon.astro";
       <span class="hidden whitespace-nowrap sm:inline">Droid Sentence Miner</span>
     </a>
 
-    <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
-      <a
-        href="#features"
-        class="whitespace-nowrap rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:bg-black/4 hover:text-ink"
-      >
-        Features
-      </a>
-      <a
-        href="#demo"
-        class="whitespace-nowrap rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:bg-black/4 hover:text-ink"
-      >
-        Demo
-      </a>
-      <a
-        href="#manga"
-        class="whitespace-nowrap rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:bg-black/4 hover:text-ink"
-      >
-        Manga
-      </a>
-      <a
-        href="#how-it-works"
-        class="whitespace-nowrap rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:bg-black/4 hover:text-ink"
-      >
-        How it works
-      </a>
-      <a
-        href={docsUrl}
-        class="whitespace-nowrap rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:bg-black/4 hover:text-ink"
-      >
-        Docs
-      </a>
+    <nav aria-label="Main navigation" class="hidden items-center gap-1 lg:flex">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            aria-current={current === link.href ? "page" : undefined}
+            class="whitespace-nowrap rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:bg-black/4 hover:text-ink aria-[current=page]:text-ink"
+          >
+            {link.label}
+          </a>
+        ))
+      }
       <a
         href={repoUrl}
         class="ml-1 flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:bg-black/4 hover:text-ink"
@@ -81,7 +78,7 @@ import Icon from "./Icon.astro";
         />
       </a>
 
-      <details data-mobile-menu class="relative md:hidden">
+      <details data-mobile-menu class="relative lg:hidden">
         <summary
           class="flex size-10 cursor-pointer list-none items-center justify-center rounded-full border border-line bg-paper/70 text-ink transition-colors hover:bg-white"
           aria-label="Open navigation menu"
@@ -96,24 +93,17 @@ import Icon from "./Icon.astro";
           class="absolute top-12 right-0 w-56 rounded-2xl border border-line bg-paper p-2 shadow-xl"
         >
           <nav aria-label="Mobile navigation" class="flex flex-col text-sm">
-            <a class="rounded-xl px-3 py-2.5 text-muted hover:bg-black/4 hover:text-ink" href="#features">
-              Features
-            </a>
-            <a class="rounded-xl px-3 py-2.5 text-muted hover:bg-black/4 hover:text-ink" href="#demo">
-              Demo
-            </a>
-            <a class="rounded-xl px-3 py-2.5 text-muted hover:bg-black/4 hover:text-ink" href="#manga">
-              Manga
-            </a>
-            <a
-              class="rounded-xl px-3 py-2.5 text-muted hover:bg-black/4 hover:text-ink"
-              href="#how-it-works"
-            >
-              How it works
-            </a>
-            <a class="rounded-xl px-3 py-2.5 text-muted hover:bg-black/4 hover:text-ink" href={docsUrl}>
-              Docs
-            </a>
+            {
+              links.map((link) => (
+                <a
+                  class="rounded-xl px-3 py-2.5 text-muted hover:bg-black/4 hover:text-ink"
+                  href={link.href}
+                  aria-current={current === link.href ? "page" : undefined}
+                >
+                  {link.label}
+                </a>
+              ))
+            }
             <a
               class="flex items-center gap-2 rounded-xl px-3 py-2.5 text-muted hover:bg-black/4 hover:text-ink"
               href={repoUrl}

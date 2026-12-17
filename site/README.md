@@ -37,6 +37,15 @@ pnpm check:fix   # apply safe Biome fixes
 pnpm build       # static output in dist/
 ```
 
+Astro 7 needs Node ≥ 22.23 (`PATH=/opt/homebrew/opt/node@26/bin:$PATH` on the Mac; pnpm itself may
+pick an older Node, so run `node node_modules/astro/bin/astro.mjs check|build|dev` directly). If the
+build fails with "Cannot find native binding" (`@bruits/satteri-darwin-arm64`), run
+`pnpm install --force --frozen-lockfile`. Check pages with `astro dev` (URLs need the trailing
+slash) and headless Chrome; its window is at least 500 px wide.
+
+```bash
+```
+
 `pnpm check` must pass before pushing. The GitHub workflow runs the same command and deploys
 `site/dist` to GitHub Pages on every push that touches `site/`.
 
@@ -44,6 +53,10 @@ pnpm build       # static output in dist/
 
 ```
 src/pages/index.astro              landing page
+src/pages/<feature>.astro          feature pages (public-library, ebook-reader, manga-reader, games-and-video)
+src/layouts/FeatureLayout.astro    feature page shell: breadcrumbs, hero, FAQ (FAQPage JSON-LD), related pages
+src/lib/features.ts                the feature pages list (header, footer, landing grid, related cards)
+src/lib/library.ts                 public library numbers, read from app/src/main/assets/library/*.json
 src/layouts/BaseLayout.astro       head, SEO, analytics-free scripts
 src/components/                    header, footer, phone mockup, icons
 src/content/docs/docs/             Starlight docs (all pages under /docs/)
@@ -69,6 +82,11 @@ repository or custom domain changes, update `site`, `base`, `public/robots.txt`,
 the workflow together.
 
 ## Content rules
+
+- Big features get their own page (SEO: one topic, one title and description, FAQ JSON-LD). Add the
+  page to `src/lib/features.ts` and it shows up in the header, footer, landing grid and the other
+  pages' related cards.
+- Library numbers are never typed by hand: `src/lib/library.ts` imports the app's catalogs.
 
 - The landing page must stay truthful to `README.md`; numbers come from measured runs.
 - Screenshots and demo videos are shared with the README. Refresh them with the

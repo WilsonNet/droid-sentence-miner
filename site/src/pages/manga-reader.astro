@@ -1,0 +1,133 @@
+---
+import mangaAfter from "../assets/screenshots/manga-after.jpg";
+import mangaBefore from "../assets/screenshots/manga-before.jpg";
+import mangaLookup from "../assets/screenshots/manga-lookup.jpg";
+import mangaSettings from "../assets/screenshots/manga-settings.jpg";
+import CompareSlider from "../components/CompareSlider.astro";
+import PhoneFrame from "../components/PhoneFrame.astro";
+import FeatureLayout from "../layouts/FeatureLayout.astro";
+
+const title =
+  "Japanese manga reader with on-device OCR and Anki mining (.cbz, .pdf, mokuro) | Droid Sentence Miner";
+const description =
+  "Read .cbz manga and .pdf comics on Android with every speech bubble tappable: on-device manga OCR for vertical text, mokuro support, crisp pages and AI upscaling, and one-tap Anki cards with the panel as the picture.";
+
+const faqs = [
+  {
+    answer:
+      "No. A bubble detector and a manga-trained recognizer run on your phone: about a second a page, and 84 to 88 of 99 test bubbles came out exactly right. Google Lens is available as a fallback if you want it.",
+    question: "Does the OCR need the internet?",
+  },
+  {
+    answer:
+      ".cbz volumes and .pdf comics, from local files or Google Drive. A .mokuro file next to a volume (or inside the .cbz) gives the text instantly, without OCR.",
+    question: "Which files can I open?",
+  },
+  {
+    answer:
+      "Yes. Vertical columns are read right to left, furigana is skipped and sound effects are recognized and hidden. Horizontal text works too, also for French or English comics.",
+    question: "Does it read vertical Japanese?",
+  },
+  {
+    answer:
+      "Before a word goes to Anki you can crop the panel or the bubble. The card gets the sentence, that picture and the word audio.",
+    question: "What goes on the card?",
+  },
+];
+---
+
+<FeatureLayout
+  title={title}
+  description={description}
+  slug="manga-reader"
+  eyebrow="Manga reader"
+  heading="Read manga. Tap any bubble."
+  lead="Open a .cbz volume and every speech bubble is text you can tap. The words come from OCR that runs on your phone, not a server, and blurry, low-resolution scans are cleaned up while you read."
+  faqs={faqs}
+  docsPath="guides/books/#manga-and-comics-cbz-pdf"
+>
+  <div slot="hero" class="relative flex justify-center gap-5 py-4 sm:gap-8">
+    <div
+      class="pointer-events-none absolute top-1/2 left-1/2 size-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-pine-200/40 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+    <PhoneFrame
+      image={mangaLookup}
+      alt="Manga reader: tapping 寝 in a speech bubble opens the dictionary popup for 寝る with an Anki button."
+      class="relative z-10 w-[46%] -translate-y-4 rotate-[-2deg] sm:w-[15rem]"
+      sizes="(min-width: 640px) 240px, 46vw"
+      priority
+    />
+    <PhoneFrame
+      image={mangaSettings}
+      alt="Reader settings: page filter Off, Soft, Crisp or Strong, AI upscaling, text boxes, tap zones and the OCR engine."
+      class="relative z-10 w-[46%] translate-y-8 rotate-[2deg] sm:w-[15rem]"
+      sizes="(min-width: 640px) 240px, 46vw"
+    />
+  </div>
+
+  <section class="border-t border-line bg-paper py-24 sm:py-28">
+    <div class="shell grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+      <div data-reveal>
+        <CompareSlider
+          before={mangaBefore}
+          after={mangaAfter}
+          beforeLabel="Plain stretch"
+          afterLabel="Crisp + AI upscaling"
+          alt="The same 849×1200 manga panel at phone size: a soft, grey stretch on the left and the cleaned-up page with white paper, solid ink and sharp lines on the right."
+        />
+        <p class="mt-4 text-xs leading-5 text-muted">
+          Part of an 849×1200 scan drawn at phone size. Drag the line to compare. Page from
+          <em>Black Jack ni Yoroshiku</em> by Shuho Sato, free for secondary use.
+        </p>
+      </div>
+      <div data-reveal>
+        <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Crisp pages from soft scans.</h2>
+        <p class="mt-5 text-lg leading-8 text-muted">
+          Paper turns white, ink turns black and the page is resized sharply to your exact screen.
+          Small scans get Anime4K upscaling, prepared for the next pages so turning stays instant. The
+          OCR always reads the original page.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28">
+    <div class="shell">
+      <h2 class="max-w-2xl text-4xl font-semibold tracking-[-0.04em] sm:text-5xl" data-reveal>
+        Built for reading, not for scanning.
+      </h2>
+      <ul class="mt-14 grid gap-x-10 gap-y-9 text-sm sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        <li>
+          <strong class="block font-semibold text-ink">On-device manga OCR</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            A bubble detector and a manga-trained recognizer read vertical text offline, about a second
+            a page. Whole volumes can be read ahead in the background.
+          </span>
+        </li>
+        <li>
+          <strong class="block font-semibold text-ink">Mokuro, too</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            Import a .mokuro file with the volume and the text is there instantly. Single page, spreads
+            or vertical scroll; right to left or left to right.
+          </span>
+        </li>
+        <li>
+          <strong class="block font-semibold text-ink">Fix any box</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            Edit a bubble's text or its box, and re-letter the page in a clean font when the original
+            lettering is hard to read.
+          </span>
+        </li>
+        <li>
+          <strong class="block font-semibold text-ink">The panel on the card</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            Crop the panel or the bubble before mining; the card gets the sentence, the picture and
+            the word audio.
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</FeatureLayout>

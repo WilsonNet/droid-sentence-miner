@@ -1,0 +1,174 @@
+---
+import bookReader from "../assets/screenshots/book-reader.jpg";
+import libraryLookup from "../assets/screenshots/library-lookup.jpg";
+import libraryReader from "../assets/screenshots/library-reader.jpg";
+import PhoneFrame from "../components/PhoneFrame.astro";
+import FeatureLayout from "../layouts/FeatureLayout.astro";
+import { withBase } from "../lib/url.ts";
+
+const title =
+  "Japanese ebook reader with tap-to-look-up and Anki mining (EPUB, tategaki) | Droid Sentence Miner";
+const description =
+  "Read DRM-free EPUB and HTMLZ books on Android in vertical tategaki or horizontal text, with furigana options, pages that follow your finger and pinch-to-zoom text. Tap any word for its Yomitan definition and mine it to Anki with its sentence. Photograph paper pages too.";
+
+const faqs = [
+  {
+    answer:
+      "DRM-free EPUB 2 and EPUB 3 books and calibre HTMLZ files, from your phone or Google Drive. Books bought in stores with DRM can't be opened; the public library has hundreds of free ones.",
+    question: "Which ebook formats does it read?",
+  },
+  {
+    answer:
+      "Yes. Japanese books open in vertical text (tategaki) with pages right to left, or you can force vertical or horizontal for any book. Furigana can be shown, faint until tapped, or hidden.",
+    question: "Does it support vertical Japanese text?",
+  },
+  {
+    answer:
+      "It is modelled on it: one document per book, your place counted in characters without furigana so it survives font changes, and reading statistics. No code is shared; it runs offline inside the app with the dictionary and Anki built in.",
+    question: "Is it like ttsu reader?",
+  },
+  {
+    answer:
+      "Tap the word. The popup shows your Yomitan dictionaries; + Anki makes a card with the word, its sentence (furigana left out) and the book's cover as the picture.",
+    question: "How do I mine a word from a book?",
+  },
+  {
+    answer:
+      "Yes. Tap Snap and photograph the page. Book mode reads tategaki columns right to left and horizontal print, drops ruby and page numbers, joins split sentences, and lets you tap the printed text itself.",
+    question: "Can I read a paper book?",
+  },
+];
+---
+
+<FeatureLayout
+  title={title}
+  description={description}
+  slug="ebook-reader"
+  eyebrow="Ebooks and books"
+  heading="A Japanese reader where every word is a lookup."
+  lead="Open any DRM-free EPUB and read it like a printed book: vertical or horizontal, pages that follow your finger, furigana your way. Tap a word for its definition, one more tap for an Anki card. A paper book works too: photograph the page."
+  faqs={faqs}
+  docsPath="guides/books/"
+>
+  <div slot="hero" class="relative flex justify-center gap-5 py-4 sm:gap-8">
+    <div
+      class="pointer-events-none absolute top-1/2 left-1/2 size-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-butter/40 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+    <PhoneFrame
+      image={libraryReader}
+      alt="蜘蛛の糸 in the ebook reader: vertical text, right to left, with furigana over 蓮, 金色 and 匂."
+      class="relative z-10 w-[46%] -translate-y-4 rotate-[-2deg] sm:w-[15rem]"
+      sizes="(min-width: 640px) 240px, 46vw"
+      priority
+    />
+    <PhoneFrame
+      image={libraryLookup}
+      alt="走れメロス: tapping 邪智暴虐 highlights it and opens its definition with + Anki."
+      class="relative z-10 w-[46%] translate-y-8 rotate-[2deg] sm:w-[15rem]"
+      sizes="(min-width: 640px) 240px, 46vw"
+    />
+  </div>
+
+  <section class="border-t border-line bg-paper py-24 sm:py-28">
+    <div class="shell">
+      <div class="max-w-2xl" data-reveal>
+        <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Reads like paper.</h2>
+        <p class="mt-5 text-lg leading-8 text-muted">
+          The reader lays the whole book out as pages and turns them under your finger, in vertical
+          text too, where pages lie right to left.
+        </p>
+      </div>
+      <ul class="mt-14 grid gap-x-10 gap-y-9 text-sm sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+        <li>
+          <strong class="block font-semibold text-ink">Tategaki or horizontal</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            The book's own direction, or forced either way. Pages or continuous scrolling.
+          </span>
+        </li>
+        <li>
+          <strong class="block font-semibold text-ink">Pages that follow your finger</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            Drag and the next page slides in beside it; let go past a fifth or flick to turn. Page
+            edges and the volume keys turn too.
+          </span>
+        </li>
+        <li>
+          <strong class="block font-semibold text-ink">Pinch for text size</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            The page grows under your fingers with the size it will land on, and the book is laid out
+            again at the same place.
+          </span>
+        </li>
+        <li>
+          <strong class="block font-semibold text-ink">Furigana your way</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            Shown, faint until tapped, or hidden. Mincho or Gothic, four page themes, spacing and
+            margins.
+          </span>
+        </li>
+        <li>
+          <strong class="block font-semibold text-ink">A place that stays put</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            Your position is counted in characters, so changing the font or the layout never loses it.
+            Bookmark, contents and a slider to jump anywhere.
+          </span>
+        </li>
+        <li>
+          <strong class="block font-semibold text-ink">Reading statistics</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            Time read, characters read and characters per hour for each book, and today's reading in
+            the library.
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28">
+    <div class="shell grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <div data-reveal>
+        <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Tap, read, mine.</h2>
+        <p class="mt-5 text-lg leading-8 text-muted">
+          The word under your finger is found while it is still on the page, so the popup is ready
+          about 0.3 seconds after you lift it. Your Yomitan dictionaries answer with pitch accent,
+          frequency and kanji; tap a word inside a definition to dig deeper.
+        </p>
+        <p class="mt-4 text-lg leading-8 text-muted">
+          + Anki sends the word, the sentence without furigana and the book's cover to your deck.
+          Need something to read?{" "}
+          <a class="font-semibold text-pine-800 underline-offset-4 hover:underline" href={withBase("public-library/")}>
+            The public library
+          </a>{" "}
+          has free classics graded from first book to masterpiece.
+        </p>
+      </div>
+      <div class="flex justify-center" data-reveal>
+        <PhoneFrame
+          image={bookReader}
+          alt="A photographed manga page in Book mode: tapping お願い in a speech bubble opens its Jitendex definition with + Anki."
+          class="w-[60%] sm:w-[16rem]"
+          sizes="(min-width: 640px) 256px, 60vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-paper py-24 sm:py-28">
+    <div class="shell max-w-3xl" data-reveal>
+      <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Paper books, too.</h2>
+      <p class="mt-5 text-lg leading-8 text-muted">
+        Tap Snap and photograph the page. Book mode reads tategaki columns right to left and horizontal
+        print, drops ruby and page numbers and joins sentences split across blocks. Then tap the printed
+        text on the photo itself to look a word up, and the paragraph becomes the card's picture.
+      </p>
+      <ul class="mt-8 grid gap-3 text-sm text-muted sm:grid-cols-2">
+        <li>No camera permission: your camera app takes the photo.</li>
+        <li>Share a photo from any app and it opens as a page.</li>
+        <li>Pinch, zoom and correct the OCR before mining.</li>
+        <li>Hold and drag to pick the exact characters yourself.</li>
+      </ul>
+    </div>
+  </section>
+</FeatureLayout>

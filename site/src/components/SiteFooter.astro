@@ -1,5 +1,6 @@
 ---
 import logoUrl from "../assets/logo.svg?url";
+import { featurePages } from "../lib/features.ts";
 import { docsUrl, releasesUrl, repoUrl, withBase } from "../lib/url.ts";
 import Icon from "./Icon.astro";
 
@@ -24,8 +25,16 @@ const year = new Date().getFullYear();
       <div>
         <h2 class="text-xs font-semibold tracking-[0.16em] text-muted uppercase">Product</h2>
         <ul class="mt-4 space-y-3 text-sm">
-          <li><a class="text-muted transition-colors hover:text-ink" href="#features">Features</a></li>
-          <li><a class="text-muted transition-colors hover:text-ink" href="#demo">Demo videos</a></li>
+          {
+            featurePages.map((page) => (
+              <li>
+                <a class="text-muted transition-colors hover:text-ink" href={withBase(`${page.slug}/`)}>
+                  {page.name}
+                </a>
+              </li>
+            ))
+          }
+          <li><a class="text-muted transition-colors hover:text-ink" href={`${withBase()}#demo`}>Demo videos</a></li>
           <li>
             <a
               class="text-muted transition-colors hover:text-ink"

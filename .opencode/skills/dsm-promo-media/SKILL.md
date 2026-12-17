@@ -55,6 +55,20 @@ Content tips:
 - Save as JPEG: `ffmpeg -i shot.png -q:v 3 docs/screenshots/<name>.jpg` (~200–300 KB each).
   README: one `<p align="center">` row, `width="30%"` per image for three (24% for four).
 
+## Checking Japanese screenshots
+
+**Judge text direction on a full-resolution crop, never on a downscaled preview.** A shrunken
+vertical (tategaki) page reads as horizontal rows to the eye: in 2026-12 a whole session was spent
+chasing a "reader paints horizontal text" bug that was only the 700 px previews. Crop
+(`ffmpeg -vf crop=900:700:X:Y`) before concluding anything, and trust DOM geometry over CDP
+(`Range.getBoundingClientRect` of consecutive characters) when they agree.
+
+Website media: phone shots go to `site/src/assets/screenshots/*.jpg` (1080×2400, `-q:v 3`), clips to
+`site/public/media/*.mp4` (`scale=720:-2`, crf 27, `-an`, `+faststart`) with a `-poster.jpg`.
+Public library shots (2026-12-17) were taken in the dev app: ja library home, a book sheet
+(蜘蛛の糸), 太宰治's author page, the Easy level, en home/sheet, fr search, a lookup in 走れメロス
+(word rect from CDP × devicePixelRatio 2.625 at 1080×2400 @420).
+
 ## Demo videos
 
 `screenrecord` has no audio and stops on static screens — script the taps so something moves.

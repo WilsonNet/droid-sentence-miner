@@ -1,5 +1,7 @@
 ---
 import bookReader from "../assets/screenshots/book-reader.jpg";
+import libraryHome from "../assets/screenshots/library-home.jpg";
+import libraryLadder from "../assets/screenshots/library-ladder.jpg";
 import mangaAfter from "../assets/screenshots/manga-after.jpg";
 import mangaBefore from "../assets/screenshots/manga-before.jpg";
 import mangaLookup from "../assets/screenshots/manga-lookup.jpg";
@@ -12,6 +14,8 @@ import PhoneFrame from "../components/PhoneFrame.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { featurePages } from "../lib/features.ts";
+import { libraryBookCount, libraryLanguages } from "../lib/library.ts";
 import { docsUrl, releasesUrl, repoUrl, withBase } from "../lib/url.ts";
 
 const pageTitle = "Droid Sentence Miner — Japanese OCR, Yomitan lookup and Anki mining for Android";
@@ -386,6 +390,97 @@ const installationSteps = [
             }
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="library" class="scroll-mt-24 overflow-hidden border-y border-line bg-pine-950 py-24 text-white sm:py-32">
+      <div class="shell grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+        <div data-reveal>
+          <p class="text-[0.7rem] font-semibold tracking-[0.18em] text-pine-300 uppercase">
+            New · Public library
+          </p>
+          <h2 class="mt-4 text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl">
+            Read the classics in the language they were written in.
+          </h2>
+          <p class="mt-5 text-lg leading-8 text-white/65">
+            {libraryBookCount} public-domain books, picked by hand and graded in five levels from your
+            first native book to the masterpieces, with a JLPT or CEFR hint. Only originals: the words of
+            Dazai, Austen, Goethe and Hugo, not a translator's. One tap downloads a book and opens it with
+            every word ready to look up and mine.
+          </p>
+          <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
+            {
+              libraryLanguages.map((language) => (
+                <div>
+                  <dt class="text-xs tracking-[0.12em] text-white/50 uppercase">{language.name}</dt>
+                  <dd class="mt-1 text-3xl font-semibold tracking-[-0.03em]">{language.books}</dd>
+                  <dd class="mt-1 text-xs leading-5 text-white/50">{language.sources}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <a
+            href={withBase("public-library/")}
+            class="group mt-10 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink transition-[transform,background-color] duration-300 ease-apple hover:-translate-y-0.5 hover:bg-pine-100"
+          >
+            Explore the public library
+            <Icon
+              name="arrow-right"
+              size={15}
+              class="transition-transform duration-300 ease-apple group-hover:translate-x-1"
+            />
+          </a>
+        </div>
+        <div class="relative flex justify-center gap-5 py-6 sm:gap-8" data-reveal>
+          <div
+            class="pointer-events-none absolute top-1/2 left-1/2 size-[22rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-pine-500/25 blur-3xl"
+            aria-hidden="true"
+          >
+          </div>
+          <PhoneFrame
+            image={libraryHome}
+            alt="Public library in Japanese: today's pick 銀河鉄道の夜 by 宮沢賢治, then the Starter shelf with vertical book jackets."
+            class="relative z-10 w-[46%] -translate-y-4 rotate-[-2deg] sm:w-[15rem]"
+            sizes="(min-width: 640px) 240px, 46vw"
+          />
+          <PhoneFrame
+            image={libraryLadder}
+            alt="The Advanced and Expert shelves, N2–N1 and N1+, then the authors row: 夏目漱石, 芥川龍之介, 太宰治, 宮沢賢治, 森鷗外."
+            class="relative z-10 w-[46%] translate-y-8 rotate-[2deg] sm:w-[15rem]"
+            sizes="(min-width: 640px) 240px, 46vw"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 sm:py-24">
+      <div class="shell">
+        <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl" data-reveal>Take a closer look</h2>
+        <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+          {
+            featurePages.map((page) => (
+              <li>
+                <a
+                  href={withBase(`${page.slug}/`)}
+                  class="feature-card group block h-full p-6 transition-transform duration-300 ease-apple hover:-translate-y-1"
+                >
+                  <span class="grid size-10 place-items-center rounded-2xl bg-pine-50 text-pine-700 ring-1 ring-pine-100">
+                    <Icon name={page.icon} size={19} />
+                  </span>
+                  <span class="mt-5 flex items-center gap-2 text-lg font-semibold tracking-[-0.02em]">
+                    {page.name}
+                    <Icon
+                      name="arrow-right"
+                      size={15}
+                      class="transition-transform duration-300 ease-apple group-hover:translate-x-1"
+                    />
+                  </span>
+                  <span class="mt-2 block text-sm leading-6 text-muted">{page.blurb}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 
@@ -1184,7 +1279,7 @@ const installationSteps = [
         </ul>
 
         <a
-          href={`${docsUrl}guides/books/#manga-volumes-cbz`}
+          href={withBase("manga-reader/")}
           class="group mt-10 inline-flex items-center gap-2 text-sm font-semibold text-pine-800 transition-colors hover:text-pine-600"
           data-reveal
         >

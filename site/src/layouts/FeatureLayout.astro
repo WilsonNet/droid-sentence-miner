@@ -1,0 +1,168 @@
+---
+import Icon from "../components/Icon.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { featurePages } from "../lib/features.ts";
+import { docsUrl, releasesUrl, withBase } from "../lib/url.ts";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Faq {
+  answer: string;
+  question: string;
+}
+
+interface Props {
+  description: string;
+  /** Docs page for "Read the guide", relative to /docs/. */
+  docsPath: string;
+  eyebrow: string;
+  faqs: readonly Faq[];
+  heading: string;
+  lead: string;
+  slug: string;
+  title: string;
+}
+
+const { title, description, slug, eyebrow, heading, lead, faqs, docsPath } = Astro.props;
+
+const siteRoot = "https://wilsonnet.github.io/droid-sentence-miner/";
+const pageUrl = `${siteRoot}${slug}/`;
+const current = featurePages.find((page) => page.slug === slug);
+const related = featurePages.filter((page) => page.slug !== slug);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", item: siteRoot, name: "Droid Sentence Miner", position: 1 },
+        { "@type": "ListItem", item: pageUrl, name: current?.name ?? heading, position: 2 },
+      ],
+    },
+    {
+      "@type": "WebPage",
+      description,
+      isPartOf: { "@type": "WebSite", name: "Droid Sentence Miner", url: siteRoot },
+      name: title,
+      url: pageUrl,
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        name: faq.question,
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <SiteHeader />
+
+  <main id="main">
+    <section class="hero-atmosphere relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
+      <div class="shell">
+        <nav aria-label="Breadcrumb" class="text-xs text-muted">
+          <ol class="flex items-center gap-1.5">
+            <li><a href={withBase()} class="transition-colors hover:text-ink">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-ink">{current?.name ?? heading}</li>
+          </ol>
+        </nav>
+
+        <div class="mt-8 grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div data-reveal>
+            <p class="text-[0.7rem] font-semibold tracking-[0.18em] text-pine-700 uppercase">{eyebrow}</p>
+            <h1 class="mt-4 text-5xl font-semibold tracking-[-0.045em] text-balance sm:text-6xl">
+              {heading}
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-8 text-muted">{lead}</p>
+            <div class="mt-9 flex flex-wrap items-center gap-3">
+              <a
+                href={releasesUrl}
+                class="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white shadow-sm transition-[transform,background-color] duration-300 ease-apple hover:-translate-y-0.5 hover:bg-pine-800"
+                rel="noreferrer"
+                target="_blank"
+              >
+                Download the APK
+                <Icon name="download" size={15} />
+              </a>
+              <a
+                href={`${docsUrl}${docsPath}`}
+                class="group inline-flex items-center gap-2 rounded-full border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white"
+              >
+                Read the guide
+                <Icon
+                  name="arrow-right"
+                  size={15}
+                  class="transition-transform duration-300 ease-apple group-hover:translate-x-1"
+                />
+              </a>
+            </div>
+            <p class="mt-5 text-xs text-muted">Free and open source · Android 8.0+ · No account</p>
+          </div>
+
+          <div data-reveal>
+            <slot name="hero" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <slot />
+
+    <section class="border-t border-line bg-paper py-24 sm:py-28">
+      <div class="shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl" data-reveal>Questions</h2>
+        <dl class="divide-y divide-line border-y border-line" data-reveal>
+          {
+            faqs.map((faq) => (
+              <div class="py-6">
+                <dt class="font-semibold text-ink">{faq.question}</dt>
+                <dd class="mt-2 text-sm leading-6 text-muted">{faq.answer}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="py-24 sm:py-28">
+      <div class="shell">
+        <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl" data-reveal>
+          More ways to read and mine
+        </h2>
+        <ul class="mt-10 grid gap-5 sm:grid-cols-3" data-reveal>
+          {
+            related.map((page) => (
+              <li>
+                <a
+                  href={withBase(`${page.slug}/`)}
+                  class="feature-card group block h-full p-6 transition-transform duration-300 ease-apple hover:-translate-y-1"
+                >
+                  <span class="grid size-10 place-items-center rounded-2xl bg-pine-50 text-pine-700 ring-1 ring-pine-100">
+                    <Icon name={page.icon} size={19} />
+                  </span>
+                  <span class="mt-5 flex items-center gap-2 text-lg font-semibold tracking-[-0.02em]">
+                    {page.name}
+                    <Icon
+                      name="arrow-right"
+                      size={15}
+                      class="transition-transform duration-300 ease-apple group-hover:translate-x-1"
+                    />
+                  </span>
+                  <span class="mt-2 block text-sm leading-6 text-muted">{page.blurb}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

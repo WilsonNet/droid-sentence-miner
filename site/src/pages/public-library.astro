@@ -1,0 +1,286 @@
+---
+import libraryAuthor from "../assets/screenshots/library-author.jpg";
+import libraryBook from "../assets/screenshots/library-book.jpg";
+import libraryBookEnglish from "../assets/screenshots/library-book-english.jpg";
+import libraryHome from "../assets/screenshots/library-home.jpg";
+import libraryLevel from "../assets/screenshots/library-level.jpg";
+import libraryLookup from "../assets/screenshots/library-lookup.jpg";
+import librarySearch from "../assets/screenshots/library-search.jpg";
+import PhoneFrame from "../components/PhoneFrame.astro";
+import FeatureLayout from "../layouts/FeatureLayout.astro";
+import { libraryBookCount, libraryLanguages, libraryLevels } from "../lib/library.ts";
+import { withBase } from "../lib/url.ts";
+
+const title =
+  "Public library — free graded classics in Japanese, English, German and French | Droid Sentence Miner";
+const description = `${libraryBookCount} hand-picked public-domain books in their original language, graded in five levels from your first native book to the masterpieces, with JLPT and CEFR hints. One tap downloads a book from Aozora Bunko, Project Gutenberg or Wikisource and opens it with tap-to-look-up and Anki mining.`;
+
+const faqs = [
+  {
+    answer:
+      "Yes. Every book is in the public domain and comes from volunteer libraries: Aozora Bunko for Japanese, Project Gutenberg and Wikisource for English, German and French. The app is free software too, with no account or ads.",
+    question: "Are the books free?",
+  },
+  {
+    answer:
+      "No. The library only lists books written in the language you study, in the author's own words. Learning a language is about reading the people who wrote in it.",
+    question: "Are there translations?",
+  },
+  {
+    answer:
+      "From measured numbers and judgement. For each book we measure sentence length, how many of its words are among the 3,000 most common (for Japanese, the kanji share and how many kanji are beyond JLPT N3) and its length. The level then comes from those numbers, the kind of book and a review of every title.",
+    question: "How are books graded?",
+  },
+  {
+    answer:
+      "Not exactly. The hint tells you roughly which JLPT or CEFR band the book suits. A Starter book is a picture book or a fable you can read with a dictionary after a few months; Expert books challenge native readers too.",
+    question: "Is the JLPT or CEFR hint an official level?",
+  },
+  {
+    answer:
+      "Search covers the curated books first and then the whole source: all of Aozora Bunko's public-domain works, or Project Gutenberg and Wikisource in your language. Any result downloads with the same Get button.",
+    question: "Can I read a book that is not in the curated list?",
+  },
+  {
+    answer:
+      "Where the author died more than 70 years ago. Aozora Bunko follows Japan's rule, which frees authors who died by 1967, so three of its writers may still be protected in some countries; their book page says so.",
+    question: "Which books are public domain?",
+  },
+];
+---
+
+<FeatureLayout
+  title={title}
+  description={description}
+  slug="public-library"
+  eyebrow="Public library · new in 0.20"
+  heading="Read the classics in the language they were written in."
+  lead={`${libraryBookCount} public-domain books, picked by hand and graded in five levels, from your first native book to the masterpieces. Tap Get and the book is downloaded, turned into an ebook and ready to read in a few seconds. Every word is one tap from its definition and an Anki card.`}
+  faqs={faqs}
+  docsPath="guides/books/#public-library"
+>
+  <div slot="hero" class="relative flex justify-center gap-5 py-4 sm:gap-8">
+    <div
+      class="pointer-events-none absolute top-1/2 left-1/2 size-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-pine-200/40 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+    <PhoneFrame
+      image={libraryHome}
+      alt="Public library home in Japanese: today's pick 銀河鉄道の夜 by 宮沢賢治 at Intermediate, N3–N2, then the Starter shelf with vertical book jackets."
+      class="relative z-10 w-[46%] -translate-y-4 rotate-[-2deg] sm:w-[15rem]"
+      sizes="(min-width: 640px) 240px, 46vw"
+      priority
+    />
+    <PhoneFrame
+      image={libraryBook}
+      alt="Book sheet for 蜘蛛の糸 by 芥川龍之介: Easy, N3, 2,851 characters, about 11 minutes, a summary in Japanese and in English, and why it is easy."
+      class="relative z-10 w-[46%] translate-y-8 rotate-[2deg] sm:w-[15rem]"
+      sizes="(min-width: 640px) 240px, 46vw"
+    />
+  </div>
+
+  <section class="border-t border-line bg-paper py-24 sm:py-28">
+    <div class="shell">
+      <div class="max-w-2xl" data-reveal>
+        <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Five levels, one ladder.</h2>
+        <p class="mt-5 text-lg leading-8 text-muted">
+          Someone can read Moby-Dick as an advanced learner and still want Alice for an easy evening.
+          The shelves are sorted so you always know where to start and what comes next.
+        </p>
+      </div>
+      <ol class="mt-14 grid gap-px overflow-hidden rounded-[1.6rem] border border-line bg-line" data-reveal>
+        {
+          libraryLevels.map((level, index) => (
+            <li class="grid gap-4 bg-cream p-6 sm:grid-cols-[5rem_1fr_1.3fr] sm:items-baseline sm:p-8">
+              <span class="font-serif text-6xl leading-none font-light text-pine-600">{index + 1}</span>
+              <div>
+                <p class="text-xl font-semibold tracking-[-0.02em]">{level.title}</p>
+                <p class="mt-1 text-sm leading-6 text-muted">{level.description}</p>
+              </div>
+              <ul class="grid gap-1.5 text-sm">
+                {libraryLanguages.map((language) => (
+                  <li class="flex gap-3">
+                    <span class="w-32 shrink-0 text-muted">
+                      {language.name} <span class="text-pine-700">{language.bands[index]}</span>
+                    </span>
+                    <span class="text-ink">{language.samples[index]?.join(" · ")}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28">
+    <div class="shell grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <figure data-reveal class="mx-auto w-full max-w-[20rem]">
+        <div class="overflow-hidden rounded-[2.2rem] border-[10px] border-ink bg-ink shadow-lift">
+          <video
+            class="aspect-[9/20] w-full"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster={withBase("media/library-get-poster.jpg")}
+            data-demo-video
+            aria-label="Tapping Get on 蜘蛛の糸: Preparing, then Open, then the story opens in vertical text with furigana and the page is turned."
+          >
+            <source src={withBase("media/library-get.mp4")} type="video/mp4" />
+          </video>
+        </div>
+        <figcaption class="mt-4 text-center text-xs text-muted">
+          Real recording, Xiaomi Pad 7 at phone size: Get → Open → reading, in under three seconds.
+        </figcaption>
+      </figure>
+      <div data-reveal>
+        <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">One tap from shelf to page.</h2>
+        <p class="mt-5 text-lg leading-8 text-muted">
+          No files to find, no converters. The app downloads the book from its library, builds a proper
+          ebook and adds it to your Books with its place kept, like any EPUB you import.
+        </p>
+        <ul class="mt-8 grid gap-6 text-sm sm:grid-cols-2">
+          <li>
+            <strong class="block font-semibold text-ink">Japanese as it was printed</strong>
+            <span class="mt-1.5 block leading-6 text-muted">
+              Aozora Bunko texts open in vertical text with their furigana, chapters and the old kanji
+              Aozora writes as codes restored.
+            </span>
+          </li>
+          <li>
+            <strong class="block font-semibold text-ink">Fast</strong>
+            <span class="mt-1.5 block leading-6 text-muted">
+              Most books are ready in 0.1 to 3 seconds; a seven-chapter Wikisource novel took about 7.
+            </span>
+          </li>
+          <li>
+            <strong class="block font-semibold text-ink">Tap any word</strong>
+            <span class="mt-1.5 block leading-6 text-muted">
+              Your Yomitan dictionaries answer in the popup; one press mines the word with its
+              sentence and the book's cover.
+            </span>
+          </li>
+          <li>
+            <strong class="block font-semibold text-ink">Your progress, kept</strong>
+            <span class="mt-1.5 block leading-6 text-muted">
+              Reading time and characters read count toward your daily stats, and Open always
+              returns to your page.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="overflow-hidden border-y border-line bg-paper py-24 sm:py-28">
+    <div class="shell">
+      <div class="max-w-2xl" data-reveal>
+        <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Know why a book is hard.</h2>
+        <p class="mt-5 text-lg leading-8 text-muted">
+          Every book shows its summary in the language and in English, and the numbers behind its level:
+          sentence length, how many of its words are common ones, the kanji load for Japanese, its
+          length and an honest reading time.
+        </p>
+      </div>
+      <div class="mt-14 flex flex-wrap justify-center gap-6 sm:gap-10" data-reveal>
+        <PhoneFrame
+          image={libraryBookEnglish}
+          alt="A Christmas Carol by Charles Dickens: Advanced, C1, 28,849 words, about 3 hours. Why advanced: sentences average 14 words, 82 % of its words are among the 3,000 most common."
+          class="w-[44%] sm:w-[14rem]"
+          sizes="(min-width: 640px) 224px, 44vw"
+        />
+        <PhoneFrame
+          image={libraryLevel}
+          alt="The Easy level in Japanese: N3, 11 books, filters by genre, and jackets for やまなし, 蜘蛛の糸, 蜜柑, トロッコ, 注文の多い料理店 and 走れメロス."
+          class="w-[44%] sm:w-[14rem]"
+          sizes="(min-width: 640px) 224px, 44vw"
+        />
+        <PhoneFrame
+          image={librarySearch}
+          alt="Searching Hugo in French: four curated books by Victor Hugo with their levels, then results from Project Gutenberg."
+          class="w-[44%] sm:w-[14rem]"
+          sizes="(min-width: 640px) 224px, 44vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28">
+    <div class="shell grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <div data-reveal>
+        <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Meet the authors.</h2>
+        <p class="mt-5 text-lg leading-8 text-muted">
+          Each language has its masters, and they come first. Author pages give a short life in the
+          language and in English, and every work from the easiest to the hardest, so you can follow a
+          writer you love up the ladder. Women writers are on every shelf, from 樋口一葉 to Mary Shelley,
+          Bertha von Suttner and George Sand.
+        </p>
+        <dl class="mt-8 grid gap-4 text-sm sm:grid-cols-2">
+          {
+            libraryLanguages.map((language) => (
+              <div>
+                <dt class="font-semibold text-ink">{language.name} masters</dt>
+                <dd class="mt-1 leading-6 text-muted">{language.masters.join(", ")}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="flex justify-center gap-5 sm:gap-8" data-reveal>
+        <PhoneFrame
+          image={libraryAuthor}
+          alt="太宰治's author page: dates 1909–1948, a short biography in Japanese and English, and his works from 走れメロス (Easy) to 人間失格 (Advanced)."
+          class="w-[46%] rotate-[-2deg] sm:w-[15rem]"
+          sizes="(min-width: 640px) 240px, 46vw"
+        />
+        <PhoneFrame
+          image={libraryLookup}
+          alt="Reading 走れメロス in vertical text: tapping 邪智暴虐 opens its definition with an Anki button."
+          class="w-[46%] translate-y-8 rotate-[2deg] sm:w-[15rem]"
+          sizes="(min-width: 640px) 240px, 46vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-paper py-24 sm:py-28">
+    <div class="shell">
+      <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl" data-reveal>Four languages today.</h2>
+      <div class="mt-10 overflow-x-auto" data-reveal>
+        <table class="w-full min-w-[36rem] text-left text-sm">
+          <thead class="border-b border-line text-xs tracking-[0.12em] text-muted uppercase">
+            <tr>
+              <th class="py-3 pr-6 font-semibold">Language</th>
+              <th class="py-3 pr-6 font-semibold">Books</th>
+              <th class="py-3 pr-6 font-semibold">Authors</th>
+              <th class="py-3 pr-6 font-semibold">Per level (1 → 5)</th>
+              <th class="py-3 font-semibold">Sources</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {
+              libraryLanguages.map((language) => (
+                <tr>
+                  <td class="py-4 pr-6 font-semibold text-ink">{language.name}</td>
+                  <td class="py-4 pr-6">{language.books}</td>
+                  <td class="py-4 pr-6">{language.authors}</td>
+                  <td class="py-4 pr-6 text-muted">{language.levels.join(" · ")}</td>
+                  <td class="py-4 text-muted">{language.sources}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-8 max-w-2xl text-sm leading-6 text-muted" data-reveal>
+        The lists are updated from this website without an app update. More languages come the same way:
+        a shelf of originals, graded and checked by hand. The books themselves were transcribed and
+        proofread by the volunteers of Aozora Bunko, Project Gutenberg and Wikisource.
+      </p>
+    </div>
+  </section>
+</FeatureLayout>

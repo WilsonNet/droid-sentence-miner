@@ -1,0 +1,164 @@
+---
+import settingsAudio from "../assets/screenshots/settings-audio.jpg";
+import texts from "../assets/screenshots/texts.jpg";
+import PhoneFrame from "../components/PhoneFrame.astro";
+import FeatureLayout from "../layouts/FeatureLayout.astro";
+import { withBase } from "../lib/url.ts";
+
+const title =
+  "Mine Japanese from games, visual novels and YouTube on Android: OCR, voice clips, Anki | Droid Sentence Miner";
+const description =
+  "Game Sentence Miner for Android: OCR any game, visual novel or YouTube hardsub, tap words on the screen for Yomitan definitions, and mine Anki cards with the screenshot and the character's voice line. Plus a video player for your own episodes with subtitle sync.";
+
+const faqs = [
+  {
+    answer:
+      "Any app whose text is on screen: visual novels, emulators, YouTube hardsubs, streaming apps. It uses Android's screen-sharing consent, so no root is needed. DRM video stays black, so Netflix subtitles can be read but not its picture or audio.",
+    question: "Which apps does it work with?",
+  },
+  {
+    answer:
+      "When the app allows audio capture, a replay buffer keeps the last minutes of sound and each line gets the clip from when it appeared to when it was replaced, trimmed and normalized. Apps that block capture (DroidDeck) can use the microphone fallback.",
+    question: "How does it get the voice line?",
+  },
+  {
+    answer:
+      "meikiocr, a model trained on Japanese game text, runs on the phone. It made 3 to 19 times fewer character errors than ML Kit on game and subtitle fonts.",
+    question: "How good is the OCR?",
+  },
+  {
+    answer:
+      "Yes. The Video tab plays your episodes with .srt or .ass subtitles you can tap, cuts each line's audio from the file and syncs subtitles to the speech in a few seconds. It can also find subtitles on Jimaku.",
+    question: "Can I watch my own anime files?",
+  },
+];
+---
+
+<FeatureLayout
+  title={title}
+  description={description}
+  slug="games-and-video"
+  eyebrow="Games and video"
+  heading="Tap the subtitle itself."
+  lead="Share a game or a video once and draw a box around its text. Every line that settles is logged with a screenshot and the character's voice, and an invisible layer over the real characters lets you tap any word on the screen."
+  faqs={faqs}
+  docsPath="guides/auto-ocr/"
+>
+  <figure slot="hero">
+    <div class="overflow-hidden rounded-[1.6rem] border border-line bg-ink shadow-lift ring-1 ring-black/5">
+      <video
+        class="aspect-[3/2] w-full"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={withBase("media/nightshade-mining-poster.jpg")}
+        data-demo-video
+        aria-label="Mining the word 手薄 from Nightshade, a visual novel running through DroidDeck"
+      >
+        <source src={withBase("media/nightshade-mining.mp4")} type="video/mp4" />
+      </video>
+    </div>
+    <figcaption class="mt-4 text-xs text-muted">
+      Visual novel · Nightshade on a Xiaomi Pad 7: tap 手薄 → definition → Anki → ✓ In Anki
+    </figcaption>
+  </figure>
+
+  <section class="border-t border-line bg-paper py-24 sm:py-28">
+    <div class="shell">
+      <h2 class="max-w-2xl text-4xl font-semibold tracking-[-0.04em] sm:text-5xl" data-reveal>
+        From the screen to a full card.
+      </h2>
+      <ul class="mt-14 grid gap-x-10 gap-y-9 text-sm sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        <li>
+          <strong class="block font-semibold text-ink">OCR trained on games</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            meikiocr runs on the phone and makes 3–19× fewer character errors than ML Kit on stylized
+            game and subtitle fonts.
+          </span>
+        </li>
+        <li>
+          <strong class="block font-semibold text-ink">Waits for the line to settle</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            Typewriter text, fades and moving backgrounds: every read votes, so a half-typed sentence
+            never becomes a card.
+          </span>
+        </li>
+        <li>
+          <strong class="block font-semibold text-ink">The character's voice</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            A replay buffer cuts each line's clip from when it appeared, trimmed in a waveform editor
+            and normalized.
+          </span>
+        </li>
+        <li>
+          <strong class="block font-semibold text-ink">Cards like yours</strong>
+          <span class="mt-1.5 block leading-6 text-muted">
+            Word, reading, glossary, sentence, screenshot, word audio, voice and a Yomitan pitch graph,
+            mapped to your note type.
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28">
+    <div class="shell grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <figure data-reveal>
+        <div class="overflow-hidden rounded-[1.6rem] border border-line bg-ink shadow-lift ring-1 ring-black/5">
+          <video
+            class="aspect-[3/2] w-full"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster={withBase("media/youtube-mining-poster.jpg")}
+            data-demo-video
+            aria-label="Mining the word 消防車 from a burned-in YouTube subtitle"
+          >
+            <source src={withBase("media/youtube-mining.mp4")} type="video/mp4" />
+          </video>
+        </div>
+        <figcaption class="mt-4 text-xs text-muted">
+          YouTube · burned-in subtitles: tap 消防車 in the subtitle → Anki → ✓ In Anki
+        </figcaption>
+      </figure>
+      <div data-reveal>
+        <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">YouTube and streaming.</h2>
+        <p class="mt-5 text-lg leading-8 text-muted">
+          Pause on a hardsub, tap the word. The popup reads the paused frame again, so rolling captions
+          land on the right word, and the clip ends where you paused.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="overflow-hidden border-y border-line bg-paper py-24 sm:py-28">
+    <div class="shell grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <div data-reveal>
+        <h2 class="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Every line, kept.</h2>
+        <p class="mt-5 text-lg leading-8 text-muted">
+          The Texts log keeps each line with its time, screenshot and audio, so you can mine after the
+          scene. In the Video tab your own episodes play with tappable .srt or .ass subtitles, each line's
+          audio cut from the file, subtitles synced to the speech in seconds and a Jimaku search.
+        </p>
+      </div>
+      <div class="flex justify-center gap-5 sm:gap-8" data-reveal>
+        <PhoneFrame
+          image={texts}
+          alt="The Texts log: lines with timestamps and durations; an expanded line shows its screenshot and play, waveform, copy and delete buttons."
+          class="w-[46%] rotate-[-2deg] sm:w-[15rem]"
+          sizes="(min-width: 640px) 240px, 46vw"
+        />
+        <PhoneFrame
+          image={settingsAudio}
+          alt="Sentence audio settings: replay buffer length, start and end offsets, silence trimming and volume normalization."
+          class="w-[46%] translate-y-8 rotate-[2deg] sm:w-[15rem]"
+          sizes="(min-width: 640px) 240px, 46vw"
+        />
+      </div>
+    </div>
+  </section>
+</FeatureLayout>
