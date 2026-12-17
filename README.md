@@ -15,7 +15,7 @@ with [Yomitan](https://github.com/yomidevs/yomitan) dictionary compatibility.
 **[Changelog](CHANGELOG.md)**
 
 <p align="center">
-  <img src="docs/screenshots/book-reader.jpg" width="30%" alt="Book reader: tap a word on a manga page" />
+  <img src="docs/screenshots/book-reader.jpg" width="30%" alt="Paper page: tap a speech bubble, then a word, to look it up" />
   <img src="docs/screenshots/texts.jpg" width="30%" alt="Texts: logged lines with screenshot and voice clip" />
   <img src="docs/screenshots/settings-audio.jpg" width="30%" alt="Settings: sentence audio, microphone fallback" />
 </p>
