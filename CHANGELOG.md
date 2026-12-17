@@ -6,6 +6,8 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+## [0.19.0] — 2026-12-17
+
 ### Added
 - **Ebook reader** for DRM-free EPUB and HTMLZ books, modelled on ttsu reader. Books are imported
   from files or Google Drive (several at once) and kept in a library with covers, progress and a
@@ -577,7 +579,8 @@ First release.
 - Microphone fallback for apps that block audio capture; typewriter-text handling for visual novels.
 - Tablet/landscape layout with a navigation rail.
 
-[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.18.0...HEAD
+[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.17.2...v0.18.0
 [0.17.2]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.17.1...v0.17.2
 [0.17.1]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.16.1...v0.17.1
