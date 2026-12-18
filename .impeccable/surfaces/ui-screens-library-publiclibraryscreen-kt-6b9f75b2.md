@@ -1,7 +1,7 @@
 ---
 version: 1
 slug: "ui-screens-library-publiclibraryscreen-kt-6b9f75b2"
-primary_target: "app/src/main/java/io/github/wilsonnet/droidsentenceminer/ui/screens/library/PublicLibraryScreen.kt"
+primary_target: "app/src/main/java/io/github/wilsonnet/droidsentenceminer/ui/screens/PublicLibraryScreen.kt"
 related_targets: []
 ---
 
