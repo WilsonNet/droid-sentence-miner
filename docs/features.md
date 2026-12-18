@@ -7,7 +7,9 @@ Everything the app does, in detail. The short version is in the [README](../READ
 - **Study language** — Japanese (the main focus), English, German or French, picked on first launch and in
   *Settings → Language*. Lookups, OCR clean-up, recommended dictionaries and the Dictionaries page
   follow it; only that language downloads dictionaries and models (other languages' dictionaries
-  stay installed, hidden and unused). English: whole words and phrases up to five words
+  stay installed, hidden and unused). A lookup that finds nothing names the language it searched,
+  and offers to switch when the word is in another study language's script (`lang/LanguageGuess`;
+  the popup then re-selects the word with the new language). English: whole words and phrases up to five words
   (*look up*, *ice cream*, *give up on*), suffix deinflection with parts of speech (plural, past,
   -ing, comparative/superlative, -ly, possessive; phrasal verbs inflect their first word), case
   folding, IPA under the headword and as the card's *Reading* (Wiktionary IPA dictionary), word

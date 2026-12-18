@@ -6,6 +6,17 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Changed
+- When a lookup finds nothing, the popup now says which study language it searched ("Nothing in
+  your German dictionaries"). If the word is written in another language's script (Japanese
+  subtitles with German set by mistake), it offers *Switch to Japanese*, and the popup then picks
+  the word again and looks it up in the new language.
+
+### Fixed
+- With German set as the study language, tapping Japanese text (a video subtitle) selected the
+  whole run of kana and kanji as one word. A word no dictionary lists now only grows over letters
+  of the study language's own script.
+
 ## [0.20.0] — 2026-12-17
 
 ### Added

@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -253,6 +254,11 @@ private data class LookupEntry(val word: String, val sentence: String)
 private fun rememberLookupStack(word: String, sentence: String): androidx.compose.runtime.snapshots.SnapshotStateList<LookupEntry> =
     remember(word, sentence) { androidx.compose.runtime.mutableStateListOf(LookupEntry(word, sentence)) }
 
+// The popup's own word, selected again (ReselectOnLanguageSwitch); recursive lookups on top stay.
+private fun MutableList<LookupEntry>.reselectRoot(picked: String) {
+    if (size == 1) this[0] = this[0].copy(word = picked)
+}
+
 @Composable
 private fun recursiveTap(stack: MutableList<LookupEntry>): (String, String) -> Unit {
     val context = LocalContext.current
@@ -314,8 +320,10 @@ private enum class EntryState(val js: String) {
 private fun rememberWordLookup(word: String, dark: Boolean, sentence: String = ""): WordLookupState {
     val context = LocalContext.current
     val container = remember { AppContainer.from(context) }
-    val state = remember(word, sentence) { WordLookupState() }
-    LaunchedEffect(key1 = word, key2 = sentence) {
+    // Switching the study language from the empty state (NoEntryFound) looks the word up again.
+    val language by container.languageChoice.collectAsState()
+    val state = remember(word, sentence, language) { WordLookupState() }
+    LaunchedEffect(key1 = word, key2 = sentence, key3 = language) {
         // The sentence lets language steps read context (German separable verbs).
         val result = container.lookup.lookup(word = word, sentence = sentence)
         state.details = result
@@ -423,7 +431,7 @@ private fun LookupBody(
     }
     val currentHtml = state.html
     if (currentHtml.isNullOrBlank() || state.details?.terms.isNullOrEmpty()) {
-        Text("No dictionary entry found.")
+        NoEntryFound(word = state.details?.surface.orEmpty())
     } else {
         WebViewBlock(
             html = currentHtml,
@@ -553,6 +561,7 @@ fun WordLookupDialog(
     val dark = androidx.compose.foundation.isSystemInDarkTheme()
     val stack = rememberLookupStack(word, sentence)
     val entry = stack.last()
+    ReselectOnLanguageSwitch(word = word, sentence = sentence, onReselect = stack::reselectRoot)
     val state = rememberWordLookup(word = entry.word, dark = dark, sentence = entry.sentence)
     // A word reached from a definition gets that definition's sentence, and no line audio/screenshot.
     val mine = mineAction(state, entry.word, entry.sentence, image.takeIf { stack.size == 1 }, onMine.takeIf { stack.size == 1 })
@@ -703,6 +712,7 @@ fun WordLookupCard(
     val dark = androidx.compose.foundation.isSystemInDarkTheme()
     val stack = rememberLookupStack(word, sentence)
     val entry = stack.last()
+    ReselectOnLanguageSwitch(word = word, sentence = sentence, onReselect = stack::reselectRoot)
     val state = rememberWordLookup(word = entry.word, dark = dark, sentence = entry.sentence)
     val pageImage = image.takeIf { stack.size == 1 }
     val focusBox = cropFocusBox.takeIf { stack.size == 1 }

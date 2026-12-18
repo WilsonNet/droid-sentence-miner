@@ -203,7 +203,9 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   Dictionaries are per language by `sourceLanguage` (`null` = Japanese, all pre-language
   imports; sniffed on import when `index.json` has none). Pref `ocr_engine = meiki` means "the
   language's downloadable engine" (meikiocr for ja, the pack's PaddleOCR for en); `mlkit` forces
-  ML Kit. A fresh install shows `LanguageSetupScreen`; installs with dictionaries silently get
+  ML Kit. A wrong study language set by mistake looks like a broken dictionary: the popup's empty
+  state (`NoEntryFound`, `LanguageGuess`) names the language and offers a switch, and
+  `ReselectOnLanguageSwitch` re-picks the word with the new scanner. A fresh install shows `LanguageSetupScreen`; installs with dictionaries silently get
   `ja`. `chooseLanguage` must apply even when the value is unchanged (DataStore doesn't re-emit,
   the first-run *Continue* did nothing). Adding a language: `.opencode/skills/dsm-language`.
 - **English OCR = PaddleOCR pack** (`ocr/PaddleOcr.kt`, `PaddleDecoder`, `LanguagePacks`):

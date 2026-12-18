@@ -300,13 +300,8 @@ class TermLookup(
     // A tap on a word no dictionary lists: the whole word when the language splits compounds
     // (the lookup shows its parts), otherwise the character alone.
     private fun unknownWordAt(text: String, index: Int): IntRange {
-        val isWord = hasFeature(LookupFeature.SPLIT_COMPOUNDS) && text[index].isLetter()
-        if (!isWord) return index until index + 1
-        var start = index
-        while (start > 0 && text[start - 1].isLetter()) start--
-        var end = index
-        while (end < text.length && text[end].isLetter()) end++
-        return start until end
+        val isWordChar = Languages.current::isTargetChar.takeIf { hasFeature(LookupFeature.SPLIT_COMPOUNDS) }
+        return UnknownWord.rangeAt(text = text, index = index, isWordChar = isWordChar)
     }
 
     /**

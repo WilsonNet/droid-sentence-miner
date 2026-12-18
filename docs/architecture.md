@@ -155,7 +155,8 @@ OCR post-processing, line tracking, Book layout, filters — only asks the modul
   `SEPARABLE_VERBS` (`LanguageModule.clauseForms`: German clause-final particle → *aufstehen*,
   uses the popup's sentence — `TermLookup.lookup(word, sentence = …)`), `SPLIT_COMPOUNDS`
   (`LanguageModule.compoundSplits`, only when the word has no entry; a tap on an unknown word then
-  selects the whole word). Languages can expose features as user switches
+  selects the whole run of the study language's script, `dict/UnknownWord` — not every letter:
+  kana are letters, and with German set a Japanese subtitle tap took the whole line). Languages can expose features as user switches
   (`LanguageModule.lookupOptions` → `LookupOption`; *Settings → <language> lookups*, shown only for
   the study language; off-switches in `LookupOptionPrefs`, applied via
   `Languages.activeLookupFeatures()`). Default =
