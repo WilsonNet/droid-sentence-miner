@@ -3,15 +3,18 @@ title: Settings
 description: Every Droid Sentence Miner preference, grouped by what it changes.
 ---
 
-Settings are one scrollable page with three sub-pages: **Dictionaries**, **Anki** and **AI explanations**. The back
-button or gesture returns to the list.
+Settings are one scrollable page with four sub-pages: **Dictionaries**, **Anki**, **AI explanations**
+and **Advanced**. The back button or gesture returns to the list. Only what your study language uses
+is shown.
 
 ## Language
 
-- **Language** — the language you study: Japanese (default) or English. Lookups, the Dictionaries
-  page and OCR clean-up follow it. English also lists its optional **English OCR models** (23 MB,
-  PaddleOCR): *Download*, a progress bar, *Installed · Remove*, or *Retry* after a failure. See
-  [Languages](../../guides/languages/).
+- **Language** — the language you study: Japanese (default), English, German or French. Lookups,
+  the Dictionaries page and OCR clean-up follow it. English, German and French also list their
+  optional **OCR models** (23 MB, PaddleOCR): *Download*, a progress bar, *Installed · Remove*, or
+  *Retry* after a failure. See [Languages](../../guides/languages/).
+- **German lookups** (German only) — join separable verbs (*Ich stehe früh auf* → aufstehen) and
+  split unknown compounds into known parts. Both on by default.
 
 ## Dictionaries and Anki
 
@@ -27,6 +30,11 @@ button or gesture returns to the list.
   test**), **Prompts** (edit, add, *Restore original*, *Run first*) and **On the card** (after or
   before the glossary, its own field, or not added). See [AI explanations](../../guides/ai/).
 
+## Jimaku
+
+- **Jimaku API key** — for the video player's subtitle search. *Get a key at jimaku.cc/account*,
+  paste it, **Save** and **Test**. Stored encrypted on the device.
+
 ## OCR
 
 - **Engine** — meikiocr (recommended after the model download) or Google ML Kit. The explanation
@@ -35,7 +43,8 @@ button or gesture returns to the list.
   the download finishes, ML Kit is used.
 - **Two-pass OCR (ML Kit)** — re-read detected lines at higher resolution and keep the better
   result. More accurate, a little slower.
-- **Filter non-Japanese lines** — drop UI noise such as menus or numbers when Japanese is present.
+- **Filter non-Japanese lines** (named after your study language) — drop UI noise such as menus or
+  numbers when text in the study language is present.
 - **Live text window** — show the floating feed of new lines while auto OCR runs.
 - **Tap text on screen to look it up** — the invisible screen dictionary layer.
 - **Pause the video while looking up** — media-key pause/resume around a lookup.
@@ -65,7 +74,8 @@ button or gesture returns to the list.
   speaker, so mic clips are less tinny. Includes a **Measure** action.
 - **Compressor** — evens out loud peaks before normalization.
 - **Normalize volume** — bring every clip to the same loudness.
-- **Word audio** — fetch pronunciation from JapanesePod101/Jisho.
+- **Word audio** — fetch the word's pronunciation from the study language's sources
+  (Japanese: JapanesePod101, Jisho; English, German, French: Wiktionary recordings, Lingua Libre).
 - **Custom audio URL (optional)** — tried before the online sources, after local audio; `{term}` and `{reading}` are replaced.
 - **Replay buffer** — 1–10 minutes (5 by default, about 2.9 MB of memory per minute).
 - **Start offset / End offset** — 0–3000 ms of audio kept around the line.
@@ -81,7 +91,7 @@ button or gesture returns to the list.
 ## About
 
 The About card shows the app version and credits. The full list is in
-[Credits](../reference/credits/).
+[Credits](../credits/).
 
 - **Check for updates** — asks GitHub for the newest release; if it is newer, **Update to vX.Y.Z**
   downloads it and opens Android's installer.

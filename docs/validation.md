@@ -118,7 +118,7 @@ What was measured, on which device, and how. Recipes and scripts: [`.opencode/sk
   compressor); on-device calibration matches the Python reference fit (each band within 2 dB, separate measurement runs). In
   Nightshade the 6.3 kHz resonance is gone from the clips. Cost: 1.3 % of one core while the mic
   is in use, nothing while device audio works.
-- 284 JVM unit tests (incl. `ArchitectureTest`): includes Chrome Lens protobuf request/response &
+- JVM unit tests (506 on 2026-12-18, incl. `ArchitectureTest`; current count in [building.md](building.md)): among them Chrome Lens protobuf request/response &
   rotated geometry decoding (`ChromeLensProtoTest`), `.cbz` page inspection/decoding
   (`CbzArchiveTest`), `.mokuro` JSON parsing (`MokuroParserTest`), noise/furigana/page-number
   removal, speech-bubble Union-Find clustering, and nearest-glyph tap fallback (`MangaOcrEngineTest`),

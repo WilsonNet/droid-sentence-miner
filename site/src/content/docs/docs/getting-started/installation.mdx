@@ -44,13 +44,20 @@ The app asks for permissions only when a feature needs them:
 | Permission | When |
 | --- | --- |
 | Screen capture | When you start auto OCR, a manual scan or the live text window. Android shows its own consent dialog. |
-| Microphone | Only if you enable microphone fallback, and only for audio capture. It is also required by Android for playback capture. |
+| Microphone | When sentence audio starts: Android requires it to capture other apps' playback audio. The optional microphone fallback also uses it. |
 | Notifications | Android 13+ asks when the foreground service starts. The notification keeps capture running and gives you a shortcut back to the app. |
 | Overlay | Needed for the floating bubble, live text window and screen dictionary. On some phones this is reset after an update and must be enabled again. |
 | Accessibility service | Optional, Android 11+. Lets quick lookups take a screenshot without a screen-sharing prompt. Auto OCR still uses MediaProjection (it records the game audio). |
 
 Screen capture consent is not permanent. If you close the captured app or revoke sharing, start
 capture again from the bubble menu.
+
+## Pick your language
+
+The first launch asks **What are you learning?**: Japanese (preselected), English, German or
+French. Dictionaries, lookups and OCR follow that choice; change it any time in
+**Settings → Language**. The rest of this page assumes Japanese; see
+[Languages](../../guides/languages/) for the others.
 
 ## Install the recommended dictionaries
 
@@ -68,7 +75,7 @@ Open **Settings → Dictionaries**:
 **Settings → Dictionaries** can check installed dictionaries for a newer `revision`, and cards can
 be dragged by their handle to change priority (lower number = higher priority).
 
-Each is a one-tap download. See [Anki mining](../guides/anki/) for the fields that pitch data fills.
+Each is a one-tap download. See [Anki mining](../../guides/anki/) for the fields that pitch data fills.
 
 ## Import your own dictionaries
 
@@ -92,9 +99,9 @@ finishes, the app falls back to Google ML Kit, which is built into the phone.
 
 meikiocr is recommended: it is trained on Japanese game text and makes significantly fewer
 character errors on stylized fonts. The measured difference is in
-[OCR benchmarks](../development/ocr-benchmarks/).
+[OCR benchmarks](../../development/ocr-benchmarks/).
 
 ## Build from source
 
-If you prefer to build the APK yourself, see [Build from source](../development/building/). No
+If you prefer to build the APK yourself, see [Build from source](../../development/building/). No
 Android Studio is required.

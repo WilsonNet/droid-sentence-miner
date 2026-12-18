@@ -128,11 +128,14 @@ app's own overlays; with `swiftshader_indirect`, UI is captured but video playba
 silent. The emulator is fine for UI, Room, lookups and AnkiDroid card creation. Validate capture
 and auto OCR on a real device.
 
-## Still stuck?
+## Lookups
 
-Open an issue with the device model, Android version, OCR engine, and what the log shows. If you
-can reproduce it with the built-in sample or a public video, include that; it makes the bug much
-faster to fix.
+### The popup says "Nothing in your … dictionaries"
+
+The popup names the study language it searched. If that is the wrong language (Japanese subtitles
+while German is set), tap **Switch to …** in the popup, or change **Settings → Language**. If the
+language is right, check that a dictionary for it is installed and switched on in
+**Settings → Dictionaries**.
 
 ## AI explanations
 
@@ -143,3 +146,8 @@ faster to fix.
   [When something goes wrong](../../guides/ai/#when-something-goes-wrong).
 - **GitHub Models**: the token from `gh auth login` gets no answers. That provider isn't built in.
 
+## Still stuck?
+
+Open an issue with the device model, Android version, OCR engine, and what the log shows. If you
+can reproduce it with the built-in sample or a public video, include that; it makes the bug much
+faster to fix.

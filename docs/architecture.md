@@ -76,7 +76,7 @@ MediaProjection ──► ScreenCaptureManager ──► AutoOcrController ─�
   `ocr/ChromeLensOcr.kt`): volumes copy into `files/manga/` (`<uuid>.cbz` or `<uuid>.pdf`). A PDF
   is sniffed by its `%PDF-` header and handed to `PdfPages` inside `CbzArchive`, so every caller
   (reader, pre-OCR, covers) is unchanged: entries are synthetic `pdf-page-0001…`, pages render with
-  `PdfRenderer` on white, long side ≤ 2400 px, one document kept open behind a lock and store metadata, progress, and cached
+  `PdfRenderer` on white, long side ≤ 2400 px, one document kept open behind a lock. Volumes store metadata, progress, and cached
   page OCR (`manga_volumes`, `page_ocr`) in `manga.db`. If a paired or embedded `.mokuro` file exists
   (`MokuroParser`, `DriveLinks.stem`), its text blocks and per-character/line geometry load directly
   (`hasMokuro = true`). Otherwise `MangaOcrEngine` (respecting `Languages.current` and pref
@@ -108,15 +108,18 @@ MediaProjection ──► ScreenCaptureManager ──► AutoOcrController ─�
   passing it to the card builder / Anki card flow.
 - **Matching**: the study language's module expands the OCR text into dictionary-form candidates
   (Japanese: every substring and its hiragana spelling through `JapaneseDeinflector`, Yomitan/Jiten rules,
-  plus its katakana spelling as written — `JapaneseKana`; English: whole
-  words and phrases through suffix rules), a single batched SQL query resolves them, and longest-match-wins
+  plus its katakana spelling as written — `JapaneseKana`; English, German,
+  French: whole words and phrases through `lang/kit` scanners, suffix rules and Wiktionary form-of
+  entries), a single batched SQL query resolves them, and longest-match-wins
   builds the clickable word list. Lookups query `term_meta` for both deinflected surfaces and matched
   headword expressions, and `TermRanker` groups hits by headword and ranks them by deinflection
   depth, primary frequency dictionary, tag popularity tiers (`popular`/`frequent`/`archaism`),
   secondary frequency dictionaries, exact-match flags, and per-dictionary scores. Grammar-only
   single-kana matches are filtered as noise.
-- **Storage**: Room DB with `terms`, `kanji`, `tags`, `term_meta`, `kanji_meta`, `dictionaries` and
-  `mined_cards` tables; indices on expression/reading for fast lookup.
+- **Storage**: `dict.db` (Room, destructive migration) with `terms`, `kanji`, `tags`, `term_meta`,
+  `kanji_meta`, `dictionaries` and `mined_cards` tables; indices on expression/reading for fast
+  lookup. User data lives in separate databases so a dictionary schema change never wipes it:
+  `textlog.db` (lines), `ebooks.db`, `manga.db`, `video.db`.
 - **Overlay**: a foreground service draws the bubble, capture selector and a Compose result panel;
   MediaProjection consent is handled by a transparent activity that forwards the result to the
   service (with the Android 14/15 foreground-service-type ordering).

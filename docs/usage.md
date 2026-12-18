@@ -13,10 +13,12 @@ Step by step from a fresh install. The website has the same flow with screenshot
 
 ## Setup and daily use
 
-0. **Language** — the first launch asks what you are learning: Japanese (default) or English.
-   Change it later in *Settings → Language*, where English also offers its OCR pack (23 MB).
-   English: install *Wiktionary English* (and *Wiktionary English IPA*) under *Settings →
-   Dictionaries*; the steps below are the same.
+0. **Language** — the first launch asks what you are learning: Japanese (default), English, German
+   or French. Change it later in *Settings → Language*, where the other languages also offer their
+   OCR pack (23 MB). They install their Wiktionary dictionary and its IPA companion under *Settings →
+   Dictionaries* ([which ones](dictionaries.md)); the steps below are the same. A lookup that finds
+   nothing names the language it searched and offers to switch when the word is in another
+   language's script.
 1. **Dictionaries** — open *Settings → Dictionaries* and install **Jitendex** and **Kanjium pitch accents**
    with one tap each (or import any Yomitan `.zip` with *From files* or *Google Drive*, e.g. a
    monolingual dictionary; drag it first if you want it on cards — the top dictionary is the one cards get, and the popup lets you pick another per card). In *Settings → OCR*, tap *Download meikiocr models* (31 MB).

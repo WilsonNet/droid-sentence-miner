@@ -132,7 +132,7 @@ Everything builds from the command line — no Android Studio needed:
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-`./gradlew detekt detektDebug lintDebug testDebugUnitTest` is the PR gate: every detekt/ktlint
+`./gradlew detekt detektDebug detektDebugUnitTest lintDebug testDebugUnitTest assembleDebug` is the PR gate: every detekt/ktlint
 rule, every Android Lint check, and architecture tests that keep language modules separate
 ([details](docs/building.md#linting-and-module-rules)). Debug builds include a localhost HTTP API for driving and checking the app over adb, so most
 changes can be validated with `curl` on a real device. Before opening a PR, read

@@ -35,7 +35,7 @@ consent.
 
 ## OCR
 
-Two engines are available:
+Screen text is read by one of two engines:
 
 - **meikiocr** (`ocr/MeikiOcr.kt`, ONNX Runtime) — a D-FINE text-line detector at 960×544 and a
   character recognizer that treats recognition as character detection. Characters are
@@ -43,6 +43,11 @@ Two engines are available:
   `files/models`; until they exist, the app falls back to ML Kit.
 - **ML Kit** (Google) — built in, no download. With two-pass OCR, the app recognizes the region,
   then re-reads each line upscaled and keeps the better result.
+
+Other study languages are read by ML Kit or, once their optional pack is installed, PaddleOCR
+(PP-OCRv5 detector + PP-OCRv6 recognizer, ONNX Runtime). The manga reader has its own on-device
+engine (a speech-bubble detector plus PP-OCRv6_manga), with Google Lens as the fallback until its
+models are downloaded. Book photos always use ML Kit.
 
 Rows are merged, furigana and off-size background text are dropped, and common OCR fixes are
 applied (for example, 一 after kana becomes ー, except before counters like もう一つ).
@@ -101,6 +106,8 @@ normalization.
 - `dict.db` — dictionaries and metadata. Destructive migration.
 - `textlog.db` — lines, screenshots and clip metadata. Never add tables to `dict.db`, or an upgrade
   would wipe dictionaries.
+- `ebooks.db`, `manga.db`, `video.db` — the ebook, manga (with page OCR) and video libraries, each
+  separate for the same reason.
 
 ## Mining
 
@@ -118,6 +125,6 @@ consent is handled by a transparent activity that forwards the result to the ser
 
 ## Related
 
-- [OCR benchmarks](../development/ocr-benchmarks/) — measured accuracy.
-- [Troubleshooting](troubleshooting/) — known device quirks.
-- [Credits](credits/) — the projects this builds on.
+- [OCR benchmarks](../../development/ocr-benchmarks/) — measured accuracy.
+- [Troubleshooting](../troubleshooting/) — known device quirks.
+- [Credits](../credits/) — the projects this builds on.

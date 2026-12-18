@@ -37,8 +37,10 @@ pnpm check:fix   # apply safe Biome fixes
 pnpm build       # static output in dist/
 ```
 
-Astro 7 needs Node ≥ 22.23 (`PATH=/opt/homebrew/opt/node@26/bin:$PATH` on the Mac; pnpm itself may
-pick an older Node, so run `node node_modules/astro/bin/astro.mjs check|build|dev` directly). If the
+`package.json` asks for Node ≥ 24 and pnpm ≥ 12 (CI uses Node 24, pnpm 12.15.0; Astro 7 itself needs
+≥ 22.23). On the Mac put `/opt/homebrew/opt/node@26/bin` first on `PATH`; an asdf `pnpm` shim may
+still run an older Node ("Please upgrade Node.js"), so use `npx -y pnpm@12.15.0 build` or run
+`node node_modules/astro/bin/astro.mjs check|build|dev` directly. If the
 build fails with "Cannot find native binding" (`@bruits/satteri-darwin-arm64`), run
 `pnpm install --force --frozen-lockfile`. Check pages with `astro dev` (URLs need the trailing
 slash) and headless Chrome; its window is at least 500 px wide.
