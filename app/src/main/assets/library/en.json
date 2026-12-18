@@ -1,6 +1,6 @@
 {
  "version": 1,
- "revision": "20261217",
+ "revision": "20261218",
  "language": "en",
  "authors": [
   {
@@ -106,6 +106,13 @@
    "bio": "He began Doctor Dolittle as illustrated letters to his children from the trenches of the First World War."
   },
   {
+   "id": "grahame",
+   "name": "Kenneth Grahame",
+   "born": 1859,
+   "died": 1932,
+   "bio": "Secretary of the Bank of England who wrote bedtime stories for his son about Mole, Rat, Badger and the dreadful Mr. Toad."
+  },
+  {
    "id": "wilde",
    "name": "Oscar Wilde",
    "born": 1854,
@@ -173,6 +180,7 @@
    "name": "George Eliot",
    "born": 1819,
    "died": 1880,
+   "master": true,
    "bio": "Mary Ann Evans took a man's name to be taken seriously, and wrote Middlemarch, often called the greatest novel in English."
   },
   {
@@ -215,6 +223,7 @@
    "name": "Virginia Woolf",
    "born": 1882,
    "died": 1941,
+   "master": true,
    "bio": "Modernist who followed thoughts as they flow; also a great essayist on women and writing."
   },
   {
@@ -285,6 +294,7 @@
    "name": "Thomas Hardy",
    "born": 1840,
    "died": 1928,
+   "master": true,
    "bio": "Novelist and poet of rural Wessex, where fate is cruel and the countryside is drawn with love."
   },
   {
@@ -293,6 +303,196 @@
    "born": 1857,
    "died": 1924,
    "bio": "A Polish sailor who learned English in his twenties and became one of its great stylists."
+  },
+  {
+   "id": "mcguffey",
+   "name": "William Holmes McGuffey",
+   "born": 1800,
+   "died": 1873,
+   "bio": "An Ohio teacher and preacher whose Eclectic Readers taught generations of American children to read. The early readers build up from tiny words to short stories, one new word at a time."
+  },
+  {
+   "id": "brooke",
+   "name": "L. Leslie Brooke",
+   "born": 1862,
+   "died": 1940,
+   "bio": "An English illustrator whose picture books mix a few lines of rhyme with drawings full of jokes. His Johnny Crow books are still read to small children today."
+  },
+  {
+   "id": "greenaway",
+   "name": "Kate Greenaway",
+   "born": 1846,
+   "died": 1901,
+   "bio": "A London artist whose pictures of children in old-fashioned clothes became a fashion of their own. She wrote many of the short rhymes in her books herself."
+  },
+  {
+   "id": "lear",
+   "name": "Edward Lear",
+   "born": 1812,
+   "died": 1888,
+   "bio": "A painter of birds and landscapes who became famous for his nonsense: limericks, made-up words and songs like The Owl and the Pussy-Cat. Short lines, strong rhythm, pure fun."
+  },
+  {
+   "id": "gburgess",
+   "name": "Gelett Burgess",
+   "born": 1866,
+   "died": 1951,
+   "bio": "An American humorist who drew the Goops, round-headed children with terrible manners. Each page is a little rhyme about what not to do at the table."
+  },
+  {
+   "id": "taylor",
+   "name": "Jane Taylor",
+   "born": 1783,
+   "died": 1824,
+   "bio": "With her sister Ann she wrote some of the first poems made just for small children in English, including Twinkle, Twinkle, Little Star. Simple words, regular rhyme."
+  },
+  {
+   "id": "blaisdell",
+   "name": "Mary Frances Blaisdell",
+   "born": 1874,
+   "died": 1950,
+   "bio": "A Massachusetts teacher who wrote readers for children in their first school years. Her stories use short sentences and the words a beginner already knows."
+  },
+  {
+   "id": "williams",
+   "name": "Margery Williams",
+   "born": 1881,
+   "died": 1944,
+   "bio": "An English-born writer who lived in America and wrote gentle stories about toys and animals. The Velveteen Rabbit made her name and has never gone out of print."
+  },
+  {
+   "id": "gruelle",
+   "name": "Johnny Gruelle",
+   "born": 1880,
+   "died": 1938,
+   "bio": "An American cartoonist who wrote and drew stories about Raggedy Ann, a rag doll his daughter loved. His stories are cheerful, kind and easy to follow."
+  },
+  {
+   "id": "molesworth",
+   "name": "Mrs. Molesworth",
+   "born": 1839,
+   "died": 1921,
+   "bio": "Mary Louisa Molesworth wrote more than a hundred books for Victorian children. Her nursery stories follow small children through ordinary days, in a calm and clear voice."
+  },
+  {
+   "id": "richards",
+   "name": "Laura E. Richards",
+   "born": 1850,
+   "died": 1943,
+   "bio": "The daughter of Julia Ward Howe, she wrote nonsense verse, fables and stories for children in Maine. Her very short stories are written for reading aloud."
+  },
+  {
+   "id": "jacobs",
+   "name": "Joseph Jacobs",
+   "born": 1854,
+   "died": 1916,
+   "bio": "A folklorist born in Australia who collected the old tales of the English countryside and retold them in plain, lively English for children."
+  },
+  {
+   "id": "sewell",
+   "name": "Anna Sewell",
+   "born": 1820,
+   "died": 1878,
+   "bio": "An English writer who could barely walk and depended on horses all her life. Her only book, Black Beauty, written to protect horses from cruelty, became one of the best-selling books ever."
+  },
+  {
+   "id": "webster",
+   "name": "Jean Webster",
+   "born": 1876,
+   "died": 1916,
+   "bio": "An American writer, Mark Twain's grand-niece, who wrote funny, warm novels about young women at college. Daddy-Long-Legs is told entirely in letters."
+  },
+  {
+   "id": "porter",
+   "name": "Eleanor H. Porter",
+   "born": 1868,
+   "died": 1920,
+   "bio": "An American novelist whose Pollyanna, the girl who always finds something to be glad about, was so popular that her name became an English word."
+  },
+  {
+   "id": "wiggin",
+   "name": "Kate Douglas Wiggin",
+   "born": 1856,
+   "died": 1923,
+   "bio": "An American educator who opened one of the first free kindergartens in the West, and wrote stories of lively children in small New England towns."
+  },
+  {
+   "id": "macdonald",
+   "name": "George MacDonald",
+   "born": 1824,
+   "died": 1905,
+   "bio": "A Scottish minister and storyteller whose fairy tales inspired Lewis Carroll, C. S. Lewis and Tolkien. His stories are gentle, strange and full of light and darkness."
+  },
+  {
+   "id": "browne",
+   "name": "Frances Browne",
+   "born": 1816,
+   "died": 1879,
+   "bio": "An Irish poet, blind from infancy, who dictated her books to her sister. Granny's Wonderful Chair, her fairy tale collection, has stayed a children's favourite."
+  },
+  {
+   "id": "james",
+   "name": "Henry James",
+   "born": 1843,
+   "died": 1916,
+   "master": true,
+   "bio": "An American who lived in England and wrote about Americans in Europe and about what people leave unsaid. His long, careful sentences make him one of the great challenges of the language."
+  },
+  {
+   "id": "jewett",
+   "name": "Sarah Orne Jewett",
+   "born": 1849,
+   "died": 1909,
+   "bio": "She wrote about the coast and villages of Maine, its old sailors and strong women, with quiet humour and close observation. Willa Cather called her a master."
+  },
+  {
+   "id": "chesterton",
+   "name": "G. K. Chesterton",
+   "born": 1874,
+   "died": 1936,
+   "bio": "A huge, cheerful London journalist who loved paradox. His Father Brown, a small, plain priest, solves crimes by understanding how criminals think."
+  },
+  {
+   "id": "saki",
+   "name": "Saki",
+   "born": 1870,
+   "died": 1916,
+   "bio": "Hector Hugh Munro wrote short, sharp, wickedly funny stories about Edwardian society, where children and animals usually win against the adults."
+  },
+  {
+   "id": "jerome",
+   "name": "Jerome K. Jerome",
+   "born": 1859,
+   "died": 1927,
+   "bio": "An English humorist who began as a clerk and an actor. Three Men in a Boat, his story of a holiday on the Thames, has made readers laugh since 1889."
+  },
+  {
+   "id": "bierce",
+   "name": "Ambrose Bierce",
+   "born": 1842,
+   "died": 1914,
+   "bio": "An American soldier and journalist with a bitter wit. His Civil War stories are short, precise and famous for their endings."
+  },
+  {
+   "id": "irving",
+   "name": "Washington Irving",
+   "born": 1783,
+   "died": 1859,
+   "bio": "One of the first American writers known in Europe. His tales of the Hudson Valley, like Rip Van Winkle and Sleepy Hollow, gave America its own legends."
+  },
+  {
+   "id": "crane",
+   "name": "Stephen Crane",
+   "born": 1871,
+   "died": 1900,
+   "bio": "An American journalist who died at 28. He wrote the most famous Civil War novel without having seen a battle, in sharp, colourful, modern prose."
+  },
+  {
+   "id": "lawrence",
+   "name": "D. H. Lawrence",
+   "born": 1885,
+   "died": 1930,
+   "bio": "The son of a coal miner from Nottinghamshire, he wrote about family, desire and the industrial Midlands with an intensity that shocked his time."
   }
  ],
  "books": [
@@ -328,6 +528,201 @@
    }
   },
   {
+   "id": "fierce-bad-rabbit",
+   "title": "The Story of a Fierce Bad Rabbit",
+   "author": "potter",
+   "genre": "children",
+   "level": 1,
+   "summary": "A bad rabbit takes a good rabbit's carrot, and a man with a gun comes along. One of the shortest books in English: a line of text per picture.",
+   "source": "gutenberg",
+   "sourceId": "45265",
+   "metrics": {
+    "words": 240,
+    "sentenceLength": 10.9,
+    "coverage": 0.696
+   }
+  },
+  {
+   "id": "miss-moppet",
+   "title": "The Story of Miss Moppet",
+   "author": "potter",
+   "genre": "children",
+   "level": 1,
+   "summary": "A kitten tries to catch a mouse who keeps teasing her. Tiny, funny and made of the simplest words.",
+   "source": "gutenberg",
+   "sourceId": "14848",
+   "metrics": {
+    "words": 309,
+    "sentenceLength": 14.7,
+    "coverage": 0.699
+   }
+  },
+  {
+   "id": "squirrel-nutkin",
+   "title": "The Tale of Squirrel Nutkin",
+   "author": "potter",
+   "genre": "children",
+   "level": 1,
+   "summary": "The squirrels sail to Owl Island to gather nuts, and cheeky Nutkin sings riddles to the old owl. Short, with rhymes and riddles to puzzle out.",
+   "source": "gutenberg",
+   "sourceId": "14872",
+   "metrics": {
+    "words": 1336,
+    "sentenceLength": 16.5,
+    "coverage": 0.752
+   }
+  },
+  {
+   "id": "jemima",
+   "title": "The Tale of Jemima Puddle-Duck",
+   "author": "potter",
+   "genre": "children",
+   "level": 1,
+   "summary": "A farm duck wants to hatch her own eggs and meets a very polite gentleman with whiskers in the wood. Gentle suspense in a few pages.",
+   "source": "gutenberg",
+   "sourceId": "14814",
+   "metrics": {
+    "words": 1392,
+    "sentenceLength": 14.1,
+    "coverage": 0.748
+   }
+  },
+  {
+   "id": "tom-kitten",
+   "title": "The Tale of Tom Kitten",
+   "author": "potter",
+   "genre": "children",
+   "level": 1,
+   "summary": "Mrs. Tabitha Twitchit dresses her three kittens up for visitors, and they do not stay clean for long. Short sentences and lots of action.",
+   "source": "gutenberg",
+   "sourceId": "14837",
+   "metrics": {
+    "words": 818,
+    "sentenceLength": 13.4,
+    "coverage": 0.732
+   }
+  },
+  {
+   "id": "two-bad-mice",
+   "title": "The Tale of Two Bad Mice",
+   "author": "potter",
+   "genre": "children",
+   "level": 1,
+   "summary": "Two mice break into a doll's house and are furious that the food is made of plaster. Very short and very funny.",
+   "source": "gutenberg",
+   "sourceId": "45264",
+   "metrics": {
+    "words": 1033,
+    "sentenceLength": 15.7,
+    "coverage": 0.742
+   }
+  },
+  {
+   "id": "jeremy-fisher",
+   "title": "The Tale of Mr. Jeremy Fisher",
+   "author": "potter",
+   "genre": "children",
+   "level": 1,
+   "summary": "A frog goes fishing on a lily leaf on a rainy day, and things do not go to plan. A few hundred words about one small adventure.",
+   "source": "gutenberg",
+   "sourceId": "15077",
+   "metrics": {
+    "words": 876,
+    "sentenceLength": 11.4,
+    "coverage": 0.748
+   }
+  },
+  {
+   "id": "flopsy-bunnies",
+   "title": "The Tale of the Flopsy Bunnies",
+   "author": "potter",
+   "genre": "children",
+   "level": 1,
+   "summary": "Benjamin Bunny's children fall asleep on Mr. McGregor's rubbish heap and end up in a sack. Peter Rabbit's world, one generation on.",
+   "source": "gutenberg",
+   "sourceId": "14220",
+   "metrics": {
+    "words": 1092,
+    "sentenceLength": 10.1,
+    "coverage": 0.724
+   }
+  },
+  {
+   "id": "tiggy-winkle",
+   "title": "The Tale of Mrs. Tiggy-Winkle",
+   "author": "potter",
+   "genre": "children",
+   "level": 1,
+   "summary": "Little Lucie looks for her lost handkerchiefs and finds a hedgehog washerwoman in the hills. Useful everyday words: washing, ironing, clothes.",
+   "source": "gutenberg",
+   "sourceId": "15137",
+   "metrics": {
+    "words": 1586,
+    "sentenceLength": 13.6,
+    "coverage": 0.745
+   }
+  },
+  {
+   "id": "tittlemouse",
+   "title": "The Tale of Mrs. Tittlemouse",
+   "author": "potter",
+   "genre": "children",
+   "level": 1,
+   "summary": "A tidy wood-mouse keeps finding beetles, bees and a toad in her clean little house. Short and full of small, concrete words.",
+   "source": "gutenberg",
+   "sourceId": "17089",
+   "metrics": {
+    "words": 1469,
+    "sentenceLength": 8.5,
+    "coverage": 0.713
+   }
+  },
+  {
+   "id": "johnny-town-mouse",
+   "title": "The Tale of Johnny Town-Mouse",
+   "author": "potter",
+   "genre": "children",
+   "level": 1,
+   "summary": "A country mouse goes to town by accident in a hamper of vegetables. The old fable of town and country, told in a few simple pages.",
+   "source": "gutenberg",
+   "sourceId": "15284",
+   "metrics": {
+    "words": 1396,
+    "sentenceLength": 14.4,
+    "coverage": 0.743
+   }
+  },
+  {
+   "id": "tailor-gloucester",
+   "title": "The Tailor of Gloucester",
+   "author": "potter",
+   "genre": "children",
+   "level": 2,
+   "summary": "A poor, sick tailor must finish a mayor's wedding coat by Christmas morning, and the mice he saved from his cat come to help. Longer and richer than the bunny tales.",
+   "source": "gutenberg",
+   "sourceId": "14868",
+   "metrics": {
+    "words": 2999,
+    "sentenceLength": 20.4,
+    "coverage": 0.739
+   }
+  },
+  {
+   "id": "samuel-whiskers",
+   "title": "The Tale of Samuel Whiskers",
+   "author": "potter",
+   "genre": "children",
+   "level": 2,
+   "summary": "Tom Kitten climbs up the chimney and is caught by two rats who want to make him into a pudding. One of Potter's longest and most exciting tales.",
+   "source": "gutenberg",
+   "sourceId": "15575",
+   "metrics": {
+    "words": 2785,
+    "sentenceLength": 13.9,
+    "coverage": 0.739
+   }
+  },
+  {
    "id": "dolittle",
    "title": "The Story of Doctor Dolittle",
    "author": "lofting",
@@ -343,6 +738,21 @@
    }
   },
   {
+   "id": "voyages-dolittle",
+   "title": "The Voyages of Doctor Dolittle",
+   "author": "lofting",
+   "genre": "children",
+   "level": 2,
+   "summary": "Tommy Stubbins becomes the doctor's assistant and sails with him to find a lost naturalist and a floating island. Longer than the first book, in the same clear style.",
+   "source": "gutenberg",
+   "sourceId": "1154",
+   "metrics": {
+    "words": 75025,
+    "sentenceLength": 15.3,
+    "coverage": 0.865
+   }
+  },
+  {
    "id": "just-so",
    "title": "Just So Stories",
    "author": "kipling",
@@ -355,6 +765,21 @@
     "words": 29838,
     "sentenceLength": 25.7,
     "coverage": 0.824
+   }
+  },
+  {
+   "id": "jungle-book",
+   "title": "The Jungle Book",
+   "author": "kipling",
+   "genre": "children",
+   "level": 3,
+   "summary": "Mowgli, the boy raised by wolves, learns the law of the jungle from Baloo and Bagheera, along with the stories of Rikki-Tikki-Tavi and the White Seal.",
+   "source": "gutenberg",
+   "sourceId": "236",
+   "metrics": {
+    "words": 51742,
+    "sentenceLength": 16.3,
+    "coverage": 0.804
    }
   },
   {
@@ -374,6 +799,36 @@
    }
   },
   {
+   "id": "little-wizard",
+   "title": "Little Wizard Stories of Oz",
+   "author": "baum",
+   "genre": "children",
+   "level": 2,
+   "summary": "Six short stories about Dorothy, the Scarecrow, the Tin Woodman and friends, written for younger children. An easy way into Oz before the novels.",
+   "source": "gutenberg",
+   "sourceId": "25519",
+   "metrics": {
+    "words": 11226,
+    "sentenceLength": 17.5,
+    "coverage": 0.801
+   }
+  },
+  {
+   "id": "land-of-oz",
+   "title": "The Marvelous Land of Oz",
+   "author": "baum",
+   "genre": "children",
+   "level": 2,
+   "summary": "A boy named Tip runs away with Jack Pumpkinhead, a wooden horse brought to life, and the Scarecrow loses his throne to an army of girls. The second Oz book.",
+   "source": "gutenberg",
+   "sourceId": "54",
+   "metrics": {
+    "words": 42402,
+    "sentenceLength": 15.9,
+    "coverage": 0.804
+   }
+  },
+  {
    "id": "alice",
    "title": "Alice's Adventures in Wonderland",
    "author": "carroll",
@@ -390,6 +845,21 @@
    }
   },
   {
+   "id": "looking-glass",
+   "title": "Through the Looking-Glass",
+   "author": "carroll",
+   "genre": "children",
+   "level": 2,
+   "summary": "Alice climbs through the mirror into a world laid out like a chess board, with Humpty Dumpty, Tweedledum and Tweedledee and the Jabberwocky. Word games everywhere.",
+   "source": "gutenberg",
+   "sourceId": "12",
+   "metrics": {
+    "words": 30153,
+    "sentenceLength": 14.2,
+    "coverage": 0.854
+   }
+  },
+  {
    "id": "railway-children",
    "title": "The Railway Children",
    "author": "nesbit",
@@ -402,6 +872,36 @@
     "words": 60181,
     "sentenceLength": 13.0,
     "coverage": 0.861
+   }
+  },
+  {
+   "id": "five-children",
+   "title": "Five Children and It",
+   "author": "nesbit",
+   "genre": "children",
+   "level": 2,
+   "summary": "Five children dig up a grumpy sand-fairy who grants one wish a day, and every wish goes wrong by sunset. Funny, quick chapters.",
+   "source": "gutenberg",
+   "sourceId": "778",
+   "metrics": {
+    "words": 53620,
+    "sentenceLength": 14.9,
+    "coverage": 0.845
+   }
+  },
+  {
+   "id": "treasure-seekers",
+   "title": "The Story of the Treasure Seekers",
+   "author": "nesbit",
+   "genre": "children",
+   "level": 3,
+   "summary": "The six Bastable children try every scheme they can think of to restore the family fortune. Narrated by one of them, who tries hard not to say which.",
+   "source": "gutenberg",
+   "sourceId": "770",
+   "metrics": {
+    "words": 53392,
+    "sentenceLength": 19.2,
+    "coverage": 0.869
    }
   },
   {
@@ -450,6 +950,21 @@
    }
   },
   {
+   "id": "fauntleroy",
+   "title": "Little Lord Fauntleroy",
+   "author": "burnett",
+   "genre": "children",
+   "level": 2,
+   "summary": "A kind little boy from New York learns he is the heir of a hard old English earl and goes to live at his castle. Short chapters, simple plot.",
+   "source": "gutenberg",
+   "sourceId": "479",
+   "metrics": {
+    "words": 58965,
+    "sentenceLength": 15.8,
+    "coverage": 0.858
+   }
+  },
+  {
    "id": "anne",
    "title": "Anne of Green Gables",
    "author": "montgomery",
@@ -466,6 +981,21 @@
    }
   },
   {
+   "id": "anne-avonlea",
+   "title": "Anne of Avonlea",
+   "author": "montgomery",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Anne, now sixteen, becomes the village teacher and takes on twins, a cross neighbour and a cow in the wrong field. As funny and clear as the first book.",
+   "source": "gutenberg",
+   "sourceId": "47",
+   "metrics": {
+    "words": 89105,
+    "sentenceLength": 13.0,
+    "coverage": 0.823
+   }
+  },
+  {
    "id": "little-women",
    "title": "Little Women",
    "author": "alcott",
@@ -478,6 +1008,21 @@
     "words": 186876,
     "sentenceLength": 18.5,
     "coverage": 0.824
+   }
+  },
+  {
+   "id": "little-men",
+   "title": "Little Men",
+   "author": "alcott",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Jo March and her husband run a school at Plumfield for a crowd of lively boys and a few girls. Everyday adventures with warm humour.",
+   "source": "gutenberg",
+   "sourceId": "2788",
+   "metrics": {
+    "words": 105716,
+    "sentenceLength": 19.3,
+    "coverage": 0.827
    }
   },
   {
@@ -524,6 +1069,36 @@
     "words": 113369,
     "sentenceLength": 19.2,
     "coverage": 0.865
+   }
+  },
+  {
+   "id": "prince-pauper",
+   "title": "The Prince and the Pauper",
+   "author": "twain",
+   "genre": "novel",
+   "level": 4,
+   "summary": "A poor London boy and the young Prince Edward swap clothes and lives, and nobody believes either of them. Some old-fashioned Tudor speech, but a simple plot.",
+   "source": "gutenberg",
+   "sourceId": "1837",
+   "metrics": {
+    "words": 71117,
+    "sentenceLength": 20.6,
+    "coverage": 0.784
+   }
+  },
+  {
+   "id": "connecticut-yankee",
+   "title": "A Connecticut Yankee in King Arthur's Court",
+   "author": "twain",
+   "genre": "science-fiction",
+   "level": 4,
+   "summary": "A 19th-century factory boss wakes up in King Arthur's England and tries to modernize it with guns, soap and newspapers. Twain's satire of chivalry.",
+   "source": "gutenberg",
+   "sourceId": "86",
+   "metrics": {
+    "words": 119107,
+    "sentenceLength": 20.3,
+    "coverage": 0.834
    }
   },
   {
@@ -585,6 +1160,36 @@
     "words": 137429,
     "sentenceLength": 16.4,
     "coverage": 0.827
+   }
+  },
+  {
+   "id": "hard-times",
+   "title": "Hard Times",
+   "author": "dickens",
+   "genre": "novel",
+   "level": 4,
+   "summary": "In the grim factory town of Coketown, Mr. Gradgrind raises his children on facts alone. Dickens's shortest novel and a sharp attack on cold reason.",
+   "source": "gutenberg",
+   "sourceId": "786",
+   "metrics": {
+    "words": 104337,
+    "sentenceLength": 19.2,
+    "coverage": 0.832
+   }
+  },
+  {
+   "id": "david-copperfield",
+   "title": "David Copperfield",
+   "author": "dickens",
+   "genre": "novel",
+   "level": 5,
+   "summary": "David tells his own life from a happy childhood through a cruel stepfather, a factory, school and love to becoming a writer. Dickens's favourite of his books, and a long one.",
+   "source": "gutenberg",
+   "sourceId": "766",
+   "metrics": {
+    "words": 359079,
+    "sentenceLength": 19.7,
+    "coverage": 0.845
    }
   },
   {
@@ -664,6 +1269,21 @@
    }
   },
   {
+   "id": "mansfield-park",
+   "title": "Mansfield Park",
+   "author": "austen",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Shy Fanny Price grows up with her rich cousins and watches as two glamorous Londoners arrive and upset the household. Austen's longest, quietest novel.",
+   "source": "gutenberg",
+   "sourceId": "141",
+   "metrics": {
+    "words": 160635,
+    "sentenceLength": 20.6,
+    "coverage": 0.853
+   }
+  },
+  {
    "id": "treasure-island",
    "title": "Treasure Island",
    "author": "stevenson",
@@ -691,6 +1311,21 @@
     "words": 25787,
     "sentenceLength": 19.1,
     "coverage": 0.831
+   }
+  },
+  {
+   "id": "child-garden",
+   "title": "A Child's Garden of Verses",
+   "author": "stevenson",
+   "genre": "poetry",
+   "level": 2,
+   "summary": "Poems about a child's world: the swing, the shadow, the lamplighter, bed in summer. Short, musical and full of everyday words.",
+   "source": "gutenberg",
+   "sourceId": "136",
+   "metrics": {
+    "words": 8272,
+    "sentenceLength": 25.5,
+    "coverage": 0.812
    }
   },
   {
@@ -725,6 +1360,36 @@
    }
   },
   {
+   "id": "study-scarlet",
+   "title": "A Study in Scarlet",
+   "author": "doyle",
+   "genre": "mystery",
+   "level": 3,
+   "summary": "Dr. Watson meets Sherlock Holmes and moves into 221B Baker Street just before a body is found in an empty house. The first Holmes story.",
+   "source": "gutenberg",
+   "sourceId": "244",
+   "metrics": {
+    "words": 43756,
+    "sentenceLength": 15.9,
+    "coverage": 0.828
+   }
+  },
+  {
+   "id": "sign-four",
+   "title": "The Sign of the Four",
+   "author": "doyle",
+   "genre": "mystery",
+   "level": 3,
+   "summary": "A young woman receives a pearl every year from an unknown sender and asks Holmes for help. Treasure, a secret pact and a chase down the Thames.",
+   "source": "gutenberg",
+   "sourceId": "2097",
+   "metrics": {
+    "words": 43602,
+    "sentenceLength": 14.6,
+    "coverage": 0.843
+   }
+  },
+  {
    "id": "call-wild",
    "title": "The Call of the Wild",
    "author": "london",
@@ -755,6 +1420,21 @@
    }
   },
   {
+   "id": "sea-wolf",
+   "title": "The Sea-Wolf",
+   "author": "london",
+   "genre": "adventure",
+   "level": 4,
+   "summary": "A gentle literary critic is shipwrecked and picked up by a seal-hunting schooner ruled by the brutal, brilliant Wolf Larsen. A sea adventure and a duel of ideas.",
+   "source": "gutenberg",
+   "sourceId": "1074",
+   "metrics": {
+    "words": 106906,
+    "sentenceLength": 15.1,
+    "coverage": 0.806
+   }
+  },
+  {
    "id": "time-machine",
    "title": "The Time Machine",
    "author": "wells",
@@ -782,6 +1462,21 @@
     "words": 60625,
     "sentenceLength": 17.8,
     "coverage": 0.796
+   }
+  },
+  {
+   "id": "invisible-man",
+   "title": "The Invisible Man",
+   "author": "wells",
+   "genre": "science-fiction",
+   "level": 3,
+   "summary": "A bandaged stranger arrives at a village inn in winter, and strange things begin to happen. A short, quick science-fiction thriller.",
+   "source": "gutenberg",
+   "sourceId": "5230",
+   "metrics": {
+    "words": 49169,
+    "sentenceLength": 11.7,
+    "coverage": 0.806
    }
   },
   {
@@ -842,6 +1537,21 @@
     "words": 64577,
     "sentenceLength": 14.0,
     "coverage": 0.812
+   }
+  },
+  {
+   "id": "bayou-folk",
+   "title": "Bayou Folk",
+   "author": "chopin",
+   "genre": "short-story",
+   "level": 4,
+   "summary": "Stories of the people of Louisiana's Cane River country, Creoles and Cajuns, planters and poor farmers. Short, sharp scenes with some regional speech.",
+   "source": "gutenberg",
+   "sourceId": "46650",
+   "metrics": {
+    "words": 59344,
+    "sentenceLength": 15.3,
+    "coverage": 0.779
    }
   },
   {
@@ -1192,6 +1902,21 @@
    }
   },
   {
+   "id": "madding-crowd",
+   "title": "Far from the Madding Crowd",
+   "author": "hardy",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Independent Bathsheba Everdene runs her own farm and is courted by three very different men: a shepherd, a farmer and a soldier. Dense country description and Wessex speech.",
+   "source": "gutenberg",
+   "sourceId": "107",
+   "metrics": {
+    "words": 139582,
+    "sentenceLength": 16.4,
+    "coverage": 0.809
+   }
+  },
+  {
    "id": "scarlet-letter",
    "title": "The Scarlet Letter",
    "author": "hawthorne",
@@ -1280,6 +2005,535 @@
     "words": 32146,
     "sentenceLength": 8.9,
     "coverage": 0.777
+   }
+  },
+  {
+   "id": "mcguffey-first",
+   "title": "McGuffey's First Eclectic Reader",
+   "author": "mcguffey",
+   "genre": "children",
+   "level": 1,
+   "pick": true,
+   "summary": "The reader that taught America to read: tiny lessons about a cat, a dog, a boy and his kite, each adding a few new words. Perfect for a true first book.",
+   "source": "gutenberg",
+   "sourceId": "14640",
+   "metrics": {
+    "words": 7566,
+    "sentenceLength": 10.4,
+    "coverage": 0.818
+   }
+  },
+  {
+   "id": "mcguffey-second",
+   "title": "McGuffey's Second Eclectic Reader",
+   "author": "mcguffey",
+   "genre": "children",
+   "level": 1,
+   "summary": "Short lessons and little stories about children, animals and good habits, with new words listed before each. A step up from the first reader.",
+   "source": "gutenberg",
+   "sourceId": "14668",
+   "metrics": {
+    "words": 16933,
+    "sentenceLength": 12.1,
+    "coverage": 0.816
+   }
+  },
+  {
+   "id": "mcguffey-third",
+   "title": "McGuffey's Third Eclectic Reader",
+   "author": "mcguffey",
+   "genre": "children",
+   "level": 2,
+   "summary": "Longer stories and poems for young readers, each with its new words first. The bridge between a school reader and a real book.",
+   "source": "gutenberg",
+   "sourceId": "14766",
+   "metrics": {
+    "words": 26595,
+    "sentenceLength": 11.5,
+    "coverage": 0.853
+   }
+  },
+  {
+   "id": "johnny-crow",
+   "title": "Johnny Crow's Garden",
+   "author": "brooke",
+   "genre": "poetry",
+   "level": 1,
+   "summary": "Johnny Crow tends his garden, and every animal that visits gets a funny two-line rhyme. A picture book of a few dozen words.",
+   "source": "gutenberg",
+   "sourceId": "10469",
+   "metrics": {
+    "words": 367,
+    "sentenceLength": 18.4,
+    "coverage": 0.757
+   }
+  },
+  {
+   "id": "johnny-crow-party",
+   "title": "Johnny Crow's Party",
+   "author": "brooke",
+   "genre": "poetry",
+   "level": 1,
+   "summary": "The animals come back to Johnny Crow's garden for a party, and each one does something silly in rhyme. As short and catchy as the first book.",
+   "source": "gutenberg",
+   "sourceId": "10557",
+   "metrics": {
+    "words": 342,
+    "sentenceLength": 21.4,
+    "coverage": 0.728
+   }
+  },
+  {
+   "id": "three-little-pigs",
+   "title": "The Story of the Three Little Pigs",
+   "author": "brooke",
+   "genre": "folk-tale",
+   "level": 1,
+   "summary": "The wolf huffs and puffs at the houses of straw, sticks and bricks. The old tale in its classic English wording, with lots of repetition.",
+   "source": "gutenberg",
+   "sourceId": "18155",
+   "metrics": {
+    "words": 1081,
+    "sentenceLength": 19.0,
+    "coverage": 0.812
+   }
+  },
+  {
+   "id": "under-the-window",
+   "title": "Under the Window",
+   "author": "greenaway",
+   "genre": "poetry",
+   "level": 1,
+   "summary": "Little rhymes about children at play, at school and in the garden, one picture each. Short lines and everyday words.",
+   "source": "gutenberg",
+   "sourceId": "22888",
+   "metrics": {
+    "words": 3382,
+    "sentenceLength": 16.5,
+    "coverage": 0.819
+   }
+  },
+  {
+   "id": "marigold-garden",
+   "title": "Marigold Garden",
+   "author": "greenaway",
+   "genre": "poetry",
+   "level": 2,
+   "summary": "More of Kate Greenaway's own rhymes about children, flowers and seasons. Slightly longer poems than Under the Window.",
+   "source": "gutenberg",
+   "sourceId": "19541",
+   "metrics": {
+    "words": 3803,
+    "sentenceLength": 14.7,
+    "coverage": 0.867
+   }
+  },
+  {
+   "id": "book-of-nonsense",
+   "title": "A Book of Nonsense",
+   "author": "lear",
+   "genre": "poetry",
+   "level": 2,
+   "summary": "The limericks that made the form famous: There was an Old Man with a beard... Five short lines each, with strong rhyme to help you.",
+   "source": "gutenberg",
+   "sourceId": "13646",
+   "metrics": {
+    "words": 3678,
+    "sentenceLength": 22.3,
+    "coverage": 0.771
+   }
+  },
+  {
+   "id": "nonsense-songs",
+   "title": "Nonsense Songs",
+   "author": "lear",
+   "genre": "poetry",
+   "level": 3,
+   "summary": "The Owl and the Pussy-Cat, The Jumblies and other songs of strange journeys and made-up words. Read them aloud for the music.",
+   "source": "gutenberg",
+   "sourceId": "13647",
+   "metrics": {
+    "words": 11476,
+    "sentenceLength": 17.5,
+    "coverage": 0.77
+   }
+  },
+  {
+   "id": "goops",
+   "title": "Goops and How to Be Them",
+   "author": "gburgess",
+   "genre": "poetry",
+   "level": 1,
+   "summary": "The Goops lick their fingers, slam doors and interrupt, and each rhyme shows a bad manner to avoid. Short verses with a wink.",
+   "source": "gutenberg",
+   "sourceId": "36664",
+   "metrics": {
+    "words": 2656,
+    "sentenceLength": 20.3,
+    "coverage": 0.79
+   }
+  },
+  {
+   "id": "rhymes-nursery",
+   "title": "Rhymes for the Nursery",
+   "author": "taylor",
+   "genre": "poetry",
+   "level": 2,
+   "summary": "The 1806 book of little poems for small children by Ann and Jane Taylor, home of Twinkle, Twinkle, Little Star. Simple words and steady rhyme.",
+   "source": "gutenberg",
+   "sourceId": "77549",
+   "metrics": {
+    "words": 12325,
+    "sentenceLength": 15.6,
+    "coverage": 0.847
+   }
+  },
+  {
+   "id": "bunny-diary",
+   "title": "Bunny Rabbit's Diary",
+   "author": "blaisdell",
+   "genre": "children",
+   "level": 1,
+   "pick": true,
+   "summary": "A little rabbit tells, day by day, about his family, his friends and the farm. Written for children in their first years of school.",
+   "source": "gutenberg",
+   "sourceId": "16982",
+   "metrics": {
+    "words": 16397,
+    "sentenceLength": 8.7,
+    "coverage": 0.83
+   }
+  },
+  {
+   "id": "velveteen-rabbit",
+   "title": "The Velveteen Rabbit",
+   "author": "williams",
+   "genre": "children",
+   "level": 1,
+   "summary": "A stuffed rabbit wants to become Real, and learns that only being loved for a long time can do it. A short, tender story in plain words.",
+   "source": "gutenberg",
+   "sourceId": "11757",
+   "metrics": {
+    "words": 3990,
+    "sentenceLength": 16.4,
+    "coverage": 0.849
+   }
+  },
+  {
+   "id": "raggedy-ann",
+   "title": "Raggedy Ann Stories",
+   "author": "gruelle",
+   "genre": "children",
+   "level": 2,
+   "summary": "A rag doll and the other nursery toys have small adventures when the people are away. Each chapter is a short, cheerful story.",
+   "source": "gutenberg",
+   "sourceId": "18190",
+   "metrics": {
+    "words": 16282,
+    "sentenceLength": 14.8,
+    "coverage": 0.779
+   }
+  },
+  {
+   "id": "molesworth-mary",
+   "title": "Mary: A Nursery Story for Very Little Children",
+   "author": "molesworth",
+   "genre": "children",
+   "level": 2,
+   "summary": "Little Mary's days at home with her nurse, her brothers and her dolls. A Victorian nursery story written for the very young.",
+   "source": "gutenberg",
+   "sourceId": "43131",
+   "metrics": {
+    "words": 36549,
+    "sentenceLength": 15.4,
+    "coverage": 0.882
+   }
+  },
+  {
+   "id": "three-minute-stories",
+   "title": "Three Minute Stories",
+   "author": "richards",
+   "genre": "children",
+   "level": 1,
+   "summary": "Dozens of tiny stories and fables, each one a few minutes long. Perfect for reading one at a sitting.",
+   "source": "gutenberg",
+   "sourceId": "49751",
+   "metrics": {
+    "words": 17785,
+    "sentenceLength": 11.0,
+    "coverage": 0.832
+   }
+  },
+  {
+   "id": "english-fairy-tales",
+   "title": "English Fairy Tales",
+   "author": "jacobs",
+   "genre": "folk-tale",
+   "level": 2,
+   "summary": "Jack and the Beanstalk, Goldilocks, Dick Whittington and dozens more, retold in plain, lively English. The folk tales every English speaker grew up with.",
+   "source": "gutenberg",
+   "sourceId": "7439",
+   "metrics": {
+    "words": 61624,
+    "sentenceLength": 17.6,
+    "coverage": 0.838
+   }
+  },
+  {
+   "id": "grannys-chair",
+   "title": "Granny's Wonderful Chair",
+   "author": "browne",
+   "genre": "fairy-tale",
+   "level": 2,
+   "summary": "Little Snowflower's magic chair tells a new fairy tale each time she asks, as she travels to the king's court. Old-style fairy tales in simple language.",
+   "source": "gutenberg",
+   "sourceId": "26018",
+   "metrics": {
+    "words": 23034,
+    "sentenceLength": 21.9,
+    "coverage": 0.843
+   }
+  },
+  {
+   "id": "wind-willows",
+   "title": "The Wind in the Willows",
+   "author": "grahame",
+   "genre": "children",
+   "level": 3,
+   "summary": "Mole, Rat, Badger and the boastful Toad of Toad Hall go boating, get lost in the Wild Wood and fight off the weasels. A gentle, beautifully written English classic.",
+   "source": "gutenberg",
+   "sourceId": "289",
+   "metrics": {
+    "words": 59688,
+    "sentenceLength": 18.6,
+    "coverage": 0.813
+   }
+  },
+  {
+   "id": "black-beauty",
+   "title": "Black Beauty",
+   "author": "sewell",
+   "genre": "children",
+   "level": 2,
+   "pick": true,
+   "summary": "A horse tells his own life story, from a happy field to cab work in the London streets, and the kind and cruel people he meets.",
+   "source": "gutenberg",
+   "sourceId": "271",
+   "metrics": {
+    "words": 60245,
+    "sentenceLength": 23.2,
+    "coverage": 0.885
+   }
+  },
+  {
+   "id": "daddy-long-legs",
+   "title": "Daddy-Long-Legs",
+   "author": "webster",
+   "genre": "novel",
+   "level": 2,
+   "summary": "An orphan girl is sent to college by an unknown rich man and writes him funny, lively letters about everything she learns. Easy, chatty, first-person English.",
+   "source": "gutenberg",
+   "sourceId": "157",
+   "metrics": {
+    "words": 37670,
+    "sentenceLength": 14.2,
+    "coverage": 0.845
+   }
+  },
+  {
+   "id": "pollyanna",
+   "title": "Pollyanna",
+   "author": "porter",
+   "genre": "children",
+   "level": 2,
+   "summary": "An orphan girl goes to live with her stern aunt and teaches a whole town her 'glad game'. Simple language and short chapters.",
+   "source": "gutenberg",
+   "sourceId": "1450",
+   "metrics": {
+    "words": 57185,
+    "sentenceLength": 11.5,
+    "coverage": 0.839
+   }
+  },
+  {
+   "id": "rebecca",
+   "title": "Rebecca of Sunnybrook Farm",
+   "author": "wiggin",
+   "genre": "children",
+   "level": 3,
+   "summary": "Talkative, imaginative Rebecca is sent to live with two strict aunts in a small Maine town. A cheerful story of growing up.",
+   "source": "gutenberg",
+   "sourceId": "498",
+   "metrics": {
+    "words": 74208,
+    "sentenceLength": 19.8,
+    "coverage": 0.812
+   }
+  },
+  {
+   "id": "princess-goblin",
+   "title": "The Princess and the Goblin",
+   "author": "macdonald",
+   "genre": "fairy-tale",
+   "level": 2,
+   "summary": "Princess Irene finds her magical great-great-grandmother in the castle tower, while the miner boy Curdie discovers the goblins' plan. A clear, gripping fairy tale.",
+   "source": "gutenberg",
+   "sourceId": "708",
+   "metrics": {
+    "words": 51378,
+    "sentenceLength": 15.9,
+    "coverage": 0.87
+   }
+  },
+  {
+   "id": "daisy-miller",
+   "title": "Daisy Miller",
+   "author": "james",
+   "genre": "novella",
+   "level": 4,
+   "summary": "A free-spirited young American girl in Switzerland and Rome shocks the American society abroad. A short novel and the gentlest door into Henry James.",
+   "source": "gutenberg",
+   "sourceId": "208",
+   "metrics": {
+    "words": 21482,
+    "sentenceLength": 11.8,
+    "coverage": 0.828
+   }
+  },
+  {
+   "id": "turn-screw",
+   "title": "The Turn of the Screw",
+   "author": "james",
+   "genre": "horror",
+   "level": 5,
+   "summary": "A young governess in a lonely English country house becomes convinced that the children in her care are visited by ghosts. Famous for its long, ambiguous sentences.",
+   "source": "gutenberg",
+   "sourceId": "209",
+   "metrics": {
+    "words": 42866,
+    "sentenceLength": 16.6,
+    "coverage": 0.87
+   }
+  },
+  {
+   "id": "pointed-firs",
+   "title": "The Country of the Pointed Firs",
+   "author": "jewett",
+   "genre": "novel",
+   "level": 4,
+   "summary": "A writer spends a summer in a small Maine fishing town and listens to the stories of its old residents. Quiet, precise and full of Maine coast life.",
+   "source": "gutenberg",
+   "sourceId": "367",
+   "metrics": {
+    "words": 42748,
+    "sentenceLength": 18.6,
+    "coverage": 0.84
+   }
+  },
+  {
+   "id": "father-brown",
+   "title": "The Innocence of Father Brown",
+   "author": "chesterton",
+   "genre": "mystery",
+   "level": 4,
+   "summary": "Twelve stories in which a small, clumsy-looking priest solves crimes that baffle the police, starting with the great thief Flambeau. Witty, full of paradoxes.",
+   "source": "gutenberg",
+   "sourceId": "204",
+   "metrics": {
+    "words": 79542,
+    "sentenceLength": 17.6,
+    "coverage": 0.815
+   }
+  },
+  {
+   "id": "beasts-super-beasts",
+   "title": "Beasts and Super-Beasts",
+   "author": "saki",
+   "genre": "short-story",
+   "level": 4,
+   "summary": "Short comic stories in which clever children, liars and wild animals get the better of respectable adults. Each one only a few pages long.",
+   "source": "gutenberg",
+   "sourceId": "269",
+   "metrics": {
+    "words": 62527,
+    "sentenceLength": 19.5,
+    "coverage": 0.803
+   }
+  },
+  {
+   "id": "three-men-boat",
+   "title": "Three Men in a Boat",
+   "author": "jerome",
+   "genre": "novel",
+   "level": 3,
+   "pick": true,
+   "summary": "Three friends and a dog take a boating holiday on the Thames, and everything from packing to opening a tin goes wrong. Still one of the funniest books in English.",
+   "source": "gutenberg",
+   "sourceId": "308",
+   "metrics": {
+    "words": 67983,
+    "sentenceLength": 20.1,
+    "coverage": 0.851
+   }
+  },
+  {
+   "id": "owl-creek",
+   "title": "An Occurrence at Owl Creek Bridge",
+   "author": "bierce",
+   "genre": "short-story",
+   "level": 4,
+   "summary": "A man stands on a railway bridge in Alabama with a rope around his neck, waiting to be hanged by Union soldiers. One of the most famous short stories in American literature.",
+   "source": "gutenberg",
+   "sourceId": "375",
+   "metrics": {
+    "words": 3782,
+    "sentenceLength": 18.4,
+    "coverage": 0.783
+   }
+  },
+  {
+   "id": "sleepy-hollow",
+   "title": "The Legend of Sleepy Hollow",
+   "author": "irving",
+   "genre": "short-story",
+   "level": 5,
+   "summary": "The nervous schoolmaster Ichabod Crane courts a rich farmer's daughter in a Dutch village haunted by a Headless Horseman. Short, but in rich, old-fashioned prose.",
+   "source": "gutenberg",
+   "sourceId": "41",
+   "metrics": {
+    "words": 12341,
+    "sentenceLength": 35.1,
+    "coverage": 0.744
+   }
+  },
+  {
+   "id": "red-badge",
+   "title": "The Red Badge of Courage",
+   "author": "crane",
+   "genre": "novel",
+   "level": 4,
+   "summary": "A young Union soldier faces his first battle in the Civil War, and fear makes him run. A short novel told from inside his head.",
+   "source": "gutenberg",
+   "sourceId": "73",
+   "metrics": {
+    "words": 46470,
+    "sentenceLength": 12.7,
+    "coverage": 0.78
+   }
+  },
+  {
+   "id": "sons-lovers",
+   "title": "Sons and Lovers",
+   "author": "lawrence",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Paul Morel grows up in a mining family, torn between his strong mother and the women he loves. Lawrence's most personal novel.",
+   "source": "gutenberg",
+   "sourceId": "217",
+   "metrics": {
+    "words": 162198,
+    "sentenceLength": 9.7,
+    "coverage": 0.84
    }
   }
  ]

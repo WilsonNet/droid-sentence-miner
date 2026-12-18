@@ -174,6 +174,7 @@
    "searchName": "Schiller",
    "born": 1759,
    "died": 1805,
+   "master": true,
    "bio": "Dramatiker der Freiheit und Freund Goethes. Die Ode an die Freude ist sein Text.",
    "bioEn": "Playwright of freedom and Goethe's friend; the Ode to Joy in Beethoven's Ninth is his poem."
   },
@@ -183,6 +184,7 @@
    "searchName": "Fontane",
    "born": 1819,
    "died": 1898,
+   "master": true,
    "bio": "Apotheker, Journalist und mit fast sechzig Jahren Romancier. Meister des Gesprächs und der Berliner Gesellschaft.",
    "bioEn": "Pharmacist and journalist who became a novelist near sixty; a master of conversation and of Berlin society."
   },
@@ -219,6 +221,7 @@
    "searchName": "Heine",
    "born": 1797,
    "died": 1856,
+   "master": true,
    "bio": "Der ironischste Dichter der deutschen Romantik. Seine Lieder wurden von Schubert und Schumann vertont.",
    "bioEn": "The most ironic poet of German Romanticism, set to music by Schubert and Schumann."
   },
@@ -230,6 +233,451 @@
    "died": 1947,
    "bio": "Eine der ersten Frauen mit Doktortitel in Deutschland, Historikerin, Dichterin und Romanautorin. Sie trat 1933 aus Protest aus der Akademie der Künste aus.",
    "bioEn": "One of the first women in Germany to earn a doctorate: historian, poet and novelist, who resigned from the Prussian Academy of Arts in 1933 in protest against the Nazis."
+  },
+  {
+   "id": "lessing",
+   "name": "Gotthold Ephraim Lessing",
+   "searchName": "Lessing",
+   "born": 1729,
+   "died": 1781,
+   "master": true,
+   "bio": "Dichter und Kritiker der Aufklärung. Er schrieb Fabeln, Komödien und mit Nathan der Weise ein Stück über Toleranz zwischen den Religionen.",
+   "bioEn": "The great writer of the German Enlightenment: fables, comedies, criticism, and Nathan the Wise, a play about tolerance between Jews, Christians and Muslims."
+  },
+  {
+   "id": "rilke",
+   "name": "Rainer Maria Rilke",
+   "searchName": "Rilke",
+   "born": 1875,
+   "died": 1926,
+   "master": true,
+   "bio": "Dichter aus Prag, der durch ganz Europa reiste. Seine Gedichte und Prosa gehören zum Schönsten der deutschen Sprache.",
+   "bioEn": "Prague-born poet who wandered across Europe; his poems and prose are among the most beautiful ever written in German."
+  },
+  {
+   "id": "hauptmann",
+   "name": "Gerhart Hauptmann",
+   "searchName": "Hauptmann",
+   "born": 1862,
+   "died": 1946,
+   "master": true,
+   "bio": "Schlesischer Dramatiker des Naturalismus und Nobelpreisträger. Er brachte Weber, Bahnwärter und Arbeiter auf die Bühne.",
+   "bioEn": "Silesian playwright of Naturalism and Nobel laureate, who put weavers, railwaymen and workers on stage in their own speech."
+  },
+  {
+   "id": "keller",
+   "name": "Gottfried Keller",
+   "searchName": "Keller",
+   "born": 1819,
+   "died": 1890,
+   "master": true,
+   "bio": "Zürcher Dichter und Staatsschreiber. Seine Erzählungen aus dem erfundenen Städtchen Seldwyla sind humorvoll und lebensklug.",
+   "bioEn": "Zurich poet and civil servant, the great Swiss realist. His tales of the imaginary town of Seldwyla are humorous and wise."
+  },
+  {
+   "id": "olfers",
+   "name": "Sibylle von Olfers",
+   "searchName": "Olfers",
+   "born": 1881,
+   "died": 1916,
+   "bio": "Ordensschwester und Malerin, die Bilderbücher mit kurzen Reimen schrieb und zeichnete. Die Wurzelkinder liest man bis heute.",
+   "bioEn": "A nun and painter who wrote and illustrated picture books in short rhymes; The Story of the Root Children is still in print."
+  },
+  {
+   "id": "dehmel",
+   "name": "Paula Dehmel",
+   "searchName": "Dehmel",
+   "born": 1862,
+   "died": 1918,
+   "bio": "Berliner Dichterin, die Kinderverse und Kinderlieder schrieb, schlicht und warm.",
+   "bioEn": "Berlin poet who wrote simple, warm verses and songs for small children."
+  },
+  {
+   "id": "brentano",
+   "name": "Clemens Brentano",
+   "searchName": "Brentano",
+   "born": 1778,
+   "died": 1842,
+   "bio": "Romantiker aus Frankfurt. Mit Achim von Arnim sammelte er alte Volkslieder in Des Knaben Wunderhorn.",
+   "bioEn": "Frankfurt Romantic who, with Achim von Arnim, collected old folk songs and nursery rhymes in The Boy's Magic Horn."
+  },
+  {
+   "id": "klett",
+   "name": "Gertrud Klett",
+   "searchName": "Klett",
+   "born": 1871,
+   "died": 1917,
+   "bio": "Dichterin aus Württemberg, die Verse und Bilderbücher für kleine Kinder schrieb.",
+   "bioEn": "Württemberg poet who wrote verses and picture books for small children."
+  },
+  {
+   "id": "fick",
+   "name": "Heinrich H. Fick",
+   "searchName": "Fick",
+   "born": 1849,
+   "died": 1935,
+   "bio": "Deutscher Lehrer in Cincinnati, der Lesebücher für deutschsprechende Kinder in Amerika schrieb.",
+   "bioEn": "German-born teacher in Cincinnati who wrote readers for German-speaking children in America."
+  },
+  {
+   "id": "gellert",
+   "name": "Christian Fürchtegott Gellert",
+   "searchName": "Gellert",
+   "born": 1715,
+   "died": 1769,
+   "bio": "Leipziger Professor, dessen Fabeln im 18. Jahrhundert das meistgelesene Buch nach der Bibel waren.",
+   "bioEn": "Leipzig professor whose fables were, in the 18th century, the most-read German book after the Bible."
+  },
+  {
+   "id": "hebel",
+   "name": "Johann Peter Hebel",
+   "searchName": "Hebel",
+   "born": 1760,
+   "died": 1826,
+   "bio": "Badischer Pfarrer und Lehrer. Seine Kalendergeschichten sind kurz, klug und voller Humor.",
+   "bioEn": "Pastor and teacher from Baden whose almanac stories are short, clever and funny; Kafka and Tolstoy loved them."
+  },
+  {
+   "id": "schmid",
+   "name": "Christoph von Schmid",
+   "searchName": "Schmid, Christoph",
+   "born": 1768,
+   "died": 1854,
+   "bio": "Bayerischer Priester und Schulmann, der fromme Kindergeschichten schrieb. Ihn kannten Kinder in ganz Europa.",
+   "bioEn": "Bavarian priest and educator whose gentle moral tales for children were read all over Europe."
+  },
+  {
+   "id": "bassewitz",
+   "name": "Gerdt von Bassewitz",
+   "searchName": "Bassewitz",
+   "born": 1878,
+   "died": 1923,
+   "bio": "Schauspieler und Schriftsteller. Sein Märchenspiel Peterchens Mondfahrt wird jedes Jahr zu Weihnachten gespielt.",
+   "bioEn": "Actor and writer whose fairy play Peter's Trip to the Moon is still staged every Christmas."
+  },
+  {
+   "id": "siebe",
+   "name": "Josephine Siebe",
+   "searchName": "Siebe",
+   "born": 1870,
+   "died": 1941,
+   "bio": "Leipziger Kinderbuchautorin, bekannt für ihr Kasperle und für heitere Dorfgeschichten.",
+   "bioEn": "Leipzig children's author, known for her Kasperle puppet books and cheerful village stories."
+  },
+  {
+   "id": "beeg",
+   "name": "Marie Beeg",
+   "searchName": "Beeg",
+   "born": 1855,
+   "died": 1927,
+   "bio": "Lehrerin und Jugendschriftstellerin, die vom Schulleben kleiner Mädchen erzählte.",
+   "bioEn": "Teacher and children's writer who told of small girls' school days."
+  },
+  {
+   "id": "schieber",
+   "name": "Anna Schieber",
+   "searchName": "Schieber",
+   "born": 1867,
+   "died": 1945,
+   "bio": "Schwäbische Erzählerin, die liebevoll von Kindern und kleinen Leuten schrieb.",
+   "bioEn": "Swabian storyteller who wrote lovingly about children and ordinary people."
+  },
+  {
+   "id": "wenger",
+   "name": "Lisa Wenger",
+   "searchName": "Wenger",
+   "born": 1858,
+   "died": 1941,
+   "bio": "Schweizer Malerin und Autorin von Kinderbüchern und Märchen, Großmutter von Meret Oppenheim.",
+   "bioEn": "Swiss painter and author of children's books and fairy tales; grandmother of the artist Meret Oppenheim."
+  },
+  {
+   "id": "koch-r",
+   "name": "Rosalie Koch",
+   "searchName": "Koch, Rosalie",
+   "born": 1811,
+   "died": 1880,
+   "bio": "Schlesische Jugendschriftstellerin, die Sagen und Märchen für Kinder erzählte.",
+   "bioEn": "Silesian writer who retold legends and fairy tales for young readers."
+  },
+  {
+   "id": "bechstein",
+   "name": "Ludwig Bechstein",
+   "searchName": "Bechstein",
+   "born": 1801,
+   "died": 1860,
+   "bio": "Thüringer Bibliothekar, dessen Märchenbuch im 19. Jahrhundert beliebter war als das der Brüder Grimm.",
+   "bioEn": "Thuringian librarian whose fairy-tale book was, in the 19th century, more popular than the Grimms'."
+  },
+  {
+   "id": "rosegger",
+   "name": "Peter Rosegger",
+   "searchName": "Rosegger",
+   "born": 1843,
+   "died": 1918,
+   "bio": "Bauernsohn aus der Steiermark, der als Schneiderlehrling zu schreiben begann und ein berühmter Volksschriftsteller wurde.",
+   "bioEn": "Farmer's son from Styria who began writing as a tailor's apprentice and became Austria's beloved popular author."
+  },
+  {
+   "id": "reuter-g",
+   "name": "Gabriele Reuter",
+   "searchName": "Reuter, Gabriele",
+   "born": 1859,
+   "died": 1941,
+   "bio": "Schriftstellerin, die in Ägypten aufwuchs. Ihr Roman Aus guter Familie machte sie zur Stimme der Frauenbewegung.",
+   "bioEn": "Writer who grew up partly in Egypt; her novel From a Good Family made her a voice of the women's movement."
+  },
+  {
+   "id": "arndt",
+   "name": "Ernst Moritz Arndt",
+   "searchName": "Arndt",
+   "born": 1769,
+   "died": 1860,
+   "bio": "Dichter und Historiker von der Insel Rügen, der auch Märchen seiner Heimat aufschrieb.",
+   "bioEn": "Poet and historian from the island of Rügen who also wrote down the fairy tales of his homeland."
+  },
+  {
+   "id": "loens",
+   "name": "Hermann Löns",
+   "searchName": "Löns",
+   "born": 1866,
+   "died": 1914,
+   "bio": "Journalist und Jäger, der die Lüneburger Heide und ihre Tiere beschrieb.",
+   "bioEn": "Journalist and hunter who wrote about the Lüneburg Heath and its animals."
+  },
+  {
+   "id": "thoma",
+   "name": "Ludwig Thoma",
+   "searchName": "Thoma",
+   "born": 1867,
+   "died": 1921,
+   "bio": "Bayerischer Anwalt und Satiriker. Seine kurzen Geschichten machen sich über Beamte, Lehrer und Spießer lustig.",
+   "bioEn": "Bavarian lawyer and satirist whose short stories mock officials, teachers and philistines."
+  },
+  {
+   "id": "chamisso",
+   "name": "Adelbert von Chamisso",
+   "searchName": "Chamisso",
+   "born": 1781,
+   "died": 1838,
+   "bio": "Als Kind aus Frankreich geflohen, wurde er deutscher Dichter und Naturforscher und segelte einmal um die Welt.",
+   "bioEn": "Fled France as a child, became a German poet and a botanist, and sailed around the world."
+  },
+  {
+   "id": "moerike",
+   "name": "Eduard Mörike",
+   "searchName": "Mörike",
+   "born": 1804,
+   "died": 1875,
+   "bio": "Schwäbischer Pfarrer und einer der feinsten Lyriker der deutschen Sprache.",
+   "bioEn": "Swabian pastor and one of the finest lyric poets in German."
+  },
+  {
+   "id": "stifter",
+   "name": "Adalbert Stifter",
+   "searchName": "Stifter",
+   "born": 1805,
+   "died": 1868,
+   "bio": "Österreichischer Maler und Schulrat. Seine ruhige, genaue Prosa beschreibt Wälder, Berge und Wetter.",
+   "bioEn": "Austrian painter and school inspector whose calm, precise prose describes forests, mountains and weather."
+  },
+  {
+   "id": "meyer",
+   "name": "Conrad Ferdinand Meyer",
+   "searchName": "Meyer, Conrad",
+   "born": 1825,
+   "died": 1898,
+   "bio": "Zürcher Dichter, der historische Novellen über Renaissance und Reformation schrieb.",
+   "bioEn": "Zurich poet who wrote historical novellas set in the Renaissance and the Reformation."
+  },
+  {
+   "id": "grillparzer",
+   "name": "Franz Grillparzer",
+   "searchName": "Grillparzer",
+   "born": 1791,
+   "died": 1872,
+   "bio": "Österreichs großer Dramatiker, Beamter in Wien.",
+   "bioEn": "Austria's great national playwright, a civil servant in Vienna."
+  },
+  {
+   "id": "zweig",
+   "name": "Stefan Zweig",
+   "searchName": "Zweig",
+   "born": 1881,
+   "died": 1942,
+   "bio": "Wiener Erzähler und Biograf, einer der meistgelesenen Autoren der Welt. Er starb im Exil in Brasilien.",
+   "bioEn": "Viennese storyteller and biographer, in his day one of the most-read authors in the world; he died in exile in Brazil."
+  },
+  {
+   "id": "musil",
+   "name": "Robert Musil",
+   "searchName": "Musil",
+   "born": 1880,
+   "died": 1942,
+   "bio": "Österreichischer Ingenieur und Schriftsteller, Autor des Mann ohne Eigenschaften.",
+   "bioEn": "Austrian engineer and novelist, author of The Man Without Qualities."
+  },
+  {
+   "id": "wedekind",
+   "name": "Frank Wedekind",
+   "searchName": "Wedekind",
+   "born": 1864,
+   "died": 1918,
+   "bio": "Dramatiker und Kabarettist, der die Heuchelei seiner Zeit auf die Bühne brachte.",
+   "bioEn": "Playwright and cabaret singer who exposed the hypocrisy of his age."
+  },
+  {
+   "id": "hofmannsthal",
+   "name": "Hugo von Hofmannsthal",
+   "searchName": "Hofmannsthal",
+   "born": 1874,
+   "died": 1929,
+   "bio": "Wiener Dichter, Librettist von Richard Strauss und Mitgründer der Salzburger Festspiele.",
+   "bioEn": "Viennese poet, librettist for Richard Strauss and co-founder of the Salzburg Festival."
+  },
+  {
+   "id": "morgenstern",
+   "name": "Christian Morgenstern",
+   "searchName": "Morgenstern",
+   "born": 1871,
+   "died": 1914,
+   "bio": "Dichter des höheren Unsinns. Seine Galgenlieder spielen mit Wörtern und Logik.",
+   "bioEn": "Poet of inspired nonsense; his Gallows Songs play with words and logic."
+  },
+  {
+   "id": "ganghofer",
+   "name": "Ludwig Ganghofer",
+   "searchName": "Ganghofer",
+   "born": 1855,
+   "died": 1920,
+   "bio": "Bayerischer Erfolgsautor von Heimatromanen aus den Alpen.",
+   "bioEn": "Bavarian bestselling author of novels set in the Alps."
+  },
+  {
+   "id": "gerstaecker",
+   "name": "Friedrich Gerstäcker",
+   "searchName": "Gerstäcker",
+   "born": 1816,
+   "died": 1872,
+   "bio": "Abenteurer, der durch Amerika und Australien zog und darüber spannende Bücher schrieb.",
+   "bioEn": "Adventurer who travelled through America and Australia and wrote lively books about it."
+  },
+  {
+   "id": "viebig",
+   "name": "Clara Viebig",
+   "searchName": "Viebig",
+   "born": 1860,
+   "died": 1952,
+   "bio": "Naturalistische Erzählerin aus der Eifel und eine der meistgelesenen Autorinnen ihrer Zeit.",
+   "bioEn": "Naturalist novelist from the Eifel, one of the most-read women writers of her day."
+  },
+  {
+   "id": "andreas-salome",
+   "name": "Lou Andreas-Salomé",
+   "searchName": "Andreas-Salomé",
+   "born": 1861,
+   "died": 1937,
+   "bio": "Schriftstellerin und Psychoanalytikerin aus Sankt Petersburg, Freundin von Nietzsche, Rilke und Freud.",
+   "bioEn": "Writer and psychoanalyst from St Petersburg, friend of Nietzsche, Rilke and Freud."
+  },
+  {
+   "id": "novalis",
+   "name": "Novalis",
+   "searchName": "Novalis",
+   "born": 1772,
+   "died": 1801,
+   "bio": "Friedrich von Hardenberg, Dichter der Frühromantik und Bergbauingenieur. Er starb mit 28 Jahren.",
+   "bioEn": "Friedrich von Hardenberg, poet of early Romanticism and mining engineer, who died at 28."
+  },
+  {
+   "id": "wieland",
+   "name": "Christoph Martin Wieland",
+   "searchName": "Wieland",
+   "born": 1733,
+   "died": 1813,
+   "bio": "Dichter der Aufklärung in Weimar, Übersetzer Shakespeares.",
+   "bioEn": "Enlightenment poet in Weimar and the first German translator of Shakespeare."
+  },
+  {
+   "id": "raabe",
+   "name": "Wilhelm Raabe",
+   "searchName": "Raabe",
+   "born": 1831,
+   "died": 1910,
+   "bio": "Braunschweiger Erzähler des Realismus, humorvoll und melancholisch.",
+   "bioEn": "Brunswick realist novelist, humorous and melancholy."
+  },
+  {
+   "id": "meyrink",
+   "name": "Gustav Meyrink",
+   "searchName": "Meyrink",
+   "born": 1868,
+   "died": 1932,
+   "bio": "Prager Bankier, Satiriker und Autor fantastischer Romane.",
+   "bioEn": "Prague banker turned satirist and author of fantastic novels."
+  },
+  {
+   "id": "may",
+   "name": "Karl May",
+   "searchName": "May, Karl",
+   "born": 1842,
+   "died": 1912,
+   "bio": "Der meistgelesene deutsche Abenteuerautor. Er erfand Winnetou und Kara Ben Nemsi, ohne die Länder zu kennen.",
+   "bioEn": "The most-read German adventure writer, creator of Winnetou and Kara Ben Nemsi, who described lands he had never seen."
+  },
+  {
+   "id": "trakl",
+   "name": "Georg Trakl",
+   "searchName": "Trakl",
+   "born": 1887,
+   "died": 1914,
+   "bio": "Salzburger Apotheker und Dichter des Expressionismus. Er starb mit 27 Jahren im Krieg.",
+   "bioEn": "Salzburg pharmacist and Expressionist poet who died at 27 in the First World War."
+  },
+  {
+   "id": "lasker",
+   "name": "Else Lasker-Schüler",
+   "searchName": "Lasker-Schüler",
+   "born": 1869,
+   "died": 1945,
+   "bio": "Dichterin des Expressionismus aus Elberfeld. Sie floh 1933 und starb in Jerusalem.",
+   "bioEn": "Expressionist poet from Elberfeld who fled the Nazis in 1933 and died in Jerusalem."
+  },
+  {
+   "id": "daiber",
+   "name": "Albert Daiber",
+   "searchName": "Daiber",
+   "born": 1857,
+   "died": 1928,
+   "bio": "Schwäbischer Arzt und Naturforscher, der einen der ersten deutschen Science-Fiction-Romane für die Jugend schrieb.",
+   "bioEn": "Swabian doctor and naturalist who wrote one of the first German science fiction novels for young readers."
+  },
+  {
+   "id": "helm",
+   "name": "Clementine Helm",
+   "searchName": "Helm",
+   "born": 1825,
+   "died": 1896,
+   "bio": "Berliner Jugendschriftstellerin, Erfinderin des Backfischromans.",
+   "bioEn": "Berlin writer for girls who invented the German 'teenage girl' novel."
+  },
+  {
+   "id": "winter",
+   "name": "Amalie Winter",
+   "searchName": "Winter, Amalie",
+   "born": 1802,
+   "died": 1879,
+   "bio": "Schriftstellerin aus Dessau, die Märchen und Erzählungen für Kinder schrieb.",
+   "bioEn": "Writer from Dessau who wrote fairy tales and stories for children."
+  },
+  {
+   "id": "kopisch",
+   "name": "August Kopisch",
+   "searchName": "Kopisch",
+   "born": 1799,
+   "died": 1853,
+   "bio": "Maler und Dichter aus Breslau, der in Capri die Blaue Grotte wiederentdeckte und lustige Balladen schrieb.",
+   "bioEn": "Painter and poet from Breslau who rediscovered the Blue Grotto on Capri and wrote humorous ballads."
   }
  ],
  "books": [
@@ -555,6 +1003,1067 @@
    "level": 3,
    "summary": "Ein Münchner Arzt wird angeklagt, seine geschiedene Frau vergiftet zu haben, die ihm ihr Vermögen vermacht hat. Ein spannender Gerichtsroman.",
    "summaryEn": "A Munich doctor is accused of poisoning the ex-wife who left him her fortune. A gripping courtroom novel by one of Germany's leading women intellectuals."
+  },
+  {
+   "id": "wurzelkinder",
+   "title": "Etwas von den Wurzelkindern",
+   "author": "olfers",
+   "sourceId": "57412",
+   "genre": "children",
+   "level": 1,
+   "pick": true,
+   "summary": "Im Frühling weckt Mutter Erde die Wurzelkinder unter der Erde. Sie nähen Kleider und ziehen hinaus in die Wiese.",
+   "summaryEn": "Mother Earth wakes the root children in spring; they sew their clothes and go out into the meadow. A few short rhymed lines per picture."
+  },
+  {
+   "id": "prinzesschen",
+   "title": "Prinzeßchen im Walde",
+   "author": "olfers",
+   "sourceId": "58094",
+   "genre": "children",
+   "level": 1,
+   "summary": "Ein kleines Prinzesschen lebt allein im Wald und spielt mit Tieren und Waldgeistern.",
+   "summaryEn": "A little princess lives in the forest and plays with animals and forest spirits. Short rhymes with pictures."
+  },
+  {
+   "id": "windchen",
+   "title": "Windchen",
+   "author": "olfers",
+   "sourceId": "67690",
+   "genre": "children",
+   "level": 1,
+   "summary": "Das kleine Windchen fliegt über Land und Meer und erlebt allerlei Abenteuer.",
+   "summaryEn": "Little Wind flies over land and sea and has small adventures. Rhymed picture book."
+  },
+  {
+   "id": "schmetterlingsreich",
+   "title": "Im Schmetterlingsreich",
+   "author": "olfers",
+   "sourceId": "57677",
+   "genre": "children",
+   "level": 1,
+   "summary": "Ein Mädchen besucht das Reich der Schmetterlinge und lernt Raupen, Puppen und Falter kennen.",
+   "summaryEn": "A girl visits the kingdom of butterflies and meets caterpillars and moths. Rhymed picture book."
+  },
+  {
+   "id": "koenig-loewe",
+   "title": "König Löwes Hochzeitsschmaus",
+   "author": "olfers",
+   "sourceId": "57465",
+   "genre": "children",
+   "level": 1,
+   "summary": "Der Löwe feiert Hochzeit, und alle Tiere kommen zum Fest.",
+   "summaryEn": "The lion is getting married and all the animals come to the feast. Short rhymes."
+  },
+  {
+   "id": "liebes-nest",
+   "title": "Das liebe Nest",
+   "author": "dehmel",
+   "sourceId": "13732",
+   "genre": "poetry",
+   "level": 1,
+   "summary": "Kleine Gedichte für Kinder über Mutter, Tiere, Spielen und Schlafen.",
+   "summaryEn": "Little poems for small children about mother, animals, play and bedtime. Simple words, strong rhythm."
+  },
+  {
+   "id": "nussknacker",
+   "title": "König Nußknacker und der arme Reinhold",
+   "author": "hoffmann-h",
+   "sourceId": "32034",
+   "genre": "children",
+   "level": 1,
+   "summary": "Der kranke Reinhold träumt in der Weihnachtsnacht, dass seine Spielsachen zum Leben erwachen.",
+   "summaryEn": "Sick little Reinhold dreams on Christmas Eve that his toys come to life. Rhymed picture book by the Struwwelpeter author."
+  },
+  {
+   "id": "huckebein",
+   "title": "Hans Huckebein, der Unglücksrabe",
+   "author": "busch",
+   "sourceId": "2322",
+   "genre": "children",
+   "level": 1,
+   "summary": "Ein junger Rabe richtet im Haus von Tante Lotte großes Chaos an.",
+   "summaryEn": "A young raven wreaks havoc in Aunt Lotte's house. Short rhymed comic."
+  },
+  {
+   "id": "ammen-uhr",
+   "title": "Die Ammen-Uhr",
+   "author": "brentano",
+   "sourceId": "57915",
+   "genre": "poetry",
+   "level": 1,
+   "summary": "Ein altes Kinderlied aus Des Knaben Wunderhorn: von Stunde zu Stunde durch die Nacht, mit Bildern von Ludwig Richter.",
+   "summaryEn": "An old nursery rhyme from The Boy's Magic Horn (collected with Achim von Arnim) that walks through the night hour by hour. Very short."
+  },
+  {
+   "id": "sternlein",
+   "title": "Weißt du, wieviel Sternlein stehen?",
+   "author": "klett",
+   "sourceId": "67644",
+   "genre": "poetry",
+   "level": 1,
+   "summary": "Kurze Kinderverse über Sterne, Tiere und den Lauf des Tages.",
+   "summaryEn": "Short verses for small children about stars, animals and the day. One of the easiest texts here."
+  },
+  {
+   "id": "hin-und-her",
+   "title": "Hin und Her",
+   "author": "fick",
+   "sourceId": "8392",
+   "genre": "children",
+   "level": 1,
+   "summary": "Ein Lesebuch mit kurzen Geschichten, Reimen und Rätseln für Kinder.",
+   "summaryEn": "A children's reader of short stories, rhymes and riddles, written for German-speaking children in America."
+  },
+  {
+   "id": "dummerle",
+   "title": "Das kleine Dummerle",
+   "author": "sapper",
+   "sourceId": "19733",
+   "genre": "children",
+   "level": 2,
+   "summary": "Kurze Geschichten zum Vorlesen über kleine Kinder und ihre Missgeschicke.",
+   "summaryEn": "Read-aloud stories about small children and their mishaps, in plain everyday language. Sentences are longer than in a picture book."
+  },
+  {
+   "id": "gellert-fabeln",
+   "title": "Fabeln und Erzählungen",
+   "author": "gellert",
+   "sourceId": "9335",
+   "genre": "folk-tale",
+   "level": 2,
+   "summary": "Gereimte Fabeln über Tiere und Menschen, jede mit einer kleinen Lehre.",
+   "summaryEn": "Rhymed fables about animals and people, each with a little moral. Short pieces, but 18th-century wording."
+  },
+  {
+   "id": "lessing-fabeln",
+   "title": "Fabeln",
+   "author": "lessing",
+   "sourceId": "9158",
+   "genre": "folk-tale",
+   "level": 2,
+   "summary": "Kurze Fabeln in Prosa: der Fuchs, der Rabe, der Esel und ihre klugen oder dummen Einfälle.",
+   "summaryEn": "Short prose fables with foxes, ravens and donkeys, sharp and witty. Each fits on half a page."
+  },
+  {
+   "id": "schatzkaestlein",
+   "title": "Schatzkästlein des rheinischen Hausfreundes",
+   "author": "hebel",
+   "sourceId": "7810",
+   "genre": "short-story",
+   "level": 2,
+   "pick": true,
+   "summary": "Kurze Kalendergeschichten über listige Handwerker, Gauner und ehrliche Leute, darunter Kannitverstan.",
+   "summaryEn": "Short almanac stories about clever craftsmen, rogues and honest folk, including Kannitverstan. Each one is a page or two."
+  },
+  {
+   "id": "ostereier",
+   "title": "Die Ostereier",
+   "author": "schmid",
+   "sourceId": "54586",
+   "genre": "children",
+   "level": 2,
+   "summary": "Eine arme Edelfrau lebt versteckt in einem Bergdorf und schenkt den Kindern die ersten bunten Ostereier.",
+   "summaryEn": "A noblewoman hiding in a mountain village gives the children the first coloured Easter eggs. Simple, gentle story."
+  },
+  {
+   "id": "peterchen",
+   "title": "Peterchens Mondfahrt",
+   "author": "bassewitz",
+   "sourceId": "31204",
+   "genre": "fairy-tale",
+   "level": 2,
+   "pick": true,
+   "summary": "Peterchen und Anneliese fliegen mit dem Maikäfer Herrn Sumsemann zum Mond, um sein verlorenes Beinchen zu holen.",
+   "summaryEn": "Peter and Anneliese fly to the moon with Mr Sumsemann the cockchafer to fetch his lost leg. A beloved German children's classic."
+  },
+  {
+   "id": "heimatlos",
+   "title": "Heimatlos",
+   "author": "spyri",
+   "sourceId": "20780",
+   "genre": "children",
+   "level": 3,
+   "summary": "Zwei Geschichten von Kindern ohne Zuhause, die in den Schweizer Bergen und in Italien ihren Platz suchen.",
+   "summaryEn": "Two stories of homeless children looking for a place in the Swiss mountains and in Italy. By the author of Heidi."
+  },
+  {
+   "id": "wiseli",
+   "title": "Wie Wiselis Weg gefunden wird",
+   "author": "spyri",
+   "sourceId": "7888",
+   "genre": "children",
+   "level": 2,
+   "summary": "Nach dem Tod ihrer Mutter muss die kleine Wiseli bei harten Pflegeeltern leben.",
+   "summaryEn": "After her mother dies, little Wiseli must live with harsh foster parents. Clear, simple storytelling."
+  },
+  {
+   "id": "heidi-2",
+   "title": "Heidi kann brauchen, was es gelernt hat",
+   "author": "spyri",
+   "sourceId": "7512",
+   "genre": "children",
+   "level": 2,
+   "summary": "Die Fortsetzung von Heidi: Klara kommt auf die Alm, und Peter wird eifersüchtig.",
+   "summaryEn": "The sequel to Heidi: Clara comes up to the mountain pasture and Peter grows jealous."
+  },
+  {
+   "id": "schuljahr",
+   "title": "Das erste Schuljahr",
+   "author": "sapper",
+   "sourceId": "58300",
+   "genre": "children",
+   "level": 2,
+   "summary": "Ein Junge erlebt sein erstes Jahr in der Schule, mit Freunden, Lehrern und kleinen Sorgen.",
+   "summaryEn": "A boy's first year at school, with friends, teachers and small worries. Written for children of 7 to 12."
+  },
+  {
+   "id": "oberheudorf",
+   "title": "Oberheudorfer Buben- und Mädelgeschichten",
+   "author": "siebe",
+   "sourceId": "47734",
+   "genre": "children",
+   "level": 2,
+   "summary": "Sechzehn heitere Geschichten von den Kindern eines Dorfes und ihren Streichen.",
+   "summaryEn": "Sixteen cheerful stories about village children and their pranks. Short chapters."
+  },
+  {
+   "id": "schulmaedel",
+   "title": "Schulmädelgeschichten",
+   "author": "beeg",
+   "sourceId": "69864",
+   "genre": "children",
+   "level": 3,
+   "summary": "Kurze Geschichten aus dem Schulleben kleiner Mädchen.",
+   "summaryEn": "Short stories about little schoolgirls' days. Written for girls of 7 to 12."
+  },
+  {
+   "id": "roeschen",
+   "title": "Röschen, Jaköble und andere kleine Leute",
+   "author": "schieber",
+   "sourceId": "75672",
+   "genre": "children",
+   "level": 2,
+   "summary": "Geschichten von Kindern aus einer schwäbischen Kleinstadt.",
+   "summaryEn": "Stories about children in a small Swabian town. Warm and plain."
+  },
+  {
+   "id": "kinder-katzen",
+   "title": "Von Kindern und Katzen",
+   "author": "storm",
+   "sourceId": "8917",
+   "genre": "children",
+   "level": 2,
+   "summary": "Kinder kümmern sich um die Hauskatzen und begraben feierlich die alte Katze Nine.",
+   "summaryEn": "Children look after the house cats and solemnly bury the old cat Nine. A short story Storm wrote for his own children."
+  },
+  {
+   "id": "ruebezahl",
+   "title": "Rübezahl",
+   "author": "koch-r",
+   "sourceId": "37940",
+   "genre": "folk-tale",
+   "level": 3,
+   "summary": "Sagen vom launischen Berggeist des Riesengebirges, der Wanderer neckt und Arme belohnt.",
+   "summaryEn": "Legends of the moody mountain spirit of the Giant Mountains, who teases travellers and rewards the poor. Short tales."
+  },
+  {
+   "id": "bechstein",
+   "title": "Märchenbuch",
+   "author": "bechstein",
+   "sourceId": "63465",
+   "genre": "fairy-tale",
+   "level": 2,
+   "summary": "Deutsche Märchen wie Das tapfere Schneiderlein, Hänsel und Gretel und Der Hasenhirt, mit Holzschnitten von Ludwig Richter.",
+   "summaryEn": "German fairy tales such as The Brave Little Tailor and Hansel and Gretel, with Ludwig Richter's woodcuts. Short and simple."
+  },
+  {
+   "id": "kater-martinchen",
+   "title": "Kater Martinchen",
+   "author": "arndt",
+   "sourceId": "6724",
+   "genre": "folk-tale",
+   "level": 3,
+   "summary": "Einundzwanzig Sagen aus Vorpommern und Rügen: von Riesen, Unterirdischen, verzauberten Prinzessinnen und dem klugen Kater Martinchen.",
+   "summaryEn": "Twenty-one legends from Western Pomerania and Rügen: giants, little underground people, enchanted princesses and the clever cat Martinchen. Some lines in Low German."
+  },
+  {
+   "id": "rosaurus",
+   "title": "Leben und Schicksale des Katers Rosaurus",
+   "author": "winter",
+   "sourceId": "25722",
+   "genre": "children",
+   "level": 3,
+   "summary": "Eine kleine Prinzessin und ihre Katze Rosaurus erleben gemeinsam allerlei Abenteuer.",
+   "summaryEn": "A little princess and her cat Rosaurus have adventures together. A gentle children's tale."
+  },
+  {
+   "id": "amoralische-fabeln",
+   "title": "Amoralische Fabeln",
+   "author": "wenger",
+   "sourceId": "64541",
+   "genre": "folk-tale",
+   "level": 2,
+   "summary": "Kurze Fabeln mit Tieren, die anders enden, als man denkt.",
+   "summaryEn": "Short fables with animals that end differently than you expect. Witty and brief."
+  },
+  {
+   "id": "waldbauernbub",
+   "title": "Als ich noch der Waldbauernbub war",
+   "author": "rosegger",
+   "sourceId": "61998",
+   "genre": "short-story",
+   "level": 3,
+   "pick": true,
+   "summary": "Erinnerungen an eine Kindheit auf einem Bauernhof in den steirischen Wäldern.",
+   "summaryEn": "Memories of childhood on a farm in the Styrian forests, chosen for young readers. Short, vivid chapters."
+  },
+  {
+   "id": "helmut",
+   "title": "Was Helmut in Deutschland erlebte",
+   "author": "reuter-g",
+   "sourceId": "63690",
+   "genre": "children",
+   "level": 3,
+   "summary": "Ein Junge, der im Ausland aufgewachsen ist, kommt nach Deutschland und muss sich in der neuen Heimat zurechtfinden.",
+   "summaryEn": "A boy raised abroad comes to Germany and has to find his way in a new home."
+  },
+  {
+   "id": "backfischchen",
+   "title": "Backfischchens Leiden und Freuden",
+   "author": "helm",
+   "sourceId": "48064",
+   "genre": "children",
+   "level": 3,
+   "summary": "Die verwöhnte Grete kommt zu ihrer Tante nach Berlin und muss erwachsen werden.",
+   "summaryEn": "Spoiled young Grete is sent to her aunt in Berlin and has to grow up. The founding 'teenage girl' novel."
+  },
+  {
+   "id": "muemmelmann",
+   "title": "Mümmelmann",
+   "author": "loens",
+   "sourceId": "53457",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Geschichten von Tieren der Heide: dem Hasen Mümmelmann, Füchsen, Rehen und Vögeln.",
+   "summaryEn": "Stories of heathland animals: Mümmelmann the hare, foxes, deer and birds. Concrete nature vocabulary."
+  },
+  {
+   "id": "postsekretaer",
+   "title": "Der Postsekretär im Himmel",
+   "author": "thoma",
+   "sourceId": "49871",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Kurze, komische Geschichten aus Bayern, über einen Beamten, der auch im Himmel Ordnung schaffen will.",
+   "summaryEn": "Short comic Bavarian stories, among them an official who wants to bring order even to Heaven."
+  },
+  {
+   "id": "krawall",
+   "title": "Krawall",
+   "author": "thoma",
+   "sourceId": "60702",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Lustige Geschichten über Dorfleute, Pfarrer und Lehrer.",
+   "summaryEn": "Funny stories about villagers, priests and teachers. Short pieces."
+  },
+  {
+   "id": "gockel",
+   "title": "Gockel, Hinkel und Gackeleia",
+   "author": "brentano",
+   "sourceId": "4501",
+   "genre": "fairy-tale",
+   "level": 4,
+   "summary": "Der arme Raugraf Gockel findet einen Zauberring in seinem Hahn und wird reich, doch drei Gauner wollen ihm den Ring stehlen.",
+   "summaryEn": "Poor Count Gockel finds a magic ring in his rooster and grows rich, until others try to steal it. A playful Romantic fairy tale."
+  },
+  {
+   "id": "schlemihl",
+   "title": "Peter Schlemihls wundersame Geschichte",
+   "author": "chamisso",
+   "sourceId": "31538",
+   "genre": "fairy-tale",
+   "level": 3,
+   "pick": true,
+   "summary": "Peter Schlemihl verkauft seinen Schatten an einen geheimnisvollen grauen Mann für einen Beutel, der nie leer wird.",
+   "summaryEn": "Peter Schlemihl sells his shadow to a mysterious grey man for a purse that is never empty. Short and gripping."
+  },
+  {
+   "id": "regentrude",
+   "title": "Die Regentrude",
+   "author": "storm",
+   "sourceId": "8923",
+   "genre": "fairy-tale",
+   "level": 3,
+   "summary": "In einem heißen Sommer vertrocknet das Land. Ein Mädchen und ihr Freund suchen die schlafende Regentrude, um sie zu wecken.",
+   "summaryEn": "In a scorching summer the land dries up; a girl and her sweetheart search for the sleeping rain spirit. A short art fairy tale."
+  },
+  {
+   "id": "pole",
+   "title": "Pole Poppenspäler",
+   "author": "storm",
+   "sourceId": "8919",
+   "genre": "novella",
+   "level": 3,
+   "summary": "Der kleine Paul freundet sich mit der Tochter eines wandernden Puppenspielers an.",
+   "summaryEn": "Young Paul befriends the daughter of a travelling puppeteer. A warm novella written for a youth magazine."
+  },
+  {
+   "id": "betrachtung",
+   "title": "Betrachtung",
+   "author": "kafka",
+   "sourceId": "23532",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Kafkas erstes Buch: achtzehn kurze Prosastücke über Spaziergänge, Begegnungen und Träume.",
+   "summaryEn": "Kafka's first book: eighteen very short prose pieces about walks, encounters and daydreams."
+  },
+  {
+   "id": "strafkolonie",
+   "title": "In der Strafkolonie",
+   "author": "kafka",
+   "sourceId": "25791",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Ein Reisender besucht eine Strafkolonie, in der ein Offizier ihm stolz eine Hinrichtungsmaschine vorführt.",
+   "summaryEn": "A traveller visits a penal colony where an officer proudly shows him an execution machine."
+  },
+  {
+   "id": "hungerkuenstler",
+   "title": "Ein Hungerkünstler",
+   "author": "kafka",
+   "sourceId": "30655",
+   "genre": "short-story",
+   "level": 4,
+   "summary": "Vier Geschichten, darunter die eines Mannes, der sich für Geld im Käfig zur Schau stellt und hungert.",
+   "summaryEn": "Four stories, including that of a man who fasts in a cage as a public show."
+  },
+  {
+   "id": "heizer",
+   "title": "Der Heizer",
+   "author": "kafka",
+   "sourceId": "16304",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Der junge Karl Roßmann kommt mit dem Schiff in New York an und hilft einem Heizer, sich zu beschweren.",
+   "summaryEn": "Young Karl Rossmann arrives by ship in New York and helps a stoker complain about his boss. The first chapter of Amerika."
+  },
+  {
+   "id": "geschichten-gott",
+   "title": "Geschichten vom lieben Gott",
+   "author": "rilke",
+   "sourceId": "38402",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Ein Erzähler erzählt einer Nachbarin und einem gelähmten Freund kleine Geschichten über Gott, für die Kinder.",
+   "summaryEn": "A narrator tells little stories about God to a neighbour and a paralysed friend, to pass on to the children."
+  },
+  {
+   "id": "galgenlieder",
+   "title": "Galgenlieder",
+   "author": "morgenstern",
+   "sourceId": "33541",
+   "genre": "poetry",
+   "level": 3,
+   "summary": "Lustige, unsinnige Gedichte über das Nasobēm, den Werwolf und das Mondschaf.",
+   "summaryEn": "Funny nonsense poems about the Nasobame, the werewolf and the moon sheep. Short, but they play with grammar."
+  },
+  {
+   "id": "schweigen-walde",
+   "title": "Das Schweigen im Walde",
+   "author": "ganghofer",
+   "sourceId": "47341",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Ein müder junger Fürst zieht sich in die Berge zurück und verliebt sich in eine Malerin.",
+   "summaryEn": "A weary young prince retreats to the Bavarian mountains and falls for a painter. A popular romance."
+  },
+  {
+   "id": "mahlhuber",
+   "title": "Herrn Mahlhubers Reiseabenteuer",
+   "author": "gerstaecker",
+   "sourceId": "19675",
+   "genre": "adventure",
+   "level": 4,
+   "summary": "Ein ängstlicher Junggeselle will einmal im Leben reisen und erlebt eine Panne nach der anderen.",
+   "summaryEn": "A timid bachelor decides to travel once in his life and suffers one mishap after another. A comic adventure."
+  },
+  {
+   "id": "letzter-sommer",
+   "title": "Der letzte Sommer",
+   "author": "huch",
+   "sourceId": "55578",
+   "genre": "novella",
+   "level": 3,
+   "summary": "Ein Student wird Sekretär bei einem russischen Gouverneur. Die Geschichte wird nur in Briefen erzählt.",
+   "summaryEn": "A student becomes secretary to a Russian governor; the story is told entirely in letters."
+  },
+  {
+   "id": "wueste-harem",
+   "title": "Durch Wüste und Harem",
+   "author": "may",
+   "sourceId": "29336",
+   "genre": "adventure",
+   "level": 3,
+   "pick": true,
+   "summary": "Kara Ben Nemsi und sein Diener Hadschi Halef Omar reiten durch die Sahara und Ägypten und verfolgen einen Mörder.",
+   "summaryEn": "Kara Ben Nemsi and his servant Hajji Halef Omar ride through the Sahara and Egypt on the trail of a murderer. Karl May's first Orient novel."
+  },
+  {
+   "id": "weltensegler",
+   "title": "Die Weltensegler",
+   "author": "daiber",
+   "sourceId": "41522",
+   "genre": "science-fiction",
+   "level": 3,
+   "summary": "Sieben Professoren fliegen mit einem Luftschiff zum Mars und lernen die Marsmenschen kennen.",
+   "summaryEn": "Seven professors sail an airship to Mars and meet the Martians. Early German science fiction for young readers."
+  },
+  {
+   "id": "brennendes-geheimnis",
+   "title": "Brennendes Geheimnis",
+   "author": "zweig",
+   "sourceId": "24173",
+   "genre": "novella",
+   "level": 3,
+   "summary": "Ein zwölfjähriger Junge merkt in einem Kurort, dass ein Baron ihm nur Freundschaft vorspielt, um seiner Mutter nahezukommen.",
+   "summaryEn": "At a spa, a twelve-year-old boy realises a baron only pretends to be his friend to get close to his mother."
+  },
+  {
+   "id": "birnbaum",
+   "title": "Unterm Birnbaum",
+   "author": "fontane",
+   "sourceId": "26686",
+   "genre": "mystery",
+   "level": 3,
+   "summary": "Ein verschuldeter Gastwirt im Oderbruch und ein Handlungsreisender, der plötzlich verschwindet.",
+   "summaryEn": "A debt-ridden innkeeper in a Prussian village, and a travelling salesman who suddenly vanishes. Fontane's crime story."
+  },
+  {
+   "id": "minna",
+   "title": "Minna von Barnhelm",
+   "author": "lessing",
+   "sourceId": "9187",
+   "genre": "drama",
+   "level": 4,
+   "pick": true,
+   "summary": "Nach dem Krieg sucht Minna ihren Verlobten, den Major Tellheim, der aus Ehre nicht mehr heiraten will.",
+   "summaryEn": "After the war Minna seeks her fiancé, Major Tellheim, who out of honour refuses to marry her. The great German comedy."
+  },
+  {
+   "id": "emilia",
+   "title": "Emilia Galotti",
+   "author": "lessing",
+   "sourceId": "9108",
+   "genre": "drama",
+   "level": 4,
+   "summary": "Ein Prinz begehrt die junge Bürgerstochter Emilia und lässt seinen Kammerherrn alles tun, um sie zu bekommen.",
+   "summaryEn": "A prince desires the young commoner Emilia and lets his chamberlain do anything to get her."
+  },
+  {
+   "id": "nathan",
+   "title": "Nathan der Weise",
+   "author": "lessing",
+   "sourceId": "9186",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Im Jerusalem der Kreuzzüge: ein jüdischer Kaufmann, ein Sultan und ein Tempelritter, und die Ringparabel.",
+   "summaryEn": "Jerusalem during the Crusades: a Jewish merchant, a sultan and a Templar, and the parable of the three rings. Blank verse."
+  },
+  {
+   "id": "hutzelmaennlein",
+   "title": "Das Stuttgarter Hutzelmännlein",
+   "author": "moerike",
+   "sourceId": "48464",
+   "genre": "fairy-tale",
+   "level": 4,
+   "summary": "Ein Schustergeselle bekommt vom Hutzelmännlein ein Brot, das nie ausgeht, und zwei Glücksschuhe.",
+   "summaryEn": "A journeyman cobbler receives from a goblin a loaf that never runs out and a pair of lucky shoes. Swabian fairy tale."
+  },
+  {
+   "id": "mozart",
+   "title": "Mozart auf der Reise nach Prag",
+   "author": "moerike",
+   "sourceId": "7503",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Auf dem Weg zur Uraufführung des Don Giovanni pflückt Mozart in einem Schlossgarten eine Orange.",
+   "summaryEn": "On his way to the premiere of Don Giovanni, Mozart picks an orange in a castle garden and spends a day with its owners."
+  },
+  {
+   "id": "bunte-steine",
+   "title": "Bunte Steine",
+   "author": "stifter",
+   "sourceId": "29553",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Sechs Erzählungen, darunter Bergkristall: zwei Kinder verirren sich am Heiligen Abend im Gletscher.",
+   "summaryEn": "Six stories, including Rock Crystal: two children lose their way on a glacier on Christmas Eve. Calm, precise prose."
+  },
+  {
+   "id": "seldwyla",
+   "title": "Die Leute von Seldwyla II",
+   "author": "keller",
+   "sourceId": "28042",
+   "genre": "novella",
+   "level": 5,
+   "pick": true,
+   "summary": "Novellen aus dem Schweizer Städtchen Seldwyla, darunter Kleider machen Leute: ein armer Schneider wird für einen Grafen gehalten.",
+   "summaryEn": "Novellas from the Swiss town of Seldwyla, including Clothes Make the Man: a poor tailor is mistaken for a count."
+  },
+  {
+   "id": "schuss-kanzel",
+   "title": "Der Schuß von der Kanzel",
+   "author": "meyer",
+   "sourceId": "9494",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Ein waffenvernarrter Pfarrer am Zürichsee und ein Streich, der ihn um seine Pistolen bringen soll.",
+   "summaryEn": "A gun-mad pastor on Lake Zurich and a prank to get his pistols away from him. Meyer's comic novella."
+  },
+  {
+   "id": "spielmann",
+   "title": "Der arme Spielmann",
+   "author": "grillparzer",
+   "sourceId": "8961",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Ein alter Geiger, der schlecht spielt, erzählt einem Besucher sein Leben und seine Liebe zu Barbara.",
+   "summaryEn": "An old fiddler who plays badly tells a visitor his life and his love for Barbara. Vienna, 1840s."
+  },
+  {
+   "id": "thiel",
+   "title": "Bahnwärter Thiel",
+   "author": "hauptmann",
+   "sourceId": "29376",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Ein stiller Bahnwärter im märkischen Kiefernwald lebt zwischen seiner zweiten Frau und dem Sohn aus erster Ehe.",
+   "summaryEn": "A quiet railway signalman in the Brandenburg pine forest, torn between his second wife and his son from his first marriage."
+  },
+  {
+   "id": "ratten",
+   "title": "Die Ratten",
+   "author": "hauptmann",
+   "sourceId": "52952",
+   "genre": "drama",
+   "level": 4,
+   "summary": "In einer Berliner Mietskaserne will eine Putzfrau das Kind einer jungen Polin als ihr eigenes ausgeben.",
+   "summaryEn": "In a Berlin tenement a cleaning woman passes off a young Polish maid's baby as her own. Partly in Berlin dialect."
+  },
+  {
+   "id": "cornet",
+   "title": "Die Weise von Liebe und Tod des Cornets Christoph Rilke",
+   "author": "rilke",
+   "sourceId": "24043",
+   "genre": "poetry",
+   "level": 4,
+   "summary": "Ein junger Fahnenträger reitet 1663 in den Krieg gegen die Türken, verliebt sich in einem Schloss und stirbt.",
+   "summaryEn": "A young standard-bearer rides to war against the Turks in 1663, finds love for one night in a castle. Short rhythmic prose poem."
+  },
+  {
+   "id": "amok",
+   "title": "Amok",
+   "author": "zweig",
+   "sourceId": "57850",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Fünf Novellen der Leidenschaft, darunter Amok: ein Arzt auf einem Schiff erzählt, warum er alles verloren hat.",
+   "summaryEn": "Five novellas of passion; in Amok, a doctor on a night ship tells how he lost everything."
+  },
+  {
+   "id": "fruehlings-erwachen",
+   "title": "Frühlings Erwachen",
+   "author": "wedekind",
+   "sourceId": "45091",
+   "genre": "drama",
+   "level": 4,
+   "summary": "Schüler in einer Kleinstadt entdecken ihre Sexualität, und niemand will ihnen etwas erklären.",
+   "summaryEn": "Teenagers in a small town discover sexuality, and no adult will explain anything. Short scenes, lively dialogue."
+  },
+  {
+   "id": "jedermann",
+   "title": "Jedermann",
+   "author": "hofmannsthal",
+   "sourceId": "28949",
+   "genre": "drama",
+   "level": 4,
+   "summary": "Der Tod holt den reichen Jedermann, und keiner seiner Freunde will ihn begleiten.",
+   "summaryEn": "Death comes for rich Everyman, and none of his friends will go with him. In rhyming verse; staged every summer in Salzburg."
+  },
+  {
+   "id": "weiberdorf",
+   "title": "Das Weiberdorf",
+   "author": "viebig",
+   "sourceId": "55565",
+   "genre": "novel",
+   "level": 5,
+   "summary": "In einem Eifeldorf arbeiten alle Männer in den Fabriken, die Frauen bleiben allein zurück.",
+   "summaryEn": "In an Eifel village all the men work away in factories, and the women stay alone. Naturalist novel."
+  },
+  {
+   "id": "ruth",
+   "title": "Ruth",
+   "author": "andreas-salome",
+   "sourceId": "75251",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Ein junges Mädchen verliebt sich in ihren Lehrer, einen verheirateten Mann.",
+   "summaryEn": "A young girl falls for her teacher, a married man. A psychological novel."
+  },
+  {
+   "id": "rittmeister",
+   "title": "Rittmeister Brand",
+   "author": "ebner",
+   "sourceId": "31233",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Zwei Erzählungen über einen stolzen alten Offizier und einen jungen Dichter.",
+   "summaryEn": "Two stories, about a proud old cavalry officer and a young poet."
+  },
+  {
+   "id": "reineke",
+   "title": "Reineke Fuchs",
+   "author": "goethe",
+   "sourceId": "2228",
+   "genre": "folk-tale",
+   "level": 4,
+   "summary": "Der listige Fuchs Reineke wird vor den Hof des Königs Löwe geladen und lügt sich aus jeder Anklage heraus.",
+   "summaryEn": "Reynard the fox is summoned before King Lion and lies his way out of every charge. Animal epic in hexameters."
+  },
+  {
+   "id": "hermann-dorothea",
+   "title": "Hermann und Dorothea",
+   "author": "goethe",
+   "sourceId": "2312",
+   "genre": "poetry",
+   "level": 4,
+   "summary": "Ein Wirtssohn verliebt sich in ein Mädchen unter den Flüchtlingen, die durch seine Stadt ziehen.",
+   "summaryEn": "An innkeeper's son falls in love with a girl among the refugees passing through his town. A short epic in hexameters."
+  },
+  {
+   "id": "tristan",
+   "title": "Tristan",
+   "author": "mann",
+   "sourceId": "13810",
+   "genre": "novella",
+   "level": 4,
+   "summary": "In einem Sanatorium spielt ein Schriftsteller mit einer kranken jungen Frau Wagners Tristan am Klavier.",
+   "summaryEn": "In a sanatorium a writer gets a sick young woman to play Wagner's Tristan on the piano. Ironic novella."
+  },
+  {
+   "id": "koenigliche-hoheit",
+   "title": "Königliche Hoheit",
+   "author": "mann",
+   "sourceId": "35328",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Ein junger Prinz eines verarmten Kleinstaats verliebt sich in die Tochter eines amerikanischen Milliardärs.",
+   "summaryEn": "The young prince of a bankrupt little state falls for an American billionaire's daughter. Mann's lightest novel."
+  },
+  {
+   "id": "zaches",
+   "title": "Klein Zaches, genannt Zinnober",
+   "author": "hoffmann-eta",
+   "sourceId": "9200",
+   "genre": "fairy-tale",
+   "level": 4,
+   "summary": "Ein hässlicher Zwerg bekommt von einer Fee eine Gabe: alles Gute, das andere tun, wird ihm zugeschrieben.",
+   "summaryEn": "An ugly dwarf receives a fairy's gift: every good thing others do is credited to him. Satirical fairy tale."
+  },
+  {
+   "id": "jenny-treibel",
+   "title": "Frau Jenny Treibel",
+   "author": "fontane",
+   "sourceId": "46184",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Die reiche Berliner Kommerzienrätin Jenny Treibel spricht gern von Herz und Poesie, bis ihr Sohn eine arme Professorentochter heiraten will.",
+   "summaryEn": "Rich Berlin matron Jenny Treibel loves to talk of poetry and feeling, until her son wants to marry a poor professor's daughter."
+  },
+  {
+   "id": "wintermaerchen",
+   "title": "Deutschland. Ein Wintermärchen",
+   "author": "heine",
+   "sourceId": "6079",
+   "genre": "poetry",
+   "level": 4,
+   "summary": "Heine reist nach dreizehn Jahren Exil im Winter von Paris nach Hamburg und spottet über Deutschland.",
+   "summaryEn": "After thirteen years in exile Heine travels in winter from Paris to Hamburg, mocking Germany as he goes. Satirical verse epic."
+  },
+  {
+   "id": "harzreise",
+   "title": "Die Harzreise",
+   "author": "heine",
+   "sourceId": "24249",
+   "genre": "essay",
+   "level": 4,
+   "summary": "Ein Student wandert von Göttingen über den Brocken durch den Harz und macht sich über Professoren und Spießer lustig.",
+   "summaryEn": "A student hikes from Göttingen across the Harz mountains and the Brocken, mocking professors and philistines. Witty travel sketch."
+  },
+  {
+   "id": "casanova",
+   "title": "Casanovas Heimfahrt",
+   "author": "schnitzler",
+   "sourceId": "18148",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Der alte Casanova will nach Venedig zurück und verliebt sich unterwegs in eine junge Mathematikerin.",
+   "summaryEn": "The ageing Casanova longs to return to Venice and on the way falls for a young woman mathematician."
+  },
+  {
+   "id": "reigen",
+   "title": "Reigen",
+   "author": "schnitzler",
+   "sourceId": "37266",
+   "genre": "drama",
+   "level": 3,
+   "summary": "Zehn Dialoge, in denen jeweils eine Person zur nächsten Begegnung weitergeht, von der Dirne bis zum Grafen.",
+   "summaryEn": "Ten dialogues, each passing one character on to the next encounter, from a prostitute to a count. A scandal in its day."
+  },
+  {
+   "id": "golem",
+   "title": "Der Golem",
+   "author": "meyrink",
+   "sourceId": "51476",
+   "genre": "horror",
+   "level": 4,
+   "summary": "Im Prager Ghetto erlebt ein Gemmenschneider unheimliche Begegnungen mit dem Golem, der alle dreiunddreißig Jahre erscheint.",
+   "summaryEn": "In Prague's ghetto a gem-cutter has eerie encounters with the Golem, who returns every thirty-three years."
+  },
+  {
+   "id": "sperlingsgasse",
+   "title": "Die Chronik der Sperlingsgasse",
+   "author": "raabe",
+   "sourceId": "46411",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Ein alter Mann schreibt die Erinnerungen an die Menschen einer kleinen Berliner Gasse auf.",
+   "summaryEn": "An old man writes down his memories of the people of a small Berlin street."
+  },
+  {
+   "id": "aquis",
+   "title": "Aquis submersus",
+   "author": "storm",
+   "sourceId": "8889",
+   "genre": "novella",
+   "level": 5,
+   "summary": "Ein Maler des 17. Jahrhunderts liebt die Tochter eines Adligen, doch ihr Bruder steht dazwischen.",
+   "summaryEn": "A 17th-century painter loves a nobleman's daughter, but her brother stands in their way. Told through an old manuscript."
+  },
+  {
+   "id": "kasperl-annerl",
+   "title": "Geschichte vom braven Kasperl und dem schönen Annerl",
+   "author": "brentano",
+   "sourceId": "4503",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Eine alte Bäuerin erzählt nachts dem Erzähler von ihrem Enkel Kasperl und ihrem Patenkind Annerl.",
+   "summaryEn": "An old peasant woman tells the narrator at night about her grandson Kasperl and her goddaughter Annerl. Short Romantic novella."
+  },
+  {
+   "id": "iphigenie",
+   "title": "Iphigenie auf Tauris",
+   "author": "goethe",
+   "sourceId": "2054",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Iphigenie dient als Priesterin auf Tauris, als ihr Bruder Orest landet, um ein Götterbild zu rauben.",
+   "summaryEn": "Iphigenia serves as a priestess on Tauris when her brother Orestes lands to steal a holy statue. Classical blank verse."
+  },
+  {
+   "id": "wahlverwandtschaften",
+   "title": "Die Wahlverwandtschaften",
+   "author": "goethe",
+   "sourceId": "2403",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Eduard und Charlotte laden einen Freund und eine junge Nichte auf ihr Gut ein, und die Paare ordnen sich neu.",
+   "summaryEn": "Eduard and Charlotte invite a friend and a young niece to their estate, and the couples rearrange themselves like chemical elements."
+  },
+  {
+   "id": "raeuber",
+   "title": "Die Räuber",
+   "author": "schiller",
+   "sourceId": "47804",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Zwei Brüder: Franz betrügt den Vater, Karl wird Hauptmann einer Räuberbande in den böhmischen Wäldern.",
+   "summaryEn": "Two brothers: Franz deceives their father, Karl becomes captain of a robber band in the Bohemian forests. Schiller's fiery first play."
+  },
+  {
+   "id": "kabale",
+   "title": "Kabale und Liebe",
+   "author": "schiller",
+   "sourceId": "6498",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Ferdinand, der Sohn des Präsidenten, liebt die Musikertochter Luise, und der Hof intrigiert gegen sie.",
+   "summaryEn": "Ferdinand, the chancellor's son, loves Luise, a musician's daughter, and the court schemes against them."
+  },
+  {
+   "id": "stechlin",
+   "title": "Der Stechlin",
+   "author": "fontane",
+   "sourceId": "53628",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Der alte Dubslav von Stechlin plaudert auf seinem märkischen Gut mit Gästen über die alte und die neue Zeit.",
+   "summaryEn": "Old Dubslav von Stechlin chats with guests on his Brandenburg estate about the old world and the new. Almost all conversation."
+  },
+  {
+   "id": "krug",
+   "title": "Der zerbrochne Krug",
+   "author": "kleist",
+   "sourceId": "6647",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Dorfrichter Adam muss über einen zerbrochenen Krug urteilen und weiß, dass er selbst der Täter ist.",
+   "summaryEn": "Village judge Adam must try the case of a broken jug, knowing he is the culprit himself. Comedy in verse."
+  },
+  {
+   "id": "kleist-erzaehlungen",
+   "title": "Ausgewählte Schriften",
+   "author": "kleist",
+   "sourceId": "6645",
+   "genre": "novella",
+   "level": 5,
+   "summary": "Kleists Erzählungen und Anekdoten, mit Sätzen, die über eine halbe Seite laufen.",
+   "summaryEn": "Kleist's stories and anecdotes, with sentences that run for half a page."
+  },
+  {
+   "id": "danton",
+   "title": "Dantons Tod",
+   "author": "buechner",
+   "sourceId": "5072",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Paris 1794: Danton ist der Revolution müde, Robespierre lässt ihn verhaften.",
+   "summaryEn": "Paris, 1794: Danton is tired of the Revolution, and Robespierre has him arrested."
+  },
+  {
+   "id": "malte",
+   "title": "Die Aufzeichnungen des Malte Laurids Brigge",
+   "author": "rilke",
+   "sourceId": "2188",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Ein junger dänischer Dichter lebt arm in Paris und schreibt über Angst, Tod und seine Kindheit.",
+   "summaryEn": "A young Danish poet lives in poverty in Paris and writes about fear, death and his childhood. Fragmented prose."
+  },
+  {
+   "id": "toerless",
+   "title": "Die Verwirrungen des Zöglings Törleß",
+   "author": "musil",
+   "sourceId": "34717",
+   "genre": "novel",
+   "level": 5,
+   "summary": "In einem Internat sieht der junge Törleß zu, wie zwei Mitschüler einen Dritten quälen.",
+   "summaryEn": "At a military boarding school young Törless watches two classmates torment a third."
+  },
+  {
+   "id": "kater-murr",
+   "title": "Lebensansichten des Katers Murr",
+   "author": "hoffmann-eta",
+   "sourceId": "38780",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Ein eitler Kater schreibt seine Autobiografie, und dazwischen geraten Seiten aus dem Leben des Kapellmeisters Kreisler.",
+   "summaryEn": "A vain tomcat writes his memoirs, and pages from the life of the composer Kreisler get mixed in."
+  },
+  {
+   "id": "elixiere",
+   "title": "Die Elixiere des Teufels",
+   "author": "hoffmann-eta",
+   "sourceId": "76360",
+   "genre": "horror",
+   "level": 5,
+   "summary": "Der Mönch Medardus trinkt aus einer Flasche des Teufels und gerät in eine Kette von Verbrechen und Doppelgängern.",
+   "summaryEn": "The monk Medardus drinks from the devil's elixir and is drawn into crimes and doubles. Gothic novel."
+  },
+  {
+   "id": "hymnen-nacht",
+   "title": "Hymnen an die Nacht",
+   "author": "novalis",
+   "sourceId": "43821",
+   "genre": "poetry",
+   "level": 5,
+   "summary": "Nach dem Tod seiner Verlobten preist der Dichter die Nacht und den Tod.",
+   "summaryEn": "After his fiancée's death the poet praises night and death. Key text of early Romanticism."
+  },
+  {
+   "id": "oberon",
+   "title": "Oberon",
+   "author": "wieland",
+   "sourceId": "2187",
+   "genre": "poetry",
+   "level": 5,
+   "summary": "Ritter Hüon muss nach Bagdad reisen, dem Kalifen den Bart ausreißen und seine Tochter küssen.",
+   "summaryEn": "Sir Huon must travel to Baghdad, pluck the caliph's beard and kiss his daughter, helped by the elf king Oberon. Verse romance."
+  },
+  {
+   "id": "medea",
+   "title": "Medea",
+   "author": "grillparzer",
+   "sourceId": "7945",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Jason bringt die Zauberin Medea nach Griechenland, wo sie als Fremde verachtet wird.",
+   "summaryEn": "Jason brings the sorceress Medea to Greece, where she is despised as a foreigner."
+  },
+  {
+   "id": "trakl-gedichte",
+   "title": "Gedichte",
+   "author": "trakl",
+   "sourceId": "40221",
+   "genre": "poetry",
+   "level": 5,
+   "summary": "Trakls einziger Gedichtband zu Lebzeiten: Bilder von Herbst, Verfall und blauen Abenden.",
+   "summaryEn": "Trakl's only collection published in his lifetime: images of autumn, decay and blue evenings."
+  },
+  {
+   "id": "wupper",
+   "title": "Die Wupper",
+   "author": "lasker",
+   "sourceId": "50530",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Arbeiter und Fabrikanten in einer Stadt an der Wupper, zwischen Traum und Elend.",
+   "summaryEn": "Workers and factory owners in a town on the Wupper river, between dream and misery. Expressionist play."
+  },
+  {
+   "id": "junggeselle",
+   "title": "Abenteuer eines Junggesellen",
+   "author": "busch",
+   "sourceId": "79285",
+   "genre": "children",
+   "level": 1,
+   "summary": "Tobias Knopp ist unzufrieden, weil er noch Junggeselle ist, und besucht alte Freunde, um zu sehen, wie man glücklich lebt.",
+   "summaryEn": "Tobias Knopp is unhappy being a bachelor and visits old friends to see how one lives happily. Rhymed couplets with pictures, as easy as Max und Moritz."
+  },
+  {
+   "id": "haewelmann",
+   "title": "Der kleine Häwelmann",
+   "author": "storm",
+   "source": "wikisource",
+   "sourceId": "Der kleine Häwelmann",
+   "genre": "fairy-tale",
+   "level": 1,
+   "pick": true,
+   "summary": "Der kleine Häwelmann will nachts nicht schlafen und fährt in seinem Rollenbett durch die Stadt und bis in den Himmel.",
+   "summaryEn": "Little Häwelmann won't sleep and rides his trundle bed through the town and up into the sky. A bedtime tale of a few pages, simple and repetitive."
+  },
+  {
+   "id": "heinzelmaennchen",
+   "title": "Die Heinzelmännchen",
+   "author": "kopisch",
+   "source": "wikisource",
+   "sourceId": "Die Heinzelmännchen",
+   "genre": "poetry",
+   "level": 2,
+   "summary": "Früher erledigten in Köln die Heinzelmännchen nachts alle Arbeit, bis eine neugierige Schneidersfrau sie sehen wollte.",
+   "summaryEn": "Once the little house elves of Cologne did all the work at night, until a curious tailor's wife wanted to see them. A short, bouncy ballad."
   }
  ]
 }

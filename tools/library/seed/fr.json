@@ -146,6 +146,7 @@
    "searchName": "Dumas",
    "born": 1802,
    "died": 1870,
+   "master": true,
    "bio": "Petit-fils d'une esclave de Saint-Domingue, il écrivit, avec ses collaborateurs, les plus grands romans d'aventures de France.",
    "bioEn": "Grandson of an enslaved woman from Saint-Domingue, he wrote, with his collaborators, France's greatest adventure novels."
   },
@@ -155,6 +156,7 @@
    "searchName": "Flaubert",
    "born": 1821,
    "died": 1880,
+   "master": true,
    "bio": "Il cherchait « le mot juste » et lisait ses phrases à voix haute. Madame Bovary lui valut un procès.",
    "bioEn": "He searched for 'le mot juste' and shouted his sentences aloud to test them. Madame Bovary got him taken to court."
   },
@@ -164,6 +166,7 @@
    "searchName": "Zola",
    "born": 1840,
    "died": 1902,
+   "master": true,
    "bio": "Chef du naturalisme : vingt romans sur une famille sous le Second Empire, et le célèbre « J'accuse… ! ».",
    "bioEn": "Leader of naturalism: twenty novels about one family under the Second Empire, and the famous 'J'accuse…!'."
   },
@@ -173,6 +176,7 @@
    "searchName": "Voltaire",
    "born": 1694,
    "died": 1778,
+   "master": true,
    "bio": "Philosophe des Lumières, ennemi de l'intolérance, maître de l'ironie.",
    "bioEn": "Enlightenment philosopher, enemy of intolerance, master of irony."
   },
@@ -191,6 +195,7 @@
    "searchName": "Molière",
    "born": 1622,
    "died": 1673,
+   "master": true,
    "bio": "Acteur et auteur de comédies : le français s'appelle souvent « la langue de Molière ».",
    "bioEn": "Actor and writer of comedies; French is often called 'the language of Molière'."
   },
@@ -200,6 +205,7 @@
    "searchName": "Balzac",
    "born": 1799,
    "died": 1850,
+   "master": true,
    "bio": "Il voulait peindre toute la société française dans La Comédie humaine, plus de quatre-vingt-dix romans.",
    "bioEn": "He set out to paint all of French society in The Human Comedy, over ninety novels, fuelled by coffee."
   },
@@ -283,6 +289,412 @@
    "died": 1867,
    "bio": "Le poète de Paris et de la modernité, condamné pour Les Fleurs du mal.",
    "bioEn": "Poet of Paris and modernity, prosecuted for The Flowers of Evil."
+  },
+  {
+   "id": "racine",
+   "name": "Jean Racine",
+   "searchName": "Racine",
+   "born": 1639,
+   "died": 1699,
+   "master": true,
+   "bio": "Le grand poète tragique du siècle de Louis XIV : des passions qui détruisent, dans des alexandrins d'une pureté parfaite.",
+   "bioEn": "The great tragic poet of Louis XIV's century: destructive passions in perfectly pure alexandrines."
+  },
+  {
+   "id": "corneille",
+   "name": "Pierre Corneille",
+   "searchName": "Corneille",
+   "born": 1606,
+   "died": 1684,
+   "bio": "Avocat de Rouen devenu le père de la tragédie classique française ; ses héros choisissent l'honneur contre l'amour.",
+   "bioEn": "A Rouen lawyer who became the father of French classical tragedy; his heroes choose honour over love."
+  },
+  {
+   "id": "marivaux",
+   "name": "Marivaux",
+   "searchName": "Marivaux",
+   "born": 1688,
+   "died": 1763,
+   "bio": "Auteur de comédies pour les Comédiens italiens, il a donné son nom au « marivaudage », le jeu délicat des sentiments.",
+   "bioEn": "Wrote comedies for the Italian players in Paris and gave French the word 'marivaudage', the delicate game of love talk."
+  },
+  {
+   "id": "beaumarchais",
+   "name": "Beaumarchais",
+   "searchName": "Beaumarchais",
+   "born": 1732,
+   "died": 1799,
+   "bio": "Horloger, espion, marchand d'armes et dramaturge : son Figaro, valet plus malin que son maître, annonce la Révolution.",
+   "bioEn": "Watchmaker, spy, arms dealer and playwright: his Figaro, a servant cleverer than his master, heralds the Revolution."
+  },
+  {
+   "id": "laclos",
+   "name": "Choderlos de Laclos",
+   "searchName": "Laclos",
+   "born": 1741,
+   "died": 1803,
+   "bio": "Officier d'artillerie qui n'écrivit qu'un roman, l'un des plus célèbres de la langue française.",
+   "bioEn": "An artillery officer who wrote a single novel, one of the most famous in the French language."
+  },
+  {
+   "id": "prevost",
+   "name": "L'abbé Prévost",
+   "searchName": "Prévost",
+   "born": 1697,
+   "died": 1763,
+   "bio": "Moine, soldat, fugitif et traducteur, il mena une vie aussi agitée que celle de ses personnages.",
+   "bioEn": "Monk, soldier, fugitive and translator, he lived a life as restless as his characters'."
+  },
+  {
+   "id": "bernardin",
+   "name": "Bernardin de Saint-Pierre",
+   "searchName": "Saint-Pierre",
+   "born": 1737,
+   "died": 1814,
+   "bio": "Ingénieur et voyageur, ami de Rousseau, il a passé deux ans à l'île de France (Maurice), décor de son livre le plus lu.",
+   "bioEn": "Engineer and traveller, a friend of Rousseau, he spent two years on Mauritius, the setting of his most-read book."
+  },
+  {
+   "id": "chateaubriand",
+   "name": "François-René de Chateaubriand",
+   "searchName": "Chateaubriand",
+   "born": 1768,
+   "died": 1848,
+   "bio": "Breton, voyageur en Amérique, ministre et mémorialiste : le grand prosateur du romantisme naissant.",
+   "bioEn": "A Breton who travelled in America, became a minister and wrote vast memoirs: the great prose writer of early Romanticism."
+  },
+  {
+   "id": "rousseau",
+   "name": "Jean-Jacques Rousseau",
+   "searchName": "Rousseau",
+   "born": 1712,
+   "died": 1778,
+   "bio": "Genevois, philosophe du contrat social et de l'éducation, il a inventé l'écriture moderne de soi.",
+   "bioEn": "A Genevan philosopher of the social contract and of education, he invented modern autobiographical writing."
+  },
+  {
+   "id": "constant",
+   "name": "Benjamin Constant",
+   "searchName": "Constant",
+   "born": 1767,
+   "died": 1830,
+   "bio": "Penseur libéral, homme politique et compagnon de Madame de Staël, auteur d'un court roman d'analyse célèbre.",
+   "bioEn": "Liberal thinker, politician and Madame de Staël's companion, author of one famous short psychological novel."
+  },
+  {
+   "id": "diderot",
+   "name": "Denis Diderot",
+   "searchName": "Diderot",
+   "born": 1713,
+   "died": 1784,
+   "bio": "Le maître d'œuvre de l'Encyclopédie, romancier joueur et conteur qui dialogue sans cesse avec son lecteur.",
+   "bioEn": "The driving force behind the Encyclopédie, a playful novelist and storyteller who keeps talking to his reader."
+  },
+  {
+   "id": "sevigne",
+   "name": "Madame de Sévigné",
+   "searchName": "Sévigné",
+   "born": 1626,
+   "died": 1696,
+   "bio": "Ses lettres à sa fille, partie vivre en Provence, racontent avec esprit la cour et la société de Louis XIV.",
+   "bioEn": "Her letters to her daughter, who moved to Provence, tell the court and society of Louis XIV with wit."
+  },
+  {
+   "id": "florian",
+   "name": "Jean-Pierre Claris de Florian",
+   "searchName": "Florian",
+   "born": 1755,
+   "died": 1794,
+   "bio": "Fabuliste le plus lu après La Fontaine ; on lui doit « Pour vivre heureux, vivons cachés ».",
+   "bioEn": "The most-read fable writer after La Fontaine; 'To live happily, live hidden' is his."
+  },
+  {
+   "id": "musset",
+   "name": "Alfred de Musset",
+   "searchName": "Musset",
+   "born": 1810,
+   "died": 1857,
+   "bio": "Poète et dramaturge romantique, amant de George Sand ; son théâtre mêle fantaisie et chagrin d'amour.",
+   "bioEn": "Romantic poet and playwright, George Sand's lover; his plays mix whimsy and heartbreak."
+  },
+  {
+   "id": "tgautier",
+   "name": "Théophile Gautier",
+   "searchName": "Gautier",
+   "born": 1811,
+   "died": 1872,
+   "bio": "Poète de « l'art pour l'art », critique et conteur fantastique, passionné d'Égypte et d'Espagne.",
+   "bioEn": "Poet of 'art for art's sake', critic and teller of fantastic tales, in love with Egypt and Spain."
+  },
+  {
+   "id": "nerval",
+   "name": "Gérard de Nerval",
+   "searchName": "Nerval",
+   "born": 1808,
+   "died": 1855,
+   "bio": "Poète du rêve et de la mémoire, traducteur de Faust ; ses récits passent sans frontière du réel au songe.",
+   "bioEn": "Poet of dream and memory, translator of Faust; his stories move without a border from waking life into dream."
+  },
+  {
+   "id": "carraud",
+   "name": "Zulma Carraud",
+   "searchName": "Carraud",
+   "born": 1796,
+   "died": 1889,
+   "bio": "Amie fidèle de Balzac, elle écrivit des livres de lecture pour les écoles et les enfants de la campagne.",
+   "bioEn": "Balzac's loyal friend, she wrote reading books for schools and for country children."
+  },
+  {
+   "id": "girardin",
+   "name": "Jules Girardin",
+   "searchName": "Girardin",
+   "born": 1832,
+   "died": 1888,
+   "bio": "Professeur et auteur de livres pour la jeunesse, publiés en feuilleton dans les journaux d'enfants.",
+   "bioEn": "A teacher who wrote books for young people, serialised in children's magazines."
+  },
+  {
+   "id": "bruno",
+   "name": "G. Bruno",
+   "searchName": "Bruno",
+   "born": 1833,
+   "died": 1923,
+   "bio": "Pseudonyme d'Augustine Fouillée ; son livre de lecture a appris la France à des millions d'écoliers.",
+   "bioEn": "Pen name of Augustine Fouillée; her reading book taught France to millions of schoolchildren."
+  },
+  {
+   "id": "jgautier",
+   "name": "Judith Gautier",
+   "searchName": "Gautier",
+   "born": 1845,
+   "died": 1917,
+   "bio": "Fille de Théophile Gautier, orientaliste et première femme élue à l'académie Goncourt.",
+   "bioEn": "Théophile Gautier's daughter, an orientalist and the first woman elected to the Académie Goncourt."
+  },
+  {
+   "id": "laboulaye",
+   "name": "Édouard Laboulaye",
+   "searchName": "Laboulaye",
+   "born": 1811,
+   "died": 1883,
+   "bio": "Juriste, ami des États-Unis, il eut l'idée de la statue de la Liberté ; il écrivit aussi des contes de fées.",
+   "bioEn": "A jurist and friend of the United States who came up with the idea of the Statue of Liberty; he also wrote fairy tales."
+  },
+  {
+   "id": "france",
+   "name": "Anatole France",
+   "searchName": "France",
+   "born": 1844,
+   "died": 1924,
+   "bio": "Prix Nobel 1921, ironique et sceptique, maître d'une prose limpide.",
+   "bioEn": "Nobel laureate in 1921, ironic and sceptical, a master of clear, limpid prose."
+  },
+  {
+   "id": "hemon",
+   "name": "Louis Hémon",
+   "searchName": "Hémon",
+   "born": 1880,
+   "died": 1913,
+   "bio": "Breton parti au Québec, il travailla dans une ferme du lac Saint-Jean et mourut avant la parution de son roman.",
+   "bioEn": "A Breton who went to Quebec, worked on a farm by Lac Saint-Jean and died before his novel came out."
+  },
+  {
+   "id": "audoux",
+   "name": "Marguerite Audoux",
+   "searchName": "Audoux",
+   "born": 1863,
+   "died": 1937,
+   "bio": "Orpheline, bergère puis couturière à Paris, elle reçut le prix Femina pour le récit de sa jeunesse.",
+   "bioEn": "An orphan, shepherdess and then seamstress in Paris, she won the Prix Femina for the story of her youth."
+  },
+  {
+   "id": "valles",
+   "name": "Jules Vallès",
+   "searchName": "Vallès",
+   "born": 1832,
+   "died": 1885,
+   "bio": "Journaliste révolté, élu de la Commune de Paris ; sa trilogie de Jacques Vingtras raconte sa propre vie.",
+   "bioEn": "A rebellious journalist elected to the Paris Commune; his Jacques Vingtras trilogy tells his own life."
+  },
+  {
+   "id": "erckmann",
+   "name": "Erckmann-Chatrian",
+   "searchName": "Erckmann",
+   "born": 1822,
+   "died": 1899,
+   "bio": "Émile Erckmann et Alexandre Chatrian, deux Lorrains qui signèrent ensemble des romans et des contes populaires.",
+   "bioEn": "Émile Erckmann and Alexandre Chatrian, two men from Lorraine who signed popular novels and tales together."
+  },
+  {
+   "id": "allais",
+   "name": "Alphonse Allais",
+   "searchName": "Allais",
+   "born": 1854,
+   "died": 1905,
+   "bio": "Pharmacien de formation et pilier du cabaret du Chat Noir, roi de l'humour absurde.",
+   "bioEn": "A trained pharmacist and pillar of the Chat Noir cabaret, the king of absurd humour."
+  },
+  {
+   "id": "about",
+   "name": "Edmond About",
+   "searchName": "About",
+   "born": 1828,
+   "died": 1885,
+   "bio": "Journaliste et romancier plein d'esprit, il mêle la science et la satire dans des récits vifs.",
+   "bioEn": "A witty journalist and novelist who mixed science and satire in lively stories."
+  },
+  {
+   "id": "fleuriot",
+   "name": "Zénaïde Fleuriot",
+   "searchName": "Fleuriot",
+   "born": 1829,
+   "died": 1890,
+   "bio": "Bretonne, autrice très lue de romans pour la jeunesse et pour les familles.",
+   "bioEn": "A Breton writer, widely read for her novels for young people and families."
+  },
+  {
+   "id": "courteline",
+   "name": "Georges Courteline",
+   "searchName": "Courteline",
+   "born": 1858,
+   "died": 1929,
+   "bio": "Ancien employé de ministère, il a tourné en farce la vie des bureaux et des casernes.",
+   "bioEn": "A former ministry clerk who turned office and barracks life into farce."
+  },
+  {
+   "id": "rolland",
+   "name": "Romain Rolland",
+   "searchName": "Rolland",
+   "born": 1866,
+   "died": 1944,
+   "bio": "Prix Nobel 1915, pacifiste pendant la Grande Guerre, biographe de Beethoven.",
+   "bioEn": "Nobel laureate in 1915, a pacifist during the Great War and Beethoven's biographer."
+  },
+  {
+   "id": "rimbaud",
+   "name": "Arthur Rimbaud",
+   "searchName": "Rimbaud",
+   "born": 1854,
+   "died": 1891,
+   "bio": "Il écrivit toute son œuvre avant vingt et un ans, puis partit faire du commerce en Afrique.",
+   "bioEn": "He wrote all his work before twenty-one, then left to trade in Africa."
+  },
+  {
+   "id": "verlaine",
+   "name": "Paul Verlaine",
+   "searchName": "Verlaine",
+   "born": 1844,
+   "died": 1896,
+   "bio": "Le poète de la musique des vers, « de la musique avant toute chose », compagnon orageux de Rimbaud.",
+   "bioEn": "The poet of musical verse, 'music above all', and Rimbaud's stormy companion."
+  },
+  {
+   "id": "apollinaire",
+   "name": "Guillaume Apollinaire",
+   "searchName": "Apollinaire",
+   "born": 1880,
+   "died": 1918,
+   "bio": "Poète de la modernité, ami des peintres cubistes, blessé à la guerre et mort de la grippe espagnole.",
+   "bioEn": "Poet of modernity and friend of the Cubist painters, wounded in the war and killed by the Spanish flu."
+  },
+  {
+   "id": "huysmans",
+   "name": "Joris-Karl Huysmans",
+   "searchName": "Huysmans",
+   "born": 1848,
+   "died": 1907,
+   "bio": "Fonctionnaire au ministère de l'Intérieur pendant trente ans, il passa du naturalisme au décadentisme.",
+   "bioEn": "A clerk at the Interior Ministry for thirty years who moved from Naturalism to Decadence."
+  },
+  {
+   "id": "schwob",
+   "name": "Marcel Schwob",
+   "searchName": "Schwob",
+   "born": 1867,
+   "died": 1905,
+   "bio": "Érudit et conteur, il a inventé la biographie imaginaire, que Borges admirait.",
+   "bioEn": "A scholar and storyteller who invented the imaginary biography, much admired by Borges."
+  },
+  {
+   "id": "gaboriau",
+   "name": "Émile Gaboriau",
+   "searchName": "Gaboriau",
+   "born": 1832,
+   "died": 1873,
+   "bio": "Le père du roman policier français, inventeur de l'inspecteur Lecoq.",
+   "bioEn": "The father of the French detective novel and creator of Inspector Lecoq."
+  },
+  {
+   "id": "barbusse",
+   "name": "Henri Barbusse",
+   "searchName": "Barbusse",
+   "born": 1873,
+   "died": 1935,
+   "bio": "Engagé volontaire à quarante et un ans, il écrivit dans les tranchées le roman qui reçut le prix Goncourt 1916.",
+   "bioEn": "He volunteered at forty-one and wrote, in the trenches, the novel that won the 1916 Prix Goncourt."
+  },
+  {
+   "id": "gide",
+   "name": "André Gide",
+   "searchName": "Gide",
+   "born": 1869,
+   "died": 1951,
+   "bio": "Prix Nobel 1947, il a fait de la sincérité et de la liberté morale le cœur de son œuvre.",
+   "bioEn": "Nobel laureate in 1947, he put sincerity and moral freedom at the heart of his work."
+  },
+  {
+   "id": "loti",
+   "name": "Pierre Loti",
+   "searchName": "Loti",
+   "born": 1850,
+   "died": 1923,
+   "bio": "Officier de marine qui fit le tour du monde ; ses romans mêlent l'exotisme et la mélancolie.",
+   "bioEn": "A naval officer who sailed around the world; his novels mix the exotic and melancholy."
+  },
+  {
+   "id": "rachilde",
+   "name": "Rachilde",
+   "searchName": "Rachilde",
+   "born": 1860,
+   "died": 1953,
+   "bio": "Romancière provocante et figure du Mercure de France, elle explora le trouble et l'étrange.",
+   "bioEn": "A provocative novelist and central figure of the Mercure de France, she explored the disturbing and the strange."
+  },
+  {
+   "id": "tinayre",
+   "name": "Marcelle Tinayre",
+   "searchName": "Tinayre",
+   "born": 1872,
+   "died": 1948,
+   "bio": "Romancière à succès, elle a écrit la vie et le désir d'indépendance des femmes de son temps.",
+   "bioEn": "A best-selling novelist who wrote about the lives and the wish for independence of the women of her time."
+  },
+  {
+   "id": "yver",
+   "name": "Colette Yver",
+   "searchName": "Yver",
+   "born": 1874,
+   "died": 1953,
+   "bio": "Prix Femina 1907 pour un roman sur les premières femmes médecins et avocates.",
+   "bioEn": "Won the 1907 Prix Femina with a novel about the first women doctors and lawyers."
+  },
+  {
+   "id": "nodier",
+   "name": "Charles Nodier",
+   "searchName": "Nodier",
+   "born": 1780,
+   "died": 1844,
+   "bio": "Bibliothécaire de l'Arsenal, où se réunissaient les jeunes romantiques, et conteur du rêve et du merveilleux.",
+   "bioEn": "Librarian of the Arsenal, where the young Romantics gathered, and a teller of dreamlike, fantastic tales."
+  },
+  {
+   "id": "fenelon",
+   "name": "Fénelon",
+   "searchName": "Fénelon",
+   "born": 1651,
+   "died": 1715,
+   "bio": "Archevêque de Cambrai et précepteur du petit-fils de Louis XIV, pour qui il écrivit des fables et des aventures.",
+   "bioEn": "Archbishop of Cambrai and tutor to Louis XIV's grandson, for whom he wrote fables and adventures."
   }
  ],
  "books": [
@@ -773,6 +1185,1030 @@
    "level": 2,
    "summary": "Des poèmes et des contes pour les enfants et leurs mères, simples, tendres et musicaux.",
    "summaryEn": "Poems and little stories for children and their mothers, simple, tender and musical, by the poet Verlaine admired."
+  },
+  {
+   "id": "contes-historiettes",
+   "title": "Contes et historiettes à l'usage des jeunes enfants",
+   "author": "carraud",
+   "genre": "children",
+   "level": 1,
+   "pick": true,
+   "summary": "De toutes petites histoires de la vie à la campagne : un garçon imprudent au bord du ruisseau, un chien fidèle, une petite fille qui partage son goûter.",
+   "summaryEn": "Very short stories of country life, written for children who are just learning to read. Each one fits on a page or two.",
+   "sourceId": "15626"
+  },
+  {
+   "id": "nos-enfants",
+   "title": "Nos enfants",
+   "author": "france",
+   "genre": "children",
+   "level": 1,
+   "pick": true,
+   "summary": "Des scènes de la vie des enfants : Fanchon va voir sa grand-mère, Roger joue au cheval, Catherine fête sa journée, les petits vont à l'école.",
+   "summaryEn": "Little scenes of children's lives, a few pages each, from a picture book illustrated by Boutet de Monvel. The shortest book on the shelf.",
+   "source": "wikisource",
+   "sourceId": "Nos enfants"
+  },
+  {
+   "id": "memoires-ane",
+   "title": "Mémoires d'un âne",
+   "author": "segur",
+   "genre": "children",
+   "level": 1,
+   "summary": "Cadichon, un âne malin et rancunier, raconte lui-même sa vie : ses maîtres cruels, ses ruses, et les enfants qui l'aiment.",
+   "summaryEn": "Cadichon the donkey tells his own life: cruel masters, clever tricks and the children who love him. Simple sentences, lots of dialogue.",
+   "sourceId": "12783"
+  },
+  {
+   "id": "vacances",
+   "title": "Les Vacances",
+   "author": "segur",
+   "genre": "children",
+   "level": 1,
+   "summary": "Des cousins se retrouvent pour les vacances dans un château : jeux, cabanes, bêtises, et le retour d'un ami qu'on croyait perdu en mer.",
+   "summaryEn": "Cousins spend the summer holidays at a château: games, huts, mischief. The sequel to Les Petites Filles modèles, in the same easy French.",
+   "sourceId": "15057"
+  },
+  {
+   "id": "nouveaux-contes-fees",
+   "title": "Nouveaux contes de fées",
+   "author": "segur",
+   "genre": "fairy-tale",
+   "level": 2,
+   "summary": "Cinq contes que la comtesse racontait à ses petites-filles : Blondine perdue dans la forêt, le bon petit Henri, la princesse Rosette, Ourson…",
+   "summaryEn": "Five fairy tales the countess told her granddaughters: Blondine lost in the forest, good little Henri, Princess Rosette, Ourson. Short and clear.",
+   "sourceId": "14247"
+  },
+  {
+   "id": "bon-petit-diable",
+   "title": "Un bon petit diable",
+   "author": "segur",
+   "genre": "children",
+   "level": 2,
+   "summary": "Charles, orphelin écossais, vit chez sa cousine Mac'Miche, avare et méchante ; il lui joue des tours pour se défendre.",
+   "summaryEn": "Charles, a Scottish orphan, lives with his mean, miserly cousin Mac'Miche and plays tricks on her to defend himself. Lively dialogue.",
+   "sourceId": "12993"
+  },
+  {
+   "id": "francois-bossu",
+   "title": "François le bossu",
+   "author": "segur",
+   "genre": "children",
+   "level": 2,
+   "summary": "Christine, petite fille riche et délaissée par ses parents, devient l'amie de François, un garçon bossu au grand cœur.",
+   "summaryEn": "Christine, a rich little girl neglected by her parents, befriends François, a hunchbacked boy with a big heart.",
+   "sourceId": "13013"
+  },
+  {
+   "id": "general-dourakine",
+   "title": "Le Général Dourakine",
+   "author": "segur",
+   "genre": "children",
+   "level": 2,
+   "summary": "Un vieux général russe, colérique mais bon, emmène dans son domaine une famille française, et les ennuis commencent.",
+   "summaryEn": "A hot-tempered but kind old Russian general takes a French family to his estate in Russia, where trouble begins.",
+   "sourceId": "12979"
+  },
+  {
+   "id": "jean-qui-grogne",
+   "title": "Jean qui grogne et Jean qui rit",
+   "author": "segur",
+   "genre": "children",
+   "level": 1,
+   "summary": "Deux cousins partent chercher du travail à Paris : Jean, toujours content, et Jeannot, qui se plaint de tout.",
+   "summaryEn": "Two cousins go to Paris to find work: cheerful Jean and grumbling Jeannot.",
+   "sourceId": "18090"
+  },
+  {
+   "id": "pauvre-blaise",
+   "title": "Pauvre Blaise",
+   "author": "segur",
+   "genre": "children",
+   "level": 2,
+   "summary": "Blaise, fils du concierge d'un château, est un garçon honnête ; Jules, le fils du comte, gâté et menteur, lui rend la vie dure.",
+   "summaryEn": "Blaise, the caretaker's son at a château, is honest; Jules, the count's spoilt son, makes his life hard.",
+   "sourceId": "11434"
+  },
+  {
+   "id": "auberge-ange",
+   "title": "L'Auberge de l'Ange gardien",
+   "author": "segur",
+   "genre": "children",
+   "level": 1,
+   "summary": "Un soldat trouve deux petits garçons abandonnés sur la route et les confie à l'aubergiste de l'Ange gardien.",
+   "summaryEn": "A soldier finds two little boys abandoned on the road and leaves them with the kind innkeeper of the Guardian Angel.",
+   "sourceId": "12969"
+  },
+  {
+   "id": "deux-nigauds",
+   "title": "Les Deux Nigauds",
+   "author": "segur",
+   "genre": "children",
+   "level": 2,
+   "summary": "Simplicie et son frère Innocent, deux enfants de province, partent pour Paris, qu'ils croient merveilleux.",
+   "summaryEn": "Simplicie and her brother Innocent, two country children, leave for Paris, which they imagine as a wonderland. Comic and simple.",
+   "sourceId": "13456"
+  },
+  {
+   "id": "contes-jeannot",
+   "title": "Contes à Jeannot",
+   "author": "girardin",
+   "genre": "children",
+   "level": 2,
+   "summary": "Lettres d'une petite fille en vacances au bord de la mer et autres récits pour les enfants.",
+   "summaryEn": "A little girl's letters from her seaside holiday, and other stories for children. Everyday vocabulary.",
+   "sourceId": "11767"
+  },
+  {
+   "id": "tour-france-enfants",
+   "title": "Le Tour de la France par deux enfants",
+   "author": "bruno",
+   "genre": "children",
+   "level": 2,
+   "pick": true,
+   "summary": "En 1871, André et Julien, deux frères orphelins, quittent la Lorraine et traversent la France à pied.",
+   "summaryEn": "In 1871 two orphaned brothers leave Lorraine and walk across France, learning about each region. A school reader used for a century.",
+   "sourceId": "27782"
+  },
+  {
+   "id": "petite-jeanne",
+   "title": "La Petite Jeanne ou le devoir",
+   "author": "carraud",
+   "genre": "children",
+   "level": 1,
+   "summary": "Jeanne, petite paysanne, apprend à tenir une maison, à soigner les siens et à faire son devoir.",
+   "summaryEn": "Jeanne, a little peasant girl, learns to keep house, look after her family and do her duty. A 19th-century school reading book.",
+   "sourceId": "18715"
+  },
+  {
+   "id": "elephant-blanc",
+   "title": "Mémoires d'un éléphant blanc",
+   "author": "jgautier",
+   "genre": "children",
+   "level": 3,
+   "summary": "Iravata, éléphant blanc sacré du royaume de Siam, raconte sa vie d'idole, de guerrier et de compagnon d'une princesse.",
+   "summaryEn": "Iravata, a sacred white elephant of Siam, tells his life as idol, warrior and companion of a princess.",
+   "sourceId": "47345"
+  },
+  {
+   "id": "gribouille",
+   "title": "Histoire du véritable Gribouille",
+   "author": "sand",
+   "genre": "fairy-tale",
+   "level": 3,
+   "summary": "Gribouille, garçon trop bon pour sa famille méchante, s'enfuit dans un monde de fées, d'abeilles et de bourdons.",
+   "summaryEn": "Gribouille, a boy too kind for his mean family, runs away into a world of fairies, bees and bumblebees. A fairy tale Sand wrote for a sick child.",
+   "sourceId": "32640"
+  },
+  {
+   "id": "belle-nivernaise",
+   "title": "La Belle-Nivernaise",
+   "author": "daudet",
+   "genre": "children",
+   "level": 2,
+   "summary": "Le marinier Louveau ramène sur sa péniche un petit garçon abandonné à Paris, et sa famille l'adopte.",
+   "summaryEn": "The bargeman Louveau brings an abandoned Paris boy aboard his barge, and his family takes him in. A short tale of life on the rivers.",
+   "sourceId": "11650"
+  },
+  {
+   "id": "contes-bleus",
+   "title": "Nouveaux contes bleus",
+   "author": "laboulaye",
+   "genre": "fairy-tale",
+   "level": 3,
+   "summary": "Des contes de fées venus de toute l'Europe : Brian le fou, le Petit Homme gris, Zerbin le farouche, Perlino…",
+   "summaryEn": "Fairy tales from all over Europe retold for the author's grandson: Brian the fool, the little grey man, Perlino.",
+   "sourceId": "12120"
+  },
+  {
+   "id": "marie-claire",
+   "title": "Marie-Claire",
+   "author": "audoux",
+   "genre": "novel",
+   "level": 2,
+   "pick": true,
+   "summary": "Marie-Claire, orpheline élevée chez les religieuses, devient bergère dans une ferme de Sologne.",
+   "summaryEn": "Orphan Marie-Claire, raised by nuns, becomes a shepherdess on a farm in the Sologne. Short, plain sentences; Prix Femina 1910.",
+   "sourceId": "75719"
+  },
+  {
+   "id": "sans-famille",
+   "title": "Sans famille",
+   "author": "malot",
+   "genre": "children",
+   "level": 3,
+   "pick": true,
+   "summary": "Rémi, enfant trouvé, est vendu à Vitalis, musicien ambulant, et parcourt les routes de France avec un singe et trois chiens.",
+   "summaryEn": "Rémi, a foundling, is sold to the travelling musician Vitalis and walks the roads of France with a monkey and three dogs. Long but very clear.",
+   "source": "wikisource",
+   "sourceId": "Sans famille/Dentu, 1887"
+  },
+  {
+   "id": "contes-grand-mere",
+   "title": "Contes d'une grand-mère",
+   "author": "sand",
+   "genre": "fairy-tale",
+   "level": 4,
+   "summary": "Les contes que George Sand écrivit pour ses petites-filles : le château de Pictordu, la reine Coax, le nuage rose, les ailes de courage.",
+   "summaryEn": "Tales George Sand wrote for her granddaughters: the château of Pictordu, Queen Coax, the pink cloud.",
+   "sourceId": "12338"
+  },
+  {
+   "id": "livre-mon-ami",
+   "title": "Le Livre de mon ami",
+   "author": "france",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Pierre Nozière se souvient de son enfance à Paris, puis raconte les premiers étonnements de sa petite fille Suzanne.",
+   "summaryEn": "Pierre Nozière remembers his Paris childhood, then tells of his little daughter Suzanne. Gentle, clear prose.",
+   "source": "wikisource",
+   "sourceId": "Le Livre de mon ami"
+  },
+  {
+   "id": "maria-chapdelaine",
+   "title": "Maria Chapdelaine",
+   "author": "hemon",
+   "genre": "novel",
+   "level": 3,
+   "pick": true,
+   "summary": "Au Québec, au bord de la forêt, Maria, fille de colons, voit trois hommes la demander en mariage.",
+   "summaryEn": "In the Quebec backwoods, Maria, a settler's daughter, is courted by three very different men. Plain language, long winters.",
+   "sourceId": "13525"
+  },
+  {
+   "id": "enfant-valles",
+   "title": "L'Enfant",
+   "author": "valles",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Jacques Vingtras raconte son enfance de fils de professeur, battu par sa mère et ennuyé par l'école.",
+   "summaryEn": "Jacques Vingtras tells his childhood as a teacher's son, beaten by his mother and bored at school. Short, punchy sentences.",
+   "sourceId": "14704"
+  },
+  {
+   "id": "contes-montagne",
+   "title": "Contes de la montagne",
+   "author": "erckmann",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Des contes fantastiques des Vosges et du Rhin : sorcières, trésors cachés et nuits étranges.",
+   "summaryEn": "Fantastic tales of the Vosges and the Rhine: witches, hidden treasure and strange nights.",
+   "sourceId": "8173"
+  },
+  {
+   "id": "ami-fritz",
+   "title": "L'Ami Fritz",
+   "author": "erckmann",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Fritz Kobus, vieux garçon d'Alsace qui aime la bonne chère, ne veut pas se marier, jusqu'à ce qu'il revoie Sûzel, la fille de son fermier.",
+   "summaryEn": "Fritz Kobus, an Alsatian bachelor fond of good food, swears he'll never marry until he sees Sûzel, his tenant farmer's daughter.",
+   "sourceId": "18340"
+  },
+  {
+   "id": "a-se-tordre",
+   "title": "À se tordre",
+   "author": "allais",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Des histoires très courtes et absurdes, racontées avec un sérieux imperturbable.",
+   "summaryEn": "Very short absurd stories told with a straight face. Each one is two or three pages.",
+   "sourceId": "13834"
+  },
+  {
+   "id": "tartarin-alpes",
+   "title": "Tartarin sur les Alpes",
+   "author": "daudet",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Tartarin, le héros vantard de Tarascon, part escalader le mont Blanc et la Jungfrau pour garder la présidence de son club.",
+   "summaryEn": "Tartarin, the boastful hero of Tarascon, sets off to climb the Alps to keep the presidency of his club. Comic and lively.",
+   "sourceId": "5105"
+  },
+  {
+   "id": "contes-lundi",
+   "title": "Contes du lundi",
+   "author": "daudet",
+   "genre": "short-story",
+   "level": 4,
+   "summary": "Des contes de la guerre de 1870 et de la vie parisienne, dont « La Dernière Classe ».",
+   "summaryEn": "Short stories of the 1870 war and Paris life, including 'The Last Lesson'.",
+   "sourceId": "50154"
+  },
+  {
+   "id": "cinq-semaines",
+   "title": "Cinq semaines en ballon",
+   "author": "verne",
+   "genre": "adventure",
+   "level": 3,
+   "summary": "Le docteur Fergusson, son ami chasseur et son domestique traversent l'Afrique d'est en ouest en ballon.",
+   "summaryEn": "Dr Fergusson, his hunter friend and his servant cross Africa from east to west by balloon. Verne's first Voyage extraordinaire.",
+   "sourceId": "4548"
+  },
+  {
+   "id": "docteur-ox",
+   "title": "Le Docteur Ox",
+   "author": "verne",
+   "genre": "science-fiction",
+   "level": 3,
+   "summary": "Dans la petite ville flamande de Quiquendone, où personne ne se presse jamais, un savant mène une étrange expérience. Suivi de trois autres récits, dont Maître Zacharius.",
+   "summaryEn": "In the sleepy Flemish town of Quiquendone, where nobody ever hurries, a scientist runs a strange experiment. Followed by three more short Verne stories.",
+   "sourceId": "11589"
+  },
+  {
+   "id": "chateau-carpathes",
+   "title": "Le Château des Carpathes",
+   "author": "verne",
+   "genre": "science-fiction",
+   "level": 3,
+   "summary": "Dans un village de Transylvanie, on croit hanté le vieux château qui domine la montagne.",
+   "summaryEn": "In a Transylvanian village, people believe the old castle on the mountain is haunted. Short and suspenseful.",
+   "sourceId": "5082"
+  },
+  {
+   "id": "contes-becasse",
+   "title": "Contes de la bécasse",
+   "author": "maupassant",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Après un dîner de chasse, chacun raconte une histoire : drames de paysans normands, farces et vengeances.",
+   "summaryEn": "After a hunting dinner each guest tells a story: Norman peasant dramas, pranks and revenge.",
+   "sourceId": "11714"
+  },
+  {
+   "id": "medecin-malgre-lui",
+   "title": "Le Médecin malgré lui",
+   "author": "moliere",
+   "genre": "drama",
+   "level": 3,
+   "summary": "Pour se venger de son mari, Martine fait croire que Sganarelle, bûcheron ivrogne, est un grand médecin.",
+   "summaryEn": "To get back at her husband, Martine claims that Sganarelle, a drunken woodcutter, is a great doctor. A short prose farce.",
+   "sourceId": "20498"
+  },
+  {
+   "id": "parfum-dame-noir",
+   "title": "Le Parfum de la dame en noir",
+   "author": "leroux",
+   "genre": "mystery",
+   "level": 3,
+   "summary": "Le jeune reporter Rouletabille protège les nouveaux mariés de la chambre jaune contre le retour d'un ennemi.",
+   "summaryEn": "Young reporter Rouletabille protects the couple from The Mystery of the Yellow Room against an old enemy. The sequel.",
+   "sourceId": "15554"
+  },
+  {
+   "id": "aiguille-creuse",
+   "title": "L'Aiguille creuse",
+   "author": "leblanc",
+   "genre": "mystery",
+   "level": 3,
+   "summary": "Isidore Beautrelet, lycéen de dix-sept ans, se lance sur la piste d'Arsène Lupin et d'un secret des rois de France.",
+   "summaryEn": "Isidore Beautrelet, a seventeen-year-old schoolboy, tracks Arsène Lupin and a secret of the kings of France.",
+   "source": "wikisource",
+   "sourceId": "L’Aiguille creuse"
+  },
+  {
+   "id": "oreille-cassee",
+   "title": "L'Homme à l'oreille cassée",
+   "author": "about",
+   "genre": "science-fiction",
+   "level": 3,
+   "summary": "Un jeune savant ramène à la vie un colonel de Napoléon desséché en 1813 et conservé quarante-six ans.",
+   "summaryEn": "A young scientist revives one of Napoleon's colonels, dried out in 1813 and kept for forty-six years. Comic science fiction.",
+   "sourceId": "13704"
+  },
+  {
+   "id": "francois-champi",
+   "title": "François le Champi",
+   "author": "sand",
+   "genre": "novel",
+   "level": 3,
+   "summary": "Madeleine, femme du meunier, recueille François, un enfant trouvé que tout le village méprise.",
+   "summaryEn": "Madeleine, the miller's wife, takes in François, a foundling the whole village looks down on. A country novel of Berry.",
+   "source": "wikisource",
+   "sourceId": "François le Champi"
+  },
+  {
+   "id": "mon-sillon",
+   "title": "Mon sillon",
+   "author": "fleuriot",
+   "genre": "novel",
+   "level": 3,
+   "summary": "En Bretagne, M. Després, juge de paix et cultivateur, est fier de ses six fils ; Charles, le rêveur qui lit sous les pommiers, doit trouver sa voie.",
+   "summaryEn": "In Brittany, a country judge and farmer is proud of his six sons; Charles, the dreamer who reads under the apple trees, must find his own path. A family novel.",
+   "source": "wikisource",
+   "sourceId": "Mon sillon"
+  },
+  {
+   "id": "histoires-naturelles",
+   "title": "Histoires naturelles",
+   "author": "renard",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "De courts portraits d'animaux de la ferme et des champs : le lézard, le cochon, le cygne, le ver, « trop long » pour le serpent.",
+   "summaryEn": "Very short portraits of farm and field animals, some only one line long. Witty, precise prose.",
+   "sourceId": "44255"
+  },
+  {
+   "id": "fables-florian",
+   "title": "Fables",
+   "author": "florian",
+   "genre": "poetry",
+   "level": 3,
+   "summary": "Plus de cent fables en vers : animaux, bergers et rois qui donnent des leçons de vie.",
+   "summaryEn": "Over a hundred fables in verse with animals, shepherds and kings. Simpler than La Fontaine.",
+   "sourceId": "58251"
+  },
+  {
+   "id": "pierre-luce",
+   "title": "Pierre et Luce",
+   "author": "rolland",
+   "genre": "novella",
+   "level": 3,
+   "summary": "Paris, 1918 : sous les bombardements, deux jeunes gens se rencontrent dans le métro et s'aiment.",
+   "summaryEn": "Paris, 1918: under the bombing raids, two young people meet in the Metro and fall in love. A short novella.",
+   "sourceId": "64274"
+  },
+  {
+   "id": "bestiaire",
+   "title": "Le Bestiaire ou Cortège d'Orphée",
+   "author": "apollinaire",
+   "genre": "poetry",
+   "level": 4,
+   "summary": "Trente courts poèmes de quatre ou cinq vers, chacun sur un animal : la chèvre, le chat, le dauphin, la puce.",
+   "summaryEn": "Thirty very short poems, each on an animal. A quick, playful first taste of modern French poetry.",
+   "sourceId": "60199"
+  },
+  {
+   "id": "ile-mysterieuse",
+   "title": "L'Île mystérieuse",
+   "author": "verne",
+   "genre": "adventure",
+   "level": 4,
+   "summary": "Cinq prisonniers s'évadent en ballon pendant la guerre de Sécession et tombent sur une île inconnue du Pacifique.",
+   "summaryEn": "Five prisoners escape by balloon during the American Civil War and land on an unknown Pacific island, where they rebuild everything.",
+   "sourceId": "14287"
+  },
+  {
+   "id": "pierre-jean",
+   "title": "Pierre et Jean",
+   "author": "maupassant",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Au Havre, Jean hérite d'un ami de la famille ; son frère Pierre commence à se demander pourquoi.",
+   "summaryEn": "In Le Havre, Jean inherits a fortune from a family friend, and his brother Pierre starts to wonder why. A short, tight novel.",
+   "sourceId": "11131"
+  },
+  {
+   "id": "contes-ninon",
+   "title": "Contes à Ninon",
+   "author": "zola",
+   "genre": "short-story",
+   "level": 4,
+   "summary": "Les premiers contes de Zola, dédiés à une jeune fille imaginaire : fées, souvenirs de Provence et petites fables.",
+   "summaryEn": "Zola's first stories, dedicated to an imaginary girl: fairies, memories of Provence and little fables.",
+   "sourceId": "7462"
+  },
+  {
+   "id": "colonel-chabert",
+   "title": "Le Colonel Chabert",
+   "author": "balzac",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Laissé pour mort à la bataille d'Eylau, le colonel Chabert revient à Paris réclamer son nom, sa fortune et sa femme remariée.",
+   "summaryEn": "Left for dead at the battle of Eylau, Colonel Chabert returns to Paris to claim his name, his fortune and his remarried wife. Balzac at his shortest.",
+   "source": "wikisource",
+   "sourceId": "Le Colonel Chabert"
+  },
+  {
+   "id": "quatrevingt-treize",
+   "title": "Quatrevingt-treize",
+   "author": "hugo",
+   "genre": "novel",
+   "level": 4,
+   "summary": "En 1793, pendant la guerre de Vendée, trois hommes s'affrontent : un marquis royaliste, son neveu républicain et un ancien prêtre.",
+   "summaryEn": "In 1793, during the Vendée war, a royalist marquis, his republican nephew and a former priest face each other. Hugo's last novel.",
+   "sourceId": "9645"
+  },
+  {
+   "id": "ruy-blas",
+   "title": "Ruy Blas",
+   "author": "hugo",
+   "genre": "drama",
+   "level": 4,
+   "summary": "Ruy Blas, laquais, est déguisé en grand seigneur par son maître et devient ministre de la reine d'Espagne, qu'il aime.",
+   "summaryEn": "Ruy Blas, a lackey, is disguised as a nobleman by his master and becomes minister to the Queen of Spain, whom he loves. A verse drama.",
+   "sourceId": "60354"
+  },
+  {
+   "id": "tulipe-noire",
+   "title": "La Tulipe noire",
+   "author": "dumas",
+   "genre": "adventure",
+   "level": 4,
+   "summary": "Hollande, 1672 : un jeune savant jeté en prison veut faire pousser la tulipe noire, promise à cent mille florins.",
+   "summaryEn": "Holland, 1672: a young scholar thrown into prison tries to grow a black tulip worth a hundred thousand florins. Dumas at his shortest.",
+   "sourceId": "1910"
+  },
+  {
+   "id": "zadig",
+   "title": "Zadig ou la Destinée",
+   "author": "voltaire",
+   "genre": "novella",
+   "level": 4,
+   "summary": "Zadig, jeune sage de Babylone, passe sans cesse du bonheur au malheur et se demande ce que veut le destin.",
+   "summaryEn": "Zadig, a young sage of Babylon, keeps falling from fortune to misfortune and asks what destiny wants. A short philosophical tale.",
+   "sourceId": "4647"
+  },
+  {
+   "id": "micromegas",
+   "title": "Micromégas",
+   "author": "voltaire",
+   "genre": "science-fiction",
+   "level": 4,
+   "summary": "Un géant de l'étoile Sirius et son ami de Saturne visitent la Terre et découvrent les hommes, minuscules et orgueilleux.",
+   "summaryEn": "A giant from Sirius and his friend from Saturn visit Earth and discover tiny, proud humans. A twenty-page philosophical tale.",
+   "sourceId": "4649"
+  },
+  {
+   "id": "tartuffe",
+   "title": "Tartuffe",
+   "author": "moliere",
+   "genre": "drama",
+   "level": 4,
+   "summary": "Orgon accueille chez lui Tartuffe, un faux dévot, et veut lui donner sa fille et sa fortune.",
+   "summaryEn": "Orgon takes in Tartuffe, a religious hypocrite, and wants to give him his daughter and his fortune. A comedy in verse.",
+   "source": "wikisource",
+   "sourceId": "Tartuffe ou l’Imposteur/Édition Louandre, 1910"
+  },
+  {
+   "id": "malade-imaginaire",
+   "title": "Le Malade imaginaire",
+   "author": "moliere",
+   "genre": "drama",
+   "level": 4,
+   "summary": "Argan se croit toujours malade et veut marier sa fille à un médecin ; sa servante Toinette s'y oppose.",
+   "summaryEn": "Argan always believes he is ill and wants to marry his daughter to a doctor; his maid Toinette fights it. Molière's last play, in prose.",
+   "source": "wikisource",
+   "sourceId": "Le Malade imaginaire"
+  },
+  {
+   "id": "jeu-amour-hasard",
+   "title": "Le Jeu de l'amour et du hasard",
+   "author": "marivaux",
+   "genre": "drama",
+   "level": 3,
+   "summary": "Silvia veut observer son fiancé sans être reconnue et change de rôle avec sa servante ; mais le fiancé a eu la même idée.",
+   "summaryEn": "Silvia swaps roles with her maid to observe her suitor unseen, but he has had the same idea. A three-act comedy in prose.",
+   "source": "wikisource",
+   "sourceId": "Le Jeu de l’amour et du hasard"
+  },
+  {
+   "id": "barbier-seville",
+   "title": "Le Barbier de Séville",
+   "author": "beaumarchais",
+   "genre": "drama",
+   "level": 4,
+   "summary": "Le comte Almaviva, aidé du barbier Figaro, veut enlever Rosine au vieux docteur Bartholo qui la garde enfermée.",
+   "summaryEn": "Count Almaviva, helped by the barber Figaro, tries to win Rosine from old Dr Bartholo, who keeps her locked up. A quick prose comedy.",
+   "sourceId": "36826"
+  },
+  {
+   "id": "paul-virginie",
+   "title": "Paul et Virginie",
+   "author": "bernardin",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Sur l'île de France, deux enfants élevés ensemble par leurs mères grandissent loin du monde et s'aiment.",
+   "summaryEn": "On Mauritius, two children raised together by their mothers grow up far from the world and fall in love.",
+   "source": "wikisource",
+   "sourceId": "Paul et Virginie"
+  },
+  {
+   "id": "roman-momie",
+   "title": "Le Roman de la momie",
+   "author": "tgautier",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Un lord anglais découvre en Égypte un tombeau intact et la momie d'une jeune femme ; un papyrus raconte son histoire.",
+   "summaryEn": "An English lord finds an untouched Egyptian tomb with the mummy of a young woman; a papyrus tells her story under the Pharaoh.",
+   "source": "wikisource",
+   "sourceId": "Le Roman de la momie"
+  },
+  {
+   "id": "on-ne-badine",
+   "title": "On ne badine pas avec l'amour",
+   "author": "musset",
+   "genre": "drama",
+   "level": 3,
+   "summary": "Perdican et sa cousine Camille, qui sort du couvent, devraient se marier ; l'orgueil des deux s'en mêle.",
+   "summaryEn": "Perdican and his cousin Camille, just out of the convent, are meant to marry, but both are too proud. A short prose play.",
+   "source": "wikisource",
+   "sourceId": "On ne badine pas avec l’amour (RDDM)"
+  },
+  {
+   "id": "affaire-lerouge",
+   "title": "L'Affaire Lerouge",
+   "author": "gaboriau",
+   "genre": "mystery",
+   "level": 4,
+   "summary": "Une veuve est assassinée à Bougival ; le père Tabaret, détective amateur, remonte jusqu'à un secret de famille.",
+   "summaryEn": "A widow is murdered near Paris; the amateur detective Tabaret follows the trail to a noble family's secret. The first French detective novel.",
+   "sourceId": "15579"
+  },
+  {
+   "id": "le-feu",
+   "title": "Le Feu",
+   "author": "barbusse",
+   "genre": "novel",
+   "level": 4,
+   "summary": "La vie d'une escouade dans les tranchées de 1915 : la boue, l'attente, l'argot des soldats et les assauts.",
+   "summaryEn": "Life of a squad in the trenches in 1915: mud, waiting, soldiers' slang and attacks. Prix Goncourt 1916.",
+   "sourceId": "48212"
+  },
+  {
+   "id": "immoraliste",
+   "title": "L'Immoraliste",
+   "author": "gide",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Michel, jeune savant, tombe malade en voyage de noces en Afrique du Nord et, guéri, veut vivre autrement.",
+   "summaryEn": "Michel, a young scholar, falls ill on his honeymoon in North Africa and, once cured, wants to live differently. Short and clear.",
+   "sourceId": "73058"
+  },
+  {
+   "id": "pecheur-islande",
+   "title": "Pêcheur d'Islande",
+   "author": "loti",
+   "genre": "novel",
+   "level": 4,
+   "summary": "En Bretagne, Gaud aime Yann, un pêcheur qui part chaque été pêcher la morue dans les mers d'Islande.",
+   "summaryEn": "In Brittany, Gaud loves Yann, a fisherman who sails every summer to the cod banks off Iceland.",
+   "sourceId": "4785"
+  },
+  {
+   "id": "sido",
+   "title": "Sido",
+   "author": "colette",
+   "genre": "short-story",
+   "level": 5,
+   "summary": "Colette fait le portrait de sa mère, Sido, et de son père, dans la maison et le jardin de son enfance.",
+   "summaryEn": "Colette paints her mother, Sido, and her father, in the house and garden of her childhood. Followed by Les Vrilles de la vigne.",
+   "sourceId": "71251"
+  },
+  {
+   "id": "tour-amour",
+   "title": "La Tour d'amour",
+   "author": "rachilde",
+   "genre": "horror",
+   "level": 4,
+   "summary": "Un jeune marin devient gardien d'un phare au large de la Bretagne avec un vieux gardien taciturne qui cache quelque chose.",
+   "summaryEn": "A young sailor becomes keeper of a lighthouse off Brittany with a silent old keeper who is hiding something. A dark, gripping tale.",
+   "sourceId": "74164"
+  },
+  {
+   "id": "la-rebelle",
+   "title": "La Rebelle",
+   "author": "tinayre",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Josanne, jeune femme qui travaille dans un journal pour faire vivre son fils, rencontre un homme qui défend la liberté des femmes.",
+   "summaryEn": "Josanne, a young woman working at a magazine to support her son, meets a man who writes about women's freedom.",
+   "sourceId": "67243"
+  },
+  {
+   "id": "princesses-science",
+   "title": "Princesses de science",
+   "author": "yver",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Thérèse, brillante étudiante en médecine, épouse un médecin et doit choisir entre sa carrière et son foyer.",
+   "summaryEn": "Thérèse, a brilliant medical student, marries a doctor and must choose between her career and her home. Prix Femina 1907.",
+   "sourceId": "75043"
+  },
+  {
+   "id": "ronds-de-cuir",
+   "title": "Messieurs les ronds-de-cuir",
+   "author": "courteline",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Dans un ministère où personne ne travaille, les employés passent leurs journées en farces et en disputes.",
+   "summaryEn": "In a ministry where nobody works, the clerks spend their days in pranks and quarrels. A satirical comic novel.",
+   "sourceId": "74861"
+  },
+  {
+   "id": "goupil-margot",
+   "title": "De Goupil à Margot",
+   "author": "pergaud",
+   "genre": "short-story",
+   "level": 5,
+   "summary": "Huit histoires de bêtes des bois et des champs : le renard Goupil, la fouine, l'écureuil, la pie Margot.",
+   "summaryEn": "Eight stories of wild animals told from their side: Goupil the fox, the squirrel, Margot the magpie. Prix Goncourt 1910; rich nature vocabulary.",
+   "source": "wikisource",
+   "sourceId": "De Goupil à Margot"
+  },
+  {
+   "id": "assommoir",
+   "title": "L'Assommoir",
+   "author": "zola",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Gervaise, blanchisseuse dans un quartier pauvre de Paris, veut seulement travailler, manger et avoir un toit.",
+   "summaryEn": "Gervaise, a laundress in a poor Paris district, only wants work, food and a roof. Written in the slang of the streets.",
+   "sourceId": "6497"
+  },
+  {
+   "id": "contemplations",
+   "title": "Les Contemplations, Autrefois",
+   "author": "hugo",
+   "genre": "poetry",
+   "level": 5,
+   "summary": "La première moitié du grand recueil de Hugo : souvenirs de jeunesse, amour, nature et enfance.",
+   "summaryEn": "The first half of Hugo's great collection: youth, love, nature and childhood.",
+   "sourceId": "29843"
+  },
+  {
+   "id": "jacques-fataliste",
+   "title": "Jacques le fataliste et son maître",
+   "author": "diderot",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Jacques voyage avec son maître et tente de raconter ses amours, sans cesse interrompu par le maître, l'aubergiste et le narrateur lui-même.",
+   "summaryEn": "Jacques travels with his master and tries to tell the story of his loves, constantly interrupted. A playful novel that talks to its reader.",
+   "sourceId": "39976"
+  },
+  {
+   "id": "phedre",
+   "title": "Phèdre",
+   "author": "racine",
+   "genre": "drama",
+   "level": 5,
+   "summary": "Phèdre, épouse du roi Thésée, aime en secret Hippolyte, le fils de son mari ; on annonce la mort de Thésée.",
+   "summaryEn": "Phèdre, wife of King Theseus, secretly loves his son Hippolytus; then news comes that Theseus is dead. A tragedy in alexandrines.",
+   "source": "wikisource",
+   "sourceId": "Phèdre (Racine), Didot, 1854"
+  },
+  {
+   "id": "le-cid",
+   "title": "Le Cid",
+   "author": "corneille",
+   "genre": "drama",
+   "level": 4,
+   "summary": "Rodrigue doit venger l'honneur de son père en affrontant le père de Chimène, la femme qu'il aime.",
+   "summaryEn": "Rodrigue must avenge his father's honour by fighting the father of Chimène, the woman he loves. A tragicomedy in verse.",
+   "source": "wikisource",
+   "sourceId": "Le Cid/Édition Ginn"
+  },
+  {
+   "id": "liaisons-dangereuses",
+   "title": "Les Liaisons dangereuses",
+   "author": "laclos",
+   "genre": "novel",
+   "level": 5,
+   "summary": "La marquise de Merteuil et le vicomte de Valmont, anciens amants, jouent avec les sentiments des autres par lettres.",
+   "summaryEn": "The Marquise de Merteuil and the Vicomte de Valmont, former lovers, toy with other people's hearts. A novel in letters.",
+   "sourceId": "52006"
+  },
+  {
+   "id": "manon-lescaut",
+   "title": "Manon Lescaut",
+   "author": "prevost",
+   "genre": "novel",
+   "level": 4,
+   "summary": "Le chevalier des Grieux, dix-sept ans, abandonne tout pour suivre Manon, jeune fille qui aime le luxe.",
+   "summaryEn": "The Chevalier des Grieux, seventeen, gives up everything to follow Manon, a girl who loves luxury.",
+   "sourceId": "17983"
+  },
+  {
+   "id": "atala",
+   "title": "Atala",
+   "author": "chateaubriand",
+   "genre": "novella",
+   "level": 5,
+   "summary": "Chactas, vieil Indien Natchez, raconte comment Atala, une jeune chrétienne, l'a délivré quand il était prisonnier.",
+   "summaryEn": "Chactas, an old Natchez man, tells how Atala, a young Christian woman, freed him when he was a prisoner. Lush descriptions of the American wilderness.",
+   "source": "wikisource",
+   "sourceId": "Atala"
+  },
+  {
+   "id": "reveries",
+   "title": "Les Rêveries du promeneur solitaire",
+   "author": "rousseau",
+   "genre": "essay",
+   "level": 5,
+   "summary": "À la fin de sa vie, seul, Rousseau se promène autour de Paris et médite sur lui-même en dix promenades.",
+   "summaryEn": "Alone at the end of his life, Rousseau walks around Paris and reflects on himself in ten walks.",
+   "sourceId": "65434"
+  },
+  {
+   "id": "adolphe",
+   "title": "Adolphe",
+   "author": "constant",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Adolphe séduit Ellénore par vanité, puis ne sait plus comment la quitter.",
+   "summaryEn": "Adolphe seduces Ellénore out of vanity, then cannot find a way to leave her. A short, sharp analysis of feelings.",
+   "sourceId": "13861"
+  },
+  {
+   "id": "poesies-rimbaud",
+   "title": "Poésies complètes",
+   "author": "rimbaud",
+   "genre": "poetry",
+   "level": 5,
+   "summary": "Tous les poèmes de Rimbaud, du Dormeur du val au Bateau ivre, écrits avant ses vingt ans.",
+   "summaryEn": "All of Rimbaud's poems, from 'The Sleeper in the Valley' to 'The Drunken Boat', written before he was twenty.",
+   "sourceId": "29302"
+  },
+  {
+   "id": "poemes-verlaine",
+   "title": "Poèmes saturniens, Fêtes galantes, Romances sans paroles",
+   "author": "verlaine",
+   "genre": "poetry",
+   "level": 5,
+   "summary": "Les grands recueils de Verlaine : « Il pleure dans mon cœur », « Chanson d'automne », « Mon rêve familier ».",
+   "summaryEn": "Verlaine's major collections in one volume: 'Autumn Song', 'It Rains in My Heart', 'My Familiar Dream'.",
+   "sourceId": "15112"
+  },
+  {
+   "id": "alcools",
+   "title": "Alcools",
+   "author": "apollinaire",
+   "genre": "poetry",
+   "level": 5,
+   "summary": "Le recueil du « Pont Mirabeau » et de « Zone », presque sans ponctuation.",
+   "summaryEn": "The collection of 'Le Pont Mirabeau' and 'Zone', almost without punctuation.",
+   "sourceId": "15462"
+  },
+  {
+   "id": "a-rebours",
+   "title": "À rebours",
+   "author": "huysmans",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Des Esseintes, aristocrate dégoûté du monde, s'enferme dans une maison où il collectionne les parfums, les livres et les pierres.",
+   "summaryEn": "Des Esseintes, an aristocrat sick of the world, shuts himself away with perfumes, rare books and jewels. Rich, rare vocabulary.",
+   "sourceId": "56149"
+  },
+  {
+   "id": "vies-imaginaires",
+   "title": "Vies imaginaires",
+   "author": "schwob",
+   "genre": "short-story",
+   "level": 5,
+   "summary": "Vingt-deux courtes vies, réelles ou inventées : un philosophe grec, une princesse indienne, des pirates, un peintre.",
+   "summaryEn": "Twenty-two short lives, real or invented: a Greek philosopher, pirates, a painter. Dense, precise prose.",
+   "sourceId": "49712"
+  },
+  {
+   "id": "lettres-sevigne",
+   "title": "Lettres",
+   "author": "sevigne",
+   "genre": "essay",
+   "level": 5,
+   "summary": "Les lettres à sa fille installée en Provence : nouvelles de la cour, mariages, procès, chagrins et tendresse.",
+   "summaryEn": "Letters to her daughter in Provence: court news, marriages, trials, grief and affection. 17th-century French.",
+   "sourceId": "43901"
+  },
+  {
+   "id": "filles-du-feu",
+   "title": "Les Filles du feu, Aurélia",
+   "author": "nerval",
+   "genre": "short-story",
+   "level": 5,
+   "summary": "Aurélia, le récit d'un rêve qui envahit la vie, puis Sylvie et les autres nouvelles des Filles du feu.",
+   "summaryEn": "Aurélia, the story of a dream invading waking life, then 'Sylvie' and the other stories of Les Filles du feu.",
+   "sourceId": "55554"
+  },
+  {
+   "id": "indiana",
+   "title": "Indiana",
+   "author": "sand",
+   "genre": "novel",
+   "level": 5,
+   "summary": "Indiana, jeune créole mariée à un vieux colonel autoritaire, croit trouver l'amour auprès d'un séducteur.",
+   "summaryEn": "Indiana, a young Creole woman married to an overbearing old colonel, believes she has found love with a seducer. Sand's first novel.",
+   "source": "wikisource",
+   "sourceId": "Indiana"
+  },
+  {
+   "id": "bons-enfants",
+   "title": "Les Bons Enfants",
+   "author": "segur",
+   "genre": "children",
+   "level": 1,
+   "summary": "Six cousins passent l'année chez leur grand-mère : jeux, disputes, réconciliations et histoires racontées le soir.",
+   "summaryEn": "Six cousins spend the year at their grandmother's: games, quarrels, making up and stories told in the evening. Short episodes, easy dialogue.",
+   "source": "wikisource",
+   "sourceId": "Les Bons Enfants"
+  },
+  {
+   "id": "diloy",
+   "title": "Diloy le chemineau",
+   "author": "segur",
+   "genre": "children",
+   "level": 2,
+   "summary": "Diloy, un vagabond que tout le monde méprise, sauve des enfants attaqués par un ours ; les familles du château apprennent à le connaître.",
+   "summaryEn": "Diloy, a tramp everyone despises, saves children from a bear, and the families at the château learn to know him.",
+   "source": "wikisource",
+   "sourceId": "Diloy le chemineau"
+  },
+  {
+   "id": "soeur-gribouille",
+   "title": "La Sœur de Gribouille",
+   "author": "segur",
+   "genre": "children",
+   "level": 2,
+   "summary": "Après la mort de leur mère, Caroline, couturière, veille sur son frère Gribouille, un garçon naïf qui comprend tout de travers.",
+   "summaryEn": "After their mother's death, Caroline, a seamstress, looks after her brother Gribouille, a naive boy who takes everything literally.",
+   "source": "wikisource",
+   "sourceId": "La Sœur de Gribouille"
+  },
+  {
+   "id": "quel-amour-enfant",
+   "title": "Quel amour d'enfant !",
+   "author": "segur",
+   "genre": "children",
+   "level": 2,
+   "summary": "Gisèle est adorée par ses parents, qui la trouvent parfaite ; tous les autres voient une enfant gâtée, menteuse et méchante.",
+   "summaryEn": "Gisèle's parents think she is perfect; everyone else sees a spoilt, lying, nasty child. A comedy of blind parents.",
+   "source": "wikisource",
+   "sourceId": "Quel amour d’enfant !"
+  },
+  {
+   "id": "fortune-gaspard",
+   "title": "La Fortune de Gaspard",
+   "author": "segur",
+   "genre": "children",
+   "level": 2,
+   "summary": "Gaspard, fils de paysan travailleur et ambitieux, entre au service d'un riche industriel et veut faire fortune.",
+   "summaryEn": "Gaspard, a hard-working, ambitious farmer's son, goes to work for a rich manufacturer and sets out to make his fortune.",
+   "source": "wikisource",
+   "sourceId": "La Fortune de Gaspard"
+  },
+  {
+   "id": "mauvais-genie",
+   "title": "Le Mauvais Génie",
+   "author": "segur",
+   "genre": "children",
+   "level": 2,
+   "summary": "Julien, garçon honnête et pauvre, se laisse entraîner par Frédéric, un camarade qui le pousse au mensonge et au vol.",
+   "summaryEn": "Julien, an honest poor boy, is led astray by Frédéric, a friend who pushes him to lie and steal.",
+   "sourceId": "11621"
+  },
+  {
+   "id": "goutte-eau",
+   "title": "Les Métamorphoses d'une goutte d'eau",
+   "author": "carraud",
+   "genre": "children",
+   "level": 3,
+   "summary": "Une goutte d'eau, des guêpes, une fourmi, la rosée : de petits récits qui expliquent la nature aux enfants.",
+   "summaryEn": "A drop of water, wasps, an ant, dew: little stories that explain nature to children.",
+   "source": "wikisource",
+   "sourceId": "Les métamorphoses d’une goutte d’eau"
+  },
+  {
+   "id": "abeille",
+   "title": "Abeille",
+   "author": "france",
+   "genre": "fairy-tale",
+   "level": 3,
+   "summary": "La princesse Abeille et son frère de lait Georges sont enlevés, elle par les nains, lui par les ondines du lac.",
+   "summaryEn": "Princess Abeille and her foster brother Georges are carried off, she by the dwarfs, he by the water nymphs. A short fairy tale.",
+   "source": "wikisource",
+   "sourceId": "Balthasar (recueil)/Abeille"
+  },
+  {
+   "id": "tresor-feves",
+   "title": "Trésor des Fèves et Fleur des Pois",
+   "author": "nodier",
+   "genre": "fairy-tale",
+   "level": 3,
+   "summary": "Un vieux couple sans enfants trouve un petit garçon dans un champ de fèves ; il part vendre des fèves et rencontre une minuscule princesse.",
+   "summaryEn": "A childless old couple find a baby in a bean field; when he grows up he goes to sell beans and meets a tiny princess. A short fairy tale.",
+   "source": "wikisource",
+   "sourceId": "Trésor des Fèves et Fleur des Pois"
+  },
+  {
+   "id": "fables-fenelon",
+   "title": "Fables",
+   "author": "fenelon",
+   "genre": "folk-tale",
+   "level": 3,
+   "summary": "De courtes fables en prose, écrites pour l'éducation d'un jeune prince : renards, loups, abeilles et bergers.",
+   "summaryEn": "Short prose fables written to educate a young prince: foxes, wolves, bees and shepherds. Prose, so easier than verse fables.",
+   "source": "wikisource",
+   "sourceId": "Fables de Fénelon"
+  },
+  {
+   "id": "merle-blanc",
+   "title": "Histoire d'un merle blanc",
+   "author": "musset",
+   "genre": "short-story",
+   "level": 3,
+   "summary": "Un merle né blanc, rejeté par sa famille, cherche ses semblables et devient un poète célèbre.",
+   "summaryEn": "A blackbird born white, rejected by his family, looks for others like him and becomes a famous poet. A witty fable about writers.",
+   "source": "wikisource",
+   "sourceId": "Nouvelles et Contes (Musset)/Histoire d’un merle blanc"
   }
  ]
 }

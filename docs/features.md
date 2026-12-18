@@ -193,8 +193,8 @@ Everything the app does, in detail. The short version is in the [README](../READ
   - The key is stored encrypted, under *Settings → Jimaku* or inline in the sheet.
 - **Public library** — under *Books*, a curated shelf of public-domain books written in the
   study language (originals only), in five levels with a JLPT/CEFR hint: Starter (picture books,
-  fables) → Easy → Intermediate → Advanced → Expert. Japanese 55 books (Aozora Bunko), English 65
-  (Project Gutenberg), German 33 and French 51 (Gutenberg + Wikisource). *Get* downloads the book,
+  fables) → Easy → Intermediate → Advanced → Expert. Japanese 141 books (Aozora Bunko), English 135
+  (Project Gutenberg), German 138 and French 150 (Gutenberg + Wikisource). *Get* downloads the book,
   converts it to EPUB (Aozora XHTML with ruby, gaiji and chapters; Wikisource pages and subpages)
   and imports it into the ebook library: 0.1–3 s for most books on the Xiaomi Pad 7, ~7 s for a
   seven-chapter Wikisource novel. Pick of the day, author pages (bio, works easiest first, masters

@@ -51,6 +51,12 @@ as missing; fix its `sourceId` or drop it. Then run `LibraryCatalogTest`.
 - Levels come from the measured numbers plus judgement. A cheap model (sonnet) reviewed every book
   per language: give it the metrics, summaries and the level descriptions, and apply only the moves
   you agree with.
+- The measured guess runs high for German and French (compounds and inflected forms fall outside
+  the 3,000 most common words) and for very short picture books and rhymes. There, judge a new
+  book against the books already at each level, not by the raw score.
+- Aim for at least 100 books per language, spread over all five levels. Easy texts are the
+  scarce ones: picture books, folk tales, fables and school readers (McGuffey, Fick's *Hin und
+  Her*, Bruno's *Le Tour de la France par deux enfants*).
 - Copyright: public domain where the author died at least 71 years ago (life + 70). A language can
   set `LibraryProfile.homeLastDeathYear` when its home country differs: Japan is life + 50 for
   authors who died by 1967, so Aozora's 小川未明, 江戸川乱歩 and 谷崎潤一郎 stay, with a note

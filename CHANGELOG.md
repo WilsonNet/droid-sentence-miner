@@ -7,6 +7,13 @@ versions are the `v*` tags that publish a signed APK on
 ## [Unreleased]
 
 ### Changed
+- **Public library** has more than 130 books in every language: Japanese 141 (was 55), English
+  135 (was 65), German 138 (was 33), French 150 (was 51). The easy levels grew the most. Starter
+  and Easy now hold 51 Japanese, 53 English, 36 German and 29 French books: picture books, folk
+  tales, fables, school readers and children's classics. New masters include Shimazaki Tōson,
+  Tanizaki, Izumi Kyōka and Kōda Rohan, Henry James, Lessing, Rilke, Gerhart Hauptmann,
+  Gottfried Keller and Racine. Catalogs update from the website, so older app versions get them
+  too.
 - When a lookup finds nothing, the popup now says which study language it searched ("Nothing in
   your German dictionaries"). If the word is written in another language's script (Japanese
   subtitles with German set by mistake), it offers *Switch to Japanese*, and the popup then picks
