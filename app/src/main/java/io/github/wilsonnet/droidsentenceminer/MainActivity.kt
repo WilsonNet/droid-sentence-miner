@@ -192,10 +192,14 @@ private fun AppTabContent(
             ReadableWidth(modifier) { TextsScreen(it) }
         }
 
+        TAB_SETTINGS if settingsPage == PAGE_DICTIONARIES -> {
+            // Wider than the other pages: it has two panes on a tablet.
+            SettingsSubPage({ onOpenSettingsPage(null) }, modifier) { DictionaryScreen(it) }
+        }
+
         else -> {
             ReadableWidth(modifier) { inner ->
                 when (settingsPage) {
-                    PAGE_DICTIONARIES -> SettingsSubPage({ onOpenSettingsPage(null) }, inner) { DictionaryScreen(it) }
                     PAGE_ANKI -> SettingsSubPage({ onOpenSettingsPage(null) }, inner) { AnkiScreen(it) }
                     PAGE_AI -> SettingsSubPage({ onOpenSettingsPage(null) }, inner) { AiSettingsScreen(it) }
                     PAGE_ADVANCED -> SettingsSubPage({ onOpenSettingsPage(null) }, inner) { AdvancedSettingsScreen(it) }

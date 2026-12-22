@@ -304,14 +304,16 @@ Everything the app does, in detail. The short version is in the [README](../READ
 - **Yomitan dictionaries & drag-and-drop priority** — import any Yomitan/Yomichan format 3 `.zip`
   (Jitendex, JMdict, JMnedict, KANJIDIC, frequency dictionaries) or install recommended dictionaries
   (Jitendex, Supaidex learner-monolingual dictionary, JMdict, KANJIDIC, Kanjium pitch accents, Pixiv Light encyclopedia, JMnedict names) with one tap. Dictionaries can
-  be reordered via drag-and-drop with priority badges (`#1`, `#2`…) just like in Yomitan to control
+  be reordered by dragging (or *Move to top*), just like in Yomitan, to control
   definition ranking and `{glossary-first}` mining. Proper-name dictionaries (JMnedict) automatically
   start at the bottom of the list so they never shadow standard vocabulary.
   Term, kanji, tag, term-meta and kanji-meta banks are all parsed, including structured-content
   glossaries and dictionary images (rendered like Yomitan: preferred size, aspect ratio, em units,
   pixelated/monochrome/collapsed images, captions; stored as Anki media on cards). Updatable dictionaries (Jitendex, JMnedict, or any Yomitan dictionary
   with an `indexUrl` in `index.json`) are checked for newer revisions automatically and can be
-  updated in place with one tap, preserving custom priority order and enabled state.
+  updated in place with one tap (or *Update all*), preserving custom priority order and enabled state.
+  The page lists the installed dictionaries first and the recommended ones still missing after
+  them; from 840 dp of width the two sit side by side.
 - **Install from files or Google Drive** — *From files* picks one or several `.zip`s at once from
   the device (Downloads, SD card, any document provider). *Google Drive* opens a sheet with two
   ways in: *Browse my Drive* (Android's file picker, where the Google Drive app is a source, so

@@ -17,6 +17,11 @@ versions are the `v*` tags that publish a signed APK on
   line of chips to pick from.
 
 ### Changed
+- **Settings → Dictionaries** is easier to read on a phone. Your dictionaries come first as compact
+  rows: drag to reorder, switch on or off, tap a name for its description, version, *Move to top*
+  and *Delete* (which now asks first). *Update all* installs every new version at once. Below them
+  are only the recommended dictionaries you don't have, with their full descriptions in larger type.
+  A tablet held sideways shows both side by side.
 - **Public library** has more than 130 books in every language: Japanese 141 (was 55), English
   135 (was 65), German 138 (was 33), French 150 (was 51). The easy levels grew the most. Starter
   and Easy now hold 51 Japanese, 53 English, 36 German and 29 French books: picture books, folk

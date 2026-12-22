@@ -350,8 +350,11 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   matches by `baseDictionaryTitle` (stripping trailing `[...]`) so updating replaces the old
   dictionary in-place, preserving `priority` and `enabled`, deleting the old zip/image cache, and
   invalidating `DictArchive`. Dictionaries are ordered by priority (`ORDER BY priority ASC, id ASC`,
-  lower number = higher priority). In `DictionaryScreen.kt`, cards can be dragged and dropped by their
-  drag handle to reorder (with visual elevation, `#1`, `#2` badges, and `animateItem()`), persisting via
+  lower number = higher priority). The page (`ui/screens/Dictionary*.kt`: `Screen` layout,
+  `Page` data, `Headers`, `Rows`, `Order` = drag state, `Actions` = work on `appScope`) lists the
+  installed ones, then only the recommended ones still missing; two panes from 840 dp, which is why
+  `MainActivity` keeps it out of `ReadableWidth`. Rows hold name, count and switch only: an Update
+  button beside them crushed the name to three characters a line at 360 dp. The order is stored via
   `DictionaryDao.updatePriorities`. Name dictionaries (`RecommendedDictionaries.isNameDictionary`,
   e.g. JMnedict) start at the bottom (`maxPriority + 1`), and new vocabulary dictionaries are inserted
   above existing name dictionaries (`determineInitialPriority`), so proper names never shadow vocabulary.
