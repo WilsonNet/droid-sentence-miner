@@ -159,10 +159,8 @@ class LocalAudioLibrary(
     /** The first recording of [term] that can be read, or null. */
     suspend fun firstClip(term: String, reading: String?): LocalAudioClip? {
         for (hit in lookup(term, reading)) {
-            val bytes = withContext(io) { open(source = hit.source.id, file = hit.file)?.use { it.readBytes() } }
-            if (bytes != null && bytes.isNotEmpty()) {
-                return LocalAudioClip(bytes = bytes, extension = LocalAudioSources.extension(hit.file), name = hit.name)
-            }
+            val clip = read(hit)
+            if (clip != null) return clip
         }
         return null
     }
@@ -238,4 +236,11 @@ class LocalAudioLibrary(
         const val INDEX_DIR = "local-audio"
         const val STAMP = "entries.stamp"
     }
+}
+
+/** The recording behind [hit], or null when its file is missing or empty. */
+suspend fun LocalAudioLibrary.read(hit: LocalAudioHit, io: CoroutineDispatcher = Dispatchers.IO): LocalAudioClip? {
+    val bytes = withContext(io) { open(source = hit.source.id, file = hit.file)?.use { it.readBytes() } }
+    val isReadable = bytes != null && bytes.isNotEmpty()
+    return if (isReadable) LocalAudioClip(bytes = bytes, extension = LocalAudioSources.extension(hit.file), name = hit.name) else null
 }

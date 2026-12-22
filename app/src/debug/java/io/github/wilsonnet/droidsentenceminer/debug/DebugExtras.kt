@@ -24,24 +24,23 @@ object DebugExtras {
     private val BOOK_PATHS = EbookDebug.PATHS + LibraryDebug.PATHS
 
     /** Paths answered by [handle]. */
-    val PATHS = OWN_PATHS + AiDebug.PATHS + VideoDebug.PATHS + JimakuDebug.PATHS + LocalAudioDebug.PATHS + BOOK_PATHS
+    val PATHS = OWN_PATHS + WordDebug.PATHS + AiDebug.PATHS + VideoDebug.PATHS + JimakuDebug.PATHS + LocalAudioDebug.PATHS + BOOK_PATHS
 
     /** Answers one request for a path in [PATHS]. */
     fun handle(app: Application, path: String, params: Map<String, String>): JSONObject {
         val response =
             when (path) {
+                in WordDebug.PATHS -> WordDebug.handle(app = app, path = path, params = params)
                 "/whats_new" -> whatsNew(app, params)
                 "/card_contents" -> cardContents(app)
                 "/card_fields" -> cardFields(app = app, word = params["word"].orEmpty(), sentence = params["sentence"].orEmpty())
-                "/manga_enhance" -> EnhanceDebug.handle(app, params)
-                "/manga_volume" -> VolumeDebug.handle(app, params)
                 "/preview_fields" -> previewFields(app, params)
                 in AiDebug.PATHS -> AiDebug.handle(app, path, params)
                 in VideoDebug.PATHS -> VideoDebug.handle(app, path, params)
                 in JimakuDebug.PATHS -> JimakuDebug.handle(app, path, params) ?: JSONObject()
                 in LocalAudioDebug.PATHS -> LocalAudioDebug.handle(app, params)
                 in BOOK_PATHS -> books(app = app, path = path, params = params)
-                else -> MangaDebug.handle(app, params)
+                else -> manga(app = app, path = path, params = params)
             }
         return response
     }
@@ -125,6 +124,17 @@ object DebugExtras {
             fieldNames.forEach { fields.put(it, mapped[it].orEmpty()) }
             JSONObject().put("ok", true).put("model", model).put("fields", fields)
         }
+    }
+
+    // Manga volumes, the page filter benchmark and page OCR.
+    private fun manga(app: Application, path: String, params: Map<String, String>): JSONObject {
+        val response =
+            when (path) {
+                "/manga_enhance" -> EnhanceDebug.handle(app, params)
+                "/manga_volume" -> VolumeDebug.handle(app, params)
+                else -> MangaDebug.handle(app, params)
+            }
+        return response
     }
 
     // The ebook library and the Public Library.

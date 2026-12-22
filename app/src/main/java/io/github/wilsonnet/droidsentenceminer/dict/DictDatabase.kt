@@ -252,6 +252,10 @@ interface KanjiDao {
         """,
     )
     suspend fun findByCharacters(characters: List<String>): List<KanjiEntity>
+
+    /** Which of [characters] have an entry in the dictionaries [dictIds]. */
+    @Query("SELECT DISTINCT character FROM kanji WHERE dictId IN (:dictIds) AND character IN (:characters)")
+    suspend fun known(dictIds: List<Long>, characters: List<String>): List<String>
 }
 
 @Dao

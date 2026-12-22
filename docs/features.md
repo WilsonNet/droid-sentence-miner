@@ -248,6 +248,17 @@ Everything the app does, in detail. The short version is in the [README](../READ
   呼ぶ, 取り and 取る, different readings of one kanji), the popup lists each with its own
   *+ Anki* button and in-Anki state; the card gets only that headword's reading, glossary,
   pitch and frequency. The header button adds the first one.
+- **Kanji pages** — like Yomitan, the kanji of a headword that a kanji dictionary knows (KANJIDIC, or
+  any Yomitan dictionary with kanji entries) are underlined; a tap opens the kanji's entry in the
+  same popup: meanings, on/kun readings (a tap on one looks it up), strokes, school grade, old JLPT
+  level, newspaper frequency, and the codes and book numbers folded below. ← returns to the word.
+  Without a kanji dictionary nothing is underlined. The dictionary list labels kanji dictionaries.
+- **Hear the word** — the speaker beside each reading plays its pronunciation: the local audio
+  collection first (also when it is switched off for cards), then the *word audio* sources below.
+  A reading with several recordings in the collection (熊: ク＼マ and クマ＼) lists them as chips
+  after the first tap; cards still take the first one.
+  It says so when there is no recording, and the sound stays out of recorded sentence audio
+  (Android 10+).
 - **Mining feedback** — the popup's Anki button spins while the card is built, turns green
   (*Added*) when it's in, and a toast confirms it (or says why not) even if the popup was closed.
 - **Card editor** — the ✎ joined to every *+ Anki* button opens a dialog to fine-tune the card

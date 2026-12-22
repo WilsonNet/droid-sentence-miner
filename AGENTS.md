@@ -187,7 +187,7 @@ Endpoints: `/state`, `/scan`, `/frame.png`, `/ocr` (`l,t,r,b` crops the file fir
 `/word_audio?term=`, `/autoocr?on=1|0`, `/lines?limit=`, `/clip.wav?id=&trim=0|1`, `/line_shot.jpg?id=`, `/mine_line?id=&word=`,
 `/set_region?l=&t=&r=&b=&orientation=`, `/clear_lines`, `/add_line?text=&ago=&dur=`,
 `/quick?l=&t=&r=&b=` (bubble quick lookup of a box), `/whats_new?reset=1|show=1` (update dialog), `/manga_ocr?file=&engine=local|lens|lensreg|mlkit&raw=1` (manga page OCR; `?models=install|status` downloads the manga models), `/manga_enhance?file=&w=&h=&method=&ai=1` (manga page filter benchmark), `/manga_volume?import=|id=&page=&out=|delete=` (manga library: import `.cbz`/`.pdf`, decode a page),
-`/card_contents` (Anki contents the current field mapping receives), `/ai`, `/ai_ask`, `/ai_models`, `/ai_send` (AI explanations), `/card_fields?word=&sentence=` (a card's IPA/gender/lemma/word audio/frequency, not added), `/preview_fields?word=&model=` (every field of a note type as the bridges fill it), `/install_ocr_models` (meikiocr download), `/ocr?engine=meiki|mlkit`, `/select_areas` (opens the area editor),
+`/card_contents` (Anki contents the current field mapping receives), `/ai`, `/ai_ask`, `/ai_models`, `/ai_send` (AI explanations), `/card_fields?word=&sentence=` (a card's IPA/gender/lemma/word audio/frequency, not added), `/kanji?c=` (kanji tappable in the popup + entries), `/pronunciation?word=` (what the speaker plays), `/preview_fields?word=&model=` (every field of a note type as the bridges fill it), `/install_ocr_models` (meikiocr download), `/ocr?engine=meiki|mlkit`, `/select_areas` (opens the area editor),
 `/install_dict?id=jitendex|jmnedict|pixiv-light` (background install; progress in `/state.dictInstall`),
 `/drive_list?url=` (public Drive folder listing), `/install_drive?url=` (public Drive file, same progress),
 `/anki_notes?word=` (field-level card verification via the AnkiDroid provider),
@@ -394,6 +394,14 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   entry; `ENTRY_SCRIPT` (capture-phase click, so the tap scanner never sees it) calls `dsm.mine(i)`
   and `DefinitionWebView` pushes states back with `dsmSetStates` after `onPageFinished`. Mining
   entry i builds the card from `forEntry(i)` only.
+- **Kanji pages & speaker** (`dict/KanjiHtml.kt`, `ui/components/HeadwordParts.kt`,
+  `anki/Pronunciation.kt`, `audio/ClipPlayer.kt`): a kanji dictionary is one with `kanjiCount > 0`
+  (`isKanjiDictionary`), never a title check. `LookupDetails.kanji` is only the *set* of tappable
+  characters (word + headwords); `lookupKanji` reads the entries when a page opens. A page is a
+  `LookupEntry` with `kanjiOf` set, so it has no card or AI button. KANJIDIC's `jlpt` is the
+  pre-2010 four-level test. Split text by code point (`KanjiHtml.characters`): 𠮟 is a surrogate
+  pair. `ClipPlayer` sets `ALLOW_CAPTURE_BY_NONE`, or the pronunciation would be recorded into the
+  replay buffer and end up in sentence clips.
 - **Card editor & glossary mode** (`CardEditor.kt`, `GlossaryMode` in `Prefs.kt`): ✎ beside every
   *+ Anki* (Compose `MineButton` split button; HTML `.dsm-edit` → `dsm.edit(i)`) opens `CardEditor`;
   its `CardEdits` (sentence, trimmed `AudioSegment` or null) go through the host's `MineCallback` →

@@ -47,4 +47,11 @@ class LocalAudio(context: Context, private val scope: CoroutineScope) {
         val isOn = prefs.enabled.first() && prefs.folder.first().uri != null
         return if (isOn) library.firstClip(term = term, reading = reading) else null
     }
+
+    /** Every recording of [term] to play in the popup, whether or not cards use the collection. */
+    suspend fun recordings(term: String, reading: String?): List<LocalAudioHit> {
+        val isPicked = prefs.folder.first().uri != null
+        val hits = if (isPicked) library.lookup(term = term, reading = reading) else emptyList()
+        return hits.distinctBy { it.source.id to it.file }
+    }
 }

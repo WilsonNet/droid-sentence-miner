@@ -27,7 +27,6 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
-import java.io.IOException
 
 /**
  * Builds Anki cards from a lookup result and stores them in the mining history.
@@ -39,9 +38,13 @@ class CardMiner(
     private val ankiClient: AnkiClient,
     private val prefs: DsmPrefs,
     private val textLog: TextLog,
-    private val wordAudioFetcher: WordAudio = WordAudio(),
-    private val localAudio: LocalAudio? = null,
+    wordAudioFetcher: WordAudio = WordAudio(),
+    localAudio: LocalAudio? = null,
 ) {
+    /** The popup's speaker and the cards' word audio. */
+    val pronunciation: Pronunciation =
+        Pronunciation(localAudio = localAudio, online = wordAudioFetcher, customUrl = { prefs.wordAudioCustomUrl.first() })
+
     /**
      * The study language's card contents that the note type receives: with a mapping from
      * Settings → Anki → Fields, a content no field gets (*Nothing*) is left out — never fetched —
@@ -183,30 +186,7 @@ class CardMiner(
     /** The word's pronunciation for the card (null when turned off or not found in time). */
     private suspend fun fetchWordAudio(word: String, details: TermLookup.LookupDetails): WordAudio.Clip? {
         if (!prefs.wordAudio.first() || CardFields.WORD_AUDIO !in cardFields()) return null
-        val t0 = android.os.SystemClock.elapsedRealtime()
-        val expression = details.baseForm.ifBlank { word }
-        // Languages whose "reading" is IPA match local audio by the word alone.
-        val localReading = details.reading.takeUnless { Languages.current.hasIpaReading }
-        val local = localWordAudio(expression = expression, reading = localReading)
-        return local ?: wordAudioFetcher.fetch(expression, details.reading.orEmpty(), prefs.wordAudioCustomUrl.first()).also {
-            android.util.Log.i(TAG, "「$expression」: word audio fetch ${android.os.SystemClock.elapsedRealtime() - t0} ms (${it?.source})")
-        }
-    }
-
-    // The local audio collection's first recording (Settings → Advanced), before any online source.
-    private suspend fun localWordAudio(expression: String, reading: String?): WordAudio.Clip? {
-        val t0 = android.os.SystemClock.elapsedRealtime()
-        val clip =
-            try {
-                localAudio?.clipFor(term = expression, reading = reading)
-            } catch (e: IOException) {
-                android.util.Log.w(TAG, "local audio: $e")
-                null
-            }
-        if (clip != null) {
-            android.util.Log.i(TAG, "「$expression」: local audio ${android.os.SystemClock.elapsedRealtime() - t0} ms (${clip.name})")
-        }
-        return clip?.let { WordAudio.Clip(bytes = it.bytes, extension = it.extension, source = "local") }
+        return pronunciation.forCard(word = word, details = details)
     }
 
     /** Yomitan's duplicate tag: the looked-up word's base form already has a note. Null if unknown. */
@@ -343,13 +323,8 @@ class CardMiner(
         val entries = details.entries
         if (entries.size > 1) {
             entries.forEachIndexed { index, entry ->
-                sb.append("<div class=\"dsm-entry\"><div class=\"dsm-entry-head\">")
-                sb.append("<span class=\"dsm-headword\">").append(GlossaryHtml.escape(entry.expression)).append("</span>")
-                if (entry.reading.isNotBlank() && entry.reading != entry.expression) {
-                    sb.append("<span class=\"dsm-reading\">").append(GlossaryHtml.escape(entry.reading)).append("</span>")
-                }
-                sb.append("<span class=\"dsm-actions\"><button class=\"dsm-add\" data-index=\"").append(index).append("\">+ Anki</button>")
-                sb.append("<button class=\"dsm-edit\" data-index=\"").append(index).append("\" aria-label=\"Edit card\">").append(EDIT_ICON).append("</button></span></div>")
+                sb.append("<div class=\"dsm-entry\">")
+                sb.append(EntryHead.title(entry = entry, index = index, details = details, isInteractive = cardPicker))
                 entry.terms.first().deinflectionReasons.takeIf { it.isNotEmpty() }?.let {
                     sb.append("<div class=\"gloss-deinflection\">").append(GlossaryHtml.escape(it.joinToString(" « "))).append("</div>")
                 }
@@ -441,24 +416,24 @@ class CardMiner(
         const val MAX_GLOSSARY_MEDIA = 30
         const val MAX_GLOSSARY_MEDIA_BYTES = 12L * 1024 * 1024
 
-        /**
-         * Entry headers with their add/edit buttons (states set by the popup, see WebViewBlock), and
-         * the "on card" mark on dictionary headers.
-         */
-        /** Material's "edit" icon, as on the popup's own edit button. */
-        private const val EDIT_ICON = "<svg viewBox=\"0 0 24 24\" width=\"1.1em\" height=\"1.1em\" fill=\"currentColor\">" +
-            "<path d=\"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z\"/></svg>"
-
+        // Entry headers with their buttons (states set by the popup, see WebViewBlock), and the "on card"
+        // mark on dictionary headers.
         private const val POPUP_CSS = """
 .dsm-entry { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(128,128,128,0.35); }
 .dsm-entry:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
-.dsm-entry-head { display: flex; align-items: baseline; gap: 8px; }
+.dsm-entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.dsm-say { display: inline-flex; align-items: baseline; gap: 4px; }
 .dsm-headword { font-size: 1.3em; font-weight: 700; }
 .dsm-reading { opacity: 0.75; }
 .dsm-ipa { opacity: 0.8; margin: 2px 0 6px; font-size: 0.95em; font-family: "Noto Serif", serif; }
 .dsm-actions { margin-left: auto; align-self: center; display: flex; gap: 2px; flex-shrink: 0; }
 .dsm-add, .dsm-edit { border: none; padding: 5px 14px; font: inherit; font-size: 0.9em;
   background: rgba(128,128,128,0.25); color: inherit; }
+.dsm-kanji { cursor: pointer; text-decoration: underline 1px; text-underline-offset: 0.2em; }
+/* Speaker beside the reading; it pulses while the recording is fetched. */
+.dsm-play { border: none; background: none; color: var(--accent); padding: 8px 10px; margin: -8px -4px; align-self: center; display: flex; flex-shrink: 0; }
+.dsm-play[data-fetching="1"] { animation: dsm-fetch 0.8s ease-in-out infinite alternate; }
+@keyframes dsm-fetch { to { opacity: 0.3; } }
 .dsm-add { border-radius: 16px 4px 4px 16px; }
 .dsm-edit { border-radius: 4px 16px 16px 4px; padding: 5px 11px; display: flex; align-items: center; }
 .dsm-add[data-state=added] + .dsm-edit, .dsm-add[data-state=in-anki] + .dsm-edit, .dsm-add[data-state=mining] + .dsm-edit { display: none; }

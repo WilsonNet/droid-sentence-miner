@@ -5,23 +5,23 @@ import org.junit.Assert.assertSame
 import org.junit.Test
 
 class LookupEntriesTest {
+    private val details =
+        TermLookup.LookupDetails(
+            surface = "取り",
+            terms = listOf(
+                term(1, "取る", "とる", "take", listOf("masu stem")),
+                term(1, "取り", "とり", "taking"),
+                term(2, "取る", "トル", "to take", listOf("masu stem")),
+                term(2, "取り", "とり", "removal"),
+            ),
+            frequencies = listOf(meta("取る"), meta("取り")),
+            kanji = emptySet(),
+        )
 
     private fun term(dict: Long, expression: String, reading: String, gloss: String, reasons: List<String> = emptyList()) =
         TermResult(dict, "dict$dict", dict.toInt(), expression, reading, "", "", 0, gloss, 0, "", expression, reasons)
 
     private fun meta(expression: String) = TermMetaResult(1, "freq", expression, "freq", "1")
-
-    private val details = TermLookup.LookupDetails(
-        surface = "取り",
-        terms = listOf(
-            term(1, "取る", "とる", "take", listOf("masu stem")),
-            term(1, "取り", "とり", "taking"),
-            term(2, "取る", "トル", "to take", listOf("masu stem")),
-            term(2, "取り", "とり", "removal"),
-        ),
-        frequencies = listOf(meta("取る"), meta("取り")),
-        kanji = emptyList(),
-    )
 
     @Test
     fun `groups by headword across dictionaries, first appearance first`() {

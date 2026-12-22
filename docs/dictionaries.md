@@ -33,7 +33,7 @@ is big.
 | Jitendex ★ | Japanese → English, the best free Yomitan dictionary: rich formatting, examples, colored tags. | 37 MB | yes |
 | Supaidex | Japanese → Japanese for learners: a free and open-source (FOSS) monolingual dictionary, AI-generated from Jitendex — 211,900 entries rewritten in simple Japanese with examples, tags, forms, cross-references and attribution. A rich way to read definitions in Japanese; pair it with Jitendex since AI definitions can be imprecise. Downloaded directly from the Supaidex site. | 37.5 MB | — |
 | JMdict English | The classic EDRDG JMdict → English. Plainer than Jitendex (which is built from it). | 16 MB | — |
-| KANJIDIC English | Kanji readings, meanings, stroke counts and grades. | 0.7 MB | — |
+| KANJIDIC English | Kanji readings, meanings, stroke counts and grades, shown when you tap a kanji in a looked-up word. | 0.7 MB | — |
 | Kanjium pitch accents | Pitch accent for 124,000 words, drawn as the card's pitch graph (Anime Cards *Graph*). Imported from Kanjium's `accents.txt`, not a Yomitan zip. | 3.2 MB | — |
 | Pixiv Light | Japanese → Japanese: summaries of 700,000+ Pixiv encyclopedia articles — anime, games, characters, slang. | 54 MB | yes |
 | JPDBv2㋕ | Frequency: how common a word is across jpdb.io's corpus (anime, dramas, novels, games); ㋕ = the word's frequency when written in kana. The usual pick for a FreqSort field. | 5.7 MB | — |

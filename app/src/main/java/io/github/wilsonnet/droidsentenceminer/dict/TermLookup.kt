@@ -31,7 +31,8 @@ class TermLookup(
         val surface: String,
         val terms: List<TermResult>,
         val frequencies: List<TermMetaResult>,
-        val kanji: List<KanjiResult>,
+        /** Kanji of the word and its headwords that a kanji dictionary has an entry for ([lookupKanji]). */
+        val kanji: Set<String>,
         val deinflection: List<String> = emptyList(),
     ) {
         val primary: TermResult? get() = terms.firstOrNull()
@@ -337,7 +338,7 @@ class TermLookup(
         val language = Languages.current
         val dicts = dictionariesByPriority()
         if (dicts.isEmpty() || word.isBlank()) {
-            return@withContext LookupDetails(surface = word, terms = emptyList(), frequencies = emptyList(), kanji = emptyList())
+            return@withContext LookupDetails(surface = word, terms = emptyList(), frequencies = emptyList(), kanji = emptySet())
         }
 
         val candidates = if (allowDeinflection) {
@@ -383,7 +384,7 @@ class TermLookup(
                 tagCategories = tags,
                 isSeparateHomographs = hasFeature(LookupFeature.SEPARATE_HOMOGRAPHS),
             )
-        val kanji = kanjiOf(word)
+        val kanji = knownKanji(text = word + ranked.joinToString("") { it.expression }, dicts = dicts)
 
         LookupDetails(
             surface = word,
@@ -396,6 +397,8 @@ class TermLookup(
 
     private class HeadMatch(val head: TermHead, val dict: DictionaryEntity, val form: String, val reasons: List<String>)
 
+    /** The entries of [characters] in the study language's kanji dictionaries, in dictionary order. */
+    @Suppress("MultilineExpressionWrapping") // Legacy expression body; ktlint's wrapping rules disagree on these (dsm-lint skill).
     suspend fun lookupKanji(characters: List<String>): List<KanjiResult> = withContext(Dispatchers.Default) {
         if (characters.isEmpty()) return@withContext emptyList()
         val dicts = dictionariesByPriority()
@@ -413,7 +416,7 @@ class TermLookup(
                 meaningsJson = row.meaningsJson,
                 statsJson = row.statsJson,
             )
-        }
+        }.sortedBy { dicts[it.dictId]?.priority ?: Int.MAX_VALUE }
     }
 
     private suspend fun dictionariesByPriority(): Map<Long, DictionaryEntity> {
@@ -522,10 +525,13 @@ class TermLookup(
 
     private fun hasFeature(feature: LookupFeature): Boolean = feature in Languages.activeLookupFeatures()
 
-    // LookupFeature.KANJI_INFO: the word's kanji from kanji dictionaries.
-    private suspend fun kanjiOf(word: String): List<KanjiResult> {
-        val characters = word.filter { isKanji(it) }.map { it.toString() }.distinct()
-        return if (hasFeature(LookupFeature.KANJI_INFO)) lookupKanji(characters) else emptyList()
+    // LookupFeature.KANJI_INFO: the kanji of [text] that have a page in a kanji dictionary.
+    private suspend fun knownKanji(text: String, dicts: Map<Long, DictionaryEntity>): Set<String> {
+        val kanjiDicts = dicts.values.filter { it.isKanjiDictionary }.map { it.id }
+        if (kanjiDicts.isEmpty() || !hasFeature(LookupFeature.KANJI_INFO)) return emptySet()
+        val characters = KanjiHtml.characters(text).filter { Character.isIdeographic(it.codePointAt(0)) }
+        val chunks = characters.distinct().chunked(MAX_KANJI_ARGS)
+        return chunks.flatMapTo(HashSet()) { db.kanjiDao().known(dictIds = kanjiDicts, characters = it) }
     }
 
     /**
@@ -552,6 +558,9 @@ class TermLookup(
 
         // Marks a partial scan's cache key (ScanKey.language) with where it stops.
         private const val PARTIAL_SCAN = "<"
+
+        // Android < 11 allows 999 SQL arguments; the dictionary ids need some.
+        private const val MAX_KANJI_ARGS = 900
 
         fun isKanji(c: Char): Boolean = Character.UnicodeScript.of(c.code) == Character.UnicodeScript.HAN
 

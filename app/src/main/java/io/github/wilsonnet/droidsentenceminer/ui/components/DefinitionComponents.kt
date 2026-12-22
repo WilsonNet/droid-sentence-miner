@@ -7,8 +7,11 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,11 +42,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Popup
@@ -51,10 +54,14 @@ import androidx.compose.ui.window.PopupProperties
 import io.github.wilsonnet.droidsentenceminer.AppContainer
 import io.github.wilsonnet.droidsentenceminer.anki.AnkiResult
 import io.github.wilsonnet.droidsentenceminer.anki.CardEdits
+import io.github.wilsonnet.droidsentenceminer.anki.CardMiner
+import io.github.wilsonnet.droidsentenceminer.anki.Recording
 import io.github.wilsonnet.droidsentenceminer.audio.AudioSegment
+import io.github.wilsonnet.droidsentenceminer.audio.ClipPlayer
 import io.github.wilsonnet.droidsentenceminer.dict.TermLookup
 import io.github.wilsonnet.droidsentenceminer.ocr.BoundingBox
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.graphics.Color as ComposeColor
@@ -77,11 +84,14 @@ fun WebViewBlock(
     onCardPick: ((Int, Long) -> Unit)? = null,
     /** The dictionary picked for each entry's card; entries without one keep the setting's choice. */
     cardPicks: Map<Int, Long> = emptyMap(),
+    /** Taps on a headword's kanji and speaker (the page carries [HEADWORD_SCRIPT]). */
+    headwords: HeadwordActions? = null,
 ) {
     val tapHandler = androidx.compose.runtime.rememberUpdatedState(onTextTap)
     val mineHandler = androidx.compose.runtime.rememberUpdatedState(onEntryMine)
     val editHandler = androidx.compose.runtime.rememberUpdatedState(onEntryEdit)
     val pickHandler = androidx.compose.runtime.rememberUpdatedState(onCardPick)
+    val headwordHandler = rememberUpdatedState(headwords)
     val scripted = onTextTap != null || onEntryMine != null || onCardPick != null
     Box(modifier = modifier.background(if (dark) ComposeColor(0xFF1E1E1E) else ComposeColor.White)) {
         AndroidView(
@@ -127,6 +137,16 @@ fun WebViewBlock(
                                     val id = dictId.toLongOrNull() ?: return
                                     post { pickHandler.value?.invoke(index, id) }
                                 }
+
+                                @android.webkit.JavascriptInterface
+                                fun kanji(character: String) {
+                                    post { headwordHandler.value?.openKanji(character) }
+                                }
+
+                                @android.webkit.JavascriptInterface
+                                fun play(index: Int) {
+                                    post { headwordHandler.value?.play(index) }
+                                }
                             },
                             "dsm",
                         )
@@ -143,6 +163,7 @@ fun WebViewBlock(
                 }
                 view.states = entryStates.entries.joinToString(",", "{", "}") { (i, st) -> "\"$i\":\"$st\"" }
                 view.picks = cardPicks.entries.joinToString(",", "{", "}") { (i, id) -> "\"$i\":\"$id\"" }
+                view.fetching = headwords?.fetching ?: -1
                 view.applyStates()
             },
         )
@@ -154,9 +175,11 @@ private class DefinitionWebView(context: android.content.Context) : WebView(cont
     var loaded = false
     var states = "{}"
     var picks = "{}"
+    var fetching = -1
 
     fun applyStates() {
         if (loaded) evaluateJavascript("window.dsmSetStates && dsmSetStates($states); window.dsmSetPicks && dsmSetPicks($picks)", null)
+        if (loaded) evaluateJavascript("window.dsmSetFetching && dsmSetFetching($fetching)", null)
     }
 }
 
@@ -247,7 +270,12 @@ document.addEventListener('click', function (e) {
 </script>"""
 
 /** A lookup in the popup's history; recursive lookups from the definition push new ones. */
-private data class LookupEntry(val word: String, val sentence: String)
+private data class LookupEntry(
+    val word: String,
+    val sentence: String,
+    /** The word whose kanji [word] is, when this is a kanji's page; null for a word. */
+    val kanjiOf: String? = null,
+)
 
 /** Recursive lookup: tapping study-language text in a definition pushes its first word. */
 @Composable
@@ -257,6 +285,11 @@ private fun rememberLookupStack(word: String, sentence: String): androidx.compos
 // The popup's own word, selected again (ReselectOnLanguageSwitch); recursive lookups on top stay.
 private fun MutableList<LookupEntry>.reselectRoot(picked: String) {
     if (size == 1) this[0] = this[0].copy(word = picked)
+}
+
+// Tapping a headword's kanji pushes its page; ← goes back to the word.
+private fun MutableList<LookupEntry>.openKanji(character: String, word: String) {
+    if (last().kanjiOf == null) this += LookupEntry(word = character, sentence = "", kanjiOf = word)
 }
 
 @Composable
@@ -274,12 +307,25 @@ private fun recursiveTap(stack: MutableList<LookupEntry>): (String, String) -> U
     }
 }
 
-/** Lookup + mining state shared by [WordLookupDialog] and [WordLookupPopup]. */
-private class WordLookupState {
+/**
+ * Lookup + mining state shared by [WordLookupDialog] and [WordLookupPopup]; [kanjiOf] as in [LookupEntry].
+ */
+private class WordLookupState(val kanjiOf: String? = null) {
+    val isKanjiPage: Boolean get() = kanjiOf != null
+
+    /** The entry whose pronunciation is being fetched. */
+    var fetchingAudio by mutableStateOf<Int?>(null)
+
+    /** The recordings of the entry played last, shown when there are several. */
+    var recordingChoice by mutableStateOf<RecordingChoice?>(null)
+    private val recordings = HashMap<Int, List<Recording>>()
+    private var playedEntry = 0
+
     var loading by mutableStateOf(true)
     var details by mutableStateOf<TermLookup.LookupDetails?>(null)
     var html by mutableStateOf<String?>(null)
     var status by mutableStateOf<String?>(null)
+    val isWithoutEntries: Boolean get() = !isKanjiPage && details?.terms.isNullOrEmpty()
 
     /** Per entry of [TermLookup.LookupDetails.entries]; missing until the duplicate check ran. */
     val entryStates = androidx.compose.runtime.mutableStateMapOf<Int, EntryState>()
@@ -306,6 +352,38 @@ private class WordLookupState {
             EntryState.IN_ANKI, EntryState.ADDED -> true
             else -> false
         }
+
+    /** Plays entry [index]'s first recording (looked up once), or says in [status] that there is none. */
+    suspend fun pronounce(index: Int, miner: CardMiner) {
+        val entry = details?.forEntry(index) ?: return
+        status = null
+        playedEntry = index
+        fetchingAudio = index
+        val found = recordings.getOrPut(index) { miner.pronunciation.recordings(word = entry.surface, details = entry) }
+        // A missing file is skipped, like for a card.
+        val playable = found.indices.firstOrNull { playRecording(found[it]) }
+        fetchingAudio = null
+        val headword = entry.baseForm.takeIf { details?.entries.orEmpty().size > 1 }
+        recordingChoice =
+            if (playable == null || found.size < 2) {
+                null
+            } else {
+                RecordingChoice(headword = headword, names = found.map { it.name }, playing = playable)
+            }
+        if (playable == null) status = "No recording of ${entry.baseForm} found"
+    }
+
+    /** Plays another recording of the entry played last. */
+    suspend fun playAnother(recording: Int) {
+        val chosen = recordings[playedEntry]?.getOrNull(recording) ?: return
+        recordingChoice = recordingChoice?.copy(playing = recording)
+        status = if (playRecording(chosen)) null else "${chosen.name} can't be played"
+    }
+
+    private suspend fun playRecording(recording: Recording): Boolean {
+        val clip = recording.load()
+        return clip != null && ClipPlayer.play(clip.bytes)
+    }
 }
 
 private enum class EntryState(val js: String) {
@@ -317,24 +395,51 @@ private enum class EntryState(val js: String) {
 }
 
 @Composable
-private fun rememberWordLookup(word: String, dark: Boolean, sentence: String = ""): WordLookupState {
+private fun rememberWordLookup(entry: LookupEntry, dark: Boolean): WordLookupState {
+    val (word, sentence) = entry
     val context = LocalContext.current
     val container = remember { AppContainer.from(context) }
     // Switching the study language from the empty state (NoEntryFound) looks the word up again.
     val language by container.languageChoice.collectAsState()
-    val state = remember(word, sentence, language) { WordLookupState() }
-    LaunchedEffect(key1 = word, key2 = sentence, key3 = language) {
-        // The sentence lets language steps read context (German separable verbs).
-        val result = container.lookup.lookup(word = word, sentence = sentence)
-        state.details = result
-        state.html = container.miner.buildPopupHtml(word, result, dark)
-        state.loading = false
-        result.entries.indices.forEach { i ->
-            val dup = container.miner.isInAnki(word, result.forEntry(i)) == true
-            if (state.entryStates[i] == null) state.entryStates[i] = if (dup) EntryState.IN_ANKI else EntryState.NEW
+    val state = remember(entry, language) { WordLookupState(entry.kanjiOf) }
+    LaunchedEffect(key1 = entry, key2 = language) {
+        if (state.isKanjiPage) {
+            state.html = kanjiPage(container = container, character = word, isDark = dark)
+            state.loading = false
+        } else {
+            // The sentence lets language steps read context (German separable verbs).
+            val result = container.lookup.lookup(word = word, sentence = sentence)
+            state.details = result
+            state.html = container.miner.buildPopupHtml(word, result, dark) + HEADWORD_SCRIPT
+            state.loading = false
+            result.entries.indices.forEach { i ->
+                val dup = container.miner.isInAnki(word, result.forEntry(i)) == true
+                if (state.entryStates[i] == null) state.entryStates[i] = if (dup) EntryState.IN_ANKI else EntryState.NEW
+            }
         }
     }
     return state
+}
+
+// Kanji taps push the kanji's page on [stack]; speaker taps play the entry, dropping a fetch still running.
+@Composable
+private fun headwordActions(state: WordLookupState, stack: MutableList<LookupEntry>): HeadwordActions {
+    val context = LocalContext.current
+    val container = remember { AppContainer.from(context) }
+    val scope = rememberCoroutineScope()
+    var playing by remember { mutableStateOf<Job?>(null) }
+    return HeadwordActions(
+        fetching = state.fetchingAudio,
+        onKanji = { stack.openKanji(character = it, word = state.details?.baseForm ?: stack.last().word) },
+        onPlay = { index ->
+            playing?.cancel()
+            playing = scope.launch { state.pronounce(index = index, miner = container.miner) }
+        },
+        onRecording = { recording ->
+            playing?.cancel()
+            playing = scope.launch { state.playAnother(recording) }
+        },
+    )
 }
 
 /**
@@ -393,23 +498,103 @@ private fun mineAction(
 private fun LookupHeader(
     state: WordLookupState,
     word: String,
+    headwords: HeadwordActions,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
-) = Row(modifier, verticalAlignment = Alignment.Top) {
+    isReadingInline: Boolean = true,
+) = Row(modifier, verticalAlignment = if (state.isKanjiPage) Alignment.CenterVertically else Alignment.Top) {
     if (onBack != null) {
         androidx.compose.material3.IconButton(onClick = onBack, modifier = Modifier.size(36.dp)) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back to previous word")
         }
     }
-    Column {
-        Text(state.details?.baseForm ?: word, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.headlineSmall)
-        state.details?.reading?.takeIf { it.isNotBlank() }?.let {
-            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        state.details?.deinflection?.takeIf { it.isNotEmpty() }?.let {
-            Text(it.joinToString(" · "), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+    if (state.kanjiOf != null) {
+        KanjiHeading(character = word, word = state.kanjiOf)
+    } else {
+        WordHeading(state = state, word = word, headwords = headwords, isReadingInline = isReadingInline)
+    }
+}
+
+// The headword, with its reading on the same line when [isReadingInline] (it wraps below if it must).
+@OptIn(ExperimentalLayoutApi::class)
+@Suppress("FunctionName") // Composables are PascalCase.
+@Composable
+private fun WordHeading(state: WordLookupState, word: String, headwords: HeadwordActions, isReadingInline: Boolean) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        HeadwordText(
+            text = state.details?.baseForm ?: word,
+            kanji = TappableKanji(state.details?.kanji.orEmpty()),
+            onKanji = headwords.onKanji,
+            modifier = Modifier.align(Alignment.CenterVertically),
+        )
+        if (isReadingInline) ReadingLine(state = state, headwords = headwords, modifier = Modifier.align(Alignment.CenterVertically))
+    }
+}
+
+// Speaker, reading and inflection on one line: the height belongs to the definition. Nothing when there
+// are several entries, each has its own right below, nor on a kanji's page.
+@Suppress("FunctionName") // Composables are PascalCase.
+@Composable
+private fun ReadingLine(state: WordLookupState, headwords: HeadwordActions, modifier: Modifier = Modifier) {
+    val single = state.details?.takeIf { it.entries.size == 1 }
+    if (single != null) {
+        Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+            PronunciationRow(
+                reading = single.reading.orEmpty(),
+                isFetching = state.fetchingAudio == 0,
+                onPlay = { headwords.onPlay(0) },
+            )
+            Text(
+                text = single.deinflection.joinToString(" · "),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
         }
     }
+}
+
+// The popup's header: headword and buttons ([content]), then what the last tap brought up (recordings, an error).
+@Suppress("FunctionName") // Composables are PascalCase.
+@Composable
+private fun CardHeader(
+    state: WordLookupState,
+    word: String,
+    headwords: HeadwordActions,
+    isWide: Boolean,
+    onBack: (() -> Unit)?,
+    content: @Composable () -> Unit,
+) {
+    Column {
+        Row(verticalAlignment = Alignment.Top) {
+            LookupHeader(
+                state = state,
+                word = word,
+                headwords = headwords,
+                modifier = Modifier.weight(1f).padding(top = 6.dp),
+                onBack = onBack,
+                isReadingInline = isWide,
+            )
+            content()
+        }
+        // Beside the buttons a phone has room for three characters: the reading gets its own line.
+        if (!isWide) ReadingLine(state = state, headwords = headwords)
+        LookupNotes(state = state, headwords = headwords)
+    }
+}
+
+@Suppress("FunctionName") // Composables are PascalCase.
+@Composable
+private fun LookupNotes(state: WordLookupState, headwords: HeadwordActions) {
+    Column {
+        state.recordingChoice?.let { RecordingChips(choice = it, onRecording = headwords.onRecording) }
+        state.status?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+    }
+}
+
+@Suppress("FunctionName") // Composables are PascalCase.
+@Composable
+private fun WordOnly(state: WordLookupState, content: @Composable () -> Unit) {
+    if (!state.isKanjiPage) Row { content() }
 }
 
 @Composable
@@ -420,6 +605,7 @@ private fun LookupBody(
     onTextTap: ((String, String) -> Unit)? = null,
     onEntryMine: ((Int) -> Unit)? = null,
     onEntryEdit: ((Int) -> Unit)? = null,
+    headwords: HeadwordActions? = null,
 ) {
     if (state.loading) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -430,7 +616,7 @@ private fun LookupBody(
         return
     }
     val currentHtml = state.html
-    if (currentHtml.isNullOrBlank() || state.details?.terms.isNullOrEmpty()) {
+    if (currentHtml.isNullOrBlank() || state.isWithoutEntries) {
         NoEntryFound(word = state.details?.surface.orEmpty())
     } else {
         WebViewBlock(
@@ -446,9 +632,13 @@ private fun LookupBody(
             entryStates = state.entryStates.mapValues { it.value.js },
             onCardPick = state::pick,
             cardPicks = state.cardPicks.toMap(),
+            headwords = headwords,
         )
     }
 }
+
+// Popups at least this wide fit the headword, its reading and the buttons on one line.
+private val INLINE_READING_WIDTH = 480.dp
 
 private val ADDED_GREEN = androidx.compose.ui.graphics.Color(0xFF2E7D32)
 
@@ -562,7 +752,7 @@ fun WordLookupDialog(
     val stack = rememberLookupStack(word, sentence)
     val entry = stack.last()
     ReselectOnLanguageSwitch(word = word, sentence = sentence, onReselect = stack::reselectRoot)
-    val state = rememberWordLookup(word = entry.word, dark = dark, sentence = entry.sentence)
+    val state = rememberWordLookup(entry = entry, dark = dark)
     // A word reached from a definition gets that definition's sentence, and no line audio/screenshot.
     val mine = mineAction(state, entry.word, entry.sentence, image.takeIf { stack.size == 1 }, onMine.takeIf { stack.size == 1 })
     val edit =
@@ -577,6 +767,7 @@ fun WordLookupDialog(
             openEditor = null,
         )
     val onTap = recursiveTap(stack)
+    val headwords = headwordActions(state = state, stack = stack)
     if (stack.size > 1) androidx.activity.compose.BackHandler { stack.removeAt(stack.lastIndex) }
     val ai = rememberAiPopupState(word = entry.word, sentence = entry.sentence)
     val aiSettings = rememberAiSettings()
@@ -587,23 +778,28 @@ fun WordLookupDialog(
         title = {
             Row(verticalAlignment = Alignment.Top) {
                 val back: (() -> Unit)? = if (stack.size > 1) ({ stack.removeAt(stack.lastIndex) }) else null
-                LookupHeader(state = state, word = entry.word, modifier = Modifier.weight(1f), onBack = back)
-                AiHeaderButton(state = ai, settings = aiSettings, lookup = aiLookup)
+                LookupHeader(state = state, word = entry.word, modifier = Modifier.weight(1f), onBack = back, headwords = headwords)
+                if (!state.isKanjiPage) AiHeaderButton(state = ai, settings = aiSettings, lookup = aiLookup)
             }
         },
         text = {
             // No verticalScroll here: the WebView scrolls itself, and an outer scroll fought it for drags.
             Column(Modifier.heightIn(max = 420.dp)) {
                 AiOrDefinition(state = ai, settings = aiSettings, lookup = aiLookup, maxHeight = 400.dp, handleBack = true) {
-                    LookupBody(state, dark, maxHeight = 360.dp, onTextTap = onTap, onEntryMine = { mine(it, null) }, onEntryEdit = edit)
+                    LookupBody(
+                        state = state,
+                        dark = dark,
+                        maxHeight = 360.dp,
+                        onTextTap = onTap,
+                        onEntryMine = { mine(it, null) },
+                        onEntryEdit = edit,
+                        headwords = headwords,
+                    )
                 }
-                state.status?.let {
-                    Spacer(Modifier.size(8.dp))
-                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                }
+                LookupNotes(state = state, headwords = headwords)
             }
         },
-        confirmButton = { MineButton(state, onClick = { mine(0, null) }, onEdit = { edit(0) }) },
+        confirmButton = { if (!state.isKanjiPage) MineButton(state, onClick = { mine(0, null) }, onEdit = { edit(0) }) },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text("Close") }
         },
@@ -713,7 +909,7 @@ fun WordLookupCard(
     val stack = rememberLookupStack(word, sentence)
     val entry = stack.last()
     ReselectOnLanguageSwitch(word = word, sentence = sentence, onReselect = stack::reselectRoot)
-    val state = rememberWordLookup(word = entry.word, dark = dark, sentence = entry.sentence)
+    val state = rememberWordLookup(entry = entry, dark = dark)
     val pageImage = image.takeIf { stack.size == 1 }
     val focusBox = cropFocusBox.takeIf { stack.size == 1 }
     val mine =
@@ -736,6 +932,7 @@ fun WordLookupCard(
             openEditor = openEditor,
         )
     val onTap = recursiveTap(stack)
+    val headwords = headwordActions(state = state, stack = stack)
     val ai = rememberAiPopupState(word = entry.word, sentence = entry.sentence)
     val aiSettings = rememberAiSettings()
     val aiLookup = aiLookupContext(word = entry.word, sentence = entry.sentence, details = state.details)
@@ -775,21 +972,21 @@ fun WordLookupCard(
         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(Modifier.padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 8.dp)) {
-            Row(verticalAlignment = Alignment.Top) {
-                LookupHeader(
-                    state,
-                    entry.word,
-                    Modifier.weight(1f).padding(top = 6.dp),
-                    onBack = if (stack.size > 1) ({ stack.removeAt(stack.lastIndex) }) else null,
-                )
-                MineButton(state, onClick = { triggerMine(0) }, onEdit = { edit(0) })
-                AiHeaderButton(state = ai, settings = aiSettings, lookup = aiLookup)
+            CardHeader(
+                state = state,
+                word = entry.word,
+                headwords = headwords,
+                isWide = width >= INLINE_READING_WIDTH,
+                onBack = if (stack.size > 1) ({ stack.removeAt(stack.lastIndex) }) else null,
+            ) {
+                // A kanji's page has no card and no AI answer.
+                WordOnly(state) {
+                    MineButton(state, onClick = { triggerMine(0) }, onEdit = { edit(0) })
+                    AiHeaderButton(state = ai, settings = aiSettings, lookup = aiLookup)
+                }
                 androidx.compose.material3.IconButton(onClick = onDismiss) {
                     Icon(Icons.Default.Close, contentDescription = "Close")
                 }
-            }
-            state.status?.let {
-                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             }
             Spacer(Modifier.size(4.dp))
             // The rest of the card, whatever the header took: a fixed guess for the header clipped the
@@ -803,6 +1000,7 @@ fun WordLookupCard(
                         onTextTap = onTap,
                         onEntryMine = triggerMine,
                         onEntryEdit = edit,
+                        headwords = headwords,
                     )
                 }
             }

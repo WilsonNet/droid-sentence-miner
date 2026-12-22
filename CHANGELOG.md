@@ -6,6 +6,16 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Added
+- **Kanji pages**: with KANJIDIC installed, the kanji of a looked-up word are underlined in the
+  popup. Tap one to see its meanings, on and kun readings, stroke count, school grade and newspaper
+  frequency; ← goes back to the word. Any Yomitan kanji dictionary works, and *Settings →
+  Dictionaries* now labels them ([#6](https://github.com/WilsonNet/droid-sentence-miner/issues/6)).
+- **Hear the word**: a speaker beside the reading in the lookup popup plays its pronunciation, one
+  for each reading when there are several. Your local audio collection comes first, then the online
+  sources. When a reading has several recordings (two pitches, several speakers), they appear as a
+  line of chips to pick from.
+
 ### Changed
 - **Public library** has more than 130 books in every language: Japanese 141 (was 55), English
   135 (was 65), German 138 (was 33), French 150 (was 51). The easy levels grew the most. Starter

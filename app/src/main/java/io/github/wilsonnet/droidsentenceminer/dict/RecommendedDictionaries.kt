@@ -88,8 +88,8 @@ object RecommendedDictionaries {
         RecommendedDictionary(
             id = "kanjidic",
             name = "KANJIDIC English",
-            description = "Kanji meanings and readings: on/kun readings, stroke counts, school grades, JLPT levels and " +
-                "newspaper frequency for 13,000+ characters.",
+            description = "Tap a kanji in a looked-up word to see its meanings, on/kun readings, stroke count, school " +
+                "grade and newspaper frequency. 10,000+ kanji.",
             url = "https://github.com/yomidevs/jmdict-yomitan/releases/latest/download/KANJIDIC_english.zip",
             approximateSizeMb = 0.7,
             // Installed as "KANJIDIC [<date>]": the name ("… English") isn't part of the title.

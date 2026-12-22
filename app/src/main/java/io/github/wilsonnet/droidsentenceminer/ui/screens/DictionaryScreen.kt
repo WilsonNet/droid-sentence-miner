@@ -59,6 +59,8 @@ import io.github.wilsonnet.droidsentenceminer.dict.DictionaryEntity
 import io.github.wilsonnet.droidsentenceminer.dict.DictionaryUpdate
 import io.github.wilsonnet.droidsentenceminer.dict.RecommendedDictionaries
 import io.github.wilsonnet.droidsentenceminer.dict.RecommendedDictionary
+import io.github.wilsonnet.droidsentenceminer.dict.contentSummary
+import io.github.wilsonnet.droidsentenceminer.dict.isKanjiDictionary
 import io.github.wilsonnet.droidsentenceminer.dict.sizeLabel
 import io.github.wilsonnet.droidsentenceminer.lang.Languages
 import kotlinx.coroutines.Dispatchers
@@ -500,14 +502,20 @@ private fun DictionaryRow(
                 Text(dict.title, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyLarge)
                 Text(
                     buildString {
-                        append("${dict.termCount} terms")
-                        if (dict.kanjiCount > 0) append(" · ${dict.kanjiCount} kanji")
+                        append(dict.contentSummary())
                         append(" · rev ${dict.revision}")
                         dict.author?.let { append(" · ").append(it) }
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (dict.isKanjiDictionary) {
+                    Text(
+                        text = "Kanji dictionary: tap a kanji in a looked-up word",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
                 if (update != null) {
                     Text(
                         "Update available: ${update.latestTitle} (rev ${update.latestRevision})",
