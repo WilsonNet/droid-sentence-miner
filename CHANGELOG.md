@@ -6,6 +6,8 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+## [0.21.0] — 2026-12-22
+
 ### Added
 - **Kanji pages**: with KANJIDIC installed, the kanji of a looked-up word are underlined in the
   popup. Tap one to see its meanings, on and kun readings, stroke count, school grade and newspaper
@@ -629,7 +631,8 @@ First release.
 - Microphone fallback for apps that block audio capture; typewriter-text handling for visual novels.
 - Tablet/landscape layout with a navigation rail.
 
-[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.20.0...HEAD
+[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.21.0...HEAD
+[0.21.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.17.2...v0.18.0
