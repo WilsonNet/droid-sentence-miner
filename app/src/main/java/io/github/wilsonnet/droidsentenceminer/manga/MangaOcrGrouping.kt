@@ -14,6 +14,15 @@ import kotlin.math.min
  * (`are_lines_mergeable` from Manatan `merge.rs`).
  */
 internal object MangaOcrGrouping {
+    /**
+     * Widest gap between rows of one bubble, in row heights, for scripts with square letters (`hasSquareLetters`): a chat of
+     * stacked webtoon bubbles sits 0.8–1.4 apart in Lens's tight boxes.
+     */
+    const val ROW_GAP = 0.6f
+
+    /** [ROW_GAP] for PaddleOCR, whose tall boxes overlap inside a bubble and sit 0.3 apart between bubbles. */
+    const val ROW_GAP_TALL_BOXES = 0.15f
+
     private const val OVERLAP_DEDUP_RATIO = 0.65f
     private const val MIN_GHOST_AREA_RATIO = 3.0f
     private const val VERTICAL_ASPECT_RATIO = 1.2f
@@ -40,7 +49,9 @@ internal object MangaOcrGrouping {
     private const val GIANT_SFX_AREA_FRAC = 0.30f
     private const val MIN_GIANT_SFX_CHARS = 6
     private const val TINY_NOISE_AREA_FRAC = 0.0004f
+
     private const val MIN_TINY_WORD_LETTERS = 2
+    private const val HANGUL = '\u1100'
     private const val PAGE_NUM_TOP_FRAC = 0.08f
     private const val PAGE_NUM_BOTTOM_FRAC = 0.90f
     private const val MAX_PAGE_NUM_DIGITS = 3
@@ -86,6 +97,7 @@ internal object MangaOcrGrouping {
         pageWidth: Int = 0,
         pageHeight: Int = 0,
         language: LanguageModule = Languages.current,
+        rowGap: Float = ROW_GAP,
     ): List<List<OcrLine>> {
         val cleaned =
             filterBadBoxes(
@@ -106,6 +118,7 @@ internal object MangaOcrGrouping {
             lines = cleaned,
             usesSpaces = usesSpaces,
             verticalHint = rawBlockVerticalHint,
+            rowGap = if (language.hasSquareLetters) rowGap else Float.MAX_VALUE,
         )
     }
 
@@ -168,7 +181,9 @@ internal object MangaOcrGrouping {
         val isGiantSfx = pageArea > 0 && boxArea > pageArea * GIANT_SFX_AREA_FRAC && trimmed.length < MIN_GIANT_SFX_CHARS
         val targetCount = trimmed.count { ch -> language.isTargetChar(ch) }
         // Spaced languages: a short word ("DE", "ÇA NE") is a tiny box too; only stray 0–1 letter specks are noise.
-        val isTinyWordless = if (usesSpaces) targetCount < MIN_TINY_WORD_LETTERS else targetCount == 0
+        // One Hangul syllable ("네") is a word already.
+        val isLoneLetter = usesSpaces && targetCount < MIN_TINY_WORD_LETTERS && trimmed.all { it < HANGUL }
+        val isTinyWordless = targetCount == 0 || isLoneLetter
         val isTinyNoise = pageArea > 0 && boxArea < pageArea * TINY_NOISE_AREA_FRAC && isTinyWordless
         val isPageNum = isEdgePageNumber(trimmed = trimmed, top = box.top, bottom = box.bottom, pageHeight = pageHeight)
         return trimmed.isEmpty() || isSingleSymbol || isPageNum || isGiantSfx || isTinyNoise
@@ -232,6 +247,7 @@ internal object MangaOcrGrouping {
         lines: List<OcrLine>,
         usesSpaces: Boolean,
         verticalHint: Map<OcrLine, Boolean>,
+        rowGap: Float,
     ): List<List<OcrLine>> {
         val measured =
             lines.map { line ->
@@ -264,7 +280,7 @@ internal object MangaOcrGrouping {
         val uf = UnionFind(measured.size)
         for (i in measured.indices) {
             for (j in i + 1 until measured.size) {
-                if (areLinesMergeable(a = measured[i], b = measured[j])) {
+                if (areLinesMergeable(a = measured[i], b = measured[j], maxGap = rowGap)) {
                     uf.union(a = i, b = j)
                 }
             }
@@ -276,7 +292,7 @@ internal object MangaOcrGrouping {
         return grouped.values.toList()
     }
 
-    private fun areLinesMergeable(a: MeasuredLine, b: MeasuredLine): Boolean {
+    private fun areLinesMergeable(a: MeasuredLine, b: MeasuredLine, maxGap: Float): Boolean {
         val minFont = min(a = a.fontSize, b = b.fontSize)
         val maxFont = max(a = a.fontSize, b = b.fontSize)
         val fontRatio = maxFont / minFont
@@ -284,7 +300,8 @@ internal object MangaOcrGrouping {
         val gapCross = max(a = 0f, b = max(a = b.minCross - a.maxCross, b = a.minCross - b.maxCross))
         val overlapMain = max(a = 0f, b = rawOverlapMain)
         val globalOverlap = overlapMain / max(a = a.lengthMain, b = b.lengthMain)
-        val allowedGap = allowedCrossGapRatio(a = a, b = b, fontRatio = fontRatio, globalOverlap = globalOverlap)
+        val columnGap = allowedCrossGapRatio(a = a, b = b, fontRatio = fontRatio, globalOverlap = globalOverlap)
+        val allowedGap = min(a = columnGap, b = maxGap)
         val gapMain = max(a = 0f, b = max(a = b.minMain - a.maxMain, b = a.minMain - b.maxMain))
         val isTouching = gapCross < minFont * TOUCHING_GAP_RATIO
         val isBasicCompatible =

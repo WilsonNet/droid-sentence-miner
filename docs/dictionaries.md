@@ -19,6 +19,7 @@ dictionary's `index.json` and offers newer revisions in place (priority and on/o
 | English | **Wiktionary English** + **Wiktionary English IPA** | a small English → *your language* glossary |
 | German | **Wiktionary German → English** + **Wiktionary German IPA** | Wiktionary German (monolingual, bigger), a German → *your language* glossary |
 | French | **Wiktionary French → English** + **Wiktionary French IPA** | Wiktionary French (monolingual, much bigger), a French → *your language* glossary |
+| Korean | **Korean Basic Dictionary → English** + **Korean Pronunciation** + **Korean subtitle frequency** | Korean Basic Dictionary (the easiest monolingual), Wiktionary Korean → English for slang and names, the web frequency list |
 
 Wiktionary dictionaries come from [wty](https://github.com/yomidevs/wiktionary-to-yomitan)
 (kaikki.org extracts, CC BY-SA), rebuilt regularly; names are `wty-<word language>-<gloss
@@ -71,6 +72,26 @@ Measured on a Xiaomi Pad 7 (2026-11-09): `wty-de-en` imported 602,286 entries; a
 | Wiktionary French (`wty-fr-fr`) | French → French from the French Wiktionary: definitions, examples, conjugated forms. Much bigger than the English one; use either or both. | 77 MB | yes |
 | Wiktionary French IPA, French Wiktionary (`wty-fr-fr-ipa`) | More IPA transcriptions. | 19 MB | yes |
 | Wiktionary French → Portuguese / Spanish / German / Italian / Russian / Chinese / Japanese / Korean (`wty-fr-<xx>`) | French words glossed in that language. Chinese (3 MB) and Russian (1.7 MB) are the biggest; the others are under 1 MB. | 0.3–3 MB | yes |
+
+## Korean
+
+The National Institute of Korean Language's dictionaries, packaged by
+[yomitan-ko-dic](https://github.com/Lyroxide/yomitan-ko-dic) (CC BY-SA 2.0 KR), and Wiktionary. "Updates"
+is no for the packaged ones: their zips have no `indexUrl`.
+
+| Dictionary | What it is | Size | Updates |
+| --- | --- | --- | --- |
+| Korean Basic Dictionary → English ★ (`KRDICT EN`) | 한국어기초사전 with English translations: 50,000 words, particles, endings, idioms, Hanja, examples, difficulty stars. | 18 MB | no |
+| Korean Pronunciation ★ | 690,000 words in Hangul respelling (국물 [궁물]), with long vowels. | 6.6 MB | no |
+| Korean subtitle frequency ★ (`Frequency (subtitles)`, [Kkul](https://github.com/saisan456/Kkul), CC BY-SA 4.0) | Rank of the 18,000 most common words in film and TV subtitles. Orders ambiguous forms. | 0.2 MB | no |
+| Korean web frequency (`CC100-Korean`) | Rank of 219,000 words on the web. | 1.9 MB | no |
+| Korean Basic Dictionary, monolingual (`KRDICT`) | The learner's dictionary in simple Korean. The best first monolingual one. | 16 MB | no |
+| Standard Korean Dictionary (`STDICT`) | 표준국어대사전: the reference dictionary, over 400,000 words. | 52 MB | no |
+| Urimalsaem (`OPENDICT`) | 우리말샘: over a million words with slang, dialect and technical terms. Takes minutes to import. | 155 MB | no |
+| Korean Basic Dictionary → Japanese / Chinese / Spanish / French / Vietnamese / Indonesian / Thai / Russian / Mongolian / Arabic | The learner's dictionary with those translations. | ~19 MB | no |
+| Wiktionary Korean → English (`wty-ko-en`) | Slang, names, etymology and single Hanja. | 7.6 MB | yes |
+| Wiktionary Korean IPA (`wty-ko-en-ipa`) | Phonetic IPA for 35,000 words, beside the Hangul respelling. | 0.7 MB | yes |
+| Wiktionary Korean (`wty-ko-ko`) | Korean → Korean from the Korean Wiktionary. | 5.3 MB | yes |
 
 ## Adding a dictionary to this list
 

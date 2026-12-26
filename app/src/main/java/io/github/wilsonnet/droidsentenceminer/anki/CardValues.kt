@@ -44,6 +44,7 @@ object CardValues {
                 CardFields.PITCH_GRAPH to card.pitchGraphHtml,
                 CardFields.IPA to card.ipa,
                 CardFields.GENDER to card.gender,
+                CardFields.HANJA to card.hanja,
                 CardFields.AI_EXPLANATION to card.aiExplanation,
                 CardFields.FREQUENCY to card.frequencyHtml,
                 CardFields.FREQ_SORT to card.frequencySort,

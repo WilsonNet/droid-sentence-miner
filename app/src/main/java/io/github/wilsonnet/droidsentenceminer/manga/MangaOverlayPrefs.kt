@@ -27,6 +27,9 @@ class MangaOverlayPrefs(private val context: Context) {
     /** The current settings. */
     val settings: Flow<MangaOverlaySettings> = context.dataStore.data.map { read(it) }
 
+    /** Reading mode for webtoons (tall images cut into strips), apart from the one for paged comics. */
+    val webtoonMode: Flow<String?> = context.dataStore.data.map { it[WEBTOON_MODE] }
+
     /** Lettering typeface. */
     suspend fun setFont(font: MangaLetteringFont) {
         edit { it[FONT] = font.id }
@@ -50,6 +53,11 @@ class MangaOverlayPrefs(private val context: Context) {
     /** Paper and ink grain. */
     suspend fun setTextured(isTextured: Boolean) {
         edit { it[TEXTURE] = isTextured }
+    }
+
+    /** Saves [webtoonMode]. */
+    suspend fun setWebtoonMode(mode: MangaReadingMode) {
+        edit { it[WEBTOON_MODE] = mode.id }
     }
 
     /** Hide blocks flagged as sound effects. */
@@ -79,6 +87,7 @@ class MangaOverlayPrefs(private val context: Context) {
         val SIZE = intPreferencesKey("manga_lettering_size")
         val TEXTURE = booleanPreferencesKey("manga_lettering_texture")
         val HIDE_SFX = booleanPreferencesKey("manga_hide_sfx")
+        val WEBTOON_MODE = stringPreferencesKey("webtoon_reading_mode")
     }
 }
 

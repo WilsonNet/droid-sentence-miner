@@ -41,6 +41,7 @@ object LookupSteps {
             LookupFeature.SEPARABLE_VERBS to SeparableVerbStep,
             LookupFeature.SPLIT_COMPOUNDS to CompoundStep,
             LookupFeature.FORM_OF_ENTRIES to FormOfStep(depth = FORM_OF_DEPTH),
+            LookupFeature.FORM_OF_FALLBACK to FormOfFallbackStep(FormOfStep(depth = FORM_OF_DEPTH)),
         )
 
     /** The post-lookup steps [features] turn on, in run order. */
@@ -82,6 +83,22 @@ object LookupSteps {
                 frequencies = (details.frequencies + found.values.flatMap { it.frequencies }).distinct(),
                 deinflection = terms.firstOrNull()?.deinflectionReasons.orEmpty(),
             )
+        }
+    }
+
+    /** [LookupFeature.FORM_OF_FALLBACK]: pointer entries dropped, or followed when there is nothing else. */
+    class FormOfFallbackStep(private val follow: FormOfStep) : LookupStep {
+        override suspend fun apply(
+            details: TermLookup.LookupDetails,
+            context: LookupStep.Context,
+        ): TermLookup.LookupDetails {
+            val entries = details.terms.filter { DictionaryDeinflections.pointers(it).isEmpty() }
+            val hasEntries = entries.isNotEmpty()
+            return if (hasEntries) {
+                details.copy(terms = entries, deinflection = entries.first().deinflectionReasons)
+            } else {
+                follow.apply(details = details, context = context)
+            }
         }
     }
 

@@ -50,6 +50,7 @@ import io.github.wilsonnet.droidsentenceminer.manga.MangaSpreadLayout
 import io.github.wilsonnet.droidsentenceminer.manga.MangaSpreadSlot
 import io.github.wilsonnet.droidsentenceminer.manga.MangaTapZone
 import io.github.wilsonnet.droidsentenceminer.manga.MangaVolumeEntity
+import io.github.wilsonnet.droidsentenceminer.manga.PageStrips
 import io.github.wilsonnet.droidsentenceminer.ocr.BoundingBox
 import io.github.wilsonnet.droidsentenceminer.ui.components.WordLookupPopup
 import kotlinx.coroutines.CoroutineScope
@@ -65,6 +66,7 @@ internal data class MangaEditingBox(val pageIndex: Int, val blockIndex: Int, val
 
 internal data class ReaderPrefsState(
     val readingMode: MangaReadingMode,
+    val isWebtoon: Boolean,
     val direction: MangaDirection,
     val isCoverOffset: Boolean,
     val overlayStyle: MangaOverlayStyle,
@@ -115,7 +117,7 @@ fun MangaReaderScreen(volume: MangaVolumeEntity, onClose: () -> Unit, modifier: 
     val entries = remember(volume.id, volume.entriesJson) { container.mangaRepo.entriesOf(volume) }
     val pageCount = entries.size
 
-    val prefsState = rememberReaderPrefsState(container)
+    val prefsState = rememberReaderPrefsState(container = container, isWebtoon = entries.any(PageStrips::isStrip))
     val pageBitmaps = remember(volume.id) { mutableStateMapOf<Int, Bitmap>() }
     val pageOcrs = remember(volume.id) { mutableStateMapOf<Int, MangaPageOcr>() }
     val ocrRunning = remember(volume.id) { mutableStateMapOf<Int, Boolean>() }
@@ -399,8 +401,8 @@ private fun onReaderEmptyTap(
 }
 
 @Composable
-private fun rememberReaderPrefsState(container: AppContainer): ReaderPrefsState {
-    val readingModeId by container.prefs.mangaReadingMode.collectAsState(initial = null)
+private fun rememberReaderPrefsState(container: AppContainer, isWebtoon: Boolean): ReaderPrefsState {
+    val pagedModeId by container.prefs.mangaReadingMode.collectAsState(initial = null)
     val directionId by container.prefs.mangaDirection.collectAsState(initial = null)
     val isCoverOffset by container.prefs.mangaCoverOffset.collectAsState(initial = true)
     val overlayStyleId by container.prefs.mangaOverlayStyle.collectAsState(initial = null)
@@ -413,10 +415,12 @@ private fun rememberReaderPrefsState(container: AppContainer): ReaderPrefsState 
     val isAiUpscale by container.prefs.mangaAiUpscale.collectAsState(initial = true)
     val context = LocalContext.current
     val overlayPrefs = remember(context) { MangaOverlayPrefs(context) }
+    val webtoonModeId by overlayPrefs.webtoonMode.collectAsState(initial = null)
     val overlaySettings by overlayPrefs.settings.collectAsState(initial = MangaOverlaySettings())
     return ReaderPrefsState(
-        readingMode = MangaReadingMode.fromId(readingModeId),
+        readingMode = MangaReadingMode.fromId(id = if (isWebtoon) webtoonModeId else pagedModeId, isWebtoon = isWebtoon),
         direction = MangaDirection.fromId(id = directionId, usesSpaces = Languages.current.usesSpaces),
+        isWebtoon = isWebtoon,
         isCoverOffset = isCoverOffset,
         overlayStyle = MangaOverlayStyle.fromId(overlayStyleId),
         hasBorders = hasBorders,
@@ -513,7 +517,7 @@ private fun ReaderVerticalBody(
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(if (prefs.isWebtoon) 0.dp else 6.dp),
     ) {
         items(pageCount, key = { it }) { pageIdx ->
             LaunchedEffect(pageIdx) { currentOnEnsure(pageIdx) }
@@ -609,6 +613,7 @@ private fun ReaderDialogs(
     onToggleBatchPreOcr: () -> Unit,
     onUpdateSetting: (suspend (AppContainer) -> Unit) -> Unit,
 ) {
+    val context = LocalContext.current
     ReaderPickedPopup(
         picked = picked,
         ocr = pickedOcr,
@@ -629,7 +634,11 @@ private fun ReaderDialogs(
             hasMokuro = hasMokuro,
             batchProgress = batchProgress,
             onDismiss = onDismissSettings,
-            onReadingMode = { m -> onUpdateSetting { it.prefs.setMangaReadingMode(m.id) } },
+            onReadingMode = { m ->
+                onUpdateSetting {
+                    if (prefsState.isWebtoon) MangaOverlayPrefs(context).setWebtoonMode(m) else it.prefs.setMangaReadingMode(m.id)
+                }
+            },
             onDirection = { d -> onUpdateSetting { it.prefs.setMangaDirection(d.id) } },
             onCoverOffset = { v -> onUpdateSetting { it.prefs.setMangaCoverOffset(v) } },
             onPageFilter = { f -> onUpdateSetting { it.prefs.setMangaPageFilter(f.id) } },

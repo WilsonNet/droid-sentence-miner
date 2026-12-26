@@ -47,13 +47,17 @@ class MangaRepository(
                 val destFile = File(mangaDir, "$idSlug.$extension")
                 sourceFile.copyTo(destFile, overwrite = true)
 
-                val coverFile = File(coversDir, "$idSlug.jpg")
-                val hasCover = CbzArchive.extractCover(destFile, inspection.imageEntries.first(), coverFile)
-
                 val mokuroText =
                     sidecarMokuroText
                         ?: inspection.embeddedMokuroEntry?.let { CbzArchive.readTextEntry(destFile, it) }
                 val parsedMokuro = mokuroText?.let { runCatching { MokuroParser.parse(it) }.getOrNull() }
+                // .mokuro boxes are in whole-image pixels, so only images without one are cut.
+                val isCuttable = extension == "cbz" && parsedMokuro == null
+                val entries =
+                    if (isCuttable) PageStrips.split(archive = destFile, entries = inspection.imageEntries) else inspection.imageEntries
+
+                val coverFile = File(coversDir, "$idSlug.jpg")
+                val hasCover = CbzArchive.extractCover(destFile, entries.first(), coverFile)
 
                 val title =
                     parsedMokuro?.volume?.takeIf { it.isNotBlank() }
@@ -63,7 +67,7 @@ class MangaRepository(
 
                 val matchedPages =
                     if (parsedMokuro != null) {
-                        MokuroParser.matchPages(parsedMokuro.pages, inspection.imageEntries)
+                        MokuroParser.matchPages(parsedMokuro.pages, entries)
                     } else {
                         emptyMap()
                     }
@@ -75,13 +79,13 @@ class MangaRepository(
                         seriesTitle = seriesTitle,
                         cbzPath = destFile.absolutePath,
                         coverPath = if (hasCover) coverFile.absolutePath else null,
-                        pageCount = inspection.imageEntries.size,
+                        pageCount = entries.size,
                         currentPage = 0,
                         hasMokuro = pageEntities.isNotEmpty(),
                         totalChars = totalChars,
                         addedAt = now,
                         lastReadAt = now,
-                        entriesJson = json.encodeToString(inspection.imageEntries),
+                        entriesJson = json.encodeToString(entries),
                     )
                 val volumeId = db.volumeDao().insertVolume(volume)
                 if (pageEntities.isNotEmpty()) {

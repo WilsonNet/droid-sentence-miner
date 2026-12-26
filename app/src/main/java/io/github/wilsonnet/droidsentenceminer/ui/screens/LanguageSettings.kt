@@ -42,6 +42,7 @@ internal object LanguageSettings {
             WordAudioSource.JISHO to "Jisho",
             WordAudioSource.WIKTIONARY to "Wiktionary recordings",
             WordAudioSource.LINGUA_LIBRE to "Lingua Libre",
+            WordAudioSource.KOREANCLASS101 to "KoreanClass101",
             WordAudioSource.WIKTIONARY_PAGE to "the word's LANGUAGE Wiktionary page",
         )
 
@@ -65,6 +66,26 @@ internal object LanguageSettings {
         return "Tried before the online sources, after Advanced → Local audio. $fields are replaced."
     }
 
+    /** What reads the screen before the OCR pack is installed, for the pack's row in Settings. */
+    fun withoutPack(language: LanguageModule): String {
+        val isUnreadable = language.isPackRequired
+        return if (isUnreadable) {
+            "Required: without it ${language.displayName} text on the screen can't be read."
+        } else {
+            "Until then the built-in ML Kit reader is used."
+        }
+    }
+
+    /** Which OCR engine reads a language without meikiocr, and what installing its pack changes. */
+    fun ocrEngineText(language: LanguageModule): String {
+        val name = language.displayName
+        return when {
+            language.isPackRequired -> "$name is read by its language pack's PaddleOCR models only (Language above)."
+            language.pack != null -> "$name is read by its language pack once installed (Language above), by ML Kit until then."
+            else -> "$name is read by ML Kit."
+        }
+    }
+
     /**
      * Whether ML Kit reads this language's screen text (its options apply): Japanese with the
      * ML Kit engine or without the meikiocr models, other languages until their OCR pack is installed.
@@ -74,6 +95,7 @@ internal object LanguageSettings {
         return when {
             language.supportsMeikiOcr -> engine != DsmPrefs.ENGINE_MEIKI || !isMeikiInstalled
             pack == null -> true
+            language.isPackRequired -> false
             else -> LanguagePacks.installedVersion(context, pack.language) < pack.version
         }
     }

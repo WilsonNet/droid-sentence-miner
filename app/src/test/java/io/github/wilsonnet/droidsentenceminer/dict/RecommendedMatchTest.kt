@@ -25,6 +25,19 @@ class RecommendedMatchTest {
     }
 
     @Test
+    fun `Korean titles that contain each other match one dictionary each`() {
+        assertEquals(listOf("krdict-en"), matching("KRDICT EN"))
+        assertEquals(listOf("krdict-ko"), matching("KRDICT"))
+        assertEquals(listOf("stdict-ko"), matching("STDICT"))
+        assertEquals(listOf("opendict-ko"), matching("OPENDICT"))
+        assertEquals(listOf("ko-pronunciation"), matching("Korean Pronunciation"))
+        assertEquals(listOf("ko-freq-cc100"), matching("CC100-Korean"))
+        assertEquals(listOf("ko-freq-subtitles"), matching("Frequency (subtitles)"))
+        assertEquals(listOf("wty-ko-en"), matching("wty-ko-en"))
+        assertEquals(listOf("wty-ko-en-ipa"), matching("wty-ko-en-ipa"))
+    }
+
+    @Test
     fun `every recommended dictionary has a description`() {
         val missing = RecommendedDictionaries.ALL.filter { it.description.isBlank() }
         assertTrue("missing descriptions: ${missing.map { it.id }}", missing.isEmpty())

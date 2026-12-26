@@ -4,7 +4,7 @@
 
 Everything the app does, in detail. The short version is in the [README](../README.md).
 
-- **Study language** — Japanese (the main focus), English, German or French, picked on first launch and in
+- **Study language** — Japanese (the main focus), English, German, French or Korean, picked on first launch and in
   *Settings → Language*. Lookups, OCR clean-up, recommended dictionaries and the Dictionaries page
   follow it; only that language downloads dictionaries and models (other languages' dictionaries
   stay installed, hidden and unused). A lookup that finds nothing names the language it searched,
@@ -35,6 +35,14 @@ Everything the app does, in detail. The short version is in the [README](../READ
   hyphens kept before inverted pronouns (*dit-il*). Word audio: the files on the word's French
   Wiktionary page (`Fr-chat.ogg`, Lingua Libre speakers), then a Lingua Libre search. Gender field:
   un/une. OCR pack: the English one (reads every French letter, œ, « »).
+  Korean: every length of a spaced phrase is tried, then whole following phrases, so compounds, idioms (*눈이 높다*) and nouns with
+  particles all open; Yomitan's ending rules plus particles, the copula, honorifics, contractions and
+  irregular stems are undone and named in the popup; a word's Hangul and Hanja rows are one entry with
+  the Hanja in the headword; ambiguous forms are ordered by word frequency. Pronunciation is shown in
+  Hangul for the dictionary form and for the form in the text (`KoreanPronunciation`: linking,
+  nasalization, tensing, aspiration, palatalization, ㄹ rules). Word audio: KoreanClass101, then
+  Wiktionary, then Lingua Libre. The 21 MB OCR pack is required, since ML Kit's bundled model has no
+  Hangul.
   German lookup options (*Settings → German lookups*, on by default): separable verbs joined when
   the clause ends in their particle (*Ich stehe früh auf* → aufstehen; *auf dem Tisch* is left
   alone) and unknown compounds split into known parts (*Fensterputzmittel* → Fenster + Putzmittel).
@@ -48,7 +56,7 @@ Everything the app does, in detail. The short version is in the [README](../READ
   Miner (English)* (IPA instead of Reading, no pitch graph), *Droid Sentence Miner (German)*
   (Gender — the noun's article der/die/das from Wiktionary's gender tags — and IPA), *Droid
   Sentence Miner (French)* (Gender un/une, IPA), in decks *Droid Sentence Miner::English* /
-  *::German* / *::French*. Other note types match the new contents by name
+  *::German* / *::French* / *::Korean* (Hanja, and the Hangul pronunciation in IPA). Other note types match the new contents by name
   (*IPA*/*Pronunciation*, *Gender*/*Article*; a *Reading* field takes the IPA).
 - **Leaving contents out** — set a field to *Nothing* in *Settings → Anki → Fields* (the mapping
   is per note type): a content no field receives isn't fetched at all (no word-audio request, no
@@ -101,7 +109,7 @@ Everything the app does, in detail. The short version is in the [README](../READ
   on-device *Manga OCR* (download once in *Reader settings*, 34 MB: PP-OCRv6_manga lines grouped
   into bubbles by a speech-bubble detector; offline, ~0.4–1 s/page, about as accurate as a desktop
   mokuro run) — until it is downloaded *Auto* uses Google Lens (like Manatan) with offline fallback
-  to upscaled ML Kit (Japanese) or the downloaded PaddleOCR pack (English/German/French). Furigana, noise
+  to upscaled ML Kit (Japanese) or the downloaded PaddleOCR pack (English/German/French/Korean). Furigana, noise
   and edge page numbers are filtered out; Lens pages are grouped by the same bubble detector when it
   is installed (else Manatan's Union-Find merge, `MangaOcrGrouping`). Reader settings let you pick
   *Auto* / *Manga OCR* / *Google Lens* / *ML Kit*, download or remove the models, toggle
@@ -109,7 +117,8 @@ Everything the app does, in detail. The short version is in the [README](../READ
   shelf menu with live `OCR X/Y` progress; pages read by another engine are redone, hand edits and
   mokuro pages kept). Desktop `mokuro volume.cbz` writes a `volume.mokuro` that imports alongside the
   `.cbz` — still the most accurate option (89 vs 84–88 of 99 bubbles). Inside the reader: Single-page, Double-page spread (with
-  *Cover page offset*), and Vertical-scroll modes; RTL / LTR direction; *Clear*, *Paper*,
+  *Cover page offset*), and Vertical-scroll modes (tall webtoon images
+  are cut into strips at calm rows, `PageStrips`, and scroll seamlessly by default); RTL / LTR direction; *Clear*, *Paper*,
   *Ink*, and *Off* text overlays, picked in the *Text* sheet (top bar text button: style tiles,
   lettering, sound effects, *Edit boxes*, *Re-read page*; it opens half-way, so the page shows each
   change live) with optional box outlines (Clear);
@@ -192,9 +201,9 @@ Everything the app does, in detail. The short version is in the [README](../READ
   - Results are filtered to the episode, and `.zip` archives are unpacked.
   - The key is stored encrypted, under *Settings → Jimaku* or inline in the sheet.
 - **Public library** — under *Books*, a curated shelf of public-domain books written in the
-  study language (originals only), in five levels with a JLPT/CEFR hint: Starter (picture books,
+  study language (originals only), in five levels with a JLPT/CEFR/TOPIK hint: Starter (picture books,
   fables) → Easy → Intermediate → Advanced → Expert. Japanese 141 books (Aozora Bunko), English 135
-  (Project Gutenberg), German 138 and French 150 (Gutenberg + Wikisource). *Get* downloads the book,
+  (Project Gutenberg), German 138 and French 150 (Gutenberg + Wikisource), Korean 148 (Wikisource). *Get* downloads the book,
   converts it to EPUB (Aozora XHTML with ruby, gaiji and chapters; Wikisource pages and subpages)
   and imports it into the ebook library: 0.1–3 s for most books on the Xiaomi Pad 7, ~7 s for a
   seven-chapter Wikisource novel. Pick of the day, author pages (bio, works easiest first, masters

@@ -13,9 +13,10 @@ Step by step from a fresh install. The website has the same flow with screenshot
 
 ## Setup and daily use
 
-0. **Language** — the first launch asks what you are learning: Japanese (default), English, German
-   or French. Change it later in *Settings → Language*, where the other languages also offer their
-   OCR pack (23 MB). They install their Wiktionary dictionary and its IPA companion under *Settings →
+0. **Language** — the first launch asks what you are learning: Japanese (default), English, German,
+   French or Korean. Change it later in *Settings → Language*, where the other languages also offer their
+   OCR pack (21–23 MB; Korean needs it, because the built-in reader has no Hangul). They install their
+   main dictionary and its pronunciation companion under *Settings →
    Dictionaries* ([which ones](dictionaries.md)); the steps below are the same. A lookup that finds
    nothing names the language it searched and offers to switch when the word is in another
    language's script.

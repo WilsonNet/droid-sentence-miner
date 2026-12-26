@@ -18,6 +18,7 @@ class IpaTest {
     fun `sniffs a dictionary's language from its first bank`() {
         assertEquals("ja", YomitanIndexParser.languageOfSample("""[["食べる","たべる","v1","v1",0,["to eat"]],""".repeat(5)))
         assertEquals("en", YomitanIndexParser.languageOfSample("""[["software","","n","n",0,["computer programs"]],""".repeat(10)))
+        assertEquals("ko", YomitanIndexParser.languageOfSample("""[["먹다","","v","v",0,["to eat"]],""".repeat(5)))
         assertEquals(null, YomitanIndexParser.languageOfSample("[[1,2,3]]"))
     }
 }

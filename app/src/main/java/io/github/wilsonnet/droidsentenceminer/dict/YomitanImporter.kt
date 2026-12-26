@@ -2,6 +2,7 @@ package io.github.wilsonnet.droidsentenceminer.dict
 
 import android.content.Context
 import android.net.Uri
+import io.github.wilsonnet.droidsentenceminer.lang.Languages
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -429,13 +430,22 @@ class YomitanImporter(
 
 /** Parses Yomitan index.json. Kept separate so it can be unit tested on the JVM. */
 object YomitanIndexParser {
+    private const val MIN_JAPANESE = 20
+    private const val MIN_LATIN = 200
 
     /** See `YomitanImporter.sniffLanguage`: headwords' script decides, Japanese wins ties. */
     fun languageOfSample(sample: String): String? {
         val japanese = sample.count { TermLookup.isKana(it) || TermLookup.isKanji(it) }
-        if (japanese >= 20) return "ja"
+        val korean = Languages.byCode("ko")
         val latin = sample.count { it in 'a'..'z' || it in 'A'..'Z' }
-        return if (latin >= 200) "en" else null
+        val language =
+            when {
+                sample.count(korean::isTargetChar) > japanese -> korean.code
+                japanese >= MIN_JAPANESE -> "ja"
+                latin >= MIN_LATIN -> "en"
+                else -> null
+            }
+        return language
     }
     private val json = Json { ignoreUnknownKeys = true }
 

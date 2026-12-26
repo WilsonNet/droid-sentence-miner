@@ -4,6 +4,7 @@ import io.github.wilsonnet.droidsentenceminer.lang.de.GermanLanguage
 import io.github.wilsonnet.droidsentenceminer.lang.en.EnglishLanguage
 import io.github.wilsonnet.droidsentenceminer.lang.fr.FrenchLanguage
 import io.github.wilsonnet.droidsentenceminer.lang.ja.JapaneseLanguage
+import io.github.wilsonnet.droidsentenceminer.lang.ko.KoreanLanguage
 import io.github.wilsonnet.droidsentenceminer.library.LibraryProfile
 
 /**
@@ -70,6 +71,18 @@ interface LanguageModule {
 
     /** Anki: whether nouns have a grammatical gender worth its own card field (German der/die/das). */
     val hasNounGender: Boolean get() = false
+
+    /** Anki: whether words can have a Hanja spelling worth its own card field (Korean 학교 學校). */
+    val hasHanja: Boolean get() = false
+
+    /** Whether [pack] is the only on-device reader of this script: the built-in one (Latin, Japanese) can't read it. */
+    val isPackRequired: Boolean get() = false
+
+    /**
+     * Whether every letter fills its row (Hangul), so rows of one speech bubble nearly touch. Latin
+     * rows look farther apart: capitals leave out the space for descenders.
+     */
+    val hasSquareLetters: Boolean get() = false
 
     /** This language's word-audio sources, tried in order; no other source is ever queried. */
     val wordAudioSources: List<WordAudioSource> get() = emptyList()
@@ -144,6 +157,13 @@ interface LanguageModule {
     fun clauseForms(word: String, sentence: String): List<String> = emptyList()
 
     /**
+     * [word] spelled the way it is said, for languages whose dictionaries give pronunciation in
+     * their own script (Korean 국물 → 궁물); null for the others. [isDictionaryForm]: a headword, not
+     * a form met in a text.
+     */
+    fun respell(word: String, isDictionaryForm: Boolean): String? = null
+
+    /**
      * Ways to cut [word] into a modifier and a head for [LookupFeature.SPLIT_COMPOUNDS], most likely
      * first (the longest head first; linking letters such as German -s- dropped). Empty by default.
      */
@@ -153,7 +173,8 @@ interface LanguageModule {
 /** The registry and the language the user studies. */
 object Languages {
     /** Every study language, in picker order. */
-    val ALL: List<LanguageModule> = listOf(JapaneseLanguage, EnglishLanguage, GermanLanguage, FrenchLanguage)
+    val ALL: List<LanguageModule> =
+        listOf(JapaneseLanguage, EnglishLanguage, GermanLanguage, FrenchLanguage, KoreanLanguage)
 
     const val DEFAULT_CODE = "ja"
 

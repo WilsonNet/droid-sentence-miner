@@ -20,7 +20,10 @@ object CardTemplates {
     fun front(fields: List<String>): String {
         if (fields == CardFields.ORDER) return Templates.FRONT
         val gender = if (CardFields.GENDER in fields) GENDER_SPAN else ""
-        val pronunciation = listOf(CardFields.READING, CardFields.IPA, CardFields.WORD_AUDIO).filter { it in fields }
+        val pronunciation =
+            listOf(CardFields.READING, CardFields.IPA, CardFields.HANJA, CardFields.WORD_AUDIO).filter {
+                it in fields
+            }
         val lines = mutableListOf("", div(cssClass = "expression", content = gender + "{{Expression}}"))
         val placeholders = pronunciation.joinToString(" ") { "{{$it}}" }
         if (pronunciation.isNotEmpty()) lines += div(cssClass = "reading", content = placeholders)

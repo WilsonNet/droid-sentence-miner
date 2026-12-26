@@ -514,8 +514,12 @@ private fun ocrStepCopy(
             val hasError = activePack?.error != null
             val action = if (hasError) "Retry download ($sizeMb MB)" else "Download ${language.displayName} OCR ($sizeMb MB)"
             val desc =
-                "One-time $sizeMb MB download (PaddleOCR). Much higher precision on subtitles, accents and game text " +
-                    "than the built-in fallback."
+                if (language.isPackRequired) {
+                    "One-time $sizeMb MB download (PaddleOCR). Needed to read ${language.displayName} from the screen."
+                } else {
+                    "One-time $sizeMb MB download (PaddleOCR). Much higher precision on subtitles, accents and game text " +
+                        "than the built-in fallback."
+                }
             StepCopy(
                 title = "Download ${language.displayName} OCR model",
                 doneSummary = "PaddleOCR active for ${language.displayName}",

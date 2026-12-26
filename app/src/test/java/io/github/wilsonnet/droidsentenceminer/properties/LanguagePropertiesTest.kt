@@ -2,6 +2,7 @@ package io.github.wilsonnet.droidsentenceminer.properties
 
 import io.github.wilsonnet.droidsentenceminer.lang.LanguageModule
 import io.github.wilsonnet.droidsentenceminer.lang.Languages
+import io.github.wilsonnet.droidsentenceminer.lang.ko.KoreanLanguage
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.element
@@ -23,7 +24,7 @@ class LanguagePropertiesTest {
     private val words =
         listOf(
             "Hund", "Mädchen", "gehen", "Straße", "E-Mail", "look", "up", "dogs'", "it’s", "running",
-            "日本語", "食べる", "ない", "カタカナ", "123", "ÄÖÜ", "x",
+            "日本語", "한국어", "먹었어요", "食べる", "ない", "カタカナ", "123", "ÄÖÜ", "x",
         )
     private val separators = listOf(" ", "  ", "-", ", ", ". ", "\n", "!", "„", "“", "　")
     private val pieces = Arb.list(gen = Arb.element(words + separators), range = 1..12)
@@ -57,10 +58,18 @@ class LanguagePropertiesTest {
         }
     }
 
+    // Korean glues several words into one spaced phrase, so it also starts inside them.
     @Test
     fun `spaced languages only start candidates at word starts`() {
         runTest {
-            checkAll(Arb.element(Languages.ALL.filter { it.usesSpaces }), texts) { language, text ->
+            checkAll(
+                Arb.element(
+                    Languages.ALL.filter {
+                        it.usesSpaces && it != KoreanLanguage
+                    },
+                ),
+                texts,
+            ) { language, text ->
                 for (position in 1 until text.length) {
                     val isMidWord = text[position - 1].isLetterOrDigit() && text[position].isLetterOrDigit()
                     if (isMidWord) assertTrue(lengthsAt(language = language, text = text, position = position).isEmpty())

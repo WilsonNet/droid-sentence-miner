@@ -4,6 +4,7 @@ import de from "../../../app/src/main/assets/library/de.json" with { type: "json
 import en from "../../../app/src/main/assets/library/en.json" with { type: "json" };
 import fr from "../../../app/src/main/assets/library/fr.json" with { type: "json" };
 import ja from "../../../app/src/main/assets/library/ja.json" with { type: "json" };
+import ko from "../../../app/src/main/assets/library/ko.json" with { type: "json" };
 
 interface CatalogAuthor {
   id: string;
@@ -26,6 +27,7 @@ interface Catalog {
 }
 
 const CEFR = ["A2", "B1", "B2", "C1", "C2"] as const;
+const TOPIK = ["TOPIK 2", "TOPIK 3", "TOPIK 4", "TOPIK 5", "TOPIK 6"] as const;
 const SOURCE_NAMES: Readonly<Record<string, string>> = {
   aozora: "Aozora Bunko",
   gutenberg: "Project Gutenberg",
@@ -116,6 +118,7 @@ export const libraryLanguages: readonly LibraryLanguage[] = [
   summarize("en", "English", CEFR, en),
   summarize("de", "German", CEFR, de),
   summarize("fr", "French", CEFR, fr),
+  summarize("ko", "Korean", TOPIK, ko),
 ];
 
 export const libraryBookCount = libraryLanguages.reduce((sum, language) => sum + language.books, 0);

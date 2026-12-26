@@ -43,6 +43,24 @@ enum class LookupFeature {
      * German "Fensterputzmittel" → Fenster + Putzmittel), the head (last part) first.
      */
     SPLIT_COMPOUNDS,
+
+    /**
+     * Rows listed under a word's Hanja (價格, reading 가격) become the Hangul headword with the Hanja
+     * beside it, so homographs with different Hanja (사과 沙果 / 謝過) are separate entries.
+     */
+    HANJA_HEADWORDS,
+
+    /**
+     * Follow "form of" entries only when nothing else was found, and leave them out otherwise. For a
+     * language whose own rules undo every ending, Wiktionary's pointers add dialect and Hanja spellings.
+     */
+    FORM_OF_FALLBACK,
+
+    /**
+     * Rank a common word above a rare exact match: with particles glued to nouns, 배가 is far more often
+     * 배 (stomach) + 가 than 배가 (doubling). An exact match still wins over one up to ten times as common.
+     */
+    FREQUENCY_FIRST,
     ;
 
     /** Default selections. */

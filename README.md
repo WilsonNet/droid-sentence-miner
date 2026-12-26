@@ -2,8 +2,8 @@
 
 A native Android sentence miner for Japanese immersion: OCR text from any app with a floating
 popup, look words up with Yomitan dictionaries, and mine them into Anki — plus the game's voice
-line as sentence audio. Japanese is the focus; English, German and French are supported too, and other languages can
-be added as modules that download nothing unless you study them.
+line as sentence audio. Japanese is the focus; English, German, French and
+Korean are supported too, and other languages can be added as modules that download nothing unless you study them.
 
 Inspired by [GameSentenceMiner](https://github.com/bpwhelan/GameSentenceMiner), rebuilt for Android
 with [Yomitan](https://github.com/yomidevs/yomitan) dictionary compatibility.
@@ -91,8 +91,8 @@ with AI upscaling (right). Pages: *Black Jack ni Yoroshiku* by Shuho Sato (free 
   > **Not into AI? It stays off.** AI is opt-in: until you switch it on (Home or *Settings → AI
   > explanations*) there is no AI button anywhere and nothing is sent. Nothing else in the app needs it.
 - **Multilingual, Japanese first** — pick the language you study on first launch: Japanese
-  (main focus), English, German or French (Wiktionary dictionaries, inflections, IPA, noun genders on
-  cards, optional PaddleOCR pack); each language has its own Anki deck, note type and card
+  (main focus), English, German, French or Korean (one-tap dictionaries, inflections, IPA or Hangul
+  pronunciation, noun genders and Hanja on cards, a PaddleOCR pack); each language has its own Anki deck, note type and card
   contents ([dictionaries per language](docs/dictionaries.md)).
   Only that language's dictionaries and models are downloaded. New languages are small modules
   ([how](.opencode/skills/dsm-language/SKILL.md)).
@@ -200,6 +200,14 @@ This project stands on the shoulders of these projects — thank you:
   **[wty / wiktionary-to-yomitan](https://github.com/yomidevs/wiktionary-to-yomitan)** (CC BY-SA) —
   the one-click English dictionaries and IPA; English word audio comes from Wiktionary's recordings
   on [Wikimedia Commons](https://commons.wikimedia.org/) (the same source Yomitan uses).
+- **[yomitan-ko-dic](https://github.com/Lyroxide/yomitan-ko-dic)** by Lyroxide — the one-click Korean
+  dictionaries: the National Institute of Korean Language's 한국어기초사전, 표준국어대사전 and 우리말샘
+  (CC BY-SA 2.0 KR), pronunciations and the CC100 frequency list.
+  **[Kkul](https://github.com/saisan456/Kkul)** — the subtitle frequency list (CC BY-SA 4.0).
+  **[Yomitan](https://github.com/yomidevs/yomitan)**'s Korean transforms (GPL-3.0) are the base of the
+  Korean deinflector and its test table.
+- **[korean-ppocrv6-small-rec](https://huggingface.co/Beeam9/korean-ppocrv6-small-rec)** by Beeam9
+  (Apache-2.0) — the Korean recognizer in the Korean OCR pack (`lang-ko-1`).
 - **[ML Kit](https://developers.google.com/ml-kit)** (Google) — on-device Japanese text recognition (alternative engine).
 - **[AnkiDroid](https://github.com/ankidroid/Anki-Android)** (GPL-3.0) — the AnkiDroid API used for
   card creation.

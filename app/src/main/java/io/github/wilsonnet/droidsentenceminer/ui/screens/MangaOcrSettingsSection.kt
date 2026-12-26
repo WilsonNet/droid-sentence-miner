@@ -87,11 +87,16 @@ private fun engineTitle(mode: MangaOcrMode, hasMangaModels: Boolean): String {
     return title
 }
 
+private fun offlineHint(): String {
+    val isPackOnly = Languages.current.isPackRequired
+    return if (isPackOnly) "On-device: needs the language's OCR pack" else "On-device: the language's OCR pack when installed, else ML Kit"
+}
+
 private fun engineHint(mode: MangaOcrMode, isInstalled: Boolean, hasMangaModels: Boolean): String {
     val hint =
         when {
             !hasMangaModels && mode == MangaOcrMode.AUTO -> "Google Lens, the offline reader without internet"
-            !hasMangaModels && mode == MangaOcrMode.MLKIT -> "On-device: the language's OCR pack when installed, else ML Kit"
+            !hasMangaModels && mode == MangaOcrMode.MLKIT -> offlineHint()
             mode == MangaOcrMode.AUTO && isInstalled -> "Manga OCR on this device"
             mode == MangaOcrMode.AUTO -> "Google Lens until the models below are downloaded"
             mode == MangaOcrMode.LOCAL -> "On-device and offline, best for Japanese manga"

@@ -194,7 +194,9 @@ def resolve_wikisource(book, lang):
 
 # Same rules as the app's Wikisource source (library/sources/Wikisource.kt, WikisourceHtml.kt).
 WS_DROPPED = {"ws-noexport", "noprint", "headertemplate", "footertemplate", "mw-cite-backlink",
-              "PageNumber", "pagenum", "reference"}
+              "PageNumber", "pagenum", "reference", "toc", "licenseContainer", "licensetpl"}
+# Korean pages end in a licence section; its box is dropped by class, its heading here.
+WS_LICENCE = re.compile(r"<h2\b[^>]*>\s*(?:라이선스|저작권)\s*</h2>")
 WS_OPEN = re.compile(r'<(div|span|sup|table|p|ul|ol|li)\b[^>]*\bclass="([^"]*)"[^>]*>')
 
 
@@ -219,7 +221,7 @@ def ws_drop(html):
 
 def ws_text(page):
     page = re.sub(r"<(style|script)\b.*?</\1>", "", page, flags=re.S)
-    return html.unescape(re.sub(r"<[^>]+>", " ", ws_drop(page)))
+    return html.unescape(re.sub(r"<[^>]+>", " ", WS_LICENCE.sub("", ws_drop(page))))
 
 
 def ws_subpages(html, page):
@@ -261,11 +263,17 @@ def wikisource_text(info, lang, cache):
 WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?", re.U)
 
 
+def is_common(word, lang, common):
+    if lang == "ko":  # Particles and endings are glued on, and the list has stems: 학교에서 counts by 학교.
+        return any(word[:end] in common for end in range(len(word), 1, -1)) or len(word) == 1 and word in common
+    return word in common or word.split("'")[-1] in common or word.split("’")[-1] in common
+
+
 def measure_spaced(text, lang, common):
     words = WORD.findall(text)
     lowered = [w.lower() for w in words]
     sentences = [s for s in re.split(r"[.!?…]+[\"'»”)]?\s", text) if WORD.search(s)]
-    covered = sum(1 for w in lowered if w in common or w.split("'")[-1] in common or w.split("’")[-1] in common)
+    covered = sum(is_common(w, lang, common) for w in lowered)
     return {
         "words": len(words),
         "sentenceLength": round(len(words) / max(len(sentences), 1), 1),
@@ -275,6 +283,8 @@ def measure_spaced(text, lang, common):
 
 def suggest_level(lang, m):
     """A first guess from the numbers alone; the seed's level (reviewed by readers) wins."""
+    if lang == "ko":  # No cuts yet: the report only shows the numbers.
+        return None, None
     if lang == "ja":
         score = m["hardKanjiShare"] * 6 + m["kanjiShare"] * 6 + m["sentenceLength"] / 30
         score += 1.2 if m["oldKana"] else 0
@@ -337,10 +347,11 @@ def main():
         out["sourceId"] = info["sourceId"]
         if source == "aozora":
             out["url"] = info["url"]
-        out["metrics"] = metrics
+        # Hangul words carry their particles and endings, so a share of common words would read as far too hard.
+        out["metrics"] = {k: v for k, v in metrics.items() if args.lang != "ko" or k != "coverage"}
         books.append(out)
         if args.report:
-            mark = "" if guess == book["level"] else f"  (measured {guess}, score {score})"
+            mark = "" if guess in (None, book["level"]) else f"  (measured {guess}, score {score})"
             where = info.get("gutenbergTitle") or info.get("aozoraTitle") or ""
             print(f"{book['level']} {book['id']:22} {where[:40]:40} {json.dumps(metrics, ensure_ascii=False)}{mark}")
 

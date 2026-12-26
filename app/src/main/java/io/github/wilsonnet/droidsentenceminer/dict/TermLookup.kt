@@ -234,12 +234,8 @@ class TermLookup(
                 position++
                 continue
             }
-            words += ScannedWord(
-                text = surface,
-                start = position,
-                end = position + chosenLength,
-                results = rankTerms(surface, terms),
-            )
+            val ranked = rankTerms(surface, withHanja(surface = surface, terms = terms))
+            words += ScannedWord(text = surface, start = position, end = position + chosenLength, results = ranked)
             position += chosenLength
         }
         return words
@@ -371,7 +367,8 @@ class TermLookup(
             }
         }
         val bodies = queryBodies(matches.map { it.head.id })
-        val results = matches.map { it.head.toResult(it.dict, bodies[it.head.id], it.form, it.reasons) }
+        val rows = matches.map { it.head.toResult(it.dict, bodies[it.head.id], it.form, it.reasons) }
+        val results = withHanja(surface = word, terms = rows)
 
         val metaForms = (formConditions.keys + results.map { it.expression }).distinct()
         val frequencies = lookupTermMeta(metaForms, dicts)
@@ -383,6 +380,7 @@ class TermLookup(
                 frequencies = frequencies,
                 tagCategories = tags,
                 isSeparateHomographs = hasFeature(LookupFeature.SEPARATE_HOMOGRAPHS),
+                isFrequencyFirst = hasFeature(LookupFeature.FREQUENCY_FIRST),
             )
         val kanji = knownKanji(text = word + ranked.joinToString("") { it.expression }, dicts = dicts)
 
@@ -394,6 +392,10 @@ class TermLookup(
             deinflection = deinflectionReasons.filter { it.isNotBlank() },
         )
     }
+
+    // Hanja rows folded into their Hangul headword, for languages that ask for it.
+    private fun withHanja(surface: String, terms: List<TermResult>): List<TermResult> =
+        if (hasFeature(LookupFeature.HANJA_HEADWORDS)) HanjaHeadwords.merge(surface = surface, terms = terms) else terms
 
     private class HeadMatch(val head: TermHead, val dict: DictionaryEntity, val form: String, val reasons: List<String>)
 

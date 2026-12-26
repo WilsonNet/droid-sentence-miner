@@ -1,5 +1,7 @@
 package io.github.wilsonnet.droidsentenceminer.dict
 
+import kotlin.math.log10
+
 /**
  * Yomitan-aligned ranking for lookup and scan results.
  *
@@ -12,6 +14,9 @@ package io.github.wilsonnet.droidsentenceminer.dict
  * 4. Secondary frequency dictionaries in priority order,
  * 5. Exact expression / case-insensitive expression / reading match,
  * 6. Highest-priority dictionary containing the headword, then per-dictionary term scores.
+ *
+ * With `isFrequencyFirst` ([io.github.wilsonnet.droidsentenceminer.lang.LookupFeature.FREQUENCY_FIRST]) a word's
+ * commonness and its deinflection are weighed together ([likelihood]) before all of these.
  */
 internal object TermRanker {
     private const val FREQ_MODE = "freq"
@@ -24,6 +29,10 @@ internal object TermRanker {
     private const val TIER_NEUTRAL = 0
     private const val TIER_ARCHAISM = -1
 
+    private const val UNLISTED_LOG_RANK = 6.0
+    private const val DEINFLECTED_COST = 1.0
+    private const val STEP_COST = 0.2
+
     private data class GroupKey(val expression: String, val readingKey: String, val reasons: List<String>)
 
     private data class RankContext(
@@ -33,9 +42,11 @@ internal object TermRanker {
         val secondaryFreqDicts: List<String>,
         val allDictPriorities: List<Int>,
         val tagCategories: Map<Long, Map<String, String>>,
+        val isFrequencyFirst: Boolean,
     )
 
     private data class RankedGroup(
+        val likelihood: Double,
         val deinflectionDepth: Int,
         val primaryFreq: Long,
         val tagTier: Int,
@@ -56,6 +67,7 @@ internal object TermRanker {
         frequencies: List<TermMetaResult>,
         tagCategories: Map<Long, Map<String, String>>,
         isSeparateHomographs: Boolean,
+        isFrequencyFirst: Boolean = false,
     ): List<TermResult> {
         if (terms.size <= 1) return terms
         val deduped =
@@ -85,6 +97,7 @@ internal object TermRanker {
                 secondaryFreqDicts = freqDicts.drop(1),
                 allDictPriorities = allDictPriorities,
                 tagCategories = tagCategories,
+                isFrequencyFirst = isFrequencyFirst,
             )
         val grouped =
             deduped.groupBy { term ->
@@ -112,9 +125,12 @@ internal object TermRanker {
             context.secondaryFreqDicts.map { dict ->
                 dictSortValue(headwordFreqs = headwordFreqs, dictionary = dict)
             }
+        val primaryFreq = dictSortValue(headwordFreqs = headwordFreqs, dictionary = context.primaryFreqDict)
+        val depth = sample.deinflectionReasons.size
         return RankedGroup(
-            deinflectionDepth = sample.deinflectionReasons.size,
-            primaryFreq = dictSortValue(headwordFreqs = headwordFreqs, dictionary = context.primaryFreqDict),
+            likelihood = if (context.isFrequencyFirst) likelihood(ranks = listOf(primaryFreq) + secondaryFreqs, depth = depth) else 0.0,
+            deinflectionDepth = depth,
+            primaryFreq = primaryFreq,
             tagTier = computeTagTier(groupTerms = sortedTerms, tagCategories = context.tagCategories),
             secondaryFreqs = secondaryFreqs,
             isExactExpression = sample.expression == context.surface,
@@ -125,6 +141,14 @@ internal object TermRanker {
             termCount = sortedTerms.size,
             terms = sortedTerms,
         )
+    }
+
+    // Smaller is likelier: the order of magnitude of the first known rank, plus what undoing endings costs.
+    private fun likelihood(ranks: List<Long>, depth: Int): Double {
+        val rank = ranks.firstOrNull { it in 1 until Long.MAX_VALUE }
+        val logRank = rank?.let { log10(it.toDouble()) } ?: UNLISTED_LOG_RANK
+        val cost = if (depth == 0) 0.0 else DEINFLECTED_COST + depth * STEP_COST
+        return logRank + cost
     }
 
     // Popular/frequent tags outrank neutral forms, which outrank archaic/rare forms.
@@ -188,6 +212,7 @@ internal object TermRanker {
     private fun compareGroups(first: RankedGroup, second: RankedGroup): Int {
         val primary =
             listOf(
+                first.likelihood.compareTo(second.likelihood),
                 first.deinflectionDepth.compareTo(second.deinflectionDepth),
                 first.primaryFreq.compareTo(second.primaryFreq),
                 second.tagTier.compareTo(first.tagTier),

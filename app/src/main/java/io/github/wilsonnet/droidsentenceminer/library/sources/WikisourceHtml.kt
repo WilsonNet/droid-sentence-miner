@@ -9,7 +9,13 @@ import java.net.URLDecoder
  */
 internal object WikisourceHtml {
     private val DROPPED_CLASSES =
-        listOf("ws-noexport", "noprint", "headertemplate", "footertemplate", "mw-cite-backlink", "PageNumber", "pagenum", "reference")
+        listOf(
+            "ws-noexport", "noprint", "headertemplate", "footertemplate", "mw-cite-backlink", "PageNumber", "pagenum", "reference",
+            "toc", "licenseContainer", "licensetpl",
+        )
+
+    // Korean pages end in a licence section: its box goes by class, its heading here.
+    private val LICENCE_HEADING = Regex("""<h2\b[^>]*>\s*(?:라이선스|저작권)\s*</h2>""")
     private val OPEN_TAG = Regex("""<(div|span|sup|table|p|ul|ol|li)\b[^>]*\bclass="([^"]*)"[^>]*>""")
     private val COMMENT = Regex("""<!--.*?-->""", RegexOption.DOT_MATCHES_ALL)
     private val STYLE = Regex("""<(style|script)\b.*?</\1>""", RegexOption.DOT_MATCHES_ALL)
@@ -31,7 +37,7 @@ internal object WikisourceHtml {
         val bare = COMMENT.replace(input = html, replacement = "")
         var text = STYLE.replace(input = bare, replacement = "")
         text = LINK_TAG.replace(input = text, replacement = "")
-        text = dropClasses(text)
+        text = LICENCE_HEADING.replace(input = dropClasses(text), replacement = "")
         text = IMAGE.replace(input = text, replacement = "")
         text = ANCHOR.replace(input = text, replacement = "")
         text = WBR.replace(input = text, replacement = "")

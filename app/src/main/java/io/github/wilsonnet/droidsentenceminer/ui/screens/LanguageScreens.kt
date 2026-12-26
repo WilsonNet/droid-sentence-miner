@@ -50,11 +50,30 @@ import kotlinx.coroutines.launch
 // What each language gets, one line, for the picker. Japanese is the project's main focus.
 @Suppress("MultilineExpressionWrapping") // Legacy expression body; ktlint's wrapping rules disagree on these (dsm-lint skill).
 private fun blurb(language: LanguageModule): String = when (language.code) {
-    "ja" -> "Main focus. Game-trained OCR, pitch accent, word audio, vertical book pages."
-    "en" -> "Wiktionary dictionaries, inflections and phrasal verbs, PaddleOCR (optional ${language.pack?.sizeMb?.toInt()} MB download)."
-    "de" -> "Wiktionary dictionaries with inflected forms, umlaut-aware OCR (optional ${language.pack?.sizeMb?.toInt()} MB download)."
-    "fr" -> "Wiktionary dictionaries with conjugated forms, elision, accent-aware OCR (optional ${language.pack?.sizeMb?.toInt()} MB)."
-    else -> ""
+    "ja" -> {
+        "Main focus. Game-trained OCR, pitch accent, word audio, vertical book pages."
+    }
+
+    "en" -> {
+        "Wiktionary dictionaries, inflections and phrasal verbs, PaddleOCR (optional ${language.pack?.sizeMb?.toInt()} MB download)."
+    }
+
+    "de" -> {
+        "Wiktionary dictionaries with inflected forms, umlaut-aware OCR (optional ${language.pack?.sizeMb?.toInt()} MB download)."
+    }
+
+    "fr" -> {
+        "Wiktionary dictionaries with conjugated forms, elision, accent-aware OCR (optional ${language.pack?.sizeMb?.toInt()} MB)."
+    }
+
+    "ko" -> {
+        "Learner's and monolingual dictionaries, endings and particles undone, Hanja, pronunciation, " +
+            "Korean OCR (${language.pack?.sizeMb?.toInt()} MB download)."
+    }
+
+    else -> {
+        ""
+    }
 }
 
 /**
@@ -190,22 +209,26 @@ fun LanguagePackRow(pack: LanguagePack) {
                 LinearProgressIndicator(progress = { progress / 100f }, modifier = Modifier.fillMaxWidth())
                 Text("Downloading… $progress %", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
             }
-            installed -> Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "Installed · used for ${Languages.byCode(pack.language).displayName} OCR",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f),
-                )
-                TextButton(onClick = { container.removeLanguagePack(pack.language) }) { Text("Remove") }
+
+            installed -> {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "Installed · used for ${Languages.byCode(pack.language).displayName} OCR",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(onClick = { container.removeLanguagePack(pack.language) }) { Text("Remove") }
+                }
             }
+
             else -> {
                 FilledTonalButton(onClick = { container.installLanguagePack(pack) }) {
                     Text(if (state?.error != null) "Retry download (${pack.sizeMb.toInt()} MB)" else "Download (${pack.sizeMb.toInt()} MB)")
                 }
                 Text(
                     state?.error?.let { "Download failed: $it. Check the connection and retry." }
-                        ?: "Until then the built-in ML Kit reader is used.",
+                        ?: LanguageSettings.withoutPack(Languages.byCode(pack.language)),
                     style = MaterialTheme.typography.bodySmall,
                     color = if (state?.error != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 )

@@ -30,4 +30,7 @@ enum class WordAudioSource(
      * the Commons search ranks phrases ("appeler un chat un chat") above the bare word.
      */
     WIKTIONARY_PAGE("wiktionary-page"),
+
+    /** KoreanClass101's dictionary search (the Korean sister of JapanesePod101's). */
+    KOREANCLASS101("koreanclass101"),
 }

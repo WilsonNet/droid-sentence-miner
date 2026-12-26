@@ -276,4 +276,40 @@ class TermRankerTest {
             ranked.map { it.expression to it.glossaryJson },
         )
     }
+
+    // Ranks for [words] as [surface], the common word first; deinflected words are listed with "+".
+    private fun frequencyFirst(surface: String, ranks: Map<String, Long>, vararg words: String): List<String> {
+        val terms =
+            words.map { word ->
+                val reasons = if (word.startsWith("+")) listOf("ending") else emptyList()
+                term(dictId = 1, priority = 0, expression = word.removePrefix("+"), reading = "", reasons = reasons)
+            }
+        val ranked =
+            TermRanker.rank(
+                surface = surface,
+                terms = terms,
+                frequencies =
+                ranks.map { (word, rank) ->
+                    freq(dict = "subs", expression = word, reading = word, value = rank)
+                },
+                tagCategories = emptyMap(),
+                isSeparateHomographs = true,
+                isFrequencyFirst = true,
+            )
+        return ranked.map { it.expression }
+    }
+
+    @Test
+    fun `frequency first puts a common inflected word above a rare exact one`() {
+        assertEquals(listOf("배", "배가"), frequencyFirst(surface = "배가", ranks = mapOf("배" to 700L), "배가", "+배"))
+        val ranks = mapOf("먹다" to 115L, "먹지" to 30_565L)
+        assertEquals(listOf("먹다", "먹지"), frequencyFirst(surface = "먹지", ranks = ranks, "먹지", "+먹다"))
+    }
+
+    @Test
+    fun `frequency first keeps an exact word that is about as common`() {
+        val ranks = mapOf("같이" to 120L, "같다" to 31L)
+        assertEquals(listOf("같이", "같다"), frequencyFirst(surface = "같이", ranks = ranks, "같이", "+같다"))
+        assertEquals(listOf("배가", "배"), frequencyFirst(surface = "배가", ranks = emptyMap(), "+배", "배가"))
+    }
 }

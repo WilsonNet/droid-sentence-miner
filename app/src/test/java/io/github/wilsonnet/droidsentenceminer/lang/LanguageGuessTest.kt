@@ -4,6 +4,7 @@ import io.github.wilsonnet.droidsentenceminer.lang.de.GermanLanguage
 import io.github.wilsonnet.droidsentenceminer.lang.en.EnglishLanguage
 import io.github.wilsonnet.droidsentenceminer.lang.fr.FrenchLanguage
 import io.github.wilsonnet.droidsentenceminer.lang.ja.JapaneseLanguage
+import io.github.wilsonnet.droidsentenceminer.lang.ko.KoreanLanguage
 import io.github.wilsonnet.droidsentenceminer.ui.components.namesOf
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -36,5 +37,12 @@ class LanguageGuessTest {
         assertEquals("Japanese", namesOf(listOf("Japanese")))
         assertEquals("English or German", namesOf(listOf("English", "German")))
         assertEquals("English, German or French", namesOf(listOf("English", "German", "French")))
+    }
+
+    @Test
+    fun `Hangul points at Korean and Korean text at nothing else`() {
+        assertEquals(listOf("ko"), guess(text = "먹었어요", current = JapaneseLanguage))
+        assertEquals(emptyList<String>(), guess(text = "먹었어요", current = KoreanLanguage))
+        assertEquals(listOf("ja"), guess(text = "食べた", current = KoreanLanguage))
     }
 }

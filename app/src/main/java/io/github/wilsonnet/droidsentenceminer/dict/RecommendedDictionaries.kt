@@ -54,9 +54,9 @@ data class DictionaryUpdate(
 )
 
 object RecommendedDictionaries {
-    /** Every one-tap dictionary, all languages; [forLanguage] picks one language's. */
+    // Japanese, English, German and French; Korean ones are in KoreanDictionaries.
     @Suppress("MultilineExpressionWrapping") // Legacy layout; re-indenting the whole list resurfaces its baselined findings.
-    val ALL = listOf(
+    private val CORE = listOf(
         RecommendedDictionary(
             id = "jitendex",
             name = "Jitendex",
@@ -518,6 +518,9 @@ object RecommendedDictionaries {
             installedTitle = "wty-fr-ko",
         ),
     )
+
+    /** Every one-tap dictionary, all languages; [forLanguage] picks one language's. */
+    val ALL: List<RecommendedDictionary> = CORE + KoreanDictionaries.ALL
 
     /** The dictionaries offered for study language [code], recommended ones first. */
     fun forLanguage(code: String): List<RecommendedDictionary> =

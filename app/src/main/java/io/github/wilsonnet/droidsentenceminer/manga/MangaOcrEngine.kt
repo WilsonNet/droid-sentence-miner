@@ -209,6 +209,7 @@ class MangaOcrEngine(
                 pageWidth = prepWidth,
                 pageHeight = prepHeight,
                 language = language,
+                rowGap = MangaOcrGrouping.ROW_GAP_TALL_BOXES,
             )
         return MangaPageOcr(
             imgWidth = prepWidth,
@@ -254,6 +255,7 @@ class MangaOcrEngine(
             pageWidth: Int = 0,
             pageHeight: Int = 0,
             language: LanguageModule = Languages.current,
+            rowGap: Float = MangaOcrGrouping.ROW_GAP,
         ): List<MangaBlock> {
             if (rawBlocks.isEmpty()) return emptyList()
             val grouped =
@@ -263,6 +265,7 @@ class MangaOcrEngine(
                     pageWidth = pageWidth,
                     pageHeight = pageHeight,
                     language = language,
+                    rowGap = rowGap,
                 )
             return grouped.mapNotNull { rawBlock -> buildSingleBlock(rawBlock, language) }
         }

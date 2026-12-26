@@ -31,6 +31,7 @@ object AnkiFieldMapper {
             CardFields.WORD_AUDIO to listOf("wordaudio", "expressionaudio", "vocabaudio", "vocabularyaudio", "termaudio", "audioword"),
             // Languages with IPA instead of a reading: a note type's "Reading" takes the IPA when it has no IPA field.
             CardFields.IPA to listOf("ipa", "pronunciation", "phonetic", "phonetics", "transcription", "reading", "wordreading"),
+            CardFields.HANJA to listOf("hanja", "hanzi", "chinesecharacters", "한자"),
             CardFields.GENDER to listOf("gender", "article", "artikel", "genus"),
             CardFields.AI_EXPLANATION to listOf("aiexplanation", "grammar", "grammarexplanation", "grammarnotes", "ai", "ainotes"),
             // Lapis / Yomitan-style note types: Frequency = {frequencies}, FreqSort = {frequency-harmonic-rank}.
@@ -42,7 +43,7 @@ object AnkiFieldMapper {
     private val sentenceAudioNames = setOf("sentenceaudio", "sentaudio", "audiosentence", "sentencevoice", "sentencesound")
 
     private fun normalize(fieldName: String): String =
-        fieldName.lowercase().replace(Regex("[^a-z0-9]"), "")
+        fieldName.lowercase().replace(Regex("""[^\p{L}\p{N}]"""), "")
 
     /**
      * canonical field name -> model field name, null when no field matches. [canonicals] are the

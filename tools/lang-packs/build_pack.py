@@ -20,7 +20,7 @@ import zipfile
 
 import yaml
 
-HF = "https://huggingface.co/PaddlePaddle/{repo}/resolve/{rev}/{file}"
+HF = "https://huggingface.co/{repo}/resolve/{rev}/{file}"
 
 PACKS = {
     "en": {
@@ -32,12 +32,29 @@ PACKS = {
             "thresh": 0.3, "boxThresh": 0.6, "unclipRatio": 1.5, "detLimit": 960, "minScore": 0.5,
         },
     },
+    # PP-OCRv6 ships no Hangul: Beeam9's fine-tune of the small recognizer read 60 % of 96 subtitle/game-style
+    # frames exactly, PaddlePaddle's own korean_PP-OCRv5_mobile_rec 14 % (it drops the spaces between words).
+    "ko": {
+        "version": 1,
+        "name": "Korean OCR (PaddleOCR PP-OCRv5 det + korean-ppocrv6-small-rec)",
+        "paddle": {
+            "det": ("PP-OCRv5_mobile_det_onnx", "e6f4fa85f00e168c862bc462aebca69eef9b3d3d"),
+            "rec": ("Beeam9/korean-ppocrv6-small-rec", "d47e7e9279e7e403b66f61106b2b828e17255b43", "model.onnx"),
+            "thresh": 0.3, "boxThresh": 0.6, "unclipRatio": 1.5, "detLimit": 960, "minScore": 0.5,
+        },
+    },
 }
 
-NOTICE = """This language pack contains PaddleOCR models by PaddlePaddle, licensed under the Apache License 2.0
+NOTICE = """This language pack contains PaddleOCR models (PaddlePaddle's, or fine-tuned from them), licensed under the Apache License 2.0
 (https://www.apache.org/licenses/LICENSE-2.0), downloaded unmodified from Hugging Face:
 {sources}
 """
+
+
+def model(entry):
+    """(full repo, revision, ONNX file) of a det/rec entry; the owner defaults to PaddlePaddle."""
+    repo, rev, file = (*entry, "inference.onnx")[:3]
+    return (repo if "/" in repo else f"PaddlePaddle/{repo}"), rev, file
 
 
 def fetch(repo, rev, file):
@@ -53,20 +70,20 @@ def main():
     name = f"dsm-lang-{lang}-{spec['version']}.zip"
     path = os.path.join(out, name)
     p = spec["paddle"]
-    det_repo, det_rev = p["det"]
-    rec_repo, rec_rev = p["rec"]
+    det_repo, det_rev, det_file = model(p["det"])
+    rec_repo, rec_rev, rec_file = model(p["rec"])
     rec_yml = yaml.safe_load(fetch(rec_repo, rec_rev, "inference.yml"))
     chars = rec_yml["PostProcess"]["character_dict"]
     assert all("\n" not in c for c in chars)
     paddle = {k: v for k, v in p.items() if k not in ("det", "rec")}
-    paddle.update({"det": "det.onnx", "rec": "rec.onnx", "dict": "rec_dict.txt", "name": f"PaddleOCR ({rec_repo.removesuffix('_onnx')})"})
+    paddle.update({"det": "det.onnx", "rec": "rec.onnx", "dict": "rec_dict.txt", "name": f"PaddleOCR ({rec_repo.split('/')[-1].removesuffix('_onnx')})"})
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("pack.json", json.dumps({"language": lang, "version": spec["version"], "name": spec["name"]}, indent=1))
         z.writestr("paddle.json", json.dumps(paddle, indent=1))
         z.writestr("rec_dict.txt", "\n".join(chars) + "\n")
-        z.writestr("det.onnx", fetch(det_repo, det_rev, "inference.onnx"))
-        z.writestr("rec.onnx", fetch(rec_repo, rec_rev, "inference.onnx"))
-        sources = "\n".join(f"  https://huggingface.co/PaddlePaddle/{r} @ {v}" for r, v in (p["det"], p["rec"]))
+        z.writestr("det.onnx", fetch(det_repo, det_rev, det_file))
+        z.writestr("rec.onnx", fetch(rec_repo, rec_rev, rec_file))
+        sources = "\n".join(f"  https://huggingface.co/{r} @ {v}" for r, v, _ in (model(p["det"]), model(p["rec"])))
         z.writestr("NOTICE.txt", NOTICE.format(sources=sources))
     digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
     print(f"{path}\nsha256 {digest}\nsize {os.path.getsize(path) / 1e6:.1f} MB\nchars {len(chars)}")

@@ -94,7 +94,8 @@ class AppContainer(private val context: Context) {
         )
     }
 
-    val bookOcr: BookOcr by lazy { BookOcr() }
+    /** OCR for photos of paper pages. */
+    val bookOcr: BookOcr by lazy { BookOcr(packEngine = { if (Languages.current.isPackRequired) ocrEngine(twoPass = false) else null }) }
 
     /** Room database for `.cbz` manga volumes and cached OCR blocks. */
     val mangaDb: MangaDatabase by lazy {

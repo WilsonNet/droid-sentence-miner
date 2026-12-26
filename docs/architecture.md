@@ -130,16 +130,28 @@ Everything language-specific sits behind `LanguageModule` (`lang/Language.kt`); 
 is the study language (pref `language`, set by the first-run screen). Generic code — scanning,
 OCR post-processing, line tracking, Book layout, filters — only asks the module:
 
-| Hook | Japanese (`lang/ja`) | English (`lang/en`) | German (`lang/de`) | French (`lang/fr`) |
-| --- | --- | --- | --- | --- |
-| `candidateLengths` | every substring length | whole words and phrases (≤ 5 words, stop at punctuation) | words/phrases ≤ 4 words (`GermanScanner`) | words/phrases ≤ 4 words, *l'homme* is one word (`FrenchScanner`) |
-| `deinflect` / `ruleMask` / `termMatches` | Yomitan/Jiten rules (`JapaneseDeinflector`) | suffix rules + POS bits (`n`/`v`/`adj`/`adv`), case folding | fallback rules (`GermanDeinflector`; wty lists inflected forms), case forms | elision stripped (l'/qu'/j'…), fallback -er/-ir/-re, plural, agreement rules (`FrenchDeinflector`), case forms |
-| `normalizeOcr` / `joinRows` | NFKC, full-width punctuation, no spaces | NFKC, keep spaces/punctuation, join rows with a space | + `,,` → „, line-end hyphen joins words (not before *und*/capitals) | NBSP → space, `<<`/`>>` → « », *l' homme* → *l'homme*; line-end hyphen kept before *il*/*être*/capitals |
-| `isTargetChar`, `textScore`, `looksLikeText` | kana/kanji | Latin letters | Latin letters | Latin letters |
-| `isRubyChar` | kana (furigana filter) | none | none | none |
-| `pack` | — (meikiocr models via `MeikiModels`) | PaddleOCR models (`LanguagePacks`) | the English pack's zip, installed as `de` | the English pack's zip, installed as `fr` |
-| `wordAudioSources`, `wiktionaryRegions`, `linguaLibreArticles` | JapanesePod101, Jisho | Wiktionary (us, uk), Lingua Libre | Wiktionary (no region, at, ch), Lingua Libre (+ der/die/das) | the French Wiktionary page's files (`WiktionaryPageAudio`), Lingua Libre |
-| `hasIpaReading`, `hasPitchAccent`, `hasNounGender`, `nounArticle` | kana Reading, pitch graph | IPA field | IPA + Gender field (der/die/das) | IPA + Gender field (un/une) |
+| Hook | Japanese (`lang/ja`) | English (`lang/en`) | German (`lang/de`) | French (`lang/fr`) | Korean (`lang/ko`) |
+| --- | --- | --- | --- | --- | --- |
+| `candidateLengths` | every substring length | whole words and phrases (≤ 5 words, stop at punctuation) | words/phrases ≤ 4 words (`GermanScanner`) | words/phrases ≤ 4 words, *l'homme* is one word (`FrenchScanner`) | every length from the start of a spaced phrase, then up to 4 whole phrases for idioms; from inside one, only its rest (`KoreanScanner`) |
+| `deinflect` / `ruleMask` / `termMatches` | Yomitan/Jiten rules (`JapaneseDeinflector`) | suffix rules + POS bits (`n`/`v`/`adj`/`adv`), case folding | fallback rules (`GermanDeinflector`; wty lists inflected forms), case forms | elision stripped (l'/qu'/j'…), fallback -er/-ir/-re, plural, agreement rules (`FrenchDeinflector`), case forms | Yomitan's endings on jamo (`KoreanRules`), particles and copula by final sound (`KoreanParticles`), POS bits (`KoreanTags`) |
+| `normalizeOcr` / `joinRows` | NFKC, full-width punctuation, no spaces | NFKC, keep spaces/punctuation, join rows with a space | + `,,` → „, line-end hyphen joins words (not before *und*/capitals) | NBSP → space, `<<`/`>>` → « », *l' homme* → *l'homme*; line-end hyphen kept before *il*/*être*/capitals | NFKC, keep spaces, join rows with a space |
+| `isTargetChar`, `textScore`, `looksLikeText` | kana/kanji | Latin letters | Latin letters | Latin letters | Hangul |
+| `isRubyChar` | kana (furigana filter) | none | none | none | none |
+| `pack` | — (meikiocr models via `MeikiModels`) | PaddleOCR models (`LanguagePacks`) | the English pack's zip, installed as `de` | the English pack's zip, installed as `fr` | PP-OCRv5 detector + Korean PP-OCRv6 recognizer; `isPackRequired` (ML Kit has no Hangul) |
+| `wordAudioSources`, `wiktionaryRegions`, `linguaLibreArticles` | JapanesePod101, Jisho | Wiktionary (us, uk), Lingua Libre | Wiktionary (no region, at, ch), Lingua Libre (+ der/die/das) | the French Wiktionary page's files (`WiktionaryPageAudio`), Lingua Libre | KoreanClass101, Wiktionary, Lingua Libre |
+| `hasIpaReading`, `hasPitchAccent`, `hasNounGender`, `nounArticle` | kana Reading, pitch graph | IPA field | IPA + Gender field (der/die/das) | IPA + Gender field (un/une) | Hangul respelling in the IPA field (`respell`), Hanja field (`hasHanja`) |
+
+**Korean ranking and headwords.** `LookupFeature.HANJA_HEADWORDS` (`HanjaHeadwords`) merges a
+dictionary's Hangul and Hanja rows by sequence and shares spellings between dictionaries;
+`FREQUENCY_FIRST` makes `TermRanker` order by log10(rank) plus a cost for undone endings, because a rare
+exact word would otherwise beat the common inflected one; `FORM_OF_FALLBACK` follows Wiktionary's
+"form of" entries only when nothing else matched.
+
+**Webtoons** (`manga/PageStrips`): an image over three times taller than wide becomes strips of about two
+widths, cut at the calmest row nearby, named `image#strip=top-bottom` and decoded with
+`BitmapRegionDecoder`. OCR, caching and the reader treat a strip as a page. For Korean (`hasSquareLetters`)
+`MangaOcrGrouping` also caps the gap between rows of one bubble (`ROW_GAP`, tighter for PaddleOCR's tall
+boxes), so a chat of stacked bubbles stays apart.
 
 **Composable lookup.** Two layers a language picks from instead of re-implementing:
 

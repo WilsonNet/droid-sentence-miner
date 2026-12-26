@@ -13,7 +13,6 @@ import io.github.wilsonnet.droidsentenceminer.dict.DictMedia
 import io.github.wilsonnet.droidsentenceminer.dict.Frequencies
 import io.github.wilsonnet.droidsentenceminer.dict.GlossaryHtml
 import io.github.wilsonnet.droidsentenceminer.dict.GlossaryParser
-import io.github.wilsonnet.droidsentenceminer.dict.Ipa
 import io.github.wilsonnet.droidsentenceminer.dict.TermLookup
 import io.github.wilsonnet.droidsentenceminer.dict.TermResult
 import io.github.wilsonnet.droidsentenceminer.lang.Languages
@@ -133,7 +132,7 @@ class CardMiner(
         val expression = resolved.baseForm.ifBlank { word }
         // Languages without kana readings (English, German) get the IPA: its own card field, and the
         // reading of the history entry.
-        val ipa = Ipa.of(resolved.frequencies, expression).firstOrNull()?.ipa.orEmpty()
+        val ipa = PronunciationLine.card(details = resolved, expression = expression)
         val reading = resolved.reading.orEmpty().ifBlank { ipa }
         val gender = CardContents.gender(terms)
         val pitchGraph = EntryHead.pitchGraphs(resolved, word)
@@ -171,6 +170,7 @@ class CardMiner(
             pitchGraphHtml = on.text(field = CardFields.PITCH_GRAPH, value = pitchGraph),
             ipa = on.text(field = CardFields.IPA, value = ipa),
             gender = on.text(field = CardFields.GENDER, value = gender),
+            hanja = on.text(field = CardFields.HANJA, value = resolved.reading.orEmpty()),
             frequencyHtml = Frequencies.cardHtml(frequencies),
             frequencySort = Frequencies.harmonicRank(frequencies).toString(),
             frequencyPlacement = prefs.frequencyPlacement.first(),
@@ -331,9 +331,7 @@ class CardMiner(
                 EntryHead.pitchGraphs(details.forEntry(index)).takeIf { it.isNotEmpty() }?.let {
                     sb.append("<div class=\"dsm-pitch\">").append(it).append("</div>")
                 }
-                Ipa.of(details.frequencies, entry.expression).takeIf { it.isNotEmpty() }?.let {
-                    sb.append("<div class=\"dsm-ipa\">").append(GlossaryHtml.escape(Ipa.line(it))).append("</div>")
-                }
+                sb.append(PronunciationLine.html(details = details, expression = entry.expression))
                 sb.append(Frequencies.popupFor(metas = details.frequencies, expression = entry.expression, reading = entry.reading))
                 appendTerms(sb, entry.terms, dicts, tagCategories, cardDicts(entry.terms, mode), index, cardPicker)
                 sb.append("</div>")

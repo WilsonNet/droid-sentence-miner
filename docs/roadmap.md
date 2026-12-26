@@ -12,8 +12,11 @@ Ideas and known gaps, roughly in priority order. Shipped work moves to [CHANGELO
   other apps) can't be made to send the prompt by themselves, the user taps send; answers are
   English-only unless the prompt is edited.
 - More study languages: a module is `lang/<code>/` + registry entry + recommended dictionaries
-  (wty has Wiktionary dictionaries for dozens of languages, PP-OCRv6 reads 50). Spanish,
-  Chinese and Korean are the obvious next ones; Chinese/Korean need their own segmentation.
+  (wty has Wiktionary dictionaries for dozens of languages, PP-OCRv6 reads 50). Spanish
+  and Chinese are the obvious next ones; Chinese needs its own segmentation.
+- Korean: spacing errors in the text (*안녕하 세요*) aren't repaired across the space; the pronunciation
+  rules can't know lexical tensing (*물고기* [물꼬기]) without the pronunciation dictionary; sound
+  effects in webtoons aren't flagged, because the bubble detector only runs for Japanese.
 - Make `build_pack.py` zips byte-reproducible (fixed timestamps), so a rebuilt pack keeps its SHA-256.
 - German: separable verbs are only joined when the particle ends the clause and the joined verb is
   in the dictionary; compound splitting takes the longest known head (*Arbeitsplatzangebot* →

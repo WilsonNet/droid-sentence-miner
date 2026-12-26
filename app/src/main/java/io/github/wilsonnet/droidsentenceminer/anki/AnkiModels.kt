@@ -38,6 +38,8 @@ data class AnkiCard(
     val ipa: String = "",
     /** A noun's article / gender ("der", "die/das"); empty for other words and languages without gender. */
     val gender: String = "",
+    /** A Korean word's Hanja (學校 for 학교); empty for native words and other languages. */
+    val hanja: String = "",
     /** The popup's AI answer as HTML, for a field of its own ([CardFields.AI_EXPLANATION]); empty: none. */
     val aiExplanation: String = "",
     /** Yomitan's `{frequencies}` list for the word ([CardFields.FREQUENCY]); empty without a frequency dictionary. */
@@ -115,6 +117,9 @@ object CardFields {
     /** A noun's article (German der/die/das). */
     const val GENDER = "Gender"
 
+    /** A Korean word's Hanja. */
+    const val HANJA = "Hanja"
+
     /** The lookup popup's AI answer, when Settings → AI puts it in a field of its own (never part of our note types). */
     const val AI_EXPLANATION = "AiExplanation"
 
@@ -147,6 +152,7 @@ object CardFields {
         val fields = mutableListOf(EXPRESSION)
         if (language.hasNounGender) fields += GENDER
         fields += if (language.hasIpaReading) IPA else READING
+        if (language.hasHanja) fields += HANJA
         fields += listOf(MEANING, SENTENCE, IMAGE, AUDIO, SOURCE, WORD_AUDIO)
         if (language.hasPitchAccent) fields += PITCH_GRAPH
         return fields
@@ -173,6 +179,7 @@ object CardFields {
         PITCH_GRAPH -> "Pitch graph"
         IPA -> "IPA pronunciation"
         GENDER -> "Gender (article)"
+        HANJA -> "Hanja"
         AI_EXPLANATION -> "AI explanation"
         FREQUENCY -> "Frequency list"
         FREQ_SORT -> "Frequency sort rank"

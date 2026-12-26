@@ -1,11 +1,12 @@
 """Latin-script OCR test set: caption sentences drawn over real video frames in game/subtitle styles.
 
-usage: gen_latin_set.py VIDEO.mp4 CAPTIONS.json3 OUT_DIR [N]
+usage: gen_latin_set.py VIDEO.mp4 CAPTIONS.json3 OUT_DIR [N] [FONTS_DIR]
 Takes N sentences (default 80) from a YouTube json3 caption file (`yt-dlp --write-auto-subs
 --sub-format json3`), draws each over a frame of VIDEO in one of four styles, and saves the text
 band the app's text area would crop (OUT_DIR/img/NNN.png) plus OUT_DIR/gt.json (exact text, rows
 joined by a space). Styles: outlined subtitle, VN dialogue box (2 rows), yellow shadowed subtitle,
-dark-on-light UI panel. Fonts rotate through whatever of FONTS exists on this machine.
+dark-on-light UI panel. Fonts rotate through whatever of FONTS exists on this machine,
+or through every .ttf/.otf of FONTS_DIR (Korean: Google Fonts' Nanum, Jua, Do Hyeon, Black Han Sans…).
 """
 import json
 import os
@@ -30,6 +31,8 @@ FONTS = [
     "/usr/share/fonts/gsfonts/URWBookman-LightItalic.otf",
 ]
 fonts = [f for f in FONTS if os.path.exists(f)]
+if len(sys.argv) > 5:
+    fonts = sorted(os.path.join(sys.argv[5], f) for f in os.listdir(sys.argv[5]) if f.endswith((".ttf", ".otf")))
 assert fonts, "no fonts found"
 
 events = json.load(open(captions))["events"]

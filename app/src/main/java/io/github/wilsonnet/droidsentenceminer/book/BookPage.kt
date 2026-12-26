@@ -11,11 +11,13 @@ import android.os.Build
 import androidx.activity.result.contract.ActivityResultContracts
 import io.github.wilsonnet.droidsentenceminer.ocr.ImagePreprocessor
 import io.github.wilsonnet.droidsentenceminer.ocr.MlKitJapaneseOcr
+import io.github.wilsonnet.droidsentenceminer.ocr.OcrEngine
+import io.github.wilsonnet.droidsentenceminer.ocr.OcrLine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.roundToInt
-import kotlin.system.measureTimeMillis
+import kotlin.time.measureTime
 
 /**
  * [ActivityResultContracts.TakePicture] that prefers Samsung's own Camera app (its full processing:
@@ -46,14 +48,25 @@ data class BookPage(
 
 /**
  * OCR for photos of printed books. Always ML Kit: it reads vertical (tategaki) and horizontal
- * print, while meikiocr only knows horizontal game text.
+ * print, while meikiocr only knows horizontal game text. [packEngine] replaces it for a language
+ * whose script it doesn't know (Korean); null = ML Kit.
  */
-class BookOcr(private val engine: MlKitJapaneseOcr = MlKitJapaneseOcr(twoPass = false)) {
-
+class BookOcr(
+    private val engine: MlKitJapaneseOcr = MlKitJapaneseOcr(twoPass = false),
+    private val packEngine: suspend () -> OcrEngine? = { null },
+) {
+    /** Reads [bitmap] into paragraphs in reading order. */
+    @Suppress("MultilineExpressionWrapping") // Legacy expression body; ktlint's wrapping rules disagree on these (dsm-lint skill).
     suspend fun read(bitmap: Bitmap): BookPage = withContext(Dispatchers.Default) {
         var blocks: List<PageBlock> = emptyList()
-        val elapsed = measureTimeMillis { blocks = PageLayout.build(engine.recognizeBlocks(bitmap)) }
-        BookPage(bitmap, blocks, elapsed)
+        val elapsed = measureTime { blocks = PageLayout.build(rawBlocks(bitmap)) }
+        BookPage(bitmap, blocks, elapsed.inWholeMilliseconds)
+    }
+
+    // PaddleOCR returns lines, not paragraphs: group them like a comic page's.
+    private suspend fun rawBlocks(bitmap: Bitmap): List<List<OcrLine>> {
+        val lines = packEngine()?.run { recognize(bitmap).lines }
+        return lines?.let { PageLines.paragraphs(it) } ?: engine.recognizeBlocks(bitmap)
     }
 
     companion object {

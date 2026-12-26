@@ -97,8 +97,11 @@ class WordAudio(private val client: OkHttpClient = defaultClient) {
             WordAudioSource.WIKTIONARY -> wiktionary(language, term)
             WordAudioSource.LINGUA_LIBRE -> if (prefix == null) emptyList() else linguaLibre(prefix, language.linguaLibreArticles, term)
             WordAudioSource.WIKTIONARY_PAGE -> wiktionaryPage(language = language, term = term)
+            WordAudioSource.KOREANCLASS101 -> KoreanClass101.parse(html = post(KoreanClass101.request(term)), term = term)
         }
     }
+
+    private fun post(request: Request): String = client.newCall(request).execute().use { it.body?.string().orEmpty() }
 
     // Commons files named `En-us-word.ogg`, `De-Hund.ogg`… (Yomitan's wiktionary source), preferred regions first.
     private fun wiktionary(language: LanguageModule, term: String): List<String> =

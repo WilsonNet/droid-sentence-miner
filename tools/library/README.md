@@ -37,7 +37,7 @@ as missing; fix its `sourceId` or drop it. Then run `LibraryCatalogTest`.
   marked 著作権なし. XHTML files are cp932.
 - **Project Gutenberg** (en, de, fr): Gutendex resolves the id and its EPUB. Some old books have no
   EPUB (404); pick another edition.
-- **Wikisource** (de, fr): the parse API
+- **Wikisource** (de, fr, ko; answers 429 when asked in parallel, so go one page at a time): the parse API
   (`api.php?action=parse&prop=text&formatversion=2&page=`). Never use ws-export: it answered 503
   or timed out after 3 minutes. `sourceId` is the page title; subpages are followed in link order.
 
@@ -54,10 +54,12 @@ as missing; fix its `sourceId` or drop it. Then run `LibraryCatalogTest`.
 - The measured guess runs high for German and French (compounds and inflected forms fall outside
   the 3,000 most common words) and for very short picture books and rhymes. There, judge a new
   book against the books already at each level, not by the raw score.
+- Korean has no coverage figure: particles are glued to words, so a common-word share means nothing.
+  Levels are set by hand from sentence length and the text itself.
 - Aim for at least 100 books per language, spread over all five levels. Easy texts are the
   scarce ones: picture books, folk tales, fables and school readers (McGuffey, Fick's *Hin und
   Her*, Bruno's *Le Tour de la France par deux enfants*).
 - Copyright: public domain where the author died at least 71 years ago (life + 70). A language can
   set `LibraryProfile.homeLastDeathYear` when its home country differs: Japan is life + 50 for
   authors who died by 1967, so Aozora's 小川未明, 江戸川乱歩 and 谷崎潤一郎 stay, with a note
-  in the sheet.
+  in the sheet. Korea is life + 50 for authors who died by 1962.

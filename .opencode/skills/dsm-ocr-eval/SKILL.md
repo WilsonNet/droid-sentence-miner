@@ -170,6 +170,16 @@ OOM killer took the terminal down — tile it (256 px + 16 px halo, as `PageUpsc
 Results in `docs/validation.md`: Crisp + AI SSIM 0.820 vs bilinear 0.712, edge sharpness 2.06×;
 Crisp 0.15 s / AI 0.83 s per mono page on the Pad 7.
 
+## Manhwa / webtoon OCR
+
+Join screenshots of a free episode into one tall strip, import it as a `.cbz` (`/manga_volume?import=`),
+decode each strip (`/manga_volume?id=&page=&out=`) and read it with
+`/manga_ocr?file=&engine=reader&mode=mlkit|lens`; compare blocks with hand-typed bubbles. Grouping, not
+recognition, is what goes wrong: Lens's boxes are tight (stacked bubbles 0.8–1.4 rows apart), PaddleOCR's
+are tall (0.3 apart, rows inside a bubble overlap), hence `MangaOcrGrouping.ROW_GAP` and
+`ROW_GAP_TALL_BOXES`. They apply to Korean only (`hasSquareLetters`): on the French Pepper&Carrot the same cap
+split 5 Lens bubbles, because boxes of Latin capitals are short. Recheck a French comic after any change.
+
 ## Latin-script / English OCR
 
 English (and any Latin-script module) is scored with case and punctuation, because a lookup

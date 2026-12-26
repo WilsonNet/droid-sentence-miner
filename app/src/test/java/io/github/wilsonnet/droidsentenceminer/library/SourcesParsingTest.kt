@@ -66,4 +66,16 @@ class SourcesParsingTest {
             WikisourceHtml.subpages(html = """<a href="/wiki/Die_Waffen_nieder%21/Erstes_Buch">1</a>""", page = "Die Waffen nieder!"),
         )
     }
+
+    @Test
+    fun `wikisource licence boxes and contents lists are dropped`() {
+        val html =
+            """<div class="toc"><ul><li>1장</li></ul></div><p>소년은 개울가에서</p>""" +
+                """<h2>라이선스</h2><div class="licenseContainer"><p>이 저작물은 퍼블릭 도메인입니다</p></div>"""
+        val clean = WikisourceHtml.clean(html)
+        assertTrue(clean.contains("소년은 개울가에서"))
+        assertFalse(clean.contains("1장"))
+        assertFalse(clean.contains("퍼블릭"))
+        assertFalse(clean.contains("라이선스"))
+    }
 }

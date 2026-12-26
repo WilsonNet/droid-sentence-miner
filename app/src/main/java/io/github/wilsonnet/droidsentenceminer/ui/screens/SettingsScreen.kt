@@ -156,8 +156,7 @@ fun SettingsScreen(modifier: Modifier = Modifier, onOpen: (String) -> Unit = {})
                 Text("Engine", style = MaterialTheme.typography.bodyLarge)
                 if (!language.supportsMeikiOcr) {
                     Text(
-                        language.pack?.let { "${language.displayName} is read by the language pack's PaddleOCR models when installed (Language above), otherwise by ML Kit." }
-                            ?: "${language.displayName} is read by ML Kit.",
+                        LanguageSettings.ocrEngineText(language),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

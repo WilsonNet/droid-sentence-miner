@@ -174,8 +174,9 @@ enum class MangaReadingMode(
 
     /** Lookup helpers. */
     companion object {
-        /** Resolves [id] or defaults to [SINGLE_PAGE]. */
-        fun fromId(id: String?): MangaReadingMode = entries.firstOrNull { it.id == id } ?: SINGLE_PAGE
+        /** Resolves [id]; with no saved choice, [VERTICAL_SCROLL] for a webtoon and [SINGLE_PAGE] otherwise. */
+        fun fromId(id: String?, isWebtoon: Boolean = false): MangaReadingMode =
+            entries.firstOrNull { it.id == id } ?: if (isWebtoon) VERTICAL_SCROLL else SINGLE_PAGE
     }
 }
 

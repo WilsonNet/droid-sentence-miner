@@ -743,6 +743,12 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   Commons `Fr-…` regex search returns junk and the Lingua Libre search ranks phrases first. OCR
   pack = the English zip (PP-OCRv6 small reads every French letter, œ, « »). IPA in the popup uses
   `serif`: HyperOS's MiSans lacks ɔ, and a fallback font split ɔ from its combining tilde.
+- **Korean** (`lang/ko/`): details in `dsm-language`. `isPackRequired` = ML Kit can't read it: book mode,
+  manga *Offline* and quick lookup need the `lang-ko-1` pack. `FREQUENCY_FIRST` ranking needs an installed
+  frequency list to order ambiguous forms. Generic code may not test for Hanja or Hangul: ask the module.
+- **Webtoon strips** (`manga/PageStrips.kt`): page entries can be `name#strip=top-bottom`; never pass one to
+  `ZipFile.getEntry`. Volumes imported before 2026-12-26 keep their whole tall pages. The webtoon reading
+  mode is its own pref (`webtoon_reading_mode`), or a user's paged mode would apply to webtoons.
 - **Composable lookup** (`lang/kit/`, `lang/LookupFeature`, `dict/LookupSteps`): spaced languages
   are built from shared kit pieces (scanner, suffix-rule tables, POS masks, case forms, OCR text
   helpers, row joiner) — `lang/kit` isn't a 2-letter package, so the architecture test lets every
@@ -920,6 +926,7 @@ app/src/main/java/io/github/wilsonnet/droidsentenceminer/
 │   ├── ja/    Japanese module, JapaneseDeinflector, JapaneseTextScore
 │   ├── en/    English module (word/phrase scan, suffix deinflector)
 │   ├── de/    German module (GermanScanner, GermanDeinflector fallback rules, noun articles)
+│   ├── ko/    Korean module (HangulJamo, KoreanRules/Particles deinflection, KoreanPronunciation respelling)
 │   └── fr/    French module (FrenchScanner, FrenchDeinflector: elision + fallback rules, FrenchForms: pronominal/caps accents, un/une)
 ├── dict/      Yomitan import, Room storage, lookup, glossary rendering, IPA
 ├── ocr/       meikiocr + PaddleOCR (ONNX) + ML Kit + Google Lens protobuf engines, preprocessing, post-processing

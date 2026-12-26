@@ -77,7 +77,13 @@ object CbzArchive {
                     if (PdfPages.isPdf(cbzFile)) {
                         PdfPages.render(file = cbzFile, entryName = entryName, maxSide = maxSide)
                     } else {
-                        ZipFile(cbzFile).use { zip -> decodeZipEntry(zip, entryName, maxSide) }
+                        ZipFile(cbzFile).use { zip ->
+                            if (PageStrips.isStrip(entryName)) {
+                                PageStrips.decode(zip = zip, entry = entryName, maxSide = maxSide)
+                            } else {
+                                decodeZipEntry(zip, entryName, maxSide)
+                            }
+                        }
                     }
                 }
             }

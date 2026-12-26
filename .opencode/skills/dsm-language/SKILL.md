@@ -173,6 +173,23 @@ curl -s "localhost:9099/ocr?engine=paddle&file=/data/user/0/io.github.wilsonnet.
   0.90–0.99 vs the video audio; tap → popup 61 ms warm; ML Kit 182 ms vs pack 218 ms per frame.
   Check a card's language fields with `/card_fields?word=` (`/preview_card` doesn't show IPA/Gender).
 
+## Korean (`lang/ko`, 2026-12-26) — spaced, but words carry their grammar
+
+- Rules work on jamo (`HangulJamo.split`), so one rule covers every final consonant. `KoreanRules` holds
+  Yomitan's endings as compact tables plus speech forms; `KoreanParticles` checks the sound a particle
+  follows (은 after a consonant, 는 after a vowel) or 사과 becomes 사 + 과.
+- Ranking needs frequency (`FREQUENCY_FIRST`): with exact-match first, 나는 opened "flying" and rare nouns
+  hid common verbs. KRDICT has a Hangul row and a Hanja row per word: merge by sequence, not by text.
+- Wiktionary's form-of rows are noise for Korean (dialect, North Korean spellings): follow them only when
+  nothing else matched (`FORM_OF_FALLBACK`).
+- ML Kit's bundled model has no Hangul and PP-OCRv6 multilingual neither: the pack has a Korean
+  fine-tune and the module sets `isPackRequired`, which changes every "ML Kit until installed" text, book
+  mode and the manga offline engine.
+- Korean dictionaries give pronunciation in Hangul, not IPA; `KoreanPronunciation` covers inflected forms
+  no dictionary lists.
+- `korean-deinflection.tsv` is Yomitan's own test table. ktlint and detekt disagree on raw-string tables:
+  suppress `MultilineRawStringIndentation`.
+
 ## Known numbers (Xiaomi Pad 7, 2026-11-08)
 
 English OCR (80 game/subtitle-style frames): ML Kit CER 6.0 % / WER 12.2 % / 420 ms; PaddleOCR

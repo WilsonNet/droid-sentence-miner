@@ -6,6 +6,24 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Added
+- **Korean** as a study language. Pick it on first launch or in *Settings → Language*.
+  - **Lookups that undo Korean grammar**: tap any word and its particles, verb endings, honorifics and
+    contractions come off, irregular verbs included (*도와주세요* → 돕다, *학교에서는* → 학교). The popup names
+    each ending it removed. The likeliest reading of an ambiguous form comes first (*나는* → I, not flying).
+  - **Pronunciation in Hangul**, as Korean dictionaries write it: 국물 [궁물], also for the form in the
+    text (받을까요 [바들까요]). **Hanja** beside the headword and on cards.
+  - **One-tap dictionaries**: the National Institute's learner's dictionary with English or ten other
+    languages, three monolingual dictionaries, pronunciations, two frequency lists and Wiktionary.
+  - **Word audio** by native speakers from KoreanClass101, then Wiktionary and Lingua Libre.
+  - **Korean OCR models** (21 MB) for games, videos, comics and page photos.
+  - **Public library**: 148 Korean classics by 28 authors, in five levels with a TOPIK hint.
+- **Webtoons and manhwa** in the comic reader: tall strips in a `.cbz` are cut where the art is calm and
+  scroll as one seamless page. Webtoons keep their own reading mode, apart from paged comics.
+
+### Fixed
+- Anki fields with non-Latin names can be matched by name (한자 receives the Hanja).
+
 ## [0.21.0] — 2026-12-22
 
 ### Added

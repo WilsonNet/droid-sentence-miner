@@ -50,6 +50,18 @@ What was measured, on which device, and how. Recipes and scripts: [`.opencode/sk
   .cbz in the manga reader, offline OCR via the pack; tapping *concours* opens the noun (masc) and
   *concourir* with its inflection. Pronominal/caps/chains: *s'appelle* → [s'appeler, appeler],
   *allées* → [allée, aller, s'en aller, y aller], ETE → été, ECOLE → école, ETAIT → être.
+- Korean (Xiaomi Pad 7, 2026-12-26):
+  - *Deinflection*: every valid case of Yomitan's Korean test table (600+) is undone in unit tests;
+    20 of 20 words tapped in sample sentences selected the right word.
+  - *OCR models* (desktop, KRDICT sentences over video, 96 frames): PP-OCRv5 Korean 8.3 % CER / 20.9 %
+    WER / 14 % exact, **PP-OCRv6 small Korean 7.1 / 10.2 / 60 %**, v6 tiny 9.5 / 21.2 / 33 %. 48 frames of a
+    real talk with its captions: v5 8.0 / 31.4 / 19 %, v6 small 8.1 / 23.4 / 40 %.
+  - *Live YouTube* (`myQeHo6IRv8`, Korean captions, portrait, 55 s): 17 of 18 lines exact, 1.2 % CER,
+    115 ms a read. Tapping *받을까요* opened 받다 with its ending and pronunciation.
+  - *Manhwa*: nine panels of a free webtoon joined into one 690×8640 strip, 29 bubbles. Google Lens read
+    28 exactly (19 before the row-gap cap), the offline pack 26 (12 before), 0.3–1.0 s a strip.
+  - *Library*: 만년 셔츠 downloaded and imported in 0.7 s. The published `lang-ko-1` pack was downloaded in
+    the app and matched its hash.
 - German OCR benchmark (Pad 7, 2026-11-20), 73 TEDxStuttgart caption frames (`9CZBIaaiPRI`, manual
   German subs, `gen_latin_set.py`): ML Kit 2.8 % CER / 7.0 % WER / 60 % exact / 417 ms, PaddleOCR
   pack 1.8 % / 2.1 % / 77 % / 239 ms (desktop 1.6 / 2.5).

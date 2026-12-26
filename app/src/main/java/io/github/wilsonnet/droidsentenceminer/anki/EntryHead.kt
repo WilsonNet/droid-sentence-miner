@@ -2,7 +2,6 @@ package io.github.wilsonnet.droidsentenceminer.anki
 
 import io.github.wilsonnet.droidsentenceminer.dict.Frequencies
 import io.github.wilsonnet.droidsentenceminer.dict.GlossaryHtml
-import io.github.wilsonnet.droidsentenceminer.dict.Ipa
 import io.github.wilsonnet.droidsentenceminer.dict.KanjiHtml
 import io.github.wilsonnet.droidsentenceminer.dict.PitchAccent
 import io.github.wilsonnet.droidsentenceminer.dict.TermLookup
@@ -51,8 +50,7 @@ internal object EntryHead {
     fun html(details: TermLookup.LookupDetails): String {
         val graphs = pitchGraphs(details)
         val pitch = if (graphs.isEmpty()) "" else """<div class="dsm-pitch">$graphs</div>"""
-        val ipa = Ipa.of(details.frequencies, details.baseForm)
-        val ipaHtml = if (ipa.isEmpty()) "" else """<div class="dsm-ipa">${GlossaryHtml.escape(Ipa.line(ipa))}</div>"""
+        val ipaHtml = PronunciationLine.html(details = details, expression = details.baseForm)
         val frequencies = Frequencies.popupFor(metas = details.frequencies, expression = details.baseForm, reading = details.reading)
         return pitch + ipaHtml + frequencies
     }

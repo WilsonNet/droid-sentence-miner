@@ -134,6 +134,14 @@ DSM auto OCR + mic fallback on it): see the `dsm-nightshade` skill.
   フランス語 `(1319, 1519)`, then fullscreen `(2165, 1265)`. Same caption area as the English TED.
   Tapping a caption word while paused first shows YouTube's controls, which move the captions up
   — tap an empty spot `(1600, 700)`, wait for the layer to re-read, then tap the word.
+- **Korean test video**: Sebasi talk `myQeHo6IRv8` (manual Korean, English and Japanese captions). Portrait:
+  tap the player → gear `(2065,160)` → 字幕 `(1751,602)` → 韓国語 `(747,2322)`; captions sit in the area
+  `l=0.04 t=0.265 r=0.96 b=0.385`. Portrait capture consent: 次へ `(1297,1997)` → the YouTube thumbnail
+  `(565,1100)`. Reference downloads need no login:
+  `yt-dlp --extractor-args "youtube:player_client=web_embedded" …`.
+- **Manhwa test**: Naver Webtoon in Chrome (`m.comic.naver.com/webtoon/weekday`) has free episodes; cut-toons
+  page sideways (`input swipe 1800 1800 400 1800 200`). Screenshots are for private tests only: never
+  commit or publish them.
 - **Force landscape while testing**: `settings put system accelerometer_rotation 0; settings put
   system user_rotation 1`; restore with `accelerometer_rotation 1; user_rotation 0`. HyperOS may
   reset it when an app's own orientation request wins — re-check `wm`/screenshots.
