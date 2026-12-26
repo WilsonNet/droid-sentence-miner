@@ -62,6 +62,8 @@ What was measured, on which device, and how. Recipes and scripts: [`.opencode/sk
     28 exactly (19 before the row-gap cap), the offline pack 26 (12 before), 0.3–1.0 s a strip.
   - *Library*: 만년 셔츠 downloaded and imported in 0.7 s. The published `lang-ko-1` pack was downloaded in
     the app and matched its hash.
+  - *v0.22.0 release build* (R8, Pad 7): first run in Korean, OCR pack and KRDICT EN installed, a shared
+    도와주세요 opened 도와주다 and 돕다, the built-in OCR sample ran; no crashes.
 - German OCR benchmark (Pad 7, 2026-11-20), 73 TEDxStuttgart caption frames (`9CZBIaaiPRI`, manual
   German subs, `gen_latin_set.py`): ML Kit 2.8 % CER / 7.0 % WER / 60 % exact / 417 ms, PaddleOCR
   pack 1.8 % / 2.1 % / 77 % / 239 ms (desktop 1.6 / 2.5).

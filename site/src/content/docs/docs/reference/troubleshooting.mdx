@@ -115,6 +115,12 @@ With DSM in the background and no foreground service, the debug API and backgrou
 Bring **MainActivity** forward before long-running tasks. Keep the screen on during tests with
 `adb shell svc power stayon usb`.
 
+### DSM is missing from the text selection menu (Samsung)
+
+One UI only lists the apps you allow. Select some text, tap **⋮**, open the option to manage apps, turn on
+**Droid Sentence Miner** and tap **Done**. It then appears in AnkiDroid and other apps. Until then
+**Share → Droid Sentence Miner** opens the same lookup.
+
 ### Xiaomi HyperOS blocks the install
 
 The first `adb install` can be cancelled by `com.miui.securitycenter` even with "Install via USB"

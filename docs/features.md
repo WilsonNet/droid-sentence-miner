@@ -401,7 +401,8 @@ Everything the app does, in detail. The short version is in the [README](../READ
 - **Mining history** — recent cards with a status showing whether they made it into Anki.
 - **Share sheet** — text shared to the app (`ACTION_SEND`) opens the same lookup as a selection;
   a shared image opens in Book mode (`SharePhotoActivity` copies it into the cache first).
-- **Text selection lookup** — other apps can send selected text via `ACTION_PROCESS_TEXT`, including
+- **Text selection lookup** (Samsung One UI hides it until DSM is switched on in the menu's *Manage apps*
+  list) — other apps can send selected text via `ACTION_PROCESS_TEXT`, including
   Samsung's text selection on screenshots/images and Circle to Search. A selected word is matched to
   the newest logged line containing it, so the card still gets the full sentence, screenshot and
   audio; a selected sentence is logged as a new line. A shared sentence opens a dialog with the whole

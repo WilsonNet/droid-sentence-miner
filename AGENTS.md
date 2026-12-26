@@ -463,6 +463,9 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   Gallery's privacy step (`transforToGallery`): from the Gallery app it passes (`returnFromGallery:
   resultCode = 1001`, then our activity starts); for a photo opened via a VIEW intent it cancelled
   itself (`resultCode = 0`) before the target started — not ours to fix.
+- **Selection menu on One UI**: apps with `PROCESS_TEXT` show only if listed in the global setting
+  `process_text_manager_apps` (edited by Settings' `SecProcessTextManageAppsFragment`, *Manage apps*). A
+  missing entry on a Galaxy phone isn't a manifest bug. Chrome ignores the list; AnkiDroid follows it.
 - **Lookup popup** (`WordLookupPopup`, `DefinitionComponents.kt`): non-focusable `Popup` placed by
   `AnchoredPopupPosition` from the word's window rect (`getPathForRange` + `positionInWindow`), so
   taps pass through to the text. Book tab pre-creates a WebView after the first frame (Chromium cold

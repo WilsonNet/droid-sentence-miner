@@ -6,10 +6,12 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+## [0.22.0] — 2026-12-26
+
 ### Added
 - **Korean** as a study language. Pick it on first launch or in *Settings → Language*.
   - **Lookups that undo Korean grammar**: tap any word and its particles, verb endings, honorifics and
-    contractions come off, irregular verbs included (*도와주세요* → 돕다, *학교에서는* → 학교). The popup names
+    contractions come off, irregular verbs included (*추워서* → 춥다, *학교에서는* → 학교). The popup names
     each ending it removed. The likeliest reading of an ambiguous form comes first (*나는* → I, not flying).
   - **Pronunciation in Hangul**, as Korean dictionaries write it: 국물 [궁물], also for the form in the
     text (받을까요 [바들까요]). **Hanja** beside the headword and on cards.
@@ -649,7 +651,8 @@ First release.
 - Microphone fallback for apps that block audio capture; typewriter-text handling for visual novels.
 - Tablet/landscape layout with a navigation rail.
 
-[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.21.0...HEAD
+[Unreleased]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.22.0...HEAD
+[0.22.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/WilsonNet/droid-sentence-miner/compare/v0.18.0...v0.19.0

@@ -30,6 +30,19 @@ with [Yomitan](https://github.com/yomidevs/yomitan) dictionary compatibility.
 Both cards got the sentence, a screenshot, word audio and the sentence's voice clip (click a
 GIF for the MP4; recorded on a Xiaomi Pad 7).
 
+## New: Korean
+
+Tap a Korean word as it is written and DSM takes off its particles and endings (*추워서* → 춥다), names
+them, and shows the Hanja and how it is pronounced in Hangul. One-tap dictionaries (bilingual and
+monolingual), native word audio, Korean OCR for videos and games, webtoons that scroll as one page, and a
+148-book public library. Pick Korean in *Settings → Language*.
+
+<p align="center">
+  <img src="docs/screenshots/korean-lookup.jpg" width="30%" alt="Korean comic: tapping 우승해 opens 우승하다 with Hanja, ending and definition" />
+</p>
+
+<sub>Comic: [Pepper&Carrot](https://www.peppercarrot.com) by David Revoy, CC BY 4.0.</sub>
+
 ## Manga reader
 
 Open `.cbz` or `.pdf` comics, tap any word in a speech bubble, and send it to Anki with the panel as the
