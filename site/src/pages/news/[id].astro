@@ -1,0 +1,100 @@
+---
+import { render } from "astro:content";
+import Icon from "../../components/Icon.astro";
+import NewsFeature from "../../components/NewsFeature.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getNews, type NewsPost, newsUrl, postUrl } from "../../lib/news.ts";
+import "../../styles/news.css";
+
+interface Props {
+  newer: NewsPost | undefined;
+  older: NewsPost | undefined;
+  post: NewsPost;
+}
+
+const { newer, older, post } = Astro.props;
+const { date, summary, title } = post.data;
+const { Content } = await render(post);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  author: { "@type": "Person", name: "Wilson Neto" },
+  datePublished: date.toISOString(),
+  description: summary,
+  headline: title,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+};
+
+export async function getStaticPaths() {
+  const posts = await getNews();
+  return posts.map((entry, index) => ({
+    params: { id: entry.id },
+    props: { newer: posts[index - 1], older: posts[index + 1], post: entry },
+  }));
+}
+---
+
+<BaseLayout title={`${title} — Droid Sentence Miner`} description={summary} jsonLd={jsonLd}>
+  <SiteHeader />
+
+  <main id="main">
+    <article>
+      <div class="hero-atmosphere overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-24">
+        <div class="shell mb-10">
+          <a
+            href={newsUrl}
+            class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
+          >
+            <Icon name="chevron-left" size={15} />
+            All news
+          </a>
+        </div>
+        <NewsFeature post={post} as="page" />
+      </div>
+      {
+        post.body?.trim() && (
+          <div class="border-t border-line bg-paper py-16 sm:py-20">
+            <div class="shell">
+              <div class="news-body">
+                <Content />
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </article>
+
+    <nav aria-label="More news" class="border-t border-line py-14">
+      <div class="shell grid gap-8 sm:grid-cols-2">
+        <div>
+          {
+            older && (
+              <a href={postUrl(older)} class="group block">
+                <span class="text-sm text-muted">Before this</span>
+                <span class="mt-1 block text-lg font-semibold tracking-[-0.02em] group-hover:text-pine-700">
+                  {older.data.title}
+                </span>
+              </a>
+            )
+          }
+        </div>
+        <div class="sm:text-right">
+          {
+            newer && (
+              <a href={postUrl(newer)} class="group block">
+                <span class="text-sm text-muted">After this</span>
+                <span class="mt-1 block text-lg font-semibold tracking-[-0.02em] group-hover:text-pine-700">
+                  {newer.data.title}
+                </span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </nav>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

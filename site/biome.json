@@ -27,7 +27,15 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!dist", "!.astro", "!node_modules", "!pnpm-lock.yaml", "!public"]
+    "includes": [
+      "**",
+      "!dist",
+      "!.astro",
+      "!node_modules",
+      "!pnpm-lock.yaml",
+      "!public",
+      "!src/content/news"
+    ]
   },
   "formatter": {
     "attributePosition": "auto",
@@ -167,7 +175,7 @@
       }
     },
     {
-      "includes": ["src/content.config.ts"],
+      "includes": ["src/content.config.ts", "src/lib/news.ts"],
       "linter": {
         "rules": {
           "correctness": {

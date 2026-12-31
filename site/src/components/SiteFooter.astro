@@ -1,6 +1,7 @@
 ---
 import logoUrl from "../assets/logo.svg?url";
 import { featurePages } from "../lib/features.ts";
+import { newsUrl } from "../lib/news.ts";
 import { docsUrl, releasesUrl, repoUrl, withBase } from "../lib/url.ts";
 import Icon from "./Icon.astro";
 
@@ -34,6 +35,7 @@ const year = new Date().getFullYear();
               </li>
             ))
           }
+          <li><a class="text-muted transition-colors hover:text-ink" href={newsUrl}>News</a></li>
           <li><a class="text-muted transition-colors hover:text-ink" href={`${withBase()}#demo`}>Demo videos</a></li>
           <li>
             <a

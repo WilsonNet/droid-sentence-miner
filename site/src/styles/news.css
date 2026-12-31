@@ -1,0 +1,36 @@
+.news-body {
+  max-width: 65ch;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.news-body > * + * {
+  margin-top: 1.15em;
+}
+
+.news-body h2 {
+  margin-top: 2em;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.news-body h2:first-child {
+  margin-top: 0;
+}
+
+.news-body ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.news-body li + li {
+  margin-top: 0.5em;
+}
+
+.news-body a {
+  color: var(--color-pine-700);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

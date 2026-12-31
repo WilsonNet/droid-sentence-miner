@@ -57,6 +57,9 @@ slash) and headless Chrome; its window is at least 500 px wide.
 src/pages/index.astro              landing page
 src/pages/<feature>.astro          feature pages (public-library, ebook-reader, manga-reader, video-player, games-and-video)
 src/layouts/FeatureLayout.astro    feature page shell: breadcrumbs, hero, FAQ (FAQPage JSON-LD), related pages
+src/pages/news/                    news: the list and one page per post
+src/content/news/*.md              the posts, one per release worth telling
+src/components/NewsFeature.astro   a post as a section (landing page, news list, post page)
 src/lib/features.ts                the feature pages list (header, footer, landing grid, related cards)
 src/lib/library.ts                 public library numbers, read from app/src/main/assets/library/*.json
 src/layouts/BaseLayout.astro       head, SEO, analytics-free scripts
@@ -88,6 +91,11 @@ the workflow together.
 - Big features get their own page (SEO: one topic, one title and description, FAQ JSON-LD). Add the
   page to `src/lib/features.ts` and it shows up in the header, footer, landing grid and the other
   pages' related cards.
+- News: one Markdown file per post in `src/content/news/` (fields in `src/content.config.ts`). The newest
+  post is also the landing page's pill and feature section, so a release needs no landing edit. `draft: true`
+  shows a post in `pnpm dev` only; publishing means removing it and setting `date` and `version`. Say what
+  the user can do now, from `CHANGELOG.md`; fixes and small changes stay in the changelog. Biome skips this
+  folder: its Markdown formatter breaks the front matter.
 - Library numbers are never typed by hand: `src/lib/library.ts` imports the app's catalogs.
 
 - The landing page must stay truthful to `README.md`; numbers come from measured runs.

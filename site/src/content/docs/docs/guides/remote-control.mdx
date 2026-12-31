@@ -1,0 +1,29 @@
+---
+title: Remote control
+description: Watch Netflix on the computer with asbplayer, and read, look up and mine its lines on your phone or tablet.
+---
+
+Streaming apps on Android allow neither
+recording nor screenshots, so for those the video plays in the computer's browser with
+[asbplayer](https://github.com/killergerbah/asbplayer), and this app is its remote.
+
+1. Open *More* → *Remote control* → *asbplayer*. It shows an address like
+   `ws://192.168.0.10:8766/ws/ab12cd34`. Both devices must be on the same network. The last part is a
+   private key: only a browser that has the address can connect.
+2. On the computer, open asbplayer's settings → *Misc* → *WebSocket interface*, switch on *Enable
+   WebSocket client* and paste the address. It connects within ten seconds. asbplayer has one server
+   address, so its Anki add-on isn't connected meanwhile (its default was `ws://127.0.0.1:8766/ws`).
+   The router can give this device a new address later: if asbplayer stops connecting, paste the new one.
+3. Play a video and load its subtitles in asbplayer. The current line shows large on top, all
+   lines are in the list, and the controls are at the bottom.
+4. Tap a word for its definition (the video pauses until you close it; switch that off in ⋮). Tap a
+   time to play from there. *+ Anki* plays the line once on the computer to record it, then goes back.
+
+For audio on cards, click asbplayer's toolbar icon once on the video's tab: the browser allows recording
+only after that. Without it no card is added the first time; a second try adds it without audio.
+
+Following the video needs asbplayer 1.25. **Play/pause** and **hide subtitles on the computer** need the
+`dsm-remote` build of asbplayer (two extra commands); without it those buttons aren't shown. To install
+that build, run `pnpm --filter @project/extension run build` in its checkout, open `chrome://extensions`,
+switch on *Developer mode*, choose *Load unpacked* and pick `extension/.output/chrome-mv3`. Switch the
+store version off while using it; settings move over with asbplayer's *Export* / *Import settings*.

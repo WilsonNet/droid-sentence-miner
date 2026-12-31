@@ -1,0 +1,135 @@
+---
+import { Picture } from "astro:assets";
+import { type NewsPost, postDay, postUrl, releaseUrl } from "../lib/news.ts";
+import { withBase } from "../lib/url.ts";
+import Icon from "./Icon.astro";
+import PhoneFrame from "./PhoneFrame.astro";
+
+interface Props {
+  /** "page" is the post's own page: its title is the h1 and doesn't link to itself. */
+  as?: "page" | "section";
+  post: NewsPost;
+}
+
+const { post, as = "section" } = Astro.props;
+const { credit, date, draft, guide, images, points, summary, title, version } = post.data;
+const isPage = as === "page";
+const Heading = ({ page: "h1", section: "h2" } as const)[as];
+const phones = images.filter((image) => image.src.height > image.src.width);
+const wide = images.filter((image) => image.src.height <= image.src.width);
+const tilts = ["-translate-y-4 rotate-[-2deg]", "translate-y-8 rotate-[2deg]"];
+---
+
+<div
+  class:list={[
+    "shell grid items-center gap-14 lg:gap-20",
+    images.length > 0 && "lg:grid-cols-[0.95fr_1.05fr]",
+  ]}
+>
+  {
+    phones.length > 0 && (
+      <div class="relative flex justify-center gap-5 py-6 sm:gap-8" data-reveal>
+        <div
+          class="pointer-events-none absolute top-1/2 left-1/2 size-[22rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-pine-200/50 blur-3xl"
+          aria-hidden="true"
+        />
+        {phones.map((image, index) => (
+          <PhoneFrame
+            image={image.src}
+            alt={image.alt}
+            class={`relative z-10 w-[46%] sm:w-[15rem] ${phones.length > 1 ? tilts[index] : ""}`}
+            sizes="(min-width: 640px) 240px, 46vw"
+            priority={isPage}
+          />
+        ))}
+      </div>
+    )
+  }
+  {
+    wide.length > 0 && (
+      <div class="grid gap-5" data-reveal>
+        {wide.map((image) => (
+          <Picture
+            src={image.src}
+            alt={image.alt}
+            formats={["avif", "webp"]}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 560px, 92vw"
+            class="h-auto w-full rounded-2xl shadow-lift"
+          />
+        ))}
+      </div>
+    )
+  }
+  <div class:list={[images.length === 0 && "max-w-3xl"]} data-reveal>
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+      <time datetime={date.toISOString().slice(0, 10)}>{postDay(post)}</time>
+      {
+        version && (
+          <a
+            href={releaseUrl(version)}
+            class="font-medium text-pine-700 underline-offset-4 hover:underline"
+            rel="noreferrer"
+            target="_blank"
+          >
+            Version {version}
+          </a>
+        )
+      }
+      {
+        draft && (
+          <span class="rounded-full bg-butter px-2.5 py-0.5 text-xs font-semibold text-ink">
+            Draft, not in builds
+          </span>
+        )
+      }
+    </p>
+    <Heading class="mt-4 text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl">
+      {isPage ? title : <a href={postUrl(post)}>{title}</a>}
+    </Heading>
+    <p class="mt-5 max-w-[65ch] text-lg leading-8 text-muted">{summary}</p>
+    {
+      points.length > 0 && (
+        <ul class="mt-8 grid max-w-[65ch] gap-4 text-base leading-7">
+          {points.map((point) => (
+            <li class="flex gap-3">
+              <Icon name="check" size={18} class="mt-1 shrink-0 text-pine-600" />
+              <span>
+                <strong class="font-semibold">{point.title}</strong> {point.copy}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 empty:hidden">
+      {
+        guide && (
+          <a
+            href={withBase(guide.path)}
+            class="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-[transform,background-color] duration-300 ease-apple hover:-translate-y-0.5 hover:bg-pine-800"
+          >
+            {guide.label}
+            <Icon
+              name="arrow-right"
+              size={15}
+              class="transition-transform duration-300 ease-apple group-hover:translate-x-1"
+            />
+          </a>
+        )
+      }
+      <slot name="actions" />
+    </div>
+    {
+      credit && (
+        <p class="mt-6 text-xs text-muted">
+          {credit.kind}:{" "}
+          <a class="underline" href={credit.url} rel="noreferrer" target="_blank">
+            {credit.title}
+          </a>{" "}
+          {credit.terms}
+        </p>
+      )
+    }
+  </div>
+</div>

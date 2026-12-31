@@ -1,7 +1,5 @@
 ---
 import heroManga from "../assets/screenshots/hero-manga.jpg";
-import koreanLibrary from "../assets/screenshots/korean-library.jpg";
-import koreanLookup from "../assets/screenshots/korean-lookup.jpg";
 import libraryHome from "../assets/screenshots/library-home.jpg";
 import libraryLadder from "../assets/screenshots/library-ladder.jpg";
 import mangaAfter from "../assets/screenshots/manga-after.jpg";
@@ -12,13 +10,17 @@ import settingsAudio from "../assets/screenshots/settings-audio.jpg";
 import texts from "../assets/screenshots/texts.jpg";
 import CompareSlider from "../components/CompareSlider.astro";
 import Icon from "../components/Icon.astro";
+import NewsFeature from "../components/NewsFeature.astro";
 import PhoneFrame from "../components/PhoneFrame.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { featurePages } from "../lib/features.ts";
 import { libraryBookCount, libraryLanguages } from "../lib/library.ts";
+import { getNews, newsUrl } from "../lib/news.ts";
 import { docsUrl, releasesUrl, repoUrl, withBase } from "../lib/url.ts";
+
+const [latestNews] = await getNews();
 
 const pageTitle = "Droid Sentence Miner — Japanese OCR, Yomitan lookup and Anki mining for Android";
 const pageDescription =
@@ -133,25 +135,6 @@ const waveform = [
   22, 48, 34, 70, 52, 88, 64, 40, 76, 96, 58, 42, 68, 84, 50, 30, 62, 78, 46, 56, 36, 66, 44, 28,
 ];
 
-const koreanPoints = [
-  {
-    copy: "추워서 opens 춥다, 학교에서는 opens 학교, and 나는 is “I” before it is “flying”.",
-    title: "Lookups that know the grammar.",
-  },
-  {
-    copy: "받을까요 is said [바들까요]: sound changes are spelled out in Hangul, and Hanja sit beside the word.",
-    title: "Pronunciation and Hanja.",
-  },
-  {
-    copy: "The National Institute's learner's dictionary in English, ten other languages or simple Korean.",
-    title: "One-tap dictionaries, bilingual and monolingual.",
-  },
-  {
-    copy: "Tall strips scroll as one page, and every speech bubble is text you can tap.",
-    title: "Webtoons and manhwa.",
-  },
-] as const;
-
 const installationSteps = [
   {
     copy: "Pick the game or video in Android's share sheet. Choose one app so only that app is read, and draw a box around the dialogue or subtitles.",
@@ -187,14 +170,18 @@ const installationSteps = [
       <div class="shell relative">
         <div class="grid items-center gap-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
           <div class="max-w-2xl">
-            <a
-              href="#korean"
-              class="hero-rise inline-flex items-center gap-2 rounded-full border border-pine-200/80 bg-white/55 px-3.5 py-1.5 text-[0.7rem] font-medium tracking-[0.02em] text-pine-800 shadow-sm backdrop-blur-sm transition-colors duration-300 hover:bg-white"
-            >
-              <span class="size-1.5 rounded-full bg-pine-500 animate-pulse-soft"></span>
-              New: Korean support, with webtoons and a 148-book library
-              <Icon name="arrow-right" size={12} />
-            </a>
+            {
+              latestNews && (
+                <a
+                  href={`#${latestNews.id}`}
+                  class="hero-rise inline-flex items-center gap-2 rounded-full border border-pine-200/80 bg-white/55 px-3.5 py-1.5 text-[0.7rem] font-medium tracking-[0.02em] text-pine-800 shadow-sm backdrop-blur-sm transition-colors duration-300 hover:bg-white"
+                >
+                  <span class="size-1.5 rounded-full bg-pine-500 animate-pulse-soft" />
+                  New: {latestNews.data.teaser ?? latestNews.data.title}
+                  <Icon name="arrow-right" size={12} />
+                </a>
+              )
+            }
 
             <h1
               class="hero-rise mt-7 text-[clamp(2.9rem,7.2vw,5.65rem)] leading-[0.94] font-semibold tracking-[-0.05em]"
@@ -467,67 +454,21 @@ const installationSteps = [
       </div>
     </section>
 
-    <section id="korean" class="scroll-mt-24 overflow-hidden py-24 sm:py-32">
-      <div class="shell grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
-        <div class="relative flex justify-center gap-5 py-6 sm:gap-8" data-reveal>
-          <div
-            class="pointer-events-none absolute top-1/2 left-1/2 size-[22rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-pine-200/50 blur-3xl"
-            aria-hidden="true"
-          >
-          </div>
-          <PhoneFrame
-            image={koreanLookup}
-            alt="A Korean comic in the reader: tapping 우승해 opens 우승하다 with its Hanja 優勝, the ending -아/어, its pronunciation and the KRDICT definition 'win the victory'."
-            class="relative z-10 w-[46%] -translate-y-4 rotate-[-2deg] sm:w-[15rem]"
-            sizes="(min-width: 640px) 240px, 46vw"
-          />
-          <PhoneFrame
-            image={koreanLibrary}
-            alt="The Korean public library: today's pick 백범일지 by 김구 at TOPIK 6, then the Starter shelf with stories by 방정환."
-            class="relative z-10 w-[46%] translate-y-8 rotate-[2deg] sm:w-[15rem]"
-            sizes="(min-width: 640px) 240px, 46vw"
-          />
-        </div>
-        <div data-reveal>
-          <p class="text-[0.7rem] font-semibold tracking-[0.18em] text-pine-700 uppercase">
-            New in 0.22 · Korean
-          </p>
-          <h2 class="mt-4 text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl">
-            Now for Korean too: webtoons, videos and books.
-          </h2>
-          <p class="mt-5 text-lg leading-8 text-muted">
-            Korean packs its grammar into the end of every word. Tap one as it is written and the popup
-            takes off the particles and endings, names each of them, and opens the dictionary form.
-          </p>
-          <ul class="mt-8 grid gap-4 text-base leading-7">
-            {
-              koreanPoints.map((point) => (
-                <li class="flex gap-3">
-                  <Icon name="check" size={18} class="mt-1 shrink-0 text-pine-600" />
-                  <span>
-                    <strong class="font-semibold">{point.title}</strong> {point.copy}
-                  </span>
-                </li>
-              ))
-            }
-          </ul>
-          <a
-            href={withBase("docs/guides/languages/#korean")}
-            class="group mt-10 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-[transform,background-color] duration-300 ease-apple hover:-translate-y-0.5 hover:bg-pine-800"
-          >
-            Set up Korean
-            <Icon
-              name="arrow-right"
-              size={15}
-              class="transition-transform duration-300 ease-apple group-hover:translate-x-1"
-            />
-          </a>
-          <p class="mt-6 text-xs text-muted">
-            Comic: <a class="underline" href="https://www.peppercarrot.com" rel="noreferrer" target="_blank">Pepper&amp;Carrot</a> by David Revoy, CC BY 4.0.
-          </p>
-        </div>
-      </div>
-    </section>
+    {
+      latestNews && (
+        <section id={latestNews.id} class="scroll-mt-24 overflow-hidden py-24 sm:py-32">
+          <NewsFeature post={latestNews}>
+            <a
+              slot="actions"
+              href={newsUrl}
+              class="text-sm font-semibold text-pine-700 underline-offset-4 hover:underline"
+            >
+              All news
+            </a>
+          </NewsFeature>
+        </section>
+      )
+    }
 
     <section id="library" class="scroll-mt-24 overflow-hidden border-y border-line bg-pine-950 py-24 text-white sm:py-32">
       <div class="shell grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">

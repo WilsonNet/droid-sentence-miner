@@ -1,0 +1,81 @@
+---
+import NewsFeature from "../../components/NewsFeature.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { byMonth, getNews, postDay, postUrl } from "../../lib/news.ts";
+import { repoUrl } from "../../lib/url.ts";
+
+const posts = await getNews();
+const [latest, ...earlier] = posts;
+const months = byMonth(earlier);
+const description =
+  "What each version of Droid Sentence Miner added, newest first: study languages, readers, the video player, dictionaries and Anki mining.";
+---
+
+<BaseLayout title="News — Droid Sentence Miner" description={description}>
+  <SiteHeader />
+
+  <main id="main">
+    <section class="hero-atmosphere overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28">
+      <div class="shell">
+        <h1 class="text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">News</h1>
+        <p class="mt-5 max-w-[60ch] text-lg leading-8 text-muted">
+          What the app has learned to do, release by release. Every small change and fix is in the{" "}
+          <a
+            class="text-pine-700 underline underline-offset-4"
+            href={`${repoUrl}/blob/main/CHANGELOG.md`}
+            rel="noreferrer"
+            target="_blank">changelog</a
+          >.
+        </p>
+      </div>
+      {
+        latest && (
+          <div class="mt-14 sm:mt-20">
+            <NewsFeature post={latest} />
+          </div>
+        )
+      }
+    </section>
+
+    <div class="border-t border-line bg-paper py-20 sm:py-28">
+      <div class="shell grid gap-16 sm:gap-20">
+        {
+          months.map((month) => (
+            <section class="grid gap-6 lg:grid-cols-[14rem_1fr] lg:gap-12">
+              <h2 class="text-2xl font-semibold tracking-[-0.03em] lg:sticky lg:top-24 lg:self-start">
+                {month.name}
+              </h2>
+              <ol class="divide-y divide-line border-y border-line">
+                {month.posts.map((post) => (
+                  <li>
+                    <a href={postUrl(post)} class="group block py-7">
+                      <span class="block">
+                        <span class="flex flex-wrap gap-x-3 text-sm text-muted">
+                          <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                            {postDay(post)}
+                          </time>
+                          {post.data.version && <span>Version {post.data.version}</span>}
+                          {post.data.draft && <span>Draft</span>}
+                        </span>
+                        <span class="mt-2 block text-xl font-semibold tracking-[-0.02em] text-balance transition-colors group-hover:text-pine-700">
+                          {post.data.title}
+                        </span>
+                        <span class="mt-2 block max-w-[65ch] text-base leading-7 text-muted">
+                          {post.data.summary}
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
