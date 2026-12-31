@@ -161,7 +161,6 @@ internal class PinchSize(private val view: View, private val onCommit: (Int) -> 
 }
 
 /** The text size a pinch lands on, small and large A around it, in the page's own colors. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun PinchSizeBadge(pinch: PinchSize, theme: EbookTheme, modifier: Modifier = Modifier) {
     val ink = Color(theme.background)

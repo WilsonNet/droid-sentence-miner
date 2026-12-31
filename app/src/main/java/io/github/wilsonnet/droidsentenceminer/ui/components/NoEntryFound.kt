@@ -27,7 +27,6 @@ import kotlinx.coroutines.launch
  * study languages, offers to switch to them (the popup then looks the word up again).
  */
 @OptIn(ExperimentalLayoutApi::class) // FlowRow: three Latin-script languages wrap on a phone.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun NoEntryFound(word: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -64,7 +63,6 @@ fun NoEntryFound(word: String, modifier: Modifier = Modifier) {
  * the selection was made by the old one (German took the single character り out of
  * 帰りましょう), so [onReselect] gets the word at [word]'s place in [sentence].
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun ReselectOnLanguageSwitch(word: String, sentence: String, onReselect: (String) -> Unit) {
     val context = LocalContext.current

@@ -62,7 +62,6 @@ private data class PageEvents(
 )
 
 /** Settings → Dictionaries: the installed ones in lookup order, then the ones to add. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun DictionaryScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -128,7 +127,6 @@ private fun dictionaryPage(container: AppContainer): DictionaryPage? {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun PageLayout(
     page: DictionaryPage,
@@ -173,7 +171,6 @@ private fun PageLayout(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun PageColumn(state: LazyListState, modifier: Modifier = Modifier, content: LazyListScope.() -> Unit) {
     LazyColumn(
@@ -236,7 +233,6 @@ private fun LazyListScope.availableItems(page: DictionaryPage, actions: Dictiona
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun AddHeader(page: DictionaryPage, events: PageEvents) {
     // Below the installed ones it starts a new section; alone in its column it lines up with the page's title.
@@ -244,7 +240,6 @@ private fun AddHeader(page: DictionaryPage, events: PageEvents) {
     AddDictionariesHeader(page = page, onFiles = events.onFiles, onDrive = events.onDrive, modifier = Modifier.padding(top = gap))
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun DeleteDialog(title: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
     AlertDialog(

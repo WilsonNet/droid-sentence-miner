@@ -32,7 +32,6 @@ import io.github.wilsonnet.droidsentenceminer.video.library.VideoFormat
 import io.github.wilsonnet.droidsentenceminer.video.library.VideoImportQueue
 
 /** Import in progress: what is happening, to which file, and the copy's byte progress. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun VideoImportCard(state: VideoImportQueue.State, modifier: Modifier = Modifier) {
     val fraction = state.fraction
@@ -89,7 +88,6 @@ private fun stageTitle(state: VideoImportQueue.State): String {
 }
 
 /** Subtitle status of an episode: none, Japanese subtitles, or subtitles synced to the audio. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun SubtitleStatusChip(video: VideoEntity, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
@@ -128,7 +126,6 @@ internal fun SubtitleStatusChip(video: VideoEntity, modifier: Modifier = Modifie
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ChipBody(
     text: String,

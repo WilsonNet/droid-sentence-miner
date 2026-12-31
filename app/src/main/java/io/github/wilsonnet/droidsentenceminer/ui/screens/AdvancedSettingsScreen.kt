@@ -62,7 +62,6 @@ private val SUGGESTED_FOLDER: Uri =
     DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:local-audio")
 
 /** The *Advanced* row of the Settings list, with the local audio collection's state. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun AdvancedSettingsRow(onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -89,7 +88,6 @@ fun AdvancedSettingsRow(onOpen: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 /** Settings → Advanced: features most users never need, each off until set up. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun AdvancedSettingsScreen(modifier: Modifier = Modifier) {
     Column(
@@ -102,7 +100,6 @@ fun AdvancedSettingsScreen(modifier: Modifier = Modifier) {
 }
 
 // The local audio collection: folder, sources, the card switch, a test and the Yomitan server.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LocalAudioCard() {
     val context = LocalContext.current
@@ -129,7 +126,6 @@ private fun LocalAudioCard() {
 }
 
 // Picked folder and its sources, or how to pick one.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun FolderSection(status: LocalAudioStatus, onPick: () -> Unit) {
     when (status) {
@@ -169,7 +165,6 @@ private fun FolderSection(status: LocalAudioStatus, onPick: () -> Unit) {
 }
 
 // One source: name, recordings, or that its folder is missing.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SourceRow(source: SourceCount) {
     Row(Modifier.fillMaxWidth().padding(start = ICON_SIZE + ROW_GAP)) {
@@ -181,7 +176,6 @@ private fun SourceRow(source: SourceCount) {
 }
 
 // Switches and the test once a collection is loaded.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ReadyControls(localAudio: LocalAudio) {
     val scope = rememberCoroutineScope()
@@ -211,7 +205,6 @@ private fun ReadyControls(localAudio: LocalAudio) {
 }
 
 // Where the audio comes from, and that other apps can share the folder.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SharingNote() {
     val uriHandler = LocalUriHandler.current
@@ -232,7 +225,6 @@ private fun SharingNote() {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LabeledSwitch(title: String, description: String, isChecked: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -245,7 +237,6 @@ private fun LabeledSwitch(title: String, description: String, isChecked: Boolean
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun Hint(text: String) {
     Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

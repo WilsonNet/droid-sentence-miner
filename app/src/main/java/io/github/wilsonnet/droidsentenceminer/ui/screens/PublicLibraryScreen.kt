@@ -85,7 +85,6 @@ data class LibraryActions(
  * levels under today's pick and the language's authors; level, author and search pages; a sheet
  * per book. Downloaded books open in the reader through [onOpenBook].
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun PublicLibraryScreen(
     language: LanguageModule,
@@ -126,7 +125,6 @@ fun PublicLibraryScreen(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LibraryLoading(onBack: () -> Unit, modifier: Modifier = Modifier) {
     BackHandler(onBack = onBack)
@@ -137,7 +135,6 @@ private fun LibraryLoading(onBack: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 // Home, a level, an author or search, with a back stack, and the open book's sheet on top.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LibraryNavigator(
     catalog: LibraryCatalog,
@@ -242,9 +239,14 @@ private fun LibraryNavigator(
 }
 
 /** A library page's top bar: back, title (and a line under it), and search. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-internal fun LibraryTopBar(title: String, subtitle: String?, onBack: () -> Unit, onSearch: (() -> Unit)?, modifier: Modifier = Modifier) {
+internal fun LibraryTopBar(
+    title: String,
+    subtitle: String?,
+    onBack: () -> Unit,
+    onSearch: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp)) {
         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
         Column(Modifier.weight(1f)) {
@@ -272,7 +274,6 @@ internal fun LibraryTopBar(title: String, subtitle: String?, onBack: () -> Unit,
 }
 
 // The ladder: today's pick, the authors, then levels 1 to 5, each a shelf of its shortest books.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LibraryHome(
     catalog: LibraryCatalog,
@@ -317,7 +318,6 @@ private fun LibraryHome(
 }
 
 // Today's pick, the one filled card on the page: jacket, title, author, level and Get, then the summary.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun PickCard(
     book: CatalogBook,
@@ -356,7 +356,6 @@ private fun PickCard(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun RowScope.PickHeading(
     book: CatalogBook,
@@ -385,7 +384,6 @@ private fun RowScope.PickHeading(
 }
 
 // One rung: its numeral, name, band and what to expect, then a row of its books.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LevelShelf(
     level: LibraryLevel,
@@ -407,9 +405,14 @@ private fun LevelShelf(
 }
 
 /** A level's numeral, name and band, its description, and "All n" when [onAll] is given. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-internal fun LevelHeader(level: LibraryLevel, profile: LibraryProfile, count: Int, onAll: (() -> Unit)?, modifier: Modifier = Modifier) {
+internal fun LevelHeader(
+    level: LibraryLevel,
+    profile: LibraryProfile,
+    count: Int,
+    onAll: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp)) {
         Text(
             text = "${level.number}",
@@ -431,7 +434,6 @@ internal fun LevelHeader(level: LibraryLevel, profile: LibraryProfile, count: In
 }
 
 /** A jacket with its author under it, and its title too when the jacket can't show it whole. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun ShelfBook(
     book: CatalogBook,
@@ -457,7 +459,6 @@ internal fun ShelfBook(
 }
 
 // Where the books come from and the copyright caveat.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SourceNote(profile: LibraryProfile) {
     val names = profile.sources.joinToString(separator = ", ") { it.name }

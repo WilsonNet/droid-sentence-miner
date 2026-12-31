@@ -26,6 +26,10 @@ import io.github.wilsonnet.droidsentenceminer.manga.MangaPreOcrQueue
 import io.github.wilsonnet.droidsentenceminer.manga.MangaRepository
 import io.github.wilsonnet.droidsentenceminer.ocr.MlKitJapaneseOcr
 import io.github.wilsonnet.droidsentenceminer.ocr.OcrEngine
+import io.github.wilsonnet.droidsentenceminer.remote.RemotePrefs
+import io.github.wilsonnet.droidsentenceminer.remote.asbplayer.AsbClipAudio
+import io.github.wilsonnet.droidsentenceminer.remote.asbplayer.AsbplayerCardMiner
+import io.github.wilsonnet.droidsentenceminer.remote.asbplayer.AsbplayerRemote
 import io.github.wilsonnet.droidsentenceminer.textlog.TextLog
 import io.github.wilsonnet.droidsentenceminer.textlog.TextLogDatabase
 import io.github.wilsonnet.droidsentenceminer.update.ChangelogSection
@@ -92,6 +96,17 @@ class AppContainer(private val context: Context) {
             textLog = textLog,
             localAudio = localAudio,
         )
+    }
+
+    /** Remote control settings. */
+    val remotePrefs by lazy { RemotePrefs(context) }
+
+    /** Remote control of the video asbplayer plays on the computer. */
+    val asbplayer by lazy { AsbplayerRemote(scope = appScope, prefs = remotePrefs) }
+
+    /** Cards with the audio and picture asbplayer records. */
+    val asbplayerMiner by lazy {
+        AsbplayerCardMiner(remote = asbplayer, miner = miner, clipAudio = AsbClipAudio(context = context, prefs = prefs))
     }
 
     /** OCR for photos of paper pages. */

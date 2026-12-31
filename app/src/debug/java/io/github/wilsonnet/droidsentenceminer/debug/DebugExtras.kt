@@ -24,7 +24,15 @@ object DebugExtras {
     private val BOOK_PATHS = EbookDebug.PATHS + LibraryDebug.PATHS
 
     /** Paths answered by [handle]. */
-    val PATHS = OWN_PATHS + WordDebug.PATHS + AiDebug.PATHS + VideoDebug.PATHS + JimakuDebug.PATHS + LocalAudioDebug.PATHS + BOOK_PATHS
+    val PATHS =
+        OWN_PATHS +
+            WordDebug.PATHS +
+            AiDebug.PATHS +
+            VideoDebug.PATHS +
+            JimakuDebug.PATHS +
+            LocalAudioDebug.PATHS +
+            BOOK_PATHS +
+            RemoteDebug.PATHS
 
     /** Answers one request for a path in [PATHS]. */
     fun handle(app: Application, path: String, params: Map<String, String>): JSONObject {
@@ -39,6 +47,7 @@ object DebugExtras {
                 in VideoDebug.PATHS -> VideoDebug.handle(app, path, params)
                 in JimakuDebug.PATHS -> JimakuDebug.handle(app, path, params) ?: JSONObject()
                 in LocalAudioDebug.PATHS -> LocalAudioDebug.handle(app, params)
+                in RemoteDebug.PATHS -> RemoteDebug.handle(app, params)
                 in BOOK_PATHS -> books(app = app, path = path, params = params)
                 else -> manga(app = app, path = path, params = params)
             }

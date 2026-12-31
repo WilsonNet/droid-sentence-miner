@@ -36,7 +36,6 @@ private val SPINNER = 20.dp
 private const val KIB = 1024.0
 
 /** A search result: Japanese title first, then romaji/English and flags. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun JimakuEntryRow(entry: JimakuEntry, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val details =
@@ -61,9 +60,14 @@ internal fun JimakuEntryRow(entry: JimakuEntry, onClick: () -> Unit, modifier: M
 }
 
 /** One downloadable file (or one subtitle out of an archive). */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-internal fun JimakuPickRow(isArchive: Boolean, name: String, detail: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun JimakuPickRow(
+    isArchive: Boolean,
+    name: String,
+    detail: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Row(
         modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = SIDE, vertical = ROW_PADDING),
         verticalAlignment = Alignment.CenterVertically,
@@ -82,7 +86,6 @@ internal fun JimakuPickRow(isArchive: Boolean, name: String, detail: String, onC
 }
 
 /** A spinner with what is loading. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun JimakuLoadingRow(label: String, modifier: Modifier = Modifier) {
     Row(modifier.padding(horizontal = SIDE), verticalAlignment = Alignment.CenterVertically) {
@@ -93,7 +96,6 @@ internal fun JimakuLoadingRow(label: String, modifier: Modifier = Modifier) {
 }
 
 /** A failure's headline and advice; a refused key gets the key field right there, a transient one a retry. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun JimakuFailureBlock(failure: JimakuException, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     val isKeyProblem = failure.problem == JimakuProblem.BAD_KEY || failure.problem == JimakuProblem.NO_KEY

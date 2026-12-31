@@ -29,7 +29,6 @@ private const val SWATCH = 48
 private const val SELECTED_BORDER = 3
 
 /** One round swatch per page theme: the page color with an あ in its text color. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun ThemeSwatches(selected: EbookTheme, onSelect: (EbookTheme) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.padding(vertical = 4.dp)) {
@@ -49,7 +48,6 @@ internal fun ThemeSwatches(selected: EbookTheme, onSelect: (EbookTheme) -> Unit)
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun Swatch(theme: EbookTheme, border: BorderStroke, isSelected: Boolean, onSelect: (EbookTheme) -> Unit) {
     Surface(

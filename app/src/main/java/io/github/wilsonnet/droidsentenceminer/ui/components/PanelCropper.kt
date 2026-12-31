@@ -78,7 +78,6 @@ private const val ARM_MAX_RATIO = 0.35f
  * Full-screen interactive panel cropper: drag corners/edges to resize, drag inside to move,
  * or drag anywhere outside the box to draw a fresh panel rectangle.
  */
-@Suppress("FunctionName")
 @Composable
 fun PanelCropperDialog(
     bitmap: Bitmap,
@@ -144,7 +143,6 @@ fun PanelCropperDialog(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun CropTopBar(onDismiss: () -> Unit) {
     val barModifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp)
@@ -175,7 +173,6 @@ private fun CropTopBar(onDismiss: () -> Unit) {
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun CropPresetsBar(
     bitmap: Bitmap,
@@ -223,7 +220,6 @@ private fun CropPresetsBar(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun CropViewport(
     bitmap: Bitmap,
@@ -293,7 +289,6 @@ private fun CropViewport(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun CropActionBar(confirmLabel: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
     val barModifier = Modifier.fillMaxWidth().background(Color(BAR_DARK_HEX)).padding(horizontal = 16.dp, vertical = 12.dp)

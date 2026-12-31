@@ -45,7 +45,6 @@ private const val ROW_JACKET = 56
 private const val MONOGRAM = 72
 
 /** One level: what to expect, a genre filter, and every book in it, shortest first. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun LevelPage(
     level: Int,
@@ -93,7 +92,6 @@ internal fun LevelPage(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun GenreChips(books: CatalogBooks, selected: String?, onSelect: (String?) -> Unit) {
     val genres = remember(books) { books.items.map { it.genre }.distinct() }
@@ -113,7 +111,6 @@ private fun GenreChips(books: CatalogBooks, selected: String?, onSelect: (String
  * An author: monogram, names and years, the biography in the language and in English, their
  * curated works from the easiest to the hardest, and a search for the rest at the source.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun AuthorPage(
     authorId: String,
@@ -200,7 +197,6 @@ internal fun AuthorPage(
 }
 
 /** A curated book as a row: small jacket, title, level, length and Get. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun WorkRow(
     book: CatalogBook,

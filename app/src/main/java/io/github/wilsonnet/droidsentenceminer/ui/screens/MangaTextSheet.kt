@@ -55,7 +55,6 @@ internal data class TextOverlayActions(
  * opens half-way, so the page above it is the preview: every change shows on the real bubbles.
  */
 @OptIn(ExperimentalMaterial3Api::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun ReaderTextSheet(
     prefsState: ReaderPrefsState,
@@ -86,7 +85,6 @@ internal fun ReaderTextSheet(
 }
 
 // Title and the two page actions: edit the boxes, read the page again.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun TextSheetHeader(isEditMode: Boolean, actions: TextOverlayActions) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -111,7 +109,6 @@ private fun TextSheetHeader(isEditMode: Boolean, actions: TextOverlayActions) {
 }
 
 // Style, lettering, outlines and sound effects.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun TextOverlayControls(prefsState: ReaderPrefsState, actions: TextOverlayActions) {
     val overlay = prefsState.overlay

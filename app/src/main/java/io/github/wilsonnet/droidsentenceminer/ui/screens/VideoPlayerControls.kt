@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,37 +13,22 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Subject
-import androidx.compose.material.icons.filled.ChevronLeft
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.Subtitles
-import androidx.compose.material.icons.filled.SubtitlesOff
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -56,20 +40,14 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.github.wilsonnet.droidsentenceminer.ui.components.LineDock
+import io.github.wilsonnet.droidsentenceminer.ui.components.LineDockActions
+import io.github.wilsonnet.droidsentenceminer.ui.components.PlayPauseButton
+import io.github.wilsonnet.droidsentenceminer.ui.components.PlayerColors
+import io.github.wilsonnet.droidsentenceminer.ui.components.PlayerSeekBar
 import io.github.wilsonnet.droidsentenceminer.video.player.VideoSession
-import java.util.Locale
 
 private const val SCRIM_ALPHA = 0.72f
-private const val PLAY_BUTTON_DP = 72
-private const val PLAY_ICON_DP = 40
-private const val COMPACT_PLAY_BUTTON_DP = 52
-private const val COMPACT_PLAY_ICON_DP = 30
-private const val DOCK_ALPHA = 0.5f
-private const val DOCK_GAP_DP = 4
-private const val DOCK_PADDING_DP = 4
-private const val SECONDS_PER_MINUTE = 60
-private const val MS_PER_SECOND = 1000
-private const val MINUTES_PER_HOUR = 60
 
 /**
  * Controls over the video: top bar (back, title, panels), play/pause in the centre, and at the
@@ -78,7 +56,6 @@ private const val MINUTES_PER_HOUR = 60
  * the subtitle. [onBottomHeight] reports the bottom block's height in px so the subtitle sits above
  * it. Fades out while playing.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun VideoControls(
     session: VideoSession,
@@ -113,7 +90,7 @@ fun VideoControls(
                     modifier = Modifier.align(Alignment.TopCenter).padding(top = top),
                 )
             } else {
-                PlayPauseButton(
+                SessionPlayButton(
                     session = session,
                     onInteraction = onInteraction,
                     isCompact = false,
@@ -131,9 +108,13 @@ fun VideoControls(
 }
 
 // The dock (on a tall stage) over the seek bar, on one scrim.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun ControlsBottom(session: VideoSession, onInteraction: () -> Unit, hasDock: Boolean, modifier: Modifier = Modifier) {
+private fun ControlsBottom(
+    session: VideoSession,
+    onInteraction: () -> Unit,
+    hasDock: Boolean,
+    modifier: Modifier = Modifier,
+) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier =
@@ -150,7 +131,6 @@ private fun ControlsBottom(session: VideoSession, onInteraction: () -> Unit, has
 }
 
 // Back, title and the panel toggles.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ControlsTopBar(
     session: VideoSession,
@@ -205,9 +185,14 @@ private fun ControlsTopBar(
 }
 
 // One panel toggle: highlighted while its panel is open.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun PanelToggle(icon: ImageVector, label: String, target: VideoPanel, panel: VideoPanel, onPanel: (VideoPanel) -> Unit) {
+private fun PanelToggle(
+    icon: ImageVector,
+    label: String,
+    target: VideoPanel,
+    panel: VideoPanel,
+    onPanel: (VideoPanel) -> Unit,
+) {
     val isOpen = panel == target
     IconButton(
         onClick = { onPanel(if (isOpen) VideoPanel.NONE else target) },
@@ -223,121 +208,66 @@ private fun PanelToggle(icon: ImageVector, label: String, target: VideoPanel, pa
 
 // Subtitle actions on one capsule: replay line, previous / next line, subtitles on/off; with
 // [hasPlayButton] play/pause sits between previous and next. Stepping lines never shows hidden subtitles.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun SubtitleDock(session: VideoSession, onInteraction: () -> Unit, hasPlayButton: Boolean, modifier: Modifier = Modifier) {
+private fun SubtitleDock(
+    session: VideoSession,
+    onInteraction: () -> Unit,
+    hasPlayButton: Boolean,
+    modifier: Modifier = Modifier,
+) {
     val settings by session.prefs.settings.collectAsState()
     val act = { action: () -> Unit ->
         onInteraction()
         action()
     }
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(DOCK_GAP_DP.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        modifier =
-        modifier
-            .background(Color.Black.copy(alpha = DOCK_ALPHA), RoundedCornerShape(percent = 50))
-            .padding(horizontal = DOCK_PADDING_DP.dp, vertical = DOCK_PADDING_DP.dp),
-    ) {
-        DockButton(icon = Icons.Default.Replay, label = "Replay line") { act(session::replayLine) }
-        DockButton(icon = Icons.Default.ChevronLeft, label = "Previous line") { act(session::previousLine) }
-        if (hasPlayButton) PlayPauseButton(session = session, onInteraction = onInteraction, isCompact = true)
-        DockButton(icon = Icons.Default.ChevronRight, label = "Next line") { act(session::nextLine) }
-        SubtitlesToggle(isShown = settings.areSubtitlesShown) { act(session::toggleSubtitles) }
-    }
-}
-
-// One white icon button of the dock.
-@Suppress("FunctionName") // Composables are PascalCase.
-@Composable
-private fun DockButton(icon: ImageVector, label: String, onClick: () -> Unit) {
-    IconButton(onClick = onClick, colors = IconButtonDefaults.iconButtonColors(contentColor = Color.White)) {
-        Icon(imageVector = icon, contentDescription = label)
-    }
-}
-
-// Subtitles on/off: the "off" state is tinted so a listening session reads at a glance.
-@Suppress("FunctionName") // Composables are PascalCase.
-@Composable
-private fun SubtitlesToggle(isShown: Boolean, onClick: () -> Unit) {
-    IconToggleButton(
-        checked = !isShown,
-        onCheckedChange = { onClick() },
-        colors =
-        IconButtonDefaults.iconToggleButtonColors(
-            contentColor = Color.White,
-            checkedContentColor = MaterialTheme.colorScheme.primary,
+    LineDock(
+        actions =
+        LineDockActions(
+            onReplay = { act(session::replayLine) },
+            onPrevious = { act(session::previousLine) },
+            onNext = { act(session::nextLine) },
+            onSubtitles = { act(session::toggleSubtitles) },
         ),
+        areSubtitlesShown = settings.areSubtitlesShown,
+        colors = PlayerColors.OverVideo,
+        modifier = modifier,
     ) {
-        Icon(
-            imageVector = if (isShown) Icons.Default.Subtitles else Icons.Default.SubtitlesOff,
-            contentDescription = if (isShown) "Hide subtitles" else "Show subtitles",
-        )
+        if (hasPlayButton) SessionPlayButton(session = session, onInteraction = onInteraction, isCompact = true)
     }
 }
 
-// The filled play/pause button.
-@Suppress("FunctionName") // Composables are PascalCase.
+// Play/pause of the open video.
 @Composable
-private fun PlayPauseButton(session: VideoSession, onInteraction: () -> Unit, isCompact: Boolean, modifier: Modifier = Modifier) {
+private fun SessionPlayButton(
+    session: VideoSession,
+    onInteraction: () -> Unit,
+    isCompact: Boolean,
+    modifier: Modifier = Modifier,
+) {
     val state by session.player.state.collectAsState()
-    FilledIconButton(
+    PlayPauseButton(
+        isPaused = state.isPaused,
+        isCompact = isCompact,
         onClick = {
             onInteraction()
             session.player.togglePause()
         },
-        shape = CircleShape,
-        modifier = modifier.size(if (isCompact) COMPACT_PLAY_BUTTON_DP.dp else PLAY_BUTTON_DP.dp),
-    ) {
-        Icon(
-            imageVector = if (state.isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
-            contentDescription = if (state.isPaused) "Play" else "Pause",
-            modifier = Modifier.size(if (isCompact) COMPACT_PLAY_ICON_DP.dp else PLAY_ICON_DP.dp),
-        )
-    }
+        modifier = modifier,
+    )
 }
 
-// Position, seek bar (keyframe seeks while dragging, exact on release), duration.
-@Suppress("FunctionName") // Composables are PascalCase.
+// The seek bar: keyframe seeks while dragging, exact on release.
 @Composable
 private fun ControlsSeekBar(session: VideoSession, onInteraction: () -> Unit, modifier: Modifier = Modifier) {
     val state by session.player.state.collectAsState()
-    var dragMs by remember { mutableStateOf<Long?>(null) }
-    val duration = state.durationMs.coerceAtLeast(1)
-    val shown = dragMs ?: state.positionMs
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-    ) {
-        Text(formatTime(shown), color = Color.White, style = MaterialTheme.typography.labelMedium)
-        Slider(
-            value = (shown.toFloat() / duration).coerceIn(minimumValue = 0f, maximumValue = 1f),
-            onValueChange = { fraction ->
-                onInteraction()
-                val target = (fraction * duration).toLong()
-                dragMs = target
-                session.player.seekTo(target, isExact = false)
-            },
-            onValueChangeFinished = {
-                dragMs?.let { session.player.seekTo(it, isExact = true) }
-                dragMs = null
-            },
-            colors = SliderDefaults.colors(inactiveTrackColor = Color.White.copy(alpha = 0.3f)),
-            modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
-        )
-        Text(formatTime(state.durationMs), color = Color.White, style = MaterialTheme.typography.labelMedium)
-    }
-}
-
-/** `m:ss` or `h:mm:ss`. */
-internal fun formatTime(ms: Long): String {
-    val totalSeconds = ms.coerceAtLeast(0) / MS_PER_SECOND
-    val seconds = totalSeconds % SECONDS_PER_MINUTE
-    val minutes = totalSeconds / SECONDS_PER_MINUTE % MINUTES_PER_HOUR
-    val hours = totalSeconds / (SECONDS_PER_MINUTE * MINUTES_PER_HOUR)
-    return if (hours > 0) {
-        String.format(Locale.ROOT, "%d:%02d:%02d", hours, minutes, seconds)
-    } else {
-        String.format(Locale.ROOT, "%d:%02d", minutes, seconds)
-    }
+    PlayerSeekBar(
+        positionMs = state.positionMs,
+        durationMs = state.durationMs,
+        color = Color.White,
+        onSeek = { target, isFinal ->
+            onInteraction()
+            session.player.seekTo(target, isExact = isFinal)
+        },
+        modifier = modifier,
+    )
 }

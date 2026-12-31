@@ -91,9 +91,13 @@ document.addEventListener('click', function (e) {
 </script>"""
 
 /** The popup's headword; its [kanji] are underlined and open their page. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-internal fun HeadwordText(text: String, kanji: TappableKanji, onKanji: (String) -> Unit, modifier: Modifier = Modifier) {
+internal fun HeadwordText(
+    text: String,
+    kanji: TappableKanji,
+    onKanji: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val styles = TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline))
     val open = LinkInteractionListener { link -> onKanji((link as LinkAnnotation.Clickable).tag) }
     val headword =
@@ -114,7 +118,6 @@ internal fun HeadwordText(text: String, kanji: TappableKanji, onKanji: (String) 
 }
 
 /** The headword's [reading] behind a speaker: a tap anywhere on the row plays the pronunciation. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun PronunciationRow(reading: String, isFetching: Boolean, onPlay: () -> Unit, modifier: Modifier = Modifier) {
     Row(
@@ -155,7 +158,6 @@ internal fun PronunciationRow(reading: String, isFetching: Boolean, onPlay: () -
 internal data class RecordingChoice(val headword: String?, val names: List<String>, val playing: Int)
 
 /** A word's recordings when there are several (two pitches, several speakers): one scrolling line, tap to hear. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun RecordingChips(choice: RecordingChoice, onRecording: (Int) -> Unit, modifier: Modifier = Modifier) {
     LazyRow(
@@ -173,7 +175,6 @@ internal fun RecordingChips(choice: RecordingChoice, onRecording: (Int) -> Unit,
 }
 
 /** The head of a kanji's page: the kanji, large enough to count its strokes, and the [word] it was tapped in. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun KanjiHeading(character: String, word: String, modifier: Modifier = Modifier) {
     Row(

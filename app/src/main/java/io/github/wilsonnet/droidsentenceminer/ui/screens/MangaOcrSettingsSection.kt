@@ -37,7 +37,6 @@ private const val BYTES_PER_MB = 1_000_000L
 private const val PERCENT = 100f
 
 /** Manga OCR backend selector, model download and full-volume background preparation in Reader Settings. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun ReaderOcrSettingsSection(
     ocrMode: MangaOcrMode,
@@ -106,7 +105,6 @@ private fun engineHint(mode: MangaOcrMode, isInstalled: Boolean, hasMangaModels:
     return hint
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ModelDownloadRow(state: MangaModelDownloads.State, onDownload: () -> Unit, onRemove: () -> Unit) {
     val sizeMb = MangaOcrModels.totalBytes / BYTES_PER_MB
@@ -144,7 +142,6 @@ private fun ModelDownloadRow(state: MangaModelDownloads.State, onDownload: () ->
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun BatchPreOcrButtonRow(batchProgress: MangaPreOcrQueue.VolumeProgress?, onToggleBatchPreOcr: () -> Unit) {
     val isRunning = batchProgress?.isRunning == true

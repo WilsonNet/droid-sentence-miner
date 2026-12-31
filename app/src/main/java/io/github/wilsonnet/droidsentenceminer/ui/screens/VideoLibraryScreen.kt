@@ -70,7 +70,6 @@ private data class ShelfMetrics(
  * The video library: continue watching, series shelf, a series' episodes, and import from this
  * device or Google Drive (through the system picker, where the Drive app is a document provider).
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun VideoLibraryScreen(
     onPlay: (VideoEntity) -> Unit,
@@ -192,7 +191,6 @@ private fun shelfMetrics(width: Dp): ShelfMetrics {
     return metrics
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ShelfPage(
     shelf: VideoShelf,
@@ -236,7 +234,6 @@ private fun ShelfPage(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SeriesPage(
     series: VideoShelf.Series,

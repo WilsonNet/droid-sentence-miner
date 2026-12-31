@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import io.github.wilsonnet.droidsentenceminer.ui.components.formatTime
 import io.github.wilsonnet.droidsentenceminer.video.player.VideoPlayerSettings
 import io.github.wilsonnet.droidsentenceminer.video.player.VideoSession
 import java.util.Locale
@@ -37,7 +38,6 @@ private const val MS_PER_SECOND_DOUBLE = 1000.0
  * and "bring the previous / current / next line to now" (optionally only from that line on, for
  * a commercial break).
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun VideoSyncPanel(session: VideoSession, modifier: Modifier = Modifier) {
     Column(verticalArrangement = Arrangement.spacedBy(20.dp), modifier = modifier.padding(16.dp)) {
@@ -49,7 +49,6 @@ fun VideoSyncPanel(session: VideoSession, modifier: Modifier = Modifier) {
 
 // Offset readout and ±step buttons.
 @OptIn(ExperimentalLayoutApi::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ManualOffsetSection(session: VideoSession) {
     val offset by session.offsetMs.collectAsState()
@@ -73,7 +72,6 @@ private fun ManualOffsetSection(session: VideoSession) {
 
 // Previous / current / next line to the current playback position.
 @OptIn(ExperimentalLayoutApi::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LineToNowSection(session: VideoSession) {
     val timeline by session.timeline.collectAsState()
@@ -121,7 +119,6 @@ private fun LineToNowSection(session: VideoSession) {
 }
 
 /** Player settings: auto-pause, lookup pause, clip padding, subtitle size. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun VideoSettingsPanel(session: VideoSession, modifier: Modifier = Modifier) {
     val settings by session.prefs.settings.collectAsState()
@@ -158,7 +155,6 @@ private const val PAD_MAX_MS = 1500f
 private const val PAD_ROUND_MS = 50
 
 // A labelled switch row.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SettingSwitch(label: String, isChecked: Boolean, onChange: (Boolean) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -168,9 +164,13 @@ private fun SettingSwitch(label: String, isChecked: Boolean, onChange: (Boolean)
 }
 
 // A labelled slider.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun SettingSlider(label: String, value: Float, range: ClosedFloatingPointRange<Float>, onChange: (Float) -> Unit) {
+private fun SettingSlider(
+    label: String,
+    value: Float,
+    range: ClosedFloatingPointRange<Float>,
+    onChange: (Float) -> Unit,
+) {
     Column {
         Text(label, style = MaterialTheme.typography.bodyMedium)
         Slider(value = value, onValueChange = onChange, valueRange = range)

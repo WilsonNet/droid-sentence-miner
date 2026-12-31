@@ -29,7 +29,6 @@ import kotlinx.coroutines.launch
  * reports its range through [onPick] (punctuation and spaces report nothing); [highlight] marks the
  * word being looked up.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun TappableSentence(
     text: String,

@@ -95,7 +95,6 @@ internal fun groupShape(index: Int, count: Int): RoundedCornerShape {
 }
 
 /** An installed dictionary: drag handle, name and switch; a tap on the name shows the rest. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun InstalledRow(
     dictionary: InstalledDictionary,
@@ -144,7 +143,6 @@ internal fun InstalledRow(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun Handle(id: Long, order: DictionaryOrder, onDrop: () -> Unit) {
     val dragging =
@@ -168,9 +166,13 @@ private fun Handle(id: Long, order: DictionaryOrder, onDrop: () -> Unit) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun RowTitle(dictionary: InstalledDictionary, isOpen: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun RowTitle(
+    dictionary: InstalledDictionary,
+    isOpen: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val colors = MaterialTheme.colorScheme
     Column(modifier.clickable(onClick = onClick).padding(vertical = 12.dp)) {
         Text(
@@ -194,7 +196,6 @@ private fun RowTitle(dictionary: InstalledDictionary, isOpen: Boolean, onClick: 
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun UpdateLine(dictionary: InstalledDictionary, version: String, actions: InstalledRowActions) {
     val label = shortRevision(name = dictionary.name, revision = version)
@@ -211,7 +212,6 @@ private fun UpdateLine(dictionary: InstalledDictionary, version: String, actions
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun RowDetails(dictionary: InstalledDictionary, actions: InstalledRowActions) {
     val entity = dictionary.entity
@@ -237,7 +237,6 @@ private fun RowDetails(dictionary: InstalledDictionary, actions: InstalledRowAct
 }
 
 /** A dictionary to install with one tap: what it is, in full, under its name and button. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun AvailableRow(
     dictionary: RecommendedDictionary,
@@ -263,7 +262,6 @@ internal fun AvailableRow(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun Description(text: String, style: TextStyle) {
     Text(text = text, style = style, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.widthIn(max = TEXT_WIDTH))

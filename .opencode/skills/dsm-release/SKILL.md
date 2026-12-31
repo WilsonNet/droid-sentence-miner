@@ -49,6 +49,10 @@ git log --oneline $(git describe --tags --abbrev=0 2>/dev/null)..HEAD   # what's
 # Pick the version with the user (semver; 0.x while pre-1.0)
 # CHANGELOG.md: rename "## [Unreleased]" to "## [0.2.0] — <date>", add a fresh empty
 # "## [Unreleased]" above it, update the compare links at the bottom; commit + push first.
+# News post (site/src/content/news/<feature>.md): remove `draft: true`, set `date` and `version`; check that
+# README.md's "New: ..." section is the same feature. Drop its "comes with the next release" line and
+# link the site's guide and /news/. Commit + push with the changelog. The site
+# deploys on push, so push it right before the tag.
 git tag -a v0.2.0 -m "v0.2.0"
 git -c credential.helper= -c credential.helper='!gh auth git-credential' \
   push https://github.com/WilsonNet/droid-sentence-miner.git v0.2.0

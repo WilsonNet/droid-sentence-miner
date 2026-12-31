@@ -104,7 +104,6 @@ private data class StepCopy(
  * overlay permission. Renders in the top slot ([isCompleteSlot] = false) until all steps finish,
  * then moves to the collapsed bottom slot ([isCompleteSlot] = true).
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun HomeSetupCard(
     language: LanguageModule,
@@ -216,15 +215,8 @@ fun HomeSetupCard(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun SetupHeader(
-    isComplete: Boolean,
-    isExpanded: Boolean,
-    completed: Int,
-    total: Int,
-    onToggle: () -> Unit,
-) {
+private fun SetupHeader(isComplete: Boolean, isExpanded: Boolean, completed: Int, total: Int, onToggle: () -> Unit) {
     if (isComplete) {
         Row(
             modifier =
@@ -288,14 +280,8 @@ private fun SetupHeader(
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun SetupStepRow(
-    number: Int,
-    isDone: Boolean,
-    isCurrent: Boolean,
-    copy: StepCopy,
-) {
+private fun SetupStepRow(number: Int, isDone: Boolean, isCurrent: Boolean, copy: StepCopy) {
     val weight = if (isDone) FontWeight.Normal else FontWeight.SemiBold
     val titleColor = if (isDone) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
     val bodyText = if (isDone) copy.doneSummary else copy.description
@@ -334,7 +320,6 @@ private fun SetupStepRow(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun StepAction(isCurrent: Boolean, copy: StepCopy) {
     Column(verticalArrangement = Arrangement.spacedBy(SUB_GAP)) {
@@ -367,7 +352,6 @@ private fun StepAction(isCurrent: Boolean, copy: StepCopy) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun StepBadge(number: Int, isDone: Boolean, isCurrent: Boolean) {
     val bgColor =
@@ -404,14 +388,8 @@ private fun StepBadge(number: Int, isDone: Boolean, isCurrent: Boolean) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun StepPill(
-    text: String,
-    containerColor: Color,
-    contentColor: Color,
-    modifier: Modifier = Modifier,
-) {
+private fun StepPill(text: String, containerColor: Color, contentColor: Color, modifier: Modifier = Modifier) {
     Surface(color = containerColor, shape = MaterialTheme.shapes.small, modifier = modifier) {
         Text(
             text = text,

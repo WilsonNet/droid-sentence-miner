@@ -144,7 +144,7 @@ private class ReadingSession(
  * An open book: the page (WebView) full screen, bars on a tap on empty space, a lookup popup on a
  * tap on a word. Position, total and reading time are saved as you read.
  */
-@Suppress("FunctionName", "LongMethod") // Composables are PascalCase; one place wires the page's events to state.
+@Suppress("LongMethod") // One place wires the page's events to state.
 @Composable
 fun EbookReaderScreen(book: EbookEntity, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -387,7 +387,6 @@ private fun lookupWord(
 }
 
 // Counts reading time while the app is in front, and saves it when the reader leaves.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ReaderLifecycle(session: ReadingSession) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -406,7 +405,6 @@ private fun ReaderLifecycle(session: ReadingSession) {
 }
 
 // Immersive reading: system bars only with the reader's own bars; icons match the page theme.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ReaderSystemBars(isVisible: Boolean, isDark: Boolean) {
     val view = LocalView.current

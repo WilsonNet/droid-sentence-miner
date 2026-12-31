@@ -207,7 +207,10 @@ class AnkiDroidBridge(private val context: Context) : AnkiBridge {
         }
         // AnkiDroid stores it as "<preferred name>_<random>.<extension from the MIME type>":
         // a name with its extension came out as dsm_x.m4a_123.mp3.
-        return api.addMediaFromUri(uri, file.nameWithoutExtension, mimeType)
+        val stored = api.addMediaFromUri(uri, file.nameWithoutExtension, mimeType)
+        // Now and then AnkiDroid doesn't get the type and names the file "….null", which Anki won't play: ask again.
+        val isTypeLost = stored?.contains(".null") == true
+        return if (isTypeLost) api.addMediaFromUri(uri, file.nameWithoutExtension, mimeType) else stored
     }
 
     companion object {

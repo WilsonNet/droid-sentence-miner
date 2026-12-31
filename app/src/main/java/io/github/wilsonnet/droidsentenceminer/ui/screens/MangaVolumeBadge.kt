@@ -18,7 +18,6 @@ private const val BADGE_ALPHA = 0.9f
  * Cover badge for states worth noticing (a paired .mokuro, a running full-volume OCR); the default
  * (OCR on demand) stays off the cover art.
  */
-@Suppress("FunctionName")
 @Composable
 internal fun MangaVolumeBadge(
     isMokuro: Boolean,

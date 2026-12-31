@@ -83,7 +83,6 @@ data class EbookList(
  * The ebook library: today's reading, the book to continue, the way into the Public Library
  * ([publicLibraryLanguage] names the study language; null when it has none), and every book as a cover.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun EbookLibraryScreen(
     books: EbookList,
@@ -175,7 +174,6 @@ fun EbookLibraryScreen(
 }
 
 // Title, the add action, today's reading and the import line.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LibraryHeader(
     today: ReadingDayTotal,
@@ -206,7 +204,6 @@ private fun LibraryHeader(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ImportLine(state: EbookLibrary.ImportState) {
     if (state.isRunning) {
@@ -228,7 +225,6 @@ private fun ImportLine(state: EbookLibrary.ImportState) {
 }
 
 // The last book in progress, wide, with its position.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ContinueReading(book: EbookEntity, onOpen: () -> Unit) {
     Surface(
@@ -268,7 +264,6 @@ private fun ContinueReading(book: EbookEntity, onOpen: () -> Unit) {
 }
 
 @OptIn(ExperimentalFoundationApi::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun BookCell(book: EbookEntity, onOpen: () -> Unit, onStartOver: () -> Unit, onRemove: () -> Unit) {
     var isMenuOpen by remember { mutableStateOf(false) }
@@ -307,7 +302,6 @@ private fun BookCell(book: EbookEntity, onOpen: () -> Unit, onStartOver: () -> U
 }
 
 // A thin bar and the percentage (or "New"); the detailed form adds characters and time read.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ProgressLine(book: EbookEntity, isDetailed: Boolean) {
     val fraction = progressOf(book)
@@ -341,7 +335,6 @@ private fun ProgressLine(book: EbookEntity, isDetailed: Boolean) {
 }
 
 // The cover thumbnail, or the title set on a plain board when the book has none.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun Cover(book: EbookEntity, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -374,7 +367,6 @@ private fun Cover(book: EbookEntity, modifier: Modifier = Modifier) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun EmptyLibrary(onAdd: () -> Unit) {
     Column(

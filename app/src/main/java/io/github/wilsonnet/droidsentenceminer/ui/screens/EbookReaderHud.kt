@@ -62,7 +62,7 @@ internal data class TocList(
 )
 
 /** The reader's bars, drawn in the page's own colors so the book stays the focus. */
-@Suppress("FunctionName", "LongParameterList") // Composables are PascalCase; one callback per bar action.
+@Suppress("LongParameterList") // One callback per bar action.
 @Composable
 internal fun EbookReaderHud(
     book: EbookEntity,
@@ -112,7 +112,7 @@ internal fun EbookReaderHud(
     }
 }
 
-@Suppress("FunctionName", "LongParameterList") // Composables are PascalCase; one callback per action.
+@Suppress("LongParameterList") // One callback per action.
 @Composable
 private fun TopBarRow(
     book: EbookEntity,
@@ -165,9 +165,13 @@ private fun TopBarRow(
 
 // Percentage, characters and page, over a slider that jumps anywhere in the book (right to left for
 // tategaki, like the book's pages). [colors] = text and secondary text.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun ProgressBar(progress: ReaderProgress, colors: Pair<Color, Color>, isRightToLeft: Boolean, onSeek: (Int) -> Unit) {
+private fun ProgressBar(
+    progress: ReaderProgress,
+    colors: Pair<Color, Color>,
+    isRightToLeft: Boolean,
+    onSeek: (Int) -> Unit,
+) {
     val (foreground, muted) = colors
     var dragging by remember { mutableStateOf<Float?>(null) }
     val total = progress.total.coerceAtLeast(1)
@@ -203,7 +207,6 @@ private fun ProgressBar(progress: ReaderProgress, colors: Pair<Color, Color>, is
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SeekSlider(fraction: Float, foreground: Color, onDrag: (Float) -> Unit, onDone: () -> Unit) {
     Slider(

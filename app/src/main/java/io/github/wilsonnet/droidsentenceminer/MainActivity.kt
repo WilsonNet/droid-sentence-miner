@@ -39,6 +39,7 @@ import io.github.wilsonnet.droidsentenceminer.ui.components.WhatsNewOnUpdate
 import io.github.wilsonnet.droidsentenceminer.ui.screens.AdvancedSettingsScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.AiSettingsScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.AnkiScreen
+import io.github.wilsonnet.droidsentenceminer.ui.screens.AsbplayerRemoteScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.BookTab
 import io.github.wilsonnet.droidsentenceminer.ui.screens.DictionaryScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.HomeScreen
@@ -71,7 +72,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun AppRoot() {
     var tab by rememberSaveable { mutableIntStateOf(TAB_HOME) }
@@ -96,7 +96,7 @@ private fun AppRoot() {
     WhatsNewOnUpdate(container)
     MainTabsScaffold(
         tab = tab,
-        hideChrome = isReaderOpen && isReadTab(tab),
+        isReaderShown = isReaderOpen && isReadTab(tab),
         readTab = readTab,
         onTabChange = { index ->
             tab = index
@@ -106,11 +106,16 @@ private fun AppRoot() {
     )
 }
 
-@Suppress("FunctionName")
+// The asbplayer remote fills the screen like a reader.
+private fun isFullScreen(isReaderShown: Boolean, tab: Int, settingsPage: String?): Boolean {
+    val isRemoteShown = tab == TAB_SETTINGS && settingsPage == PAGE_ASBPLAYER
+    return isReaderShown || isRemoteShown
+}
+
 @Composable
 private fun MainTabsScaffold(
     tab: Int,
-    hideChrome: Boolean,
+    isReaderShown: Boolean,
     readTab: Int,
     onTabChange: (Int) -> Unit,
     onReaderOpenChange: (Boolean) -> Unit,
@@ -120,10 +125,11 @@ private fun MainTabsScaffold(
         settingsPage = page
         onTabChange(TAB_SETTINGS)
     }
+    val isChromeHidden = isFullScreen(isReaderShown = isReaderShown, tab = tab, settingsPage = settingsPage)
     // The rail needs height too: six items didn't fit a phone held sideways (Settings was cut off).
     val isRail = NavLabels.isRail(LocalConfiguration.current)
-    val isBarShown = !isRail && !hideChrome
-    val isRailShown = isRail && !hideChrome
+    val isBarShown = !isRail && !isChromeHidden
+    val isRailShown = isRail && !isChromeHidden
     val select = { index: Int ->
         if (index != tab) onReaderOpenChange(false)
         if (index == TAB_SETTINGS && tab == TAB_SETTINGS) settingsPage = null
@@ -139,7 +145,7 @@ private fun MainTabsScaffold(
         // The keyboard shrinks the content (adjustResize + imePadding): panning the window pushed the
         // page's top bar under the status bar. The Scaffold's padding is consumed first so the bottom
         // bar isn't counted twice.
-        val content = if (hideChrome) Modifier else Modifier.padding(padding).consumeWindowInsets(padding).imePadding()
+        val content = if (isChromeHidden) Modifier else Modifier.padding(padding).consumeWindowInsets(padding).imePadding()
         Row(content) {
             if (isRailShown) {
                 AppSideRail(tab = tab, onSelect = select, onSnap = snap)
@@ -157,7 +163,6 @@ private fun MainTabsScaffold(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun AppTabContent(
     isReadSwitchShown: Boolean,
@@ -192,6 +197,10 @@ private fun AppTabContent(
             ReadableWidth(modifier) { TextsScreen(it) }
         }
 
+        TAB_SETTINGS if settingsPage == PAGE_ASBPLAYER -> {
+            AsbplayerRemoteScreen(onBack = { onOpenSettingsPage(null) }, modifier = modifier)
+        }
+
         TAB_SETTINGS if settingsPage == PAGE_DICTIONARIES -> {
             // Wider than the other pages: it has two panes on a tablet.
             SettingsSubPage({ onOpenSettingsPage(null) }, modifier) { DictionaryScreen(it) }
@@ -216,6 +225,9 @@ const val PAGE_ANKI = "anki"
 /** Settings → AI explanations. */
 const val PAGE_AI = "ai"
 
+/** More → Remote control → asbplayer. */
+const val PAGE_ASBPLAYER = "asbplayer"
+
 /** Settings → Advanced (local audio). */
 const val PAGE_ADVANCED = "advanced"
 
@@ -236,7 +248,6 @@ private fun SettingsSubPage(
 }
 
 // Opens the Settings sub-page another screen asked for (`AppContainer.openSettingsPage`, e.g. an AI error's *Open AI settings*).
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun OpenRequestedSettingsPage(onOpen: (String) -> Unit) {
     val context = LocalContext.current

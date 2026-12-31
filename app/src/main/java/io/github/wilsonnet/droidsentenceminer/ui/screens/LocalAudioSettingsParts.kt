@@ -36,7 +36,6 @@ import kotlinx.coroutines.launch
 import java.io.File
 
 // The URL to paste into Yomitan, and whether the port could be opened.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun ServerDetails(isServing: Boolean) {
     val clipboard = LocalClipboardManager.current
@@ -64,7 +63,6 @@ internal fun ServerDetails(isServing: Boolean) {
 }
 
 // Type a word, hear what a card would get.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun TryWord(localAudio: LocalAudio) {
     val context = LocalContext.current

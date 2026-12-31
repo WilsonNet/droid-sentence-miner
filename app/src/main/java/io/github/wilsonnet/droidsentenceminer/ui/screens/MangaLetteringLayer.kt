@@ -132,9 +132,13 @@ private val mangaKana =
     )
 
 /** Draws [page]'s patches and letters over the artwork. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-internal fun LetteringLayer(page: LetteredPage, coords: PageCoords, style: MangaLetteringStyle, modifier: Modifier = Modifier) {
+internal fun LetteringLayer(
+    page: LetteredPage,
+    coords: PageCoords,
+    style: MangaLetteringStyle,
+    modifier: Modifier = Modifier,
+) {
     val measurer = rememberTextMeasurer(cacheSize = 0)
     val density = LocalDensity.current
     val family = letteringFamily(style.font)

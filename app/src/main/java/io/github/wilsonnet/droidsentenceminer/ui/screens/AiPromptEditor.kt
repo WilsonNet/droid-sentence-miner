@@ -43,7 +43,6 @@ import kotlinx.coroutines.launch
  * back to its shipped text (*Restore original*); the user's prompts can be renamed and deleted.
  * Nothing is saved until *Save*; back discards.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun AiPromptEditor(prompt: AiPrompt, settings: AiSettings, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -75,7 +74,6 @@ fun AiPromptEditor(prompt: AiPrompt, settings: AiSettings, onClose: () -> Unit, 
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun NameField(name: String, onChange: (String) -> Unit) {
     OutlinedTextField(
@@ -87,7 +85,6 @@ private fun NameField(name: String, onChange: (String) -> Unit) {
     )
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun PromptField(text: TextFieldValue, onChange: (TextFieldValue) -> Unit) {
     OutlinedTextField(
@@ -100,7 +97,6 @@ private fun PromptField(text: TextFieldValue, onChange: (TextFieldValue) -> Unit
     )
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun DeletePromptButton(id: String, onDelete: () -> Unit) {
     val context = LocalContext.current
@@ -115,7 +111,6 @@ private fun DeletePromptButton(id: String, onDelete: () -> Unit) {
     TextButton(onClick = delete) { Text("Delete prompt", color = MaterialTheme.colorScheme.error) }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun EditorBar(title: String, canSave: Boolean, onClose: () -> Unit, onSave: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -129,7 +124,6 @@ private fun EditorBar(title: String, canSave: Boolean, onClose: () -> Unit, onSa
 
 // Placeholder chips (tap = insert at the cursor), then what each one becomes.
 @OptIn(ExperimentalLayoutApi::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun PlaceholderChips(onInsert: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(TAG_GAP)) {
@@ -150,7 +144,6 @@ private fun PlaceholderChips(onInsert: (String) -> Unit) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun RunFirstSwitch(isDefault: Boolean, onChange: (Boolean) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -167,7 +160,6 @@ private fun RunFirstSwitch(isDefault: Boolean, onChange: (Boolean) -> Unit) {
 }
 
 // A built-in prompt that differs from what shipped: the way back is always one tap away.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun RestoreBanner(onRestore: () -> Unit) {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.medium) {

@@ -79,7 +79,6 @@ private fun LazyListScope.statusItems(state: JimakuSheetState) {
     if (failure != null) item { JimakuFailureBlock(failure = failure, onRetry = { state.retry() }) }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun FilesHeader(state: JimakuSheetState, entry: JimakuEntry) {
     val episode = state.episode
@@ -106,7 +105,6 @@ private fun FilesHeader(state: JimakuSheetState, entry: JimakuEntry) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun NoMatches(state: JimakuSheetState) {
     val other = if (state.isAnime) "Live action" else "Anime"
@@ -120,7 +118,6 @@ private fun NoMatches(state: JimakuSheetState) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun NoFiles(state: JimakuSheetState) {
     val hasFiles = state.files.items.isNotEmpty()

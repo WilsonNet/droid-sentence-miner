@@ -39,9 +39,13 @@ import io.github.wilsonnet.droidsentenceminer.openAiSettings
  * popup's footer keeps *Ask Gemini* as the way out that always works. [isInSettings] drops the
  * settings link where the user already is.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-fun AiErrorBlock(failure: AiFailure, onRetry: () -> Unit, modifier: Modifier = Modifier, isInSettings: Boolean = false) {
+fun AiErrorBlock(
+    failure: AiFailure,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier,
+    isInSettings: Boolean = false,
+) {
     val context = LocalContext.current
     NoticeCard(
         icon = iconFor(failure.kind),
@@ -60,7 +64,6 @@ fun AiErrorBlock(failure: AiFailure, onRetry: () -> Unit, modifier: Modifier = M
 }
 
 /** Shown instead of an answer while the API isn't set up (or no AI app exists for app mode). */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun AiSetupHint(isApiMode: Boolean, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -77,7 +80,7 @@ fun AiSetupHint(isApiMode: Boolean, modifier: Modifier = Modifier) {
 }
 
 // Icon, title, advice, small provider detail, then the actions. Announced to screen readers.
-@Suppress("FunctionName", "LongParameterList") // Composables are PascalCase; one card, its parts.
+@Suppress("LongParameterList") // One card, its parts.
 @Composable
 private fun NoticeCard(
     icon: ImageVector,
@@ -101,7 +104,6 @@ private fun NoticeCard(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun NoticeText(icon: ImageVector, title: String, advice: String, detail: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(GAP), verticalAlignment = Alignment.Top) {

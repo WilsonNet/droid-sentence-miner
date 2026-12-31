@@ -50,7 +50,7 @@ private const val LINE_HEIGHT_STEPS = 12
 private const val TENTHS = 10f
 
 /** The open sheet: reader settings, or contents with the bookmark and reading statistics. */
-@Suppress("FunctionName", "LongParameterList") // Composables are PascalCase; the sheets share the reader's state.
+@Suppress("LongParameterList") // The sheets share the reader's state.
 @Composable
 internal fun EbookReaderSheets(
     sheet: ReaderSheet,
@@ -80,7 +80,6 @@ internal fun EbookReaderSheets(
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ReaderSheetFrame(onDismiss: () -> Unit, content: @Composable () -> Unit) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -89,7 +88,6 @@ private fun ReaderSheetFrame(onDismiss: () -> Unit, content: @Composable () -> U
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SettingsContent(settings: EbookSettings, onChange: (EbookSettings) -> Unit) {
     Column(
@@ -131,7 +129,6 @@ private fun SettingsContent(settings: EbookSettings, onChange: (EbookSettings) -
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun TextSliders(settings: EbookSettings, onChange: (EbookSettings) -> Unit) {
     Column {
@@ -159,7 +156,7 @@ private fun TextSliders(settings: EbookSettings, onChange: (EbookSettings) -> Un
     }
 }
 
-@Suppress("FunctionName", "LongParameterList") // Composables are PascalCase; a slider's label, range and callback.
+@Suppress("LongParameterList") // A slider's label, range and callback.
 @Composable
 private fun LabeledSlider(
     label: String,
@@ -178,9 +175,13 @@ private fun LabeledSlider(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun <T : Enum<T>> ChoiceSegments(entries: EnumEntries<T>, selected: T, label: (T) -> String, onSelect: (T) -> Unit) {
+private fun <T : Enum<T>> ChoiceSegments(
+    entries: EnumEntries<T>,
+    selected: T,
+    label: (T) -> String,
+    onSelect: (T) -> Unit,
+) {
     ReaderSegments(
         count = entries.size,
         selectedIndex = entries.indexOf(selected),
@@ -189,7 +190,6 @@ private fun <T : Enum<T>> ChoiceSegments(entries: EnumEntries<T>, selected: T, l
     )
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ContentsContent(book: EbookEntity, toc: TocList, progress: ReaderProgress, onGoTo: (Int) -> Unit) {
     val current = progress.chapterIndex()
@@ -225,7 +225,6 @@ private fun ContentsContent(book: EbookEntity, toc: TocList, progress: ReaderPro
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ReadingStats(book: EbookEntity) {
     val parts = mutableListOf<String>()
@@ -244,7 +243,7 @@ private fun ReadingStats(book: EbookEntity) {
     }
 }
 
-@Suppress("FunctionName", "LongParameterList") // Composables are PascalCase; a row's text, state and action.
+@Suppress("LongParameterList") // A row's text, state and action.
 @Composable
 private fun ContentsRow(title: String, percent: String, depth: Int, isCurrent: Boolean, isBookmark: Boolean, onClick: () -> Unit) {
     val color = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface

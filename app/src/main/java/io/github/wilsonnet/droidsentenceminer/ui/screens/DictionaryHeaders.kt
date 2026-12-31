@@ -28,9 +28,13 @@ import androidx.compose.ui.unit.dp
 import io.github.wilsonnet.droidsentenceminer.dict.DictImportQueue
 
 /** The page's title, what the order means, updates and the running import. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-internal fun DictionaryPageHeader(page: DictionaryPage, actions: DictionaryActions, onAdd: (() -> Unit)?, modifier: Modifier = Modifier) {
+internal fun DictionaryPageHeader(
+    page: DictionaryPage,
+    actions: DictionaryActions,
+    onAdd: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
     Column(modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -54,7 +58,6 @@ internal fun DictionaryPageHeader(page: DictionaryPage, actions: DictionaryActio
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun UpdatesLine(page: DictionaryPage, actions: DictionaryActions) {
     val updates = page.listedUpdates
@@ -73,7 +76,6 @@ private fun UpdatesLine(page: DictionaryPage, actions: DictionaryActions) {
 }
 
 // The running import, or how the last one (or the update check) went.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ImportStatus(imports: DictImportQueue.State, notice: String?) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -99,9 +101,13 @@ private fun ImportStatus(imports: DictImportQueue.State, notice: String?) {
 
 /** Above the dictionaries to add: the imports from files and Google Drive. */
 @OptIn(ExperimentalLayoutApi::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-internal fun AddDictionariesHeader(page: DictionaryPage, onFiles: () -> Unit, onDrive: () -> Unit, modifier: Modifier = Modifier) {
+internal fun AddDictionariesHeader(
+    page: DictionaryPage,
+    onFiles: () -> Unit,
+    onDrive: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val isFirst = page.installed.isEmpty()
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
@@ -117,7 +123,6 @@ internal fun AddDictionariesHeader(page: DictionaryPage, onFiles: () -> Unit, on
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun IconTextButton(icon: ImageVector, text: String, onClick: () -> Unit) {
     FilledTonalButton(onClick = onClick) {
@@ -126,7 +131,6 @@ private fun IconTextButton(icon: ImageVector, text: String, onClick: () -> Unit)
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun Muted(text: String) {
     Text(text = text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

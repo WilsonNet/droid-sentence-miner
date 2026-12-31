@@ -53,9 +53,11 @@ private const val DOT_RADIUS_DP = 1
 private const val DOT_ALPHA = 0.3f
 
 // Font, weight, size and texture of re-lettered text.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-internal fun LetteringControls(lettering: MangaLetteringStyle, onChange: (suspend MangaOverlayPrefs.() -> Unit) -> Unit) {
+internal fun LetteringControls(
+    lettering: MangaLetteringStyle,
+    onChange: (suspend MangaOverlayPrefs.() -> Unit) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         ReaderFieldLabel("Typeface")
         LetteringFontSegments(selected = lettering.font, onSelect = { font -> onChange { setFont(font) } })
@@ -74,7 +76,6 @@ internal fun LetteringControls(lettering: MangaLetteringStyle, onChange: (suspen
 }
 
 // Size relative to the page's own lettering; saved when the thumb is released.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LetteringSizeSlider(percent: Int, onCommit: (Int) -> Unit) {
     var value by remember(percent) { mutableFloatStateOf(percent.toFloat()) }
@@ -100,7 +101,6 @@ private fun LetteringSizeSlider(percent: Int, onCommit: (Int) -> Unit) {
 }
 
 // Four tiles, each a tiny bubble drawn in its style, so the choice is seen rather than read.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun OverlayStyleTiles(selected: MangaOverlayStyle, onSelect: (MangaOverlayStyle) -> Unit) {
     Row(modifier = Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -121,9 +121,13 @@ internal fun OverlayStyleTiles(selected: MangaOverlayStyle, onSelect: (MangaOver
 }
 
 // One style tile: the swatch and its name.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun OverlayStyleTile(style: MangaOverlayStyle, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun OverlayStyleTile(
+    style: MangaOverlayStyle,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(12.dp)
     val borderWidth = if (isSelected) 2.dp else 1.dp
@@ -147,7 +151,6 @@ private fun OverlayStyleTile(style: MangaOverlayStyle, isSelected: Boolean, onCl
 }
 
 // A scrap of screentone with the style's patch on it.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun StyleSwatch(style: MangaOverlayStyle) {
     val shape = RoundedCornerShape(8.dp)
@@ -186,7 +189,6 @@ private fun StyleSwatch(style: MangaOverlayStyle) {
 }
 
 // The patch with one lettered kana.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SwatchPatch(patch: Color, ink: Color) {
     Box(
@@ -207,7 +209,6 @@ private fun SwatchPatch(patch: Color, ink: Color) {
 }
 
 // Halftone dots behind a swatch.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun Screentone() {
     Canvas(Modifier.fillMaxSize()) {
@@ -228,7 +229,6 @@ private fun Screentone() {
 }
 
 // Manga / Gothic.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LetteringFontSegments(selected: MangaLetteringFont, onSelect: (MangaLetteringFont) -> Unit) {
     val entries = MangaLetteringFont.entries
@@ -241,7 +241,6 @@ private fun LetteringFontSegments(selected: MangaLetteringFont, onSelect: (Manga
 }
 
 // Regular / Bold / Heavy.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LetteringWeightSegments(selected: MangaLetteringWeight, onSelect: (MangaLetteringWeight) -> Unit) {
     val entries = MangaLetteringWeight.entries

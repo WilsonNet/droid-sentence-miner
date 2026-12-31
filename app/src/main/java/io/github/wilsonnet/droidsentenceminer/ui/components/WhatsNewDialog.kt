@@ -47,7 +47,6 @@ data class ChangelogNotes(val sections: List<ChangelogSection>)
  * Once per update: loads this version's changelog into [AppContainer.whatsNew] (never on a fresh
  * install) and shows it until *Got it*, which records the version.
  */
-@Suppress("FunctionName") // Composables are PascalCase (detekt's ignoreWhenAnnotatedWith doesn't reach this rule).
 @Composable
 fun WhatsNewOnUpdate(container: AppContainer) {
     val whatsNew = container.whatsNew
@@ -68,13 +67,8 @@ fun WhatsNewOnUpdate(container: AppContainer) {
 }
 
 /** The *What's new* dialog: the changelog sections of this update, dismissed with *Got it*. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-fun WhatsNewDialog(
-    notes: ChangelogNotes,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun WhatsNewDialog(notes: ChangelogNotes, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = modifier,
@@ -84,7 +78,6 @@ fun WhatsNewDialog(
     )
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SectionList(notes: ChangelogNotes) {
     Column(
@@ -95,7 +88,6 @@ private fun SectionList(notes: ChangelogNotes) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SectionView(section: ChangelogSection) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

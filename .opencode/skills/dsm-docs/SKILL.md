@@ -21,6 +21,7 @@ together). Stale docs cost the next agent hours: they trust AGENTS.md and the sk
 | Lint rule shapes, baseline-resurfacing lessons | `.opencode/skills/dsm-lint/SKILL.md` |
 | Measured accuracy/timing, test counts | `docs/validation.md` (numbers + how measured); test count in `docs/building.md` |
 | Something deferred / known limitation | `docs/roadmap.md` (remove items once shipped; they go to `CHANGELOG.md`; full check in step 5 below) |
+| Headline feature of the next release | a draft post in `site/src/content/news/` (`draft: true`, two phone screenshots if possible) and the *New: …* section of `README.md`, which always shows only the newest feature; rules in `site/README.md` |
 | Every user-visible change, fix or removal | `CHANGELOG.md` → *Unreleased* (Added / Changed / Fixed), one user-facing line each |
 | New third-party code, model, idea source | `README.md` → *Credits* (+ license if it ships or is downloaded) |
 | Build steps, SDK setup | `docs/building.md` (+ `AGENTS.md` → *Toolchain* for agents) |

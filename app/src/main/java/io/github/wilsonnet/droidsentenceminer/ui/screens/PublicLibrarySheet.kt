@@ -63,7 +63,6 @@ data class LibraryShelfState(val owned: Map<String, Long>, val downloads: Map<St
 /**
  * Get, its progress, or Open: one button for a book wherever it is shown.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun GetButton(
     key: String,
@@ -112,7 +111,6 @@ internal fun GetButton(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun DownloadProgress(state: DownloadState.Running) {
     val progress = state.progress
@@ -128,7 +126,6 @@ private fun DownloadProgress(state: DownloadState.Running) {
  * Get or Open, and the book's page at its source.
  */
 @OptIn(ExperimentalMaterial3Api::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun BookSheet(
     book: CatalogBook,
@@ -161,9 +158,13 @@ internal fun BookSheet(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun SheetHeader(book: CatalogBook, catalog: LibraryCatalog, profile: LibraryProfile, onAuthor: (String) -> Unit) {
+private fun SheetHeader(
+    book: CatalogBook,
+    catalog: LibraryCatalog,
+    profile: LibraryProfile,
+    onAuthor: (String) -> Unit,
+) {
     val author = catalog.author(book.author)
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Jacket(book = book, author = author?.name.orEmpty(), isVertical = profile.isVerticalTitle, width = SHEET_JACKET.dp)
@@ -196,7 +197,6 @@ private fun SheetHeader(book: CatalogBook, catalog: LibraryCatalog, profile: Lib
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SheetActions(
     book: CatalogBook,
@@ -226,7 +226,6 @@ private fun SheetActions(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun WhyThisLevel(book: CatalogBook) {
     val level = LibraryLevel.from(book.level)
@@ -240,7 +239,6 @@ private fun WhyThisLevel(book: CatalogBook) {
 }
 
 // For an author who died less than 70 years ago: free where the source is, maybe not elsewhere.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun CopyrightNote(book: CatalogBook, catalog: LibraryCatalog, profile: LibraryProfile) {
     val author = catalog.author(book.author)

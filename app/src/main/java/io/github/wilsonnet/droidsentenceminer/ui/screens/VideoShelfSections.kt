@@ -58,7 +58,6 @@ internal fun episodeLabel(video: VideoEntity): String = video.episode?.let { "Ep
 
 // Screen title and the one primary action. The action hides while the empty state shows its own;
 // picks made during an import join the running batch, so it stays enabled.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun VideoShelfHeader(isActionShown: Boolean, onAdd: () -> Unit, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -78,9 +77,13 @@ internal fun VideoShelfHeader(isActionShown: Boolean, onAdd: () -> Unit, modifie
 }
 
 /** A finished import's one-line outcome (and its failures), dismissible. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-internal fun VideoImportResult(summary: String?, failures: VideoFailures, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+internal fun VideoImportResult(
+    summary: String?,
+    failures: VideoFailures,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Row(
         modifier
             .fillMaxWidth()
@@ -104,7 +107,6 @@ internal fun VideoImportResult(summary: String?, failures: VideoFailures, onDism
 internal data class VideoFailures(val items: List<String>)
 
 /** Empty shelf: what the screen is for and the three steps to fill it (device or Google Drive). */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun VideoEmptyState(onAdd: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().padding(top = 24.dp, bottom = 32.dp), contentAlignment = Alignment.TopCenter) {
@@ -157,7 +159,6 @@ internal fun VideoEmptyState(onAdd: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun EmptyStep(number: Int, text: String) {
     Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -178,7 +179,6 @@ private fun EmptyStep(number: Int, text: String) {
 }
 
 /** Section heading of the shelf. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun VideoSectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
@@ -190,7 +190,6 @@ internal fun VideoSectionTitle(text: String, modifier: Modifier = Modifier) {
 }
 
 /** Horizontally scrolling "Continue watching" row; the next card peeks so the row reads as scrollable. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun ContinueWatchingRow(
     videos: VideoList,
@@ -210,7 +209,6 @@ internal fun ContinueWatchingRow(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ContinueCard(video: VideoEntity, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val isUpNext = !VideoProgress.isInProgress(video)
@@ -261,7 +259,6 @@ private fun ContinueCard(video: VideoEntity, onClick: () -> Unit, modifier: Modi
 }
 
 /** One series on the shelf: its poster, title and how far along it is. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun SeriesTile(series: VideoShelf.Series, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val poster = series.poster

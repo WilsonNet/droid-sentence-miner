@@ -57,9 +57,13 @@ import io.github.wilsonnet.droidsentenceminer.ai.AiSettings
  * The popup header's AI button. API mode: toggles the answer in place of the definition. App mode:
  * hands the default prompt to the AI app (Gemini…) in one tap. Absent while AI features are off.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-fun AiHeaderButton(state: AiPopupState, settings: AiSettings?, lookup: () -> AiLookupContext, modifier: Modifier = Modifier) {
+fun AiHeaderButton(
+    state: AiPopupState,
+    settings: AiSettings?,
+    lookup: () -> AiLookupContext,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     val app = remember(settings?.appPackage) { AiApps.pick(context = context, preferred = settings?.appPackage) }
     if (settings?.isEnabled == true) {
@@ -92,7 +96,7 @@ fun AiHeaderButton(state: AiPopupState, settings: AiSettings?, lookup: () -> AiL
  * The popup's body: the AI answer while [state] shows it, else [content] (the definition). Hosts
  * call this instead of branching themselves.
  */
-@Suppress("FunctionName", "LongParameterList") // Composables are PascalCase; the popup hands over its context.
+@Suppress("LongParameterList") // The popup hands over its context.
 @Composable
 fun AiOrDefinition(
     state: AiPopupState,
@@ -111,9 +115,14 @@ fun AiOrDefinition(
 
 // The AI answer: prompt chips, the streamed answer, where it came from. Runs the chosen prompt
 // when shown; a finished answer is kept for the card.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun AiAnswerPanel(state: AiPopupState, settings: AiSettings, lookup: AiLookupContext, maxHeight: Dp, handleBack: Boolean) {
+private fun AiAnswerPanel(
+    state: AiPopupState,
+    settings: AiSettings,
+    lookup: AiLookupContext,
+    maxHeight: Dp,
+    handleBack: Boolean,
+) {
     val context = LocalContext.current
     val container = remember { AppContainer.from(context) }
     val prompt = settings.prompts.firstOrNull { it.id == state.promptId } ?: settings.defaultPrompt
@@ -143,9 +152,14 @@ private fun AiAnswerPanel(state: AiPopupState, settings: AiSettings, lookup: AiL
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun AnswerBody(answer: AiAnswer?, isConfigured: Boolean, isApiMode: Boolean, onRetry: () -> Unit, modifier: Modifier = Modifier) {
+private fun AnswerBody(
+    answer: AiAnswer?,
+    isConfigured: Boolean,
+    isApiMode: Boolean,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(modifier.verticalScroll(rememberScrollState())) {
         answer?.notice?.let {
             Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
@@ -165,7 +179,6 @@ private fun AnswerBody(answer: AiAnswer?, isConfigured: Boolean, isApiMode: Bool
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun PromptChips(state: AiPopupState, settings: AiSettings, selectedId: String, canRegenerate: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -192,7 +205,6 @@ private fun PromptChips(state: AiPopupState, settings: AiSettings, selectedId: S
 }
 
 // Three pulsing bars where the answer will appear: the popup keeps its size while waiting.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun AnswerSkeleton(isThinking: Boolean) {
     val pulse by rememberInfiniteTransition(label = "skeleton").animateFloat(
@@ -218,7 +230,6 @@ private fun AnswerSkeleton(isThinking: Boolean) {
 }
 
 // The model on the left, and whether the answer will go on the card; hand-off on the right.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun AnswerFooter(settings: AiSettings, isDone: Boolean, appName: String?, onHandoff: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {

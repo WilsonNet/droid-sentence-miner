@@ -186,6 +186,13 @@ Everything the app does, in detail. The short version is in the [README](../READ
     *only from that line on*.
   - Results show the offsets of each part and can be undone. Edited timings are saved as the
     episode's `.synced.srt`.
+- **Remote control (asbplayer)** — *More* → *Remote control*. asbplayer on the computer connects to this
+  device over the local network and sends the subtitle lines of the video it plays (Netflix and the other
+  sites it supports). It is laid out like the video player: the current line large on top, the line
+  list under it (beside it in landscape) following the video, the seek bar and the dock (replay / previous /
+  play-pause / next line, subtitles on the computer's screen) at the bottom, under the thumb. A tap on a
+  word opens the usual popup and pauses the video, a tap on a time plays from there. Cards go to this
+  device's Anki, with audio and picture recorded by asbplayer, the audio brought to the usual loudness. Setup: [usage](usage.md#remote-control-netflix-on-the-computer-lines-on-the-tablet).
 - **Video library** — series shelf, *Continue watching*, episode lists with thumbnails, progress,
   watched marks and subtitle status (none / Japanese subs / synced). *Add videos* uses the system
   picker:

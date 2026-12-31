@@ -61,7 +61,6 @@ private class AutoSyncState(
  * timed subtitle file, load a subtitle file, or find one on Jimaku. Every sync can be undone.
  */
 @OptIn(ExperimentalLayoutApi::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun VideoAutoSyncSection(session: VideoSession, modifier: Modifier = Modifier) {
     val context = LocalContext.current

@@ -48,7 +48,6 @@ import kotlinx.coroutines.launch
  * Home's AI card. AI is opt-in: off, it is one line and a switch; on, it shows whether the ✦
  * button is ready, the app/API choice, and the one step left to finish setting it up.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun AiHomeCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -74,7 +73,6 @@ fun AiHomeCard(modifier: Modifier = Modifier) {
 }
 
 // On: how the ✦ button answers, whether that works yet, and the one action that finishes setup.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun AiSetup(settings: AiSettings) {
     val context = LocalContext.current
@@ -113,7 +111,6 @@ private fun AiSetup(settings: AiSettings) {
 }
 
 // Icon, title with its "Optional" tag, and the opt-in switch.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun AiHomeHeader(isEnabled: Boolean, onToggle: (Boolean) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -127,7 +124,6 @@ private fun AiHomeHeader(isEnabled: Boolean, onToggle: (Boolean) -> Unit) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SetupStatus(isReady: Boolean, text: String) {
     Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(TAG_GAP)) {
@@ -141,7 +137,6 @@ private fun SetupStatus(isReady: Boolean, text: String) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun OptionalTag() {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small) {

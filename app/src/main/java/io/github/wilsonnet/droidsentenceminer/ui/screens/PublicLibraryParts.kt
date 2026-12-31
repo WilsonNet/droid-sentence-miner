@@ -79,7 +79,6 @@ data class JacketColors(val container: Color, val content: Color)
  * A typographic jacket: the title set in serif on one of the theme's tonal colours, framed by a
  * thin rule, the author below. Japanese titles stand vertically, like a book spine.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun Jacket(
     book: CatalogBook,
@@ -120,7 +119,6 @@ internal fun Jacket(
 }
 
 // Title top-right reading down, author in a thinner column to its left: a tategaki spine.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun VerticalJacketText(title: String, author: String, scale: Float) {
     Row(
@@ -138,7 +136,6 @@ private fun VerticalJacketText(title: String, author: String, scale: Float) {
 }
 
 // One character per line, with the long-vowel mark and dashes turned upright.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun VerticalText(text: String, fontSize: TextUnit, fontWeight: FontWeight, modifier: Modifier = Modifier) {
     val upright = text.map { VERTICAL_FORMS[it] ?: it }.joinToString(separator = "\n")
@@ -153,7 +150,6 @@ private fun VerticalText(text: String, fontSize: TextUnit, fontWeight: FontWeigh
     )
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun HorizontalJacketText(title: String, author: String, scale: Float) {
     // A word longer than the jacket is wide shrinks the title rather than breaking mid-word.
@@ -202,7 +198,6 @@ private fun jacketColors(seed: String): Pair<Color, Color> {
 }
 
 /** Five pips, the first [level] filled: the book's rung on the ladder. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun LevelPips(level: Int, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.primary) {
     Row(
@@ -220,7 +215,6 @@ internal fun LevelPips(level: Int, modifier: Modifier = Modifier, color: Color =
 }
 
 /** The level's pips, name and band on one line: "●●●○○ Intermediate · B2". */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun LevelLine(
     level: Int,
@@ -244,7 +238,6 @@ internal fun LevelLine(
 }
 
 /** An author's initial in a circle, for author rows and the author page. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun Monogram(author: CatalogAuthor, size: Dp, modifier: Modifier = Modifier) {
     val (container, content) = jacketColors(author.id)
@@ -265,7 +258,6 @@ private val VERTICAL_FORMS =
     mapOf('ー' to '丨', '－' to '丨', '—' to '丨', '…' to '︙', '、' to '︑', '。' to '︒', '「' to '﹁', '」' to '﹂')
 
 /** The way into the Public Library from the user's books: "Free classics in Japanese". */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun PublicLibraryCard(languageName: String, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     Surface(

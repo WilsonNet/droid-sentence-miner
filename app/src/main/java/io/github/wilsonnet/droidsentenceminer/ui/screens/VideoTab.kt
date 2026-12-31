@@ -15,7 +15,6 @@ import io.github.wilsonnet.droidsentenceminer.video.player.VideoPlayerActivity
 import kotlinx.coroutines.launch
 
 /** The Video tab: the library; playing opens the full-screen player, "find subtitles" opens Jimaku. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun VideoTab(modifier: Modifier = Modifier) {
     val context = LocalContext.current

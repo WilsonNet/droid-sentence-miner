@@ -67,7 +67,6 @@ private const val MAX_EPISODE_DIGITS = 4
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Suppress(
-    "FunctionName", // Composables are PascalCase.
     "ParameterNaming", // `onPicked` is the player's agreed contract.
 )
 @Composable
@@ -140,7 +139,6 @@ private fun LazyListScope.sheetBody(state: JimakuSheetState) {
 }
 
 // Title row; a back arrow while files or an archive's subtitles are shown.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SheetHeader(state: JimakuSheetState) {
     val hasBack = state.entry != null || state.choices != null
@@ -157,7 +155,6 @@ private fun SheetHeader(state: JimakuSheetState) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun KeyPrompt() {
     Column(Modifier.padding(horizontal = SIDE), verticalArrangement = Arrangement.spacedBy(SMALL_GAP)) {
@@ -172,7 +169,6 @@ private fun KeyPrompt() {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SearchControls(state: JimakuSheetState) {
     Column(Modifier.padding(horizontal = SIDE), verticalArrangement = Arrangement.spacedBy(SMALL_GAP)) {
@@ -197,7 +193,6 @@ private fun SearchControls(state: JimakuSheetState) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun KindPicker(isAnime: Boolean, onPick: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     val kinds = listOf(true to "Anime", false to "Live action")
@@ -214,7 +209,6 @@ private fun KindPicker(isAnime: Boolean, onPick: (Boolean) -> Unit, modifier: Mo
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun EpisodeField(state: JimakuSheetState) {
     OutlinedTextField(

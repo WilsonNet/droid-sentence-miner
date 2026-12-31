@@ -58,9 +58,10 @@ ktlint:
     maxLineLength: 140
   Wrapping:
     maxLineLength: 140
+  # naming>FunctionNaming checks the same and exempts @Composable. This one can't: the wrapper ignores its
+  # ignoreWhenAnnotatedWith, and ignoreAnnotated crashes detektDebug (type resolution).
   FunctionName:
-    ignoreWhenAnnotatedWith: ['Composable']
-    excludes: ['**/test/**', '**/androidTest/**']
+    active: false
 
 Compose:
   ComposeModifierMissing:

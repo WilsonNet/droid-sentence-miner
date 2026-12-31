@@ -70,7 +70,6 @@ internal data class VideoEpisodeActions(
 )
 
 /** Top of a series page: back, title, progress, the play button and a batch subtitle pick. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @OptIn(ExperimentalLayoutApi::class) // FlowRow: the two buttons wrap on a 360 dp phone.
 @Composable
 internal fun SeriesHeader(
@@ -127,7 +126,6 @@ private fun playLabel(video: VideoEntity): String {
 }
 
 /** One episode: frame, number, title, subtitle status and its menu. Tap plays. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun EpisodeRow(
     video: VideoEntity,
@@ -162,7 +160,6 @@ internal fun EpisodeRow(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun EpisodeTitles(video: VideoEntity) {
     val isNumbered = video.episode != null
@@ -186,7 +183,6 @@ private fun EpisodeTitles(video: VideoEntity) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun EpisodeMenu(video: VideoEntity, actions: VideoEpisodeActions) {
     var isOpen by remember { mutableStateOf(false) }
@@ -227,7 +223,6 @@ private fun EpisodeMenu(video: VideoEntity, actions: VideoEpisodeActions) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun MenuEntry(text: String, icon: ImageVector, onClick: () -> Unit) {
     DropdownMenuItem(
@@ -238,7 +233,6 @@ private fun MenuEntry(text: String, icon: ImageVector, onClick: () -> Unit) {
 }
 
 /** Confirms removing [video]; says whether the file itself goes too (a Drive copy) or stays (a linked file). */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun RemoveVideoDialog(video: VideoEntity, onDismiss: () -> Unit, onConfirm: () -> Unit) {
     val detail =

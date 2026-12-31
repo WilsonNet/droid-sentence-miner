@@ -108,7 +108,6 @@ private data class SpreadSlotList(val items: List<MangaSpreadSlot>)
  * Supports Single, Double (with cover offset), and Vertical Scroll modes, RTL/LTR navigation,
  * Mokuro JSON or automatic on-device OCR overlays, text-box editing, and Anki panel cropping.
  */
-@Suppress("FunctionName")
 @Composable
 fun MangaReaderScreen(volume: MangaVolumeEntity, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -334,7 +333,6 @@ fun MangaReaderScreen(volume: MangaVolumeEntity, onClose: () -> Unit, modifier: 
 }
 
 // The Text sheet while [isOpen], saving each change as it is made. (ModalBottomSheet handles Back.)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ReaderTextSheetHost(
     isOpen: Boolean,
@@ -434,7 +432,6 @@ private fun rememberReaderPrefsState(container: AppContainer, isWebtoon: Boolean
     )
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun ReaderBody(
     pageCount: Int,
@@ -491,7 +488,6 @@ private fun ReaderBody(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun ReaderVerticalBody(
     pageCount: Int,
@@ -534,7 +530,6 @@ private fun ReaderVerticalBody(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun ReaderPagedBody(
     slots: SpreadSlotList,
@@ -594,7 +589,6 @@ private fun ReaderPagedBody(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun ReaderDialogs(
     picked: MangaPick?,
@@ -652,7 +646,6 @@ private fun ReaderDialogs(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun ReaderPickedPopup(
     picked: MangaPick?,

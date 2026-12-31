@@ -152,16 +152,16 @@ DSM auto OCR + mic fallback on it): see the `dsm-nightshade` skill.
 
 - **First-run language screen** (`LanguageSetupScreen`, portrait 2136×3200): Japanese row
   (1068, 676), English row (1068, 914), *Continue* (1068, 1174). Reshow with `/language?setup=1`.
-- **Settings → Language** is the first card of Settings (rail `Settings` at (110, 1880) portrait).
+- **Settings → Language** is the first card of Settings (rail `More` at (110, 1880) portrait; *Remote control* sits above it).
 
 - **Navigation** (`AppNavigation.kt`):
   - Width `< 600 dp` or height `< 540 dp` (phones either way up, or tablet in `wm size 1080x2340`):
-    bottom bar `Home` · `Video` · `Read` · `Snap` · `Texts` · `Settings`. `Read` opens Books or
+    bottom bar `Home` · `Video` · `Read` · `Snap` · `Texts` · `More`. `Read` opens Books or
     Manga (the last used), switched by the `Books | Manga` segmented row at the top. `Snap` opens
     the camera (content-desc `Snap a page to read` when labels are hidden). Below ~360 dp (or with a
     large font) only the selected tab has a label, so tap by `content-desc`, not by text.
   - Otherwise (tablet portrait/landscape): left `NavigationRail` with `Snap` in its header, then
-    `Home` · `Video` · `Manga` · `Books` · `Texts` · `Settings`; content sits in a centered
+    `Home` · `Video` · `Manga` · `Books` · `Texts` · `More`; content sits in a centered
     `≤ 840 dp` column. Tap items by text with a `uiautomator dump` (positions moved with the header).
   - Ebook reader: tap the page centre (or `dsm.blank()` over CDP) to show the bars; content-descs
     `Back to your books`, `Contents and bookmark`, `Bookmark this page`, `Reader settings`.
@@ -172,7 +172,7 @@ DSM auto OCR + mic fallback on it): see the `dsm-nightshade` skill.
   open the top bar and dock shift left by 380 dp. On a phone the dock (with play/pause inside)
   sits right under the top bar. `KEYCODE_V` toggles subtitles, `KEYCODE_SPACE` play/pause.
 - **Settings sub-pages**: `Dictionaries` and `Anki` open inside `Settings` (`SettingsSubPage`) and
-  are remembered when switching tabs; send `input keyevent BACK` to return to the main Settings list.
+  are remembered when switching tabs; send `input keyevent BACK` to return to the *More* list. *asbplayer* hides the rail/bar like a reader.
 - **Dictionaries page (Xiaomi Pad 7 portrait, 2136×3200)**: from the rail, `Settings` (110, 1914) →
   `Dictionaries` row (548, 338). *From files* (715, 595), *Google Drive* (1637, 595). In the Drive
   sheet: *Browse my Drive* (506, 2221) opens the system picker (Drive is the "ドライブ" icon in the

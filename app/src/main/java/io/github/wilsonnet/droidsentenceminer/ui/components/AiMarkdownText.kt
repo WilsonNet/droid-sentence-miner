@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.dp
 import io.github.wilsonnet.droidsentenceminer.ai.AiMarkdown
 
 /** An AI answer's Markdown ([AiMarkdown]) as Material text: headings, hanging-indent lists, bold, italic, code. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun AiMarkdownText(markdown: String, modifier: Modifier = Modifier) {
     val blocks = remember(markdown) { AiMarkdown.parse(markdown) }

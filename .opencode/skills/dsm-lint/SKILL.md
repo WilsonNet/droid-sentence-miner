@@ -118,7 +118,8 @@ flagged by ExpressionBodySyntax/FunctionExpressionBody).
 | BracesOnWhenStatements / WhenEntryBracing | in a `when` statement where any branch has braces, all have braces and a blank line between branches |
 | OptionalUnit | an empty branch is `{ // comment }`, not `Unit` |
 | ImportOrdering | lexicographic, `java`/`javax`/`kotlin` last, no blank lines; no fully qualified names in code (UnnecessaryFullyQualifiedName) |
-| Composable `FunctionName` | the config's `ignoreWhenAnnotatedWith` doesn't reach the ktlint rule: `@Suppress("FunctionName") // Composables are PascalCase.` |
+| Composable names | nothing: PascalCase `@Composable` functions pass, don't add `@Suppress("FunctionName")` (ktlint's rule is off, detekt's `FunctionNaming` checks the rest) |
+| FunctionSignature on a `@Composable` line under 140 columns | ktlint counts `@Composable ` too: one parameter per line (`--fix` does it). A comment beside an annotation silences the rule, which hid ~40 of these |
 | `ComposableLambdaParameterNaming` | custom secondary slots must not be `@Composable () -> Unit` unless named `content`; pass data/vectors (`iconVector: ImageVector? = null`) instead |
 | `LabeledExpression` | avoid labeled `return@SideEffect` or `break@loop`; use normal `if (x != null) { ... }` checks |
 | Android Lint `UseKtx` | use `bitmap.scale(w, h)` (`androidx.core.graphics.scale`) instead of `Bitmap.createScaledBitmap`, `uri.toFile()`, and `getSystemService<T>()` |

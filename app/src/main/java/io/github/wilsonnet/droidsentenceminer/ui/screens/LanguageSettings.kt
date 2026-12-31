@@ -105,7 +105,6 @@ internal object LanguageSettings {
  * The study language's lookup options (German: separable verbs, compound splitting), as switches;
  * nothing at all for a language without options.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun LanguageLookupOptionsCard(languageCode: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -123,7 +122,6 @@ internal fun LanguageLookupOptionsCard(languageCode: String, modifier: Modifier 
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LookupOptionRow(option: LookupOption, isOn: Boolean, container: AppContainer) {
     val scope = rememberCoroutineScope()

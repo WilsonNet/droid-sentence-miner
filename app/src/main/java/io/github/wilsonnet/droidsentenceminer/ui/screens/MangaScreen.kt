@@ -86,7 +86,6 @@ private const val PILL_PERCENT = 50
  * Supports local `.cbz`/`.zip`/`.mokuro` files, Google Drive (personal & shared folders),
  * automatic on-device OCR when no `.mokuro` is present, and panel cropping for Anki cards.
  */
-@Suppress("FunctionName")
 @Composable
 fun MangaScreen(modifier: Modifier = Modifier, onReaderOpenChange: (Boolean) -> Unit = {}) {
     val context = LocalContext.current
@@ -221,7 +220,6 @@ private suspend fun attachMokuroSafely(container: AppContainer, target: MangaVol
     return result
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun MangaScreenDialogs(
     isDriveSheetOpen: Boolean,
@@ -266,7 +264,6 @@ private data class VolumeList(val items: List<MangaVolumeEntity>)
 @Immutable
 private data class PreOcrProgressMap(val items: Map<Long, MangaPreOcrQueue.VolumeProgress>)
 
-@Suppress("FunctionName")
 @Composable
 private fun MangaShelfGrid(
     volumes: VolumeList,
@@ -316,7 +313,6 @@ private fun MangaShelfGrid(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun MangaHeader(
     importState: MangaImportQueue.State,
@@ -368,7 +364,6 @@ private fun MangaHeader(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun ImportProgressCard(importState: MangaImportQueue.State) {
     Card(Modifier.fillMaxWidth()) {
@@ -394,7 +389,6 @@ private fun ImportProgressCard(importState: MangaImportQueue.State) {
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun MangaEmptyCard() {
     Card(Modifier.fillMaxWidth()) {
@@ -420,7 +414,6 @@ private fun MangaEmptyCard() {
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun DeleteVolumeDialog(title: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
     AlertDialog(
@@ -438,7 +431,6 @@ private fun DeleteVolumeDialog(title: String, onDismiss: () -> Unit, onConfirm: 
     )
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun VolumeGridCard(
     volume: MangaVolumeEntity,
@@ -486,7 +478,6 @@ private fun VolumeGridCard(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun VolumeCoverBox(
     volume: MangaVolumeEntity,
@@ -538,7 +529,6 @@ private fun VolumeCoverBox(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun VolumeOverflowMenu(
     hasMokuro: Boolean,

@@ -60,7 +60,6 @@ import java.io.IOException
 import java.util.Locale
 
 /** Settings → AI with an API key: provider, key, endpoint, model and a test request. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun AiProviderSection(settings: AiSettings, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -98,7 +97,6 @@ fun AiProviderSection(settings: AiSettings, modifier: Modifier = Modifier) {
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ProviderPicker(settings: AiSettings, onPick: (AiProvider) -> Unit) {
     var isOpen by remember { mutableStateOf(false) }
@@ -129,7 +127,6 @@ private fun ProviderPicker(settings: AiSettings, onPick: (AiProvider) -> Unit) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ProviderItem(provider: AiProvider) {
     Column {
@@ -140,7 +137,6 @@ private fun ProviderItem(provider: AiProvider) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ProtocolPicker(selected: AiProtocol, onPick: (AiProtocol) -> Unit) {
     val protocols = AiProtocol.entries
@@ -158,7 +154,6 @@ private fun ProtocolPicker(selected: AiProtocol, onPick: (AiProtocol) -> Unit) {
 }
 
 // A text field that saves itself shortly after typing stops (no Save button to forget).
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun DraftField(
     label: String,
@@ -196,7 +191,6 @@ private fun DraftField(
     )
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun RevealButton(isRevealed: Boolean, onToggle: () -> Unit) {
     IconButton(onClick = onToggle) {
@@ -207,7 +201,6 @@ private fun RevealButton(isRevealed: Boolean, onToggle: () -> Unit) {
 
 // Editable model id with the provider's list (loaded once the endpoint is usable).
 @OptIn(ExperimentalMaterial3Api::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ModelPicker(settings: AiSettings) {
     val context = LocalContext.current
@@ -254,7 +247,6 @@ private fun ModelPicker(settings: AiSettings) {
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun DraftModelField(settings: AiSettings, status: String?, isOpen: Boolean, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -278,7 +270,6 @@ private fun DraftModelField(settings: AiSettings, status: String?, isOpen: Boole
 }
 
 // One short request: proves key, model and network together.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun TestRequest(settings: AiSettings) {
     val context = LocalContext.current
@@ -314,7 +305,6 @@ private fun TestRequest(settings: AiSettings) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun TestPassed(text: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(FIELD_GAP)) {

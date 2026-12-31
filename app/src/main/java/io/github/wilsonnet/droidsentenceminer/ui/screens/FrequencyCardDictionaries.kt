@@ -43,7 +43,6 @@ data class FrequencyDictionaryTitles(val titles: List<String>)
  * FreqSort and the placed list). The popup keeps showing every one, so a card can carry one list
  * while lookups show several. Nothing picked yet = all, including dictionaries installed later.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun FrequencyCardDictionaries(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -100,7 +99,6 @@ private fun helpText(installed: List<String>, picked: Set<String>?): String {
 }
 
 // One dictionary with its checkbox; the whole row toggles.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun DictionaryCheckRow(title: String, isOn: Boolean, onToggle: (Boolean) -> Unit) {
     Row(

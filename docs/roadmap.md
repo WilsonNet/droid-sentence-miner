@@ -68,6 +68,12 @@ Ideas and known gaps, roughly in priority order. Shipped work moves to [CHANGELO
 - Optional ASR engines (e.g. whisper.cpp or Moonshine via JNI) as an alternative/complement to OCR
   for games with hard-to-read fonts.
 
+## Remote control
+
+- `set-playback-state` and `set-subtitles-visible` live in our asbplayer branch; propose them upstream so
+  the store version is enough.
+- Without asbplayer's toolbar click the browser refuses to record; nothing in the app can click it.
+
 ## Video player
 
 - **Jimaku with a real key:** search, download and archive handling are unit-tested, but have not

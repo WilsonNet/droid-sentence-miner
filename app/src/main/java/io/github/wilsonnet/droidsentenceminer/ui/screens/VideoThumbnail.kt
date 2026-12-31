@@ -86,7 +86,6 @@ private fun rememberThumbnail(path: String?): ImageBitmap? {
  * playback progress flush along the bottom, the duration and a watched check. [content] draws
  * extra overlays (a play button).
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun VideoFrame(
     video: VideoEntity,
@@ -123,7 +122,6 @@ internal fun VideoFrame(
 }
 
 // The episode number set large and muted: a missing thumbnail still tells episodes apart.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun FramePlaceholder(episode: Int?, modifier: Modifier = Modifier) {
     val color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = PLACEHOLDER_ALPHA)
@@ -140,7 +138,6 @@ private fun FramePlaceholder(episode: Int?, modifier: Modifier = Modifier) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun DurationBadge(text: String, modifier: Modifier = Modifier) {
     Text(
@@ -156,7 +153,6 @@ private fun DurationBadge(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun WatchedCheck(modifier: Modifier = Modifier) {
     Icon(
@@ -174,7 +170,6 @@ private fun WatchedCheck(modifier: Modifier = Modifier) {
 
 // Flush with the frame's bottom edge, like every streaming shelf: the track is a dark scrim so it
 // reads on bright and dark frames alike.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ProgressStrip(fraction: Float, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(4.dp).background(Color.Black.copy(alpha = TRACK_ALPHA))) {

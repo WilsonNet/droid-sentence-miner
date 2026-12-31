@@ -22,7 +22,6 @@ import io.github.wilsonnet.droidsentenceminer.library.LibraryCatalog
 private const val NAME_LINES = 2
 
 // Masters first, then the rest, each a monogram with a name and years.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun AuthorsRow(catalog: LibraryCatalog, onAuthor: (String) -> Unit) {
     val authors = remember(catalog) { catalog.authors.sortedByDescending { it.isMaster } }

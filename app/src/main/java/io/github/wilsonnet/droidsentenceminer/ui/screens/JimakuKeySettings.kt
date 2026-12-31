@@ -52,7 +52,6 @@ private const val TEST_QUERY = "frieren"
  * @param modifier Layout modifier.
  * @param hasIntro Shows the explanation above the field (off where the screen already explains).
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun JimakuKeySettings(modifier: Modifier = Modifier, hasIntro: Boolean = true) {
     val context = LocalContext.current
@@ -118,7 +117,6 @@ private suspend fun testKey(client: JimakuClient, prefs: JimakuPrefs, key: Strin
 }
 
 /** A text button opening jimaku.cc/account, where Jimaku API keys are made. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun JimakuAccountLink(modifier: Modifier = Modifier) {
     val uriHandler = LocalUriHandler.current
@@ -130,7 +128,6 @@ fun JimakuAccountLink(modifier: Modifier = Modifier) {
 }
 
 // The key field: hidden by default with an eye toggle; Done saves.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun JimakuKeyField(value: String, onValueChange: (String) -> Unit, onDone: () -> Unit) {
     var isRevealed by remember { mutableStateOf(false) }
@@ -155,7 +152,6 @@ private fun JimakuKeyField(value: String, onValueChange: (String) -> Unit, onDon
     )
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun KeyStatus(status: String, isTesting: Boolean) {
     if (isTesting) {

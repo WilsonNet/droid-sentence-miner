@@ -86,7 +86,6 @@ private fun videoAspect(session: VideoSession): Float {
  * hitch on every panel toggle). The panel slides over the stage; on a wide screen mpv moves the
  * picture into the free space with `video-margin-ratio-right` instead of resizing the surface.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun VideoPlayerScreen(
     session: VideoSession,
@@ -155,7 +154,6 @@ private fun panelProgress(isOpen: Boolean): State<Float> {
 
 // The panel: under the picture in portrait (always the line list at least), else at the end side,
 // composed only while it is (partly) on screen and slid in by [progress].
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun BoxScope.VideoPanels(
     session: VideoSession,
@@ -201,7 +199,7 @@ private fun BoxScope.VideoPanels(
 
 // The picture with its overlays: gestures, subtitle line, controls, buffering spinner. The overlays
 // keep clear of [endInsetPx] (a side panel), and mpv's picture follows them.
-@Suppress("FunctionName", "LongParameterList") // Composables are PascalCase; the stage's whole wiring.
+@Suppress("LongParameterList") // The stage's whole wiring.
 @Composable
 private fun VideoStage(
     session: VideoSession,
@@ -236,7 +234,7 @@ private fun VideoStage(
 }
 
 // Gestures, subtitle line, spinner and controls over the picture.
-@Suppress("FunctionName", "LongParameterList") // Composables are PascalCase; the stage's whole wiring.
+@Suppress("LongParameterList") // The stage's whole wiring.
 @Composable
 private fun StageOverlays(
     session: VideoSession,
@@ -321,7 +319,6 @@ private fun marginRatio(insetPx: Float, widthPx: Int): Float =
     if (widthPx > 0) (insetPx / widthPx).coerceIn(minimumValue = 0f, maximumValue = 1f) else 0f
 
 // mpv's SurfaceView; the surface follows the view's lifecycle (attach / resize / detach).
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun VideoSurface(session: VideoSession, modifier: Modifier = Modifier) {
     val current by rememberUpdatedState(session)

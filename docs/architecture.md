@@ -262,6 +262,30 @@ VideoLibraryScreen ──► VideoPlayerActivity ──► VideoSession ──�
 - `video/jimaku/`: **`JimakuClient`** (raw key in `Authorization`, User-Agent set), **`JimakuFiles`**
   (zip extraction, episode filter) and **`JimakuPrefs`** (key encrypted with `AiKeyStore`).
 
+## Remote control (`remote/`)
+
+asbplayer's external API is JSON-RPC 2.0 over a WebSocket in which **asbplayer is the client**, so the app
+is the server: `WebSocketServer` (RFC 6455 on plain sockets, `WebSocketFrames`) on port 8766, path
+`/ws/<token>`. Any other path is refused, which keeps web pages and other devices out. `AsbplayerLink`
+matches answers to requests and answers asbplayer's text `PING`.
+
+`AsbplayerRemote` polls `get-playback-state` every 700 ms and runs a clock between polls, so the current
+line changes on time. Lines are fetched again only when the subtitles' revision or tracks change. Commands
+are found with `rpc.discover`: `set-playback-state` and `set-subtitles-visible` exist only in our
+`dsm-remote` branch of asbplayer, and their buttons are hidden without them. The server outlives the screen
+by ten minutes, because asbplayer takes up to ten seconds to reconnect.
+
+The screen shares its parts with the video player (`ui/components/`): `TappableLine` (tap → word and its
+bounds), `SubtitleLineRow` (time + text), and `LineDock`, `PlayPauseButton` and `PlayerSeekBar` in
+`PlayerControls.kt`. asbplayer doesn't tell the video's length, so the seek bar ends with the last line.
+
+`AsbplayerCardMiner` seeks to the line, sends `mine-subtitle` with `postMineAction: 0` (kept in asbplayer's
+history, not sent to its Anki), reads audio and picture back from `get-mining-history` and builds the
+card with `CardMiner`. The recording goes through `AsbClipAudio` first (decode, `AudioPcm.normalize`, AAC), like
+the app's own clips, unless *Normalize volume* is off. `AsbName` takes the video's name from the subtitle
+track's file name, because Netflix's tab title is only "Netflix". Another player would be a second package beside `asbplayer/` and a second row in
+`MoreTools`.
+
 ## Local audio (`localaudio/`)
 
 - **Read in place, index copied.** `LocalAudioLibrary` keeps a SAF tree grant on the picked folder

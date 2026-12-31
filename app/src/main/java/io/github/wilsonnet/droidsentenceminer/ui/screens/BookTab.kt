@@ -41,7 +41,6 @@ import java.io.File
  * Paper pages come from the navigation's Snap action (see [rememberPageCamera]): the photo arrives in
  * `AppContainer.sharedBookPhoto` and opens here as a paper page.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun BookTab(modifier: Modifier = Modifier, onReaderOpenChange: (Boolean) -> Unit = {}) {
     val context = LocalContext.current
@@ -117,7 +116,6 @@ internal fun rememberPageCamera(onPhoto: (Uri) -> Unit): () -> Unit {
 }
 
 // The photo reader for paper books, with a way back to the library.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun PaperPage(onBack: () -> Unit, modifier: Modifier = Modifier) {
     BackHandler(onBack = onBack)
@@ -127,7 +125,6 @@ private fun PaperPage(onBack: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun BackToBooks(onBack: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 4.dp)) {

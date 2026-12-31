@@ -69,6 +69,7 @@ All GET, all JSON (except `frame.png`). Regions are screen fractions unless note
 | `/ai_ask?word=&sentence=&prompt=&heal=1` | `heal=1`: the popup's own path (`AiPopupState`: retired model → live replacement, `notice`, `AiFailure` text in `error`). Without it: runs a prompt (default: the settings' default) like the popup: `answer`, `chunks`, `firstTextMs`, `totalMs`, the rendered `prompt`; keeps the answer for the next card (`AiCardNotes`) |
 | `/ai_models` | The configured provider's model list (`/models`, Gemini `models`) |
 | `/ai_send?word=&sentence=` | Hands the default prompt to the AI app (Gemini) like the popup's button in app mode |
+| `/remote_capture?line=<index>` | Remote control: asbplayer records that line (default the current one) on the computer; `ms`, `audioBytes`, `imageBytes` (0 = missing). Adds no card. The remote screen must be connected |
 | `/kanji?c=` | `tappable`: kanji of `c` underlined in the popup; `entries`: their kanji dictionary entries |
 | `/pronunciation?word=` | What the popup's speaker plays for each headword: all its `recordings`, and the first one's `source` (`local`, `jpod101`…), `bytes`, `ms` (plays nothing) |
 | `/card_fields?word=&sentence=` | The language-specific contents a card for `word` gets (built, not added): `expression` (dictionary form), `ipa`, `gender`, `reading`, `wordAudio`/`wordAudioBytes`, `frequency` (the `{frequencies}` list) / `freqSort` (harmonic rank), and the ranked `terms` with their inflection reasons — `/preview_card` predates IPA/Gender and doesn't show them |

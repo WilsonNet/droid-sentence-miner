@@ -94,7 +94,6 @@ data class MangaPageRenderState(
 )
 
 /** Single-page or 2-page spread slot with pinch-to-zoom, pan, and tap-zone handling. */
-@Suppress("FunctionName")
 @Composable
 fun PagedMangaSlotView(
     slot: MangaSpreadSlot,
@@ -158,7 +157,6 @@ fun PagedMangaSlotView(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun SpreadRow(
     leftState: MangaPageRenderState?,
@@ -224,7 +222,6 @@ private fun SpreadRow(
 }
 
 /** Full-width page item inside the vertical scroll reader. */
-@Suppress("FunctionName")
 @Composable
 fun VerticalMangaPageItem(
     state: MangaPageRenderState,
@@ -268,7 +265,6 @@ fun VerticalMangaPageItem(
  * Renders one decoded manga page with interactive OCR/Mokuro text boxes overlaid on top.
  * Taps on a glyph consume the event and trigger lookup; taps outside fall through to page navigation.
  */
-@Suppress("FunctionName")
 @Composable
 fun MangaPageSurface(
     state: MangaPageRenderState,
@@ -409,7 +405,6 @@ private fun rememberPageBlocks(
     return lettered to shown
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun PageArtworkAndOverlays(
     pageIndex: Int,

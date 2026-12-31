@@ -6,6 +6,18 @@ versions are the `v*` tags that publish a signed APK on
 
 ## [Unreleased]
 
+### Added
+- **Remote control** for [asbplayer](https://github.com/killergerbah/asbplayer), the first module of a new
+  section in *More*. Netflix (or any streaming site asbplayer supports) plays on the computer; the phone or
+  tablet works like the video player without its picture: the current line large on top, every line under
+  it, and the seek bar and controls at the bottom, in reach of the thumb. Tap a word for its definition,
+  tap a time to play from there, step between lines, and add the card to Anki on this device with the audio and picture
+  asbplayer records on the computer. Needs asbplayer 1.25; play/pause and hiding the subtitles on the
+  computer need our build of it for now.
+
+### Changed
+- The *Settings* tab is now **More**: remote control on top, all the settings right below.
+
 ## [0.22.0] — 2026-12-26
 
 ### Added

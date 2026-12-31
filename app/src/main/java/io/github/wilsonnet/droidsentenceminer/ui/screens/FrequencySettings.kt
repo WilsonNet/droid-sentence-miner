@@ -40,7 +40,6 @@ private const val EXPLANATION =
  * Settings → Anki → Frequency: what frequency dictionaries put on cards, and whether the list also
  * goes before or after another content (like Yomitan's `{frequencies}` at the top of a glossary).
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun FrequencySettingsCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -66,7 +65,6 @@ fun FrequencySettingsCard(modifier: Modifier = Modifier) {
 }
 
 // One radio row per content the list can join, "Nowhere" first.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun TargetChoices(placement: FrequencyPlacement, onPick: (FrequencyPlacement) -> Unit) {
     val targets = listOf("") + FrequencyPlacement.TARGETS.filter { it in CardFields.current }
@@ -89,7 +87,6 @@ private fun TargetChoices(placement: FrequencyPlacement, onPick: (FrequencyPlace
 }
 
 // Before or after the chosen content.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun PositionChoice(placement: FrequencyPlacement, onPick: (FrequencyPlacement) -> Unit) {
     val options = listOf(true to "Before", false to "After")

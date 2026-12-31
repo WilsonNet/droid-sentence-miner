@@ -517,7 +517,6 @@ private fun LookupHeader(
 
 // The headword, with its reading on the same line when [isReadingInline] (it wraps below if it must).
 @OptIn(ExperimentalLayoutApi::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun WordHeading(state: WordLookupState, word: String, headwords: HeadwordActions, isReadingInline: Boolean) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -533,7 +532,6 @@ private fun WordHeading(state: WordLookupState, word: String, headwords: Headwor
 
 // Speaker, reading and inflection on one line: the height belongs to the definition. Nothing when there
 // are several entries, each has its own right below, nor on a kanji's page.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ReadingLine(state: WordLookupState, headwords: HeadwordActions, modifier: Modifier = Modifier) {
     val single = state.details?.takeIf { it.entries.size == 1 }
@@ -554,7 +552,6 @@ private fun ReadingLine(state: WordLookupState, headwords: HeadwordActions, modi
 }
 
 // The popup's header: headword and buttons ([content]), then what the last tap brought up (recordings, an error).
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun CardHeader(
     state: WordLookupState,
@@ -582,7 +579,6 @@ private fun CardHeader(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun LookupNotes(state: WordLookupState, headwords: HeadwordActions) {
     Column {
@@ -591,7 +587,6 @@ private fun LookupNotes(state: WordLookupState, headwords: HeadwordActions) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun WordOnly(state: WordLookupState, content: @Composable () -> Unit) {
     if (!state.isKanjiPage) Row { content() }
@@ -1008,7 +1003,6 @@ fun WordLookupCard(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun WordLookupCropDialog(
     cropEntryIdx: Int?,

@@ -30,7 +30,6 @@ import io.github.wilsonnet.droidsentenceminer.manga.MangaReadingMode
 import io.github.wilsonnet.droidsentenceminer.manga.MangaTapZone
 
 /** Section heading inside the reader settings sheet. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun ReaderSectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
@@ -42,7 +41,6 @@ internal fun ReaderSectionTitle(text: String, modifier: Modifier = Modifier) {
 }
 
 /** Small label above a control group. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun ReaderFieldLabel(text: String, modifier: Modifier = Modifier) {
     Text(
@@ -54,7 +52,6 @@ internal fun ReaderFieldLabel(text: String, modifier: Modifier = Modifier) {
 }
 
 /** Single page / double page / vertical scroll. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun ReadingModeSegments(selected: MangaReadingMode, onSelect: (MangaReadingMode) -> Unit) {
     val entries = MangaReadingMode.entries
@@ -73,7 +70,6 @@ internal fun ReadingModeSegments(selected: MangaReadingMode, onSelect: (MangaRea
 }
 
 /** Right-to-left (manga) or left-to-right page order. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun DirectionSegments(selected: MangaDirection, onSelect: (MangaDirection) -> Unit) {
     val entries = MangaDirection.entries
@@ -86,9 +82,12 @@ internal fun DirectionSegments(selected: MangaDirection, onSelect: (MangaDirecti
 }
 
 /** Page cleanup strength, with one line saying what the chosen level does. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-internal fun PageFilterControl(selected: MangaPageFilter, onSelect: (MangaPageFilter) -> Unit, modifier: Modifier = Modifier) {
+internal fun PageFilterControl(
+    selected: MangaPageFilter,
+    onSelect: (MangaPageFilter) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val entries = MangaPageFilter.entries
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         ReaderSegments(
@@ -116,7 +115,6 @@ internal fun PageFilterControl(selected: MangaPageFilter, onSelect: (MangaPageFi
 }
 
 /** Page filter and AI upscaling for the reader settings sheet. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun ReaderImageSettings(
     prefsState: ReaderPrefsState,
@@ -137,7 +135,6 @@ internal fun ReaderImageSettings(
 }
 
 /** Where a tap turns the page. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun TapZoneSegments(selected: MangaTapZone, onSelect: (MangaTapZone) -> Unit) {
     val entries = MangaTapZone.entries
@@ -158,7 +155,6 @@ internal fun TapZoneSegments(selected: MangaTapZone, onSelect: (MangaTapZone) ->
 // Full-width Material segmented row. No check icon: at 360 dp a four-way row has no room for it,
 // and the filled segment already marks the choice.
 @OptIn(ExperimentalMaterial3Api::class)
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun ReaderSegments(count: Int, selectedIndex: Int, label: (Int) -> String, onSelect: (Int) -> Unit) {
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
@@ -175,7 +171,6 @@ internal fun ReaderSegments(count: Int, selectedIndex: Int, label: (Int) -> Stri
 }
 
 /** A whole-row switch: title, one supporting line, the switch at the end; the row is the touch target. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun SettingToggleRow(
     title: String,
@@ -208,7 +203,6 @@ internal fun SettingToggleRow(
 private const val DISABLED_ALPHA = 0.38f
 
 /** One radio choice with a supporting line; the row is the touch target. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun SettingRadioRow(
     title: String,

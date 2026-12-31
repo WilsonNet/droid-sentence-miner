@@ -41,7 +41,6 @@ import kotlin.math.min
  * drawn as before. With [isAiUpscale] the quick filtered page shows first and the AI one replaces
  * it when done (about a second), unless prefetching already prepared it.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun FilteredPageImage(
     bitmap: Bitmap,

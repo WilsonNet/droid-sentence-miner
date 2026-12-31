@@ -86,7 +86,6 @@ internal enum class TapZoneAction {
     NEXT,
 }
 
-@Suppress("FunctionName")
 @Composable
 internal fun ReaderHudOverlay(
     hudVisible: Boolean,
@@ -155,7 +154,6 @@ internal fun ReaderHudOverlay(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 internal fun EditBoxDialog(target: MangaEditingBox, onDismiss: () -> Unit, onSave: (String, Boolean) -> Unit) {
     var draft by remember(target) { mutableStateOf(target.block.text) }
@@ -195,7 +193,6 @@ internal fun EditBoxDialog(target: MangaEditingBox, onDismiss: () -> Unit, onSav
     )
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun ReaderTopBar(
     title: String,
@@ -258,7 +255,6 @@ private fun ReaderTopBar(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun ReaderOverflowMenu(
     ocrBusy: Boolean,
@@ -318,7 +314,6 @@ private fun ocrSourceLabel(ocrBusy: Boolean, ocrSource: String?): String {
     return label
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun ReaderBottomBar(
     currentPage: Int,
@@ -352,7 +347,6 @@ private fun ReaderBottomBar(
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Suppress("FunctionName")
 @Composable
 internal fun ReaderSettingsSheet(
     prefsState: ReaderPrefsState,
@@ -414,7 +408,6 @@ internal fun ReaderSettingsSheet(
     }
 }
 
-@Suppress("FunctionName")
 @Composable
 private fun ReaderLayoutSettings(
     prefsState: ReaderPrefsState,
@@ -464,9 +457,13 @@ internal fun classifyTapZone(zone: MangaTapZone, nx: Float, ny: Float, rtl: Bool
 }
 
 // The box editor's text field and its sound-effect switch.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
-private fun EditBoxFields(draft: String, isSoundEffect: Boolean, onDraft: (String) -> Unit, onSoundEffect: (Boolean) -> Unit) {
+private fun EditBoxFields(
+    draft: String,
+    isSoundEffect: Boolean,
+    onDraft: (String) -> Unit,
+    onSoundEffect: (Boolean) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         OutlinedTextField(
             value = draft,

@@ -157,6 +157,8 @@ pnpm check    # astro check + biome check --error-on-warnings
 pnpm build    # static output in site/dist
 ```
 
+News posts are `src/content/news/*.md` (newest = landing feature section; `draft: true` = dev only; steps in `dsm-release`).
+
 Big features have their own pages (`src/pages/<feature>.astro` on `FeatureLayout`, listed in
 `src/lib/features.ts`: public library, ebook reader, manga reader, video player, games and video); library numbers
 come from the app's catalogs via `src/lib/library.ts`. Local Node must be ≥ 24 and pnpm ≥ 12 (`package.json` engines; asdf pnpm shim trap in `site/README.md`).
@@ -191,7 +193,7 @@ Endpoints: `/state`, `/scan`, `/frame.png`, `/ocr` (`l,t,r,b` crops the file fir
 `/install_dict?id=jitendex|jmnedict|pixiv-light` (background install; progress in `/state.dictInstall`),
 `/drive_list?url=` (public Drive folder listing), `/install_drive?url=` (public Drive file, same progress),
 `/anki_notes?word=` (field-level card verification via the AnkiDroid provider),
-`/anki_meta` (decks + note types), `/ebook?import=|delete=|pinch=` (ebook library, pinch injection), `/library?lang=&get=&wait=1&search=&source=&refresh=1` (public library), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`, `/local_audio?term=&reading=&load=1`.
+`/anki_meta` (decks + note types), `/ebook?import=|delete=|pinch=` (ebook library, pinch injection), `/library?lang=&get=&wait=1&search=&source=&refresh=1` (public library), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`, `/local_audio?term=&reading=&load=1`, `/remote_capture?line=` (asbplayer records a line; no card).
 Regions are screen fractions.
 See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes.
 
@@ -454,7 +456,8 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   entries. Check with `/lookup_bench?text=…&index=0` (`word` = what a tap selects).
 - **AnkiDroid media names**: `addMediaFromUri` stores `<preferred name>_<random>.<ext from the
   shared file's MIME type>` — pass the name *without* extension; `.m4a` resolves to `audio/mpeg`
-  (`.mp3`) unless `DsmFileProvider.getType` answers `audio/mp4`.
+  (`.mp3`) unless `DsmFileProvider.getType` answers `audio/mp4`. Once (2026-12-31) a clip came back as
+  `….null` (AnkiDroid got no type; the next card was fine): `AnkiDroidBridge.addMedia` asks again.
 - **Share sheet**: text → `ProcessTextActivity` (also `PROCESS_TEXT`); images → `SharePhotoActivity`
   (copies to `cache/shared/page`, sets `AppContainer.sharedBookPhoto`, opens `MainActivity`; the
   Book tab reads it). The chooser filters injected taps while any overlay window is up, and
@@ -511,10 +514,10 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   sizes from `ScreenCaptureManager.screenMetrics`. Width: 420 dp portrait, 600 dp landscape.
   Test the YouTube flow like a user: pause, tap an empty spot to hide the player controls (they
   cover the subtitle and the layer re-reads them), then tap the word.
-- **Navigation** (`AppNavigation.kt`): phones = Home · Video · Read · **Snap** · Texts · Settings
+- **Navigation** (`AppNavigation.kt`): phones = Home · Video · Read · **Snap** · Texts · More
   (five destinations, Material's limit; Read = Books | Manga via `ReadSwitch`, opens the one used
   last; Snap is an always-filled camera pill that launches the camera, not a tab). The tablet rail =
-  Snap in the header + Home · Video · Manga · Books · Texts · Settings. A photo from Snap goes
+  Snap in the header + Home · Video · Manga · Books · Texts · More (= `MoreTools` rows, then the settings). A photo from Snap goes
   through `AppContainer.sharedBookPhoto` (like a share) and the Book tab opens it as a paper page.
   The floating "Snap a page" FAB was rejected by the user (cluttered) — don't bring FABs back.
   Dictionaries and Anki are Settings sub-pages
@@ -846,6 +849,22 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   - **Drive:** goes through the Drive app in the system picker (the user's choice, no OAuth).
     Cloud URIs are copied, device URIs linked (`VideoImportQueue`). In the picker, the Drive
     *search* answered "can't load"; browse folders instead.
+- **Remote control** (`remote/`, `ui/screens/Remote*.kt`; `docs/architecture.md`): asbplayer is the
+  WebSocket *client*, the app the server (port 8766, `/ws/<token>`). The browser runs the old extension
+  version until it restarts even when a newer one is on disk: 1.24 has no `get-playback-state`, so
+  `AsbRemoteState.isFollowable` guards it (a stale clock once kept highlighting lines of the previous video).
+  Position −1 = unknown: never seek back to it (it sent Netflix to 0:00). Recording needs one click on
+  asbplayer's toolbar icon per tab; without audio the first try adds no card, because Anki would refuse
+  the retry as a duplicate. Checked on real Netflix in Thorium (2026-12-31): the browser records its audio and
+  picture (no DRM block), 7 s from *+ Anki* to the card; the raw audio is quiet (mean -37 dB:
+  `AsbClipAudio` normalizes it) and the picture is the visible tab, so player controls on screen end up in it. Two cards in a row came
+  without a picture once, cause unknown: not a hidden Hyprland workspace nor PC load (28 captures, all fine).
+  `/remote_capture?line=<index>` records without adding a card. The fork is `~/www/asbplayer`, branch `dsm-remote`. The tablet's DHCP address changed once
+  (.180 → .239) and asbplayer silently stopped connecting: compare its URL with the connect screen first.
+  Phone first: the current line is on top so the popup opens under it, the controls at the bottom for
+  the thumb; `TappableLine`, `SubtitleLineRow` and `PlayerControls.kt` are shared with the video player, so
+  check both after a change. Test without a browser:
+  `node tools/remote-eval/fake-asbplayer.mjs ws://<ip>:8766/ws/<token> 60`.
 - **Word frequency** (`dict/Frequencies.kt`, unit-tested; `anki/CardValues.kt`, `anki/EntryHead.kt`):
   port of Yomitan's `_getFrequencyInfo` (number / string / `{value, displayValue}`, optionally under
   `{reading, frequency}` — such a row counts only for that reading), `{frequencies}`
@@ -944,6 +963,7 @@ app/src/main/java/io/github/wilsonnet/droidsentenceminer/
 ├── manga/     Manga .cbz/.pdf reader: CBZ archive, PdfPages (PdfRenderer), .mokuro parser, on-device manga OCR (models, region grouping), Lens/ML Kit + Manatan grouping, batch pre-OCR, Room DB (manga.db), Drive/local import queue
 ├── ui/        Compose screens, theme, lookup dialogs, audio editor, panel cropper, What's new dialog
 ├── video/     Video player: player/ (libmpv MpvPlayer, VideoSession, activity), subs/ (SRT/ASS/VTT), sync/ (VAD + FFT + split DP), media/ (headless-mpv and MediaCodec decode), library/ (video.db, import, EpisodeName), jimaku/
+├── remote/    Remote control: WebSocket server, asbplayer/ (JSON-RPC link, playback following, card capture)
 ├── localaudio/ Local audio: local-audio-yomichan folder (SAF), entries.db index copy, Yomitan-compatible server on 127.0.0.1:5050
 ├── ai/        AI explanations: provider presets, OpenAI/Anthropic/Gemini wire + SSE parsing, prompts, encrypted keys, app hand-off, answers for cards
 ├── update/    In-app updater (GitHub releases), What's new (bundled CHANGELOG.md)
@@ -954,6 +974,7 @@ tools/lang-packs/ builds per-language data zips (OCR models) for GitHub Releases
 tools/ocr-eval/   OCR benchmark scripts (desktop meikiocr, on-device runner/A-B timing, scorer, subtitle burner, hand GT)
 tools/library/    Public Library catalog builder (seeds → assets/library/<lang>.json), gaiji table
 tools/manga-eval/ manga OCR benchmark: hand-checked bubble GT (data/gt.json), scorer, PP-OCRv6_manga/bubble-detector/manga-ocr host runners, Manatan merge port, region-grouping prototype, device runner
+tools/remote-eval/ fake asbplayer client to test Remote control without a browser
 tools/mic-eval/   microphone fallback scoring (LTAS/PESQ/STOI vs clean speech) + Python port of the EQ fit
 tools/sub-sync-eval/ subtitle sync benchmark vs alass/ffsubsync (ground truth, synthetic cases, scorer)
 tools/meiki-variants/  builds the meikiocr model cuts in app/src/main/assets/meiki (make_assets.py)

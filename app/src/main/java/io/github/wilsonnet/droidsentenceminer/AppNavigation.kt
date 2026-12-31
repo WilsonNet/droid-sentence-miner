@@ -18,8 +18,8 @@ import androidx.compose.material.icons.automirrored.filled.Subject
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -59,7 +59,7 @@ internal const val TAB_BOOK = 3
 /** Text log. */
 internal const val TAB_TEXTS = 4
 
-/** Settings. */
+/** More: remote controls and the settings. */
 internal const val TAB_SETTINGS = 5
 
 private const val SNAP_DESCRIPTION = "Snap a page to read"
@@ -91,7 +91,7 @@ private val RAIL_ENTRIES =
         NavEntry(label = "Manga", icon = Icons.Default.AutoStories, tabs = listOf(TAB_MANGA)),
         NavEntry(label = "Books", icon = Icons.AutoMirrored.Filled.MenuBook, tabs = listOf(TAB_BOOK)),
         NavEntry(label = "Texts", icon = Icons.AutoMirrored.Filled.Subject, tabs = listOf(TAB_TEXTS)),
-        NavEntry(label = "Settings", icon = Icons.Default.Settings, tabs = listOf(TAB_SETTINGS)),
+        NavEntry(label = "More", icon = Icons.Default.MoreHoriz, tabs = listOf(TAB_SETTINGS)),
     )
 
 // Phones: five destinations (Material's limit) with Manga and Books under Read, and Snap under the
@@ -112,7 +112,6 @@ private val LABELED_BAR_ENTRIES = BAR_ENTRIES.filter { it != SNAP }
 /**
  * The phone bottom bar. Read opens the reader used last ([readTab]); Snap calls [onSnap].
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun AppBottomBar(tab: Int, readTab: Int, onSelect: (Int) -> Unit, onSnap: () -> Unit) {
     val mode = navLabelMode()
@@ -143,7 +142,6 @@ internal fun rememberSnapAction(): () -> Unit {
     return rememberPageCamera { photo -> container.sharedBookPhoto.value = photo }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun RowScope.SnapBarItem(onSnap: () -> Unit) {
     NavigationBarItem(
@@ -155,7 +153,6 @@ private fun RowScope.SnapBarItem(onSnap: () -> Unit) {
     )
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun RowScope.DestinationBarItem(
     entry: NavEntry,
@@ -175,7 +172,6 @@ private fun RowScope.DestinationBarItem(
 }
 
 /** The tablet rail: Snap leads in the header slot, the destinations sit centred below. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun AppSideRail(tab: Int, onSelect: (Int) -> Unit, onSnap: () -> Unit) {
     NavigationRail(
@@ -208,7 +204,6 @@ internal fun AppSideRail(tab: Int, onSelect: (Int) -> Unit, onSnap: () -> Unit) 
 }
 
 /** On phones, the Manga | Books switch at the top of Read. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun ReadSwitch(tab: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     val options = remember { listOf("Books" to TAB_BOOK, "Manga" to TAB_MANGA) }
@@ -229,7 +224,6 @@ internal fun ReadSwitch(tab: Int, onSelect: (Int) -> Unit, modifier: Modifier = 
 }
 
 // The bar's shutter, drawn larger than the 24 dp icon slot it sits in.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun Shutter(size: Int) {
     Surface(
@@ -244,7 +238,6 @@ private fun Shutter(size: Int) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun NavLabel(label: String, mode: NavLabelMode, anchor: Alignment.Horizontal) {
     // Only the selected label shows in SELECTED mode; it may be wider than its item.

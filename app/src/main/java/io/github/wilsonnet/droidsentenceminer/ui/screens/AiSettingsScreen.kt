@@ -53,7 +53,6 @@ import kotlinx.coroutines.launch
  * The AI row of the Settings list: the master switch (off hides every AI control in the app) and,
  * while on, the way into [AiSettingsScreen].
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun AiSettingsRow(onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -87,7 +86,6 @@ fun AiSettingsRow(onOpen: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 /** Settings → AI explanations: where answers come from, the prompts, and what goes on cards. */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun AiSettingsScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -122,7 +120,6 @@ fun AiSettingsScreen(modifier: Modifier = Modifier) {
 }
 
 // AI is optional: the switch that removes every AI control sits first, on its own tinted card.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun AiMasterSwitch(isEnabled: Boolean) {
     val context = LocalContext.current
@@ -155,7 +152,6 @@ private fun AiMasterSwitch(isEnabled: Boolean) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun Section(title: String, description: String? = null, content: @Composable () -> Unit) {
     Card(Modifier.fillMaxWidth()) {
@@ -170,7 +166,6 @@ private fun Section(title: String, description: String? = null, content: @Compos
 }
 
 // App hand-off or API key, and the chosen path's settings below.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun AnswerSource(settings: AiSettings) {
     val context = LocalContext.current
@@ -199,7 +194,6 @@ private fun AnswerSource(settings: AiSettings) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun AppChoice(settings: AiSettings) {
     val context = LocalContext.current
@@ -224,7 +218,6 @@ private fun AppChoice(settings: AiSettings) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun PlacementChoice(settings: AiSettings) {
     val context = LocalContext.current
@@ -245,7 +238,6 @@ private fun PlacementChoice(settings: AiSettings) {
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun ChoiceRow(title: String, detail: String?, isSelected: Boolean, onSelect: () -> Unit) {
     Row(
@@ -268,7 +260,6 @@ private fun ChoiceRow(title: String, detail: String?, isSelected: Boolean, onSel
  * Settings → AI → Prompts: one row per prompt (name, first line, Default / Edited tags) and
  * *New prompt*. A tap opens [AiPromptEditor].
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 fun AiPromptList(settings: AiSettings, onEdit: (AiPrompt) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier) {
@@ -282,7 +273,6 @@ fun AiPromptList(settings: AiSettings, onEdit: (AiPrompt) -> Unit, modifier: Mod
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun PromptRow(prompt: AiPrompt, isDefault: Boolean, onClick: () -> Unit) {
     Column(
@@ -310,7 +300,6 @@ private fun PromptRow(prompt: AiPrompt, isDefault: Boolean, onClick: () -> Unit)
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun Tag(label: String) {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small) {

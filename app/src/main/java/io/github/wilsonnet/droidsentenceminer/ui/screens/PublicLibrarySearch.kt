@@ -78,7 +78,6 @@ data class SearchAnswers(val items: List<SourceResults>)
 /**
  * Search: the curated books that match first, then what each source holds, every result with Get.
  */
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 internal fun LibrarySearchPage(
     initialQuery: String,
@@ -148,7 +147,6 @@ internal fun LibrarySearchPage(
     }
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SectionTitle(text: String) {
     Text(
@@ -158,7 +156,6 @@ private fun SectionTitle(text: String) {
     )
 }
 
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun SourceTitle(results: SourceResults) {
     Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp)) {
@@ -183,7 +180,6 @@ private fun SourceTitle(results: SourceResults) {
 }
 
 // A source's book: title, author and its note (a translation, old kana), with Get.
-@Suppress("FunctionName") // Composables are PascalCase.
 @Composable
 private fun HitRow(hit: SourceHit, shelf: LibraryShelfState, actions: LibraryActions) {
     Row(

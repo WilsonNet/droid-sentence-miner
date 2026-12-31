@@ -30,18 +30,20 @@ with [Yomitan](https://github.com/yomidevs/yomitan) dictionary compatibility.
 Both cards got the sentence, a screenshot, word audio and the sentence's voice clip (click a
 GIF for the MP4; recorded on a Xiaomi Pad 7).
 
-## New: Korean
+## New: remote control for Netflix on the computer
 
-Tap a Korean word as it is written and DSM takes off its particles and endings (*추워서* → 춥다), names
-them, and shows the Hanja and how it is pronounced in Hangul. One-tap dictionaries (bilingual and
-monolingual), native word audio, Korean OCR for videos and games, webtoons that scroll as one page, and a
-148-book public library. Pick Korean in *Settings → Language*.
+Netflix plays on the computer through [asbplayer](https://github.com/asbplayer/asbplayer), and your phone or
+tablet is the remote: the current line large on top, every line below it. Tap a word for its definition, tap a
+time to play from there, and add the card to Anki with the audio and picture asbplayer records. Open
+*More → Remote control*. It comes with the next release (after 0.22.0);
+[the guide](site/src/content/docs/docs/guides/remote-control.mdx) is ready.
 
 <p align="center">
-  <img src="docs/screenshots/korean-lookup.jpg" width="30%" alt="Korean comic: tapping 우승해 opens 우승하다 with Hanja, ending and definition" />
+  <img src="docs/screenshots/remote-lines.jpg" width="30%" alt="Remote control: the current line, the list of lines and the playback controls" />
+  <img src="docs/screenshots/remote-lookup.jpg" width="30%" alt="Remote control: tapping 咲いている opens 咲く in the dictionary popup" />
 </p>
 
-<sub>Comic: [Pepper&Carrot](https://www.peppercarrot.com) by David Revoy, CC BY 4.0.</sub>
+Earlier versions: [Changelog](CHANGELOG.md).
 
 ## Manga reader
 
@@ -77,6 +79,8 @@ with AI upscaling (right). Pages: *Black Jack ni Yoroshiku* by Shuho Sato (free 
   for listening practice sit in one dock. Subtitles sync automatically to the audio or to another
   subtitle file, or by hand. Episodes come from the device or Google Drive, and subtitles from
   Jimaku (your own key).
+- **Remote control for asbplayer** — Netflix plays on the computer, its lines show on the phone or
+  tablet: tap words, jump between lines and mine from the couch.
 - **Yomitan dictionaries** — Jitendex, Supaidex (one-tap learner-friendly monolingual Japanese), JMdict, monolingual dictionaries, pitch and frequency
   dictionaries, with images and dictionary CSS. Install them with one tap, from files or from
   Google Drive; reorder by dragging.
