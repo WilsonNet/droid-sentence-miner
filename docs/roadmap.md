@@ -70,8 +70,8 @@ Ideas and known gaps, roughly in priority order. Shipped work moves to [CHANGELO
 
 ## Remote control
 
-- `set-playback-state` and `set-subtitles-visible` live in our asbplayer branch; propose them upstream so
-  the store version is enough.
+- The `shortcut` command lives in our asbplayer branch and is proposed upstream
+  ([PR #1672](https://github.com/asbplayer/asbplayer/pull/1672)); once released, the store version is enough.
 - Without asbplayer's toolbar click the browser refuses to record; nothing in the app can click it.
 
 ## Video player

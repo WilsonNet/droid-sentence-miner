@@ -123,20 +123,20 @@ private fun LargeLine(line: AsbLine, sizeSp: Int, lookup: RemoteLookup, modifier
 private fun StageDock(state: AsbRemoteState, remote: AsbplayerRemote, onStep: (Int) -> Unit) {
     val active = state.activeLine
     val colors = MaterialTheme.colorScheme
-    val toggle = { remote.setSubtitlesVisible(!state.areSubtitlesVisible) }
     LineDock(
         actions =
         LineDockActions(
             onReplay = { onStep(active) }.takeIf { active >= 0 },
             onPrevious = { onStep(active - 1) }.takeIf { active > 0 },
             onNext = { onStep(active + 1) }.takeIf { active < state.lines.lastIndex },
-            onSubtitles = toggle.takeIf { state.areSubtitlesSwitchable },
+            onSubtitles = remote::toggleSubtitles.takeIf { state.hasShortcuts },
         ),
-        areSubtitlesShown = state.areSubtitlesVisible,
+        // asbplayer doesn't tell.
+        areSubtitlesShown = null,
         colors = PlayerColors(container = colors.surfaceContainerHighest, content = colors.onSurface),
         size = DockSize(button = BUTTON_DP, icon = ICON_DP),
     ) {
-        if (state.isPausable) {
+        if (state.hasShortcuts) {
             PlayPauseButton(isPaused = state.isPaused, isCompact = true, onClick = {
                 remote.setPaused(!state.isPaused)
             })

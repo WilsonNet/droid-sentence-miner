@@ -19,11 +19,14 @@ object AsbProtocol {
     /** Tells the position, asbplayer 1.25 and newer. */
     const val PLAYBACK = "get-playback-state"
 
-    /** Play or pause; only in the fork's build (see `docs/usage.md`). */
-    const val SET_PLAYBACK = "set-playback-state"
+    /** Runs one of asbplayer's keyboard shortcuts by name; only in the fork's build (see `docs/usage.md`). */
+    const val SHORTCUT = "shortcut"
 
-    /** Show or hide asbplayer's subtitles; only in the fork's build. */
-    const val SET_SUBTITLES = "set-subtitles-visible"
+    /** The shortcut that plays or pauses. */
+    const val TOGGLE_PLAY = "togglePlay"
+
+    /** The shortcut that shows or hides asbplayer's subtitles. */
+    const val TOGGLE_SUBTITLES = "toggleSubtitles"
 
     private const val DRM_PROTECTED = 1
 
@@ -88,7 +91,6 @@ object AsbProtocol {
             isPaused = state.boolean("paused") == true,
             rate = state.double("playbackRate") ?: 1.0,
             revision = state.string("subtitlesRevision").orEmpty(),
-            areSubtitlesVisible = state.boolean("subtitlesVisible"),
         )
     }
 

@@ -40,16 +40,9 @@ data class AsbLine(val startMs: Long, val endMs: Long, val text: String, val tra
  * @property isPaused whether it is paused.
  * @property rate playback speed.
  * @property revision changes when the subtitles or their timing do.
- * @property areSubtitlesVisible asbplayer draws its subtitles; null when its version doesn't say.
  */
 @Immutable
-data class AsbPlayback(
-    val positionMs: Long,
-    val isPaused: Boolean,
-    val rate: Double,
-    val revision: String,
-    val areSubtitlesVisible: Boolean?,
-)
+data class AsbPlayback(val positionMs: Long, val isPaused: Boolean, val rate: Double, val revision: String)
 
 /**
  * What asbplayer recorded for a line.

@@ -40,7 +40,7 @@ internal class RemoteLookup(
         if (pick == null && !isMining) {
             val state = remote.state.value
             positionMs = remote.positionMs
-            isResumeDue = isPauseOn() && state.isPausable && !state.isPaused
+            isResumeDue = isPauseOn() && state.hasShortcuts && !state.isPaused
             if (isResumeDue) remote.setPaused(isPaused = true)
         }
         pick = next

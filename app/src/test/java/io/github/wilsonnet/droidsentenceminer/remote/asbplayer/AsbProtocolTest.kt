@@ -12,10 +12,10 @@ class AsbProtocolTest {
 
     @Test
     fun `a request is JSON-RPC 2`() {
-        val expected = """{"jsonrpc":"2.0","id":"a","method":"set-playback-state","params":{"paused":true}}"""
+        val expected = """{"jsonrpc":"2.0","id":"a","method":"shortcut","params":{"name":"togglePlay"}}"""
         assertEquals(
             expected,
-            AsbProtocol.request(id = "a", method = AsbProtocol.SET_PLAYBACK, params = mapOf("paused" to JsonPrimitive(true))),
+            AsbProtocol.request(id = "a", method = AsbProtocol.SHORTCUT, params = mapOf("name" to JsonPrimitive(AsbProtocol.TOGGLE_PLAY))),
         )
     }
 
@@ -62,13 +62,12 @@ class AsbProtocolTest {
     }
 
     @Test
-    fun `the store version doesn't say whether subtitles are visible`() {
+    fun `the playback state is read, and null without a video`() {
         val state =
             """{"playbackState":{"currentTimeMs":61234.7,"paused":false,"playbackRate":1.25,"subtitlesRevision":1795878000000,"sampledAt":1}}"""
         val playback = AsbProtocol.playback(result(state))
         assertEquals(61_234L, playback?.positionMs)
         assertEquals("1795878000000", playback?.revision)
-        assertNull(playback?.areSubtitlesVisible)
         assertNull(AsbProtocol.playback(result("{}")))
     }
 

@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -34,7 +36,6 @@ import java.util.UUID
  * @property track the track shown.
  * @property activeLine index of the last line that started, -1 before the first.
  * @property isPaused the video is paused.
- * @property areSubtitlesVisible asbplayer draws its subtitles on the computer's screen.
  */
 @Immutable
 data class AsbRemoteState(
@@ -48,16 +49,12 @@ data class AsbRemoteState(
     val track: Int = 0,
     val activeLine: Int = -1,
     val isPaused: Boolean = true,
-    val areSubtitlesVisible: Boolean = true,
 ) {
     /** This asbplayer tells where the video is (1.25 and newer), so its lines can be followed. */
     val isFollowable: Boolean get() = AsbProtocol.PLAYBACK in methods
 
-    /** This asbplayer can play and pause. */
-    val isPausable: Boolean get() = AsbProtocol.SET_PLAYBACK in methods
-
-    /** This asbplayer can show and hide its subtitles. */
-    val areSubtitlesSwitchable: Boolean get() = AsbProtocol.SET_SUBTITLES in methods
+    /** This asbplayer runs its shortcuts for us: play/pause, and show/hide its subtitles. */
+    val hasShortcuts: Boolean get() = AsbProtocol.SHORTCUT in methods
 }
 
 /**
@@ -72,6 +69,7 @@ class AsbplayerRemote(private val scope: CoroutineScope, private val prefs: Remo
 
     // A command was sent: read the state again now instead of at the next poll.
     private val nudge = Channel<Unit>(Channel.CONFLATED)
+    private val toggling = Mutex()
     private var job: Job? = null
     private var stopJob: Job? = null
     private var allLines: List<AsbLine> = emptyList()
@@ -145,13 +143,19 @@ class AsbplayerRemote(private val scope: CoroutineScope, private val prefs: Remo
     fun setPaused(isPaused: Boolean) {
         clock = Clock(positionMs = clock.now(), atMs = SystemClock.elapsedRealtime(), rate = if (isPaused) 0.0 else 1.0)
         mutableState.update { it.copy(isPaused = isPaused) }
-        command(AsbProtocol.SET_PLAYBACK, target() + ("paused" to JsonPrimitive(isPaused)))
+        scope.launch {
+            // The shortcut only toggles: one at a time, and only when the video isn't there already.
+            toggling.withLock {
+                val playback = AsbProtocol.playback(link.call(AsbProtocol.PLAYBACK, target()))
+                if (playback != null && playback.isPaused != isPaused) link.call(AsbProtocol.SHORTCUT, shortcut(AsbProtocol.TOGGLE_PLAY))
+            }
+            nudge.trySend(Unit)
+        }
     }
 
     /** Shows or hides asbplayer's subtitles on the computer's screen. */
-    fun setSubtitlesVisible(isVisible: Boolean) {
-        mutableState.update { it.copy(areSubtitlesVisible = isVisible) }
-        command(AsbProtocol.SET_SUBTITLES, mapOf("visible" to JsonPrimitive(isVisible)))
+    fun toggleSubtitles() {
+        command(AsbProtocol.SHORTCUT, shortcut(AsbProtocol.TOGGLE_SUBTITLES))
     }
 
     /** Jumps to the start of a line. */
@@ -229,6 +233,8 @@ class AsbplayerRemote(private val scope: CoroutineScope, private val prefs: Remo
         return if (id == null) emptyMap() else mapOf("mediaId" to JsonPrimitive(id))
     }
 
+    private fun shortcut(name: String): Map<String, JsonElement> = target() + ("name" to JsonPrimitive(name))
+
     private fun seekParams(positionMs: Long): Map<String, JsonElement> {
         val seconds = JsonPrimitive(positionMs / MS_PER_SECOND)
         return target() + ("timestamp" to seconds)
@@ -236,11 +242,12 @@ class AsbplayerRemote(private val scope: CoroutineScope, private val prefs: Remo
 
     private suspend fun followConnection() {
         while (true) {
-            link.connected.first { it }
+            // Another browser can have another asbplayer version: ask each what it can do.
+            val browser = link.client.first { it != null }
             val methods = AsbProtocol.methods(link.call("rpc.discover"))
             mutableState.update { it.copy(isConnected = true, methods = methods) }
             var polls = 0
-            while (link.connected.value) {
+            while (link.client.value === browser) {
                 if (polls % MEDIA_EVERY == 0 || state.value.current == null) refreshMedia()
                 refreshPlayback()
                 polls++
@@ -275,9 +282,7 @@ class AsbplayerRemote(private val scope: CoroutineScope, private val prefs: Remo
             // Read about halfway through the round trip.
             val readAt = (asked + SystemClock.elapsedRealtime()) / 2
             clock = Clock(positionMs = playback.positionMs, atMs = readAt, rate = if (playback.isPaused) 0.0 else playback.rate)
-            mutableState.update {
-                it.copy(isPaused = playback.isPaused, areSubtitlesVisible = playback.areSubtitlesVisible ?: it.areSubtitlesVisible)
-            }
+            mutableState.update { it.copy(isPaused = playback.isPaused) }
         }
         refreshLines(current, playback?.revision.orEmpty())
     }

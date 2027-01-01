@@ -22,11 +22,11 @@ import java.util.concurrent.ConcurrentHashMap
 class AsbplayerLink(token: String, scope: CoroutineScope, private val io: CoroutineDispatcher = Dispatchers.IO) {
     private val pending = ConcurrentHashMap<String, CompletableDeferred<AsbProtocol.Response?>>()
     private val clients = MutableStateFlow<List<WebSocketServer.Client>>(emptyList())
-    private val mutableConnected = MutableStateFlow(false)
+    private val mutableClient = MutableStateFlow<WebSocketServer.Client?>(null)
     private val server = WebSocketServer(port = PORT, path = "$PATH/$token", scope = scope, listener = Events())
 
-    /** asbplayer is connected. */
-    val connected: StateFlow<Boolean> = mutableConnected.asStateFlow()
+    /** The browser requests go to; null while none is connected. */
+    val client: StateFlow<WebSocketServer.Client?> = mutableClient.asStateFlow()
 
     /** Listens for asbplayer; false when the port is taken by another app. */
     fun start(): Boolean = server.start()
@@ -60,7 +60,7 @@ class AsbplayerLink(token: String, scope: CoroutineScope, private val io: Corout
     internal fun update(change: (List<WebSocketServer.Client>) -> List<WebSocketServer.Client>) {
         synchronized(clients) {
             clients.value = change(clients.value)
-            mutableConnected.value = clients.value.isNotEmpty()
+            mutableClient.value = clients.value.lastOrNull()
         }
     }
 

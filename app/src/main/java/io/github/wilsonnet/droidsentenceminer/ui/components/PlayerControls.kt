@@ -88,13 +88,13 @@ internal data class PlayerColors(val container: Color, val content: Color) {
 }
 
 /**
- * Subtitle actions on one capsule: replay line, previous / next line, subtitles on/off. [content]
- * sits between previous and next (a [PlayPauseButton], or nothing).
+ * Subtitle actions on one capsule: replay line, previous / next line, subtitles on/off ([areSubtitlesShown]
+ * is null when that isn't known). [content] sits between previous and next (a [PlayPauseButton], or nothing).
  */
 @Composable
 internal fun LineDock(
     actions: LineDockActions,
-    areSubtitlesShown: Boolean,
+    areSubtitlesShown: Boolean?,
     colors: PlayerColors,
     modifier: Modifier = Modifier,
     size: DockSize = DockSize(),
@@ -139,9 +139,9 @@ private fun DockButton(icon: ImageVector, label: String, color: Color, size: Doc
 
 // Subtitles on/off: the "off" state is tinted so a listening session reads at a glance.
 @Composable
-private fun SubtitlesToggle(isShown: Boolean, color: Color, size: DockSize, onClick: () -> Unit) {
+private fun SubtitlesToggle(isShown: Boolean?, color: Color, size: DockSize, onClick: () -> Unit) {
     IconToggleButton(
-        checked = !isShown,
+        checked = isShown == false,
         onCheckedChange = { onClick() },
         colors =
         IconButtonDefaults.iconToggleButtonColors(
@@ -151,8 +151,13 @@ private fun SubtitlesToggle(isShown: Boolean, color: Color, size: DockSize, onCl
         modifier = Modifier.size(size.button.dp),
     ) {
         Icon(
-            imageVector = if (isShown) Icons.Default.Subtitles else Icons.Default.SubtitlesOff,
-            contentDescription = if (isShown) "Hide subtitles" else "Show subtitles",
+            imageVector = if (isShown == false) Icons.Default.SubtitlesOff else Icons.Default.Subtitles,
+            contentDescription =
+            when (isShown) {
+                true -> "Hide subtitles"
+                false -> "Show subtitles"
+                null -> "Show or hide subtitles"
+            },
             modifier = Modifier.size(size.icon.dp),
         )
     }

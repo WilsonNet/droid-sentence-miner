@@ -63,7 +63,7 @@ private fun RemoteMenu(state: AsbRemoteState, container: AppContainer) {
     var isOpen by remember { mutableStateOf(false) }
     val tracks = state.current?.tracks.orEmpty()
     val hasChoice = state.media.size > 1 || tracks.size > 1
-    if (!state.isPausable && !hasChoice) return
+    if (!state.hasShortcuts && !hasChoice) return
     Box {
         IconButton(onClick = { isOpen = true }) {
             Icon(Icons.Default.MoreVert, contentDescription = "Remote options")
@@ -74,7 +74,7 @@ private fun RemoteMenu(state: AsbRemoteState, container: AppContainer) {
             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
         ) {
             SourceChoices(state = state, remote = remote) { isOpen = false }
-            if (state.isPausable) {
+            if (state.hasShortcuts) {
                 if (hasChoice) HorizontalDivider()
                 DropdownMenuItem(
                     text = { Text("Pause while looking up") },

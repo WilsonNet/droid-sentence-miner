@@ -123,7 +123,7 @@ For audio on cards, click asbplayer's toolbar icon once on the video's tab: the 
 only after that. Without it no card is added the first time; a second try adds it without audio.
 
 Following the video needs asbplayer 1.25. **Play/pause** and **hide subtitles on the computer** need the
-`dsm-remote` build of asbplayer (two extra commands); without it those buttons aren't shown. To install
+`dsm-remote` build of asbplayer (one extra command, `shortcut`); without it those buttons aren't shown. To install
 that build, run `pnpm --filter @project/extension run build` in its checkout, open `chrome://extensions`,
 switch on *Developer mode*, choose *Load unpacked* and pick `extension/.output/chrome-mv3`. Switch the
 store version off while using it; settings move over with asbplayer's *Export* / *Import settings*.

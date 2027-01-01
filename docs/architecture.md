@@ -271,8 +271,11 @@ matches answers to requests and answers asbplayer's text `PING`.
 
 `AsbplayerRemote` polls `get-playback-state` every 700 ms and runs a clock between polls, so the current
 line changes on time. Lines are fetched again only when the subtitles' revision or tracks change. Commands
-are found with `rpc.discover`: `set-playback-state` and `set-subtitles-visible` exist only in our
-`dsm-remote` branch of asbplayer, and their buttons are hidden without them. The server outlives the screen
+are found with `rpc.discover`, asked again when another browser takes over (the newest connection is used).
+`shortcut` runs an asbplayer shortcut by name and exists only in our `dsm-remote` branch
+([PR #1672](https://github.com/asbplayer/asbplayer/pull/1672)); play/pause and the subtitles button are hidden
+without it. Its shortcuts only toggle, so `setPaused` reads the video's state first and sends `togglePlay`
+only when it differs, one call at a time. The server outlives the screen
 by ten minutes, because asbplayer takes up to ten seconds to reconnect.
 
 The screen shares its parts with the video player (`ui/components/`): `TappableLine` (tap → word and its

@@ -34,4 +34,4 @@ You find it in **More**, the tab that used to be *Settings*. All the settings ar
 
 - asbplayer 1.25 in the computer's browser, on the same network as the phone or tablet.
 - One click on asbplayer's toolbar icon in the video's tab, so the browser lets it record.
-- For play/pause and for hiding the subtitles on the computer, our build of asbplayer for now. We [proposed both commands](https://github.com/asbplayer/asbplayer/pull/1672) to asbplayer itself.
+- For play/pause and for hiding the subtitles on the computer, our build of asbplayer for now. We [proposed the change](https://github.com/asbplayer/asbplayer/pull/1672) to asbplayer itself.

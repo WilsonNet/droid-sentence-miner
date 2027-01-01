@@ -853,6 +853,9 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   WebSocket *client*, the app the server (port 8766, `/ws/<token>`). The browser runs the old extension
   version until it restarts even when a newer one is on disk: 1.24 has no `get-playback-state`, so
   `AsbRemoteState.isFollowable` guards it (a stale clock once kept highlighting lines of the previous video).
+  Play/pause and hiding subtitles go through `shortcut` (`togglePlay`, `toggleSubtitles`; our branch and PR #1672).
+  They only toggle, so `setPaused` reads the real state first. Two browsers can be connected: the newest wins and
+  `rpc.discover` is asked again (asking once left the buttons of the previous browser).
   Position −1 = unknown: never seek back to it (it sent Netflix to 0:00). Recording needs one click on
   asbplayer's toolbar icon per tab; without audio the first try adds no card, because Anki would refuse
   the retry as a duplicate. Checked on real Netflix in Thorium (2026-12-31): the browser records its audio and
