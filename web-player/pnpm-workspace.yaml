@@ -1,0 +1,3 @@
+# esbuild's install script only checks its binary, which comes as its own package.
+allowBuilds:
+  esbuild: false
