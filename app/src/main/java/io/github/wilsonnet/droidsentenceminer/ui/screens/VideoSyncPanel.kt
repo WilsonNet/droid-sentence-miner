@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import io.github.wilsonnet.droidsentenceminer.ui.components.formatTime
 import io.github.wilsonnet.droidsentenceminer.video.player.VideoPlayerSettings
 import io.github.wilsonnet.droidsentenceminer.video.player.VideoSession
+import io.github.wilsonnet.droidsentenceminer.video.sync.SubtitleWorkbench
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -39,21 +40,23 @@ private const val MS_PER_SECOND_DOUBLE = 1000.0
  * a commercial break).
  */
 @Composable
-fun VideoSyncPanel(session: VideoSession, modifier: Modifier = Modifier) {
+internal fun VideoSyncPanel(workbench: SubtitleWorkbench, sync: AutoSyncState, modifier: Modifier = Modifier) {
+    val timeline by workbench.timeline.collectAsState()
     Column(verticalArrangement = Arrangement.spacedBy(20.dp), modifier = modifier.padding(16.dp)) {
-        VideoAutoSyncSection(session)
-        ManualOffsetSection(session)
-        LineToNowSection(session)
+        VideoAutoSyncSection(workbench, sync)
+        if (!timeline.isEmpty) {
+            ManualOffsetSection(workbench)
+            LineToNowSection(workbench)
+        }
     }
 }
 
 // Offset readout and ±step buttons.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ManualOffsetSection(session: VideoSession) {
-    val offset by session.offsetMs.collectAsState()
-    val settings by session.prefs.settings.collectAsState()
-    val step = settings.syncStepMs
+private fun ManualOffsetSection(workbench: SubtitleWorkbench) {
+    val offset by workbench.offsetMs.collectAsState()
+    val step = workbench.stepMs
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Offset", style = MaterialTheme.typography.titleSmall)
         Text(
@@ -62,10 +65,10 @@ private fun ManualOffsetSection(session: VideoSession) {
             fontFamily = FontFamily.Monospace,
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { session.shiftAll(-BIG_STEP_MS) }) { Text("−1 s") }
-            OutlinedButton(onClick = { session.shiftAll(-step) }) { Text("−$step ms") }
-            OutlinedButton(onClick = { session.shiftAll(step) }) { Text("+$step ms") }
-            OutlinedButton(onClick = { session.shiftAll(BIG_STEP_MS) }) { Text("+1 s") }
+            OutlinedButton(onClick = { workbench.shiftAll(-BIG_STEP_MS) }) { Text("−1 s") }
+            OutlinedButton(onClick = { workbench.shiftAll(-step) }) { Text("−$step ms") }
+            OutlinedButton(onClick = { workbench.shiftAll(step) }) { Text("+$step ms") }
+            OutlinedButton(onClick = { workbench.shiftAll(BIG_STEP_MS) }) { Text("+1 s") }
         }
     }
 }
@@ -73,10 +76,10 @@ private fun ManualOffsetSection(session: VideoSession) {
 // Previous / current / next line to the current playback position.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun LineToNowSection(session: VideoSession) {
-    val timeline by session.timeline.collectAsState()
+private fun LineToNowSection(workbench: SubtitleWorkbench) {
+    val timeline by workbench.timeline.collectAsState()
     var isFromLineOn by rememberSaveable { mutableStateOf(false) }
-    val current by session.lastStartedCue.collectAsState()
+    val current by workbench.lastStartedCue.collectAsState()
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Line to now", style = MaterialTheme.typography.titleSmall)
         Text(
@@ -85,14 +88,16 @@ private fun LineToNowSection(session: VideoSession) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilledTonalButton(onClick = { session.alignCueToNow(current - 1, isFromLineOn) }, enabled = current >= 1) {
+            FilledTonalButton(onClick = {
+                workbench.alignCueToNow(current - 1, isFromLineOn)
+            }, enabled = current >= 1) {
                 Text("Previous")
             }
-            FilledTonalButton(onClick = { session.alignCueToNow(current, isFromLineOn) }, enabled = current >= 0) {
+            FilledTonalButton(onClick = { workbench.alignCueToNow(current, isFromLineOn) }, enabled = current >= 0) {
                 Text("Current")
             }
             FilledTonalButton(onClick = {
-                session.alignCueToNow(current + 1, isFromLineOn)
+                workbench.alignCueToNow(current + 1, isFromLineOn)
             }, enabled = current + 1 < timeline.cues.size) {
                 Text("Next")
             }

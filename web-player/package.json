@@ -1,0 +1,19 @@
+{
+  "name": "dsm-web-player",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc --noEmit && biome check --error-on-warnings",
+    "fix": "biome check --write"
+  },
+  "dependencies": {
+    "mediabunny": "^1.66.8"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

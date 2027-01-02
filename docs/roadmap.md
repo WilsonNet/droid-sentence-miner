@@ -72,12 +72,14 @@ Ideas and known gaps, roughly in priority order. Shipped work moves to [CHANGELO
 
 - The `shortcut` command lives in our asbplayer branch and is proposed upstream
   ([PR #1672](https://github.com/asbplayer/asbplayer/pull/1672)); once released, the store version is enough.
+- Videos on the computer: tested in Thorium (Chromium) only; Firefox, Brave and Chrome are untested. Subtitles inside the
+  file aren't read, so an MKV's own English track can't serve as the timing reference.
 - Without asbplayer's toolbar click the browser refuses to record; nothing in the app can click it.
 
 ## Video player
 
-- **Jimaku with a real key:** search, download and archive handling are unit-tested, but have not
-  been run against jimaku.cc with a key. `.7z` and `.rar` archives are refused.
+- **Jimaku archives:** search and plain subtitle files were run with a real key (2027-01-01); `.zip` handling is only
+  unit-tested, and `.7z` and `.rar` archives are refused. The season in a file name (S02) doesn't choose the entry yet.
 - **Embedded subtitle tracks:** these show only their current line (mpv `sub-text`). There is no
   line list or sync for them, and they can't be a reference for *Sync to another subtitle*.
 - **Secondary subtitles:** no second subtitle (e.g. English) under the Japanese one yet.

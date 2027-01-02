@@ -30,6 +30,7 @@ import io.github.wilsonnet.droidsentenceminer.remote.RemotePrefs
 import io.github.wilsonnet.droidsentenceminer.remote.asbplayer.AsbClipAudio
 import io.github.wilsonnet.droidsentenceminer.remote.asbplayer.AsbplayerCardMiner
 import io.github.wilsonnet.droidsentenceminer.remote.asbplayer.AsbplayerRemote
+import io.github.wilsonnet.droidsentenceminer.remote.player.ComputerPlayer
 import io.github.wilsonnet.droidsentenceminer.textlog.TextLog
 import io.github.wilsonnet.droidsentenceminer.textlog.TextLogDatabase
 import io.github.wilsonnet.droidsentenceminer.update.ChangelogSection
@@ -108,6 +109,9 @@ class AppContainer(private val context: Context) {
     val asbplayerMiner by lazy {
         AsbplayerCardMiner(remote = asbplayer, miner = miner, clipAudio = AsbClipAudio(context = context, prefs = prefs))
     }
+
+    /** Plays the computer's video files in its browser. */
+    val computerPlayer by lazy { ComputerPlayer(context = context, scope = appScope, prefs = remotePrefs) }
 
     /** OCR for photos of paper pages. */
     val bookOcr: BookOcr by lazy { BookOcr(packEngine = { if (Languages.current.isPackRequired) ocrEngine(twoPass = false) else null }) }

@@ -193,7 +193,7 @@ Endpoints: `/state`, `/scan`, `/frame.png`, `/ocr` (`l,t,r,b` crops the file fir
 `/install_dict?id=jitendex|jmnedict|pixiv-light` (background install; progress in `/state.dictInstall`),
 `/drive_list?url=` (public Drive folder listing), `/install_drive?url=` (public Drive file, same progress),
 `/anki_notes?word=` (field-level card verification via the AnkiDroid provider),
-`/anki_meta` (decks + note types), `/ebook?import=|delete=|pinch=` (ebook library, pinch injection), `/library?lang=&get=&wait=1&search=&source=&refresh=1` (public library), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`, `/local_audio?term=&reading=&load=1`, `/remote_capture?line=` (asbplayer records a line; no card).
+`/anki_meta` (decks + note types), `/ebook?import=|delete=|pinch=` (ebook library, pinch injection), `/library?lang=&get=&wait=1&search=&source=&refresh=1` (public library), `/book?file=` (book-mode page OCR → paragraphs, shown in the Book tab), `/live?show=1&mode=` (live text window), `/mic_fallback?on=`, `/mic_fx`, `/mic_calibrate`, `/mic_measure.wav` (speaker→mic recordings, see `dsm-audio`), `/startoverlay`, `/stopoverlay`, `/request_projection`, `/video_open?file=&sub=&start=`, `/video_state`, `/video_cmd?pause=&seek=&cue=&line=prev|next|replay&shift=&autopause=`, `/video_clip?index=`, `/video_sync_bench?file=&vad=0`, `/jimaku_search?q=&anime=&episode=`, `/jimaku_key?set=`, `/local_audio?term=&reading=&load=1`, `/remote_capture?line=` (asbplayer records a line; no card), `/computer_player?line=` (the computer's player: state, a line's audio and picture; no card).
 Regions are screen fractions.
 See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes.
 
@@ -868,6 +868,12 @@ See `.opencode/skills/dsm-debug-api/SKILL.md` for the full reference and recipes
   the thumb; `TappableLine`, `SubtitleLineRow` and `PlayerControls.kt` are shared with the video player, so
   check both after a change. Test without a browser:
   `node tools/remote-eval/fake-asbplayer.mjs ws://<ip>:8766/ws/<token> 60`.
+- **Videos on the computer** (`remote/player/`, `ui/screens/Computer*.kt`, `web-player/`; `docs/architecture.md`): the app
+  serves the page (port 8767) and owns the subtitles, the page owns playback. After changing `web-player/src`, run `pnpm build`
+  there and commit `assets/player/index.html`. Traps: plain http is no secure context (no directory handles, so a folder can't be
+  reopened by itself); Chromium's own `audioTracks` flag freezes playback on a switch, hence mediabunny + MSE; mediabunny says `ja`, not
+  `jpn`; a subtitle POST can overtake the socket's "video opened" (`PlayerSubtitles.receive` shelves it). Test without touching a
+  mouse: Chromium with `--remote-debugging-port`, `DOM.setFileInputFiles` on `#files` (or `#folder` with a folder's path).
 - **Word frequency** (`dict/Frequencies.kt`, unit-tested; `anki/CardValues.kt`, `anki/EntryHead.kt`):
   port of Yomitan's `_getFrequencyInfo` (number / string / `{value, displayValue}`, optionally under
   `{reading, frequency}` — such a row counts only for that reading), `{frequencies}`
@@ -966,7 +972,7 @@ app/src/main/java/io/github/wilsonnet/droidsentenceminer/
 ├── manga/     Manga .cbz/.pdf reader: CBZ archive, PdfPages (PdfRenderer), .mokuro parser, on-device manga OCR (models, region grouping), Lens/ML Kit + Manatan grouping, batch pre-OCR, Room DB (manga.db), Drive/local import queue
 ├── ui/        Compose screens, theme, lookup dialogs, audio editor, panel cropper, What's new dialog
 ├── video/     Video player: player/ (libmpv MpvPlayer, VideoSession, activity), subs/ (SRT/ASS/VTT), sync/ (VAD + FFT + split DP), media/ (headless-mpv and MediaCodec decode), library/ (video.db, import, EpisodeName), jimaku/
-├── remote/    Remote control: WebSocket server, asbplayer/ (JSON-RPC link, playback following, card capture)
+├── remote/    Remote control: WebSocket server, asbplayer/ (JSON-RPC link, playback following, card capture), player/ (videos on the computer: page server, messages, subtitles)
 ├── localaudio/ Local audio: local-audio-yomichan folder (SAF), entries.db index copy, Yomitan-compatible server on 127.0.0.1:5050
 ├── ai/        AI explanations: provider presets, OpenAI/Anthropic/Gemini wire + SSE parsing, prompts, encrypted keys, app hand-off, answers for cards
 ├── update/    In-app updater (GitHub releases), What's new (bundled CHANGELOG.md)
@@ -981,6 +987,7 @@ tools/remote-eval/ fake asbplayer client to test Remote control without a browse
 tools/mic-eval/   microphone fallback scoring (LTAS/PESQ/STOI vs clean speech) + Python port of the EQ fit
 tools/sub-sync-eval/ subtitle sync benchmark vs alass/ffsubsync (ground truth, synthetic cases, scorer)
 tools/meiki-variants/  builds the meikiocr model cuts in app/src/main/assets/meiki (make_assets.py)
+web-player/       the page served to the computer (TypeScript, mediabunny; builds into assets/player/index.html)
 site/             Astro/Starlight marketing site + docs (Node 24, pnpm 12)
 docs/             contributor docs (features, usage, architecture, building, validation, roadmap) + README media
 CHANGELOG.md      user-visible changes per release (Unreleased on top)

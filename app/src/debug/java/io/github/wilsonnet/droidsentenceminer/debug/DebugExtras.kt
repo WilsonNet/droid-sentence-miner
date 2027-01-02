@@ -47,7 +47,7 @@ object DebugExtras {
                 in VideoDebug.PATHS -> VideoDebug.handle(app, path, params)
                 in JimakuDebug.PATHS -> JimakuDebug.handle(app, path, params) ?: JSONObject()
                 in LocalAudioDebug.PATHS -> LocalAudioDebug.handle(app, params)
-                in RemoteDebug.PATHS -> RemoteDebug.handle(app, params)
+                in RemoteDebug.PATHS -> RemoteDebug.handle(app, path, params)
                 in BOOK_PATHS -> books(app = app, path = path, params = params)
                 else -> manga(app = app, path = path, params = params)
             }

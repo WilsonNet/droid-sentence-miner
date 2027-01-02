@@ -81,6 +81,8 @@ with AI upscaling (right). Pages: *Black Jack ni Yoroshiku* by Shuho Sato (free 
   Jimaku (your own key).
 - **Remote control for asbplayer** — Netflix plays on the computer, its lines show on the phone or
   tablet: tap words, jump between lines and mine from the couch.
+- **Remote control for videos on your computer** — your own video files play in the computer's browser, nothing to install:
+  lines, lookups, subtitle sync and cards on the phone or tablet.
 - **Yomitan dictionaries** — Jitendex, Supaidex (one-tap learner-friendly monolingual Japanese), JMdict, monolingual dictionaries, pitch and frequency
   dictionaries, with images and dictionary CSS. Install them with one tap, from files or from
   Google Drive; reorder by dragging.
@@ -209,6 +211,8 @@ This project stands on the shoulders of these projects — thank you:
   by `tools/meiki-variants` from the originals, whose weights they read at runtime).
 - **[meikidroid](https://github.com/rtr46/meikidroid)** by rtr46 — Android game OCR overlay that
   served as a reference for the region-capture + overlay workflow and the hotkey idea.
+- **[mediabunny](https://mediabunny.dev/)** (MPL-2.0) — reads video files in the player page for the computer (`web-player/`),
+  bundled unmodified in `assets/player/index.html`.
 - **[ONNX Runtime](https://onnxruntime.ai/)** (MIT) — runs meikiocr and PaddleOCR on device.
 - **[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)** (Apache-2.0) — PP-OCRv5 detector and
   PP-OCRv6 recognizer ONNX models from [huggingface.co/PaddlePaddle](https://huggingface.co/PaddlePaddle),

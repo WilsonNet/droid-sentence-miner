@@ -41,6 +41,7 @@ import io.github.wilsonnet.droidsentenceminer.ui.screens.AiSettingsScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.AnkiScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.AsbplayerRemoteScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.BookTab
+import io.github.wilsonnet.droidsentenceminer.ui.screens.ComputerPlayerScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.DictionaryScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.HomeScreen
 import io.github.wilsonnet.droidsentenceminer.ui.screens.MangaScreen
@@ -106,9 +107,9 @@ private fun AppRoot() {
     )
 }
 
-// The asbplayer remote fills the screen like a reader.
+// The remotes fill the screen like a reader.
 private fun isFullScreen(isReaderShown: Boolean, tab: Int, settingsPage: String?): Boolean {
-    val isRemoteShown = tab == TAB_SETTINGS && settingsPage == PAGE_ASBPLAYER
+    val isRemoteShown = tab == TAB_SETTINGS && settingsPage in REMOTE_PAGES
     return isReaderShown || isRemoteShown
 }
 
@@ -197,8 +198,8 @@ private fun AppTabContent(
             ReadableWidth(modifier) { TextsScreen(it) }
         }
 
-        TAB_SETTINGS if settingsPage == PAGE_ASBPLAYER -> {
-            AsbplayerRemoteScreen(onBack = { onOpenSettingsPage(null) }, modifier = modifier)
+        TAB_SETTINGS if settingsPage in REMOTE_PAGES -> {
+            RemotePage(page = settingsPage, onBack = { onOpenSettingsPage(null) }, modifier = modifier)
         }
 
         TAB_SETTINGS if settingsPage == PAGE_DICTIONARIES -> {
@@ -228,8 +229,22 @@ const val PAGE_AI = "ai"
 /** More → Remote control → asbplayer. */
 const val PAGE_ASBPLAYER = "asbplayer"
 
+/** More → Remote control → Videos on your computer. */
+const val PAGE_COMPUTER_PLAYER = "computer-player"
+
+private val REMOTE_PAGES = setOf(PAGE_ASBPLAYER, PAGE_COMPUTER_PLAYER)
+
 /** Settings → Advanced (local audio). */
 const val PAGE_ADVANCED = "advanced"
+
+@Composable
+private fun RemotePage(page: String?, onBack: () -> Unit, modifier: Modifier = Modifier) {
+    if (page == PAGE_COMPUTER_PLAYER) {
+        ComputerPlayerScreen(onBack = onBack, modifier = modifier)
+    } else {
+        AsbplayerRemoteScreen(onBack = onBack, modifier = modifier)
+    }
+}
 
 @Composable
 private fun SettingsSubPage(

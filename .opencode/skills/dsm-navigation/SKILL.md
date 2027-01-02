@@ -172,7 +172,7 @@ DSM auto OCR + mic fallback on it): see the `dsm-nightshade` skill.
   open the top bar and dock shift left by 380 dp. On a phone the dock (with play/pause inside)
   sits right under the top bar. `KEYCODE_V` toggles subtitles, `KEYCODE_SPACE` play/pause.
 - **Settings sub-pages**: `Dictionaries` and `Anki` open inside `Settings` (`SettingsSubPage`) and
-  are remembered when switching tabs; send `input keyevent BACK` to return to the *More* list. *asbplayer* hides the rail/bar like a reader.
+  are remembered when switching tabs; send `input keyevent BACK` to return to the *More* list. *asbplayer* and *Videos on your computer* hide the rail/bar like a reader.
 - **Dictionaries page (Xiaomi Pad 7 portrait, 2136×3200)**: from the rail, `Settings` (110, 1914) →
   `Dictionaries` row (548, 338). *From files* (715, 595), *Google Drive* (1637, 595). In the Drive
   sheet: *Browse my Drive* (506, 2221) opens the system picker (Drive is the "ドライブ" icon in the

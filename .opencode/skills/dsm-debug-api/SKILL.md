@@ -69,6 +69,7 @@ All GET, all JSON (except `frame.png`). Regions are screen fractions unless note
 | `/ai_ask?word=&sentence=&prompt=&heal=1` | `heal=1`: the popup's own path (`AiPopupState`: retired model → live replacement, `notice`, `AiFailure` text in `error`). Without it: runs a prompt (default: the settings' default) like the popup: `answer`, `chunks`, `firstTextMs`, `totalMs`, the rendered `prompt`; keeps the answer for the next card (`AiCardNotes`) |
 | `/ai_models` | The configured provider's model list (`/models`, Gemini `models`) |
 | `/ai_send?word=&sentence=` | Hands the default prompt to the AI app (Gemini) like the popup's button in app mode |
+| `/computer_player?line=<index>` | Videos on the computer: `ok` = page connected, address, video, position, `cues`, `active`; with `line`, fetches that line's audio and picture from the page (`clipMs`, `clipTookMs`, `picture`, `pictureTookMs`). Adds no card. The *Videos on your computer* screen must have been opened |
 | `/remote_capture?line=<index>` | Remote control: asbplayer records that line (default the current one) on the computer; `ms`, `audioBytes`, `imageBytes` (0 = missing). Adds no card. The remote screen must be connected |
 | `/kanji?c=` | `tappable`: kanji of `c` underlined in the popup; `entries`: their kanji dictionary entries |
 | `/pronunciation?word=` | What the popup's speaker plays for each headword: all its `recordings`, and the first one's `source` (`local`, `jpod101`…), `bytes`, `ms` (plays nothing) |

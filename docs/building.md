@@ -77,6 +77,17 @@ updater reads `releases/latest`):
 gh release create lang-en-1 out/dsm-lang-en-1.zip --latest=false --title "Language pack: English OCR v1"
 ```
 
+## Player page for the computer
+
+`web-player/` is the page the app serves for *Videos on your computer*. Its build is committed, so the app builds without Node:
+
+```bash
+cd web-player
+pnpm install
+pnpm check    # tsc + biome
+pnpm build    # writes app/src/main/assets/player/index.html — commit it with the change
+```
+
 ## Website and docs
 
 The marketing site and these docs live in [`site/`](../site/) — Astro 7, Starlight for the docs and

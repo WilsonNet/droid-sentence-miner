@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Droid Sentence Miner player</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23194d3e'/%3E%3Cpath d='M9 7.5v9l7.5-4.5z' fill='%234cd9b4'/%3E%3C/svg%3E" />
+    <style>/*STYLE*/</style>
+  </head>
+  <body data-screen="empty">
+    <main id="stage">
+      <video id="video" playsinline></video>
+      <div id="subtitle" aria-live="off"></div>
+      <div id="spinner" role="status" hidden><span>Loading</span></div>
+
+      <section id="empty">
+        <h1>Drop a video or a folder here</h1>
+        <p>It plays in this browser and stays on this computer. Read, look up and mine its lines on your tablet or phone.</p>
+        <div class="choices">
+          <button id="pick-folder" class="primary" type="button">Choose folder</button>
+          <button id="pick-files" type="button">Choose videos</button>
+        </div>
+        <div id="recent" hidden>
+          <div class="recent-head">
+            <h2>Continue watching</h2>
+            <button id="forget" type="button">Clear history</button>
+          </div>
+          <div id="recent-items" class="rows"></div>
+          <p>Pick the same folder or file when the browser asks, and it goes on from there.</p>
+        </div>
+      </section>
+
+      <header id="top">
+        <p id="title"></p>
+        <p id="device" role="status"></p>
+      </header>
+
+      <div id="notice" role="alert" hidden><p></p><button type="button">Close</button></div>
+
+      <footer id="controls">
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position" />
+        <div class="row">
+          <button id="previous" type="button" aria-label="Previous episode"></button>
+          <button id="play" type="button" aria-label="Play"></button>
+          <button id="next" type="button" aria-label="Next episode"></button>
+          <span id="time">0:00 / 0:00</span>
+          <span class="gap"></span>
+          <label id="audio-box" hidden><span>Audio</span><select id="audio"></select></label>
+          <button id="captions" type="button" aria-label="Subtitles" aria-pressed="true"></button>
+          <button id="mute" type="button" aria-label="Mute" aria-pressed="false"></button>
+          <input id="volume" type="range" min="0" max="100" value="100" aria-label="Volume" />
+          <button id="list" type="button" aria-label="Episodes" aria-expanded="false" aria-controls="playlist"></button>
+          <button id="fullscreen" type="button" aria-label="Full screen"></button>
+        </div>
+      </footer>
+    </main>
+
+    <aside id="playlist" aria-label="Episodes" hidden>
+      <div class="head">
+        <button id="up" type="button" aria-label="Up one folder"></button>
+        <h2 id="folder-name">Episodes</h2>
+        <button id="add-folder" type="button">Open folder</button>
+      </div>
+      <div id="items" class="rows"></div>
+    </aside>
+
+    <div id="drop" hidden><p>Drop to play</p></div>
+    <input id="files" type="file" multiple accept="video/*,.mkv,.mp4,.m4v,.webm,.mov,.ts,.m2ts,.srt,.ass,.ssa,.vtt" hidden />
+    <input id="folder" type="file" webkitdirectory hidden />
+    <script>/*SCRIPT*/</script>
+  </body>
+</html>

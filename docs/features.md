@@ -193,6 +193,13 @@ Everything the app does, in detail. The short version is in the [README](../READ
   play-pause / next line, subtitles on the computer's screen) at the bottom, under the thumb. A tap on a
   word opens the usual popup and pauses the video, a tap on a time plays from there. Cards go to this
   device's Anki, with audio and picture recorded by asbplayer, the audio brought to the usual loudness. Setup: [usage](usage.md#remote-control-netflix-on-the-computer-lines-on-the-tablet).
+- **Remote control (videos on the computer)** — *More* → *Videos on your computer*. The app serves a player page
+  to the computer's browser; video files opened there (a file, several, or a folder) play on the computer and are
+  controlled here, in the same layout as above with three tabs: *Lines*, *Subtitles* (load, Jimaku, sync to audio
+  or another subtitle, offset, line to now) and *Episodes*. The volume
+  keys and a top-bar button set the computer's volume; ⋮ has the audio track and *Pause while looking up*. Cards get the line's audio, cut from the file without recording, and its picture. The page works
+  alone too: keyboard shortcuts, full screen, next episode by itself, a folder browser with what was watched, and *Continue
+  watching*, kept per browser. Setup: [usage](usage.md#videos-on-the-computer-lines-on-the-tablet).
 - **Video library** — series shelf, *Continue watching*, episode lists with thumbnails, progress,
   watched marks and subtitle status (none / Japanese subs / synced). *Add videos* uses the system
   picker:

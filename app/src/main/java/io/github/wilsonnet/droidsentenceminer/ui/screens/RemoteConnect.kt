@@ -43,15 +43,24 @@ internal fun RemoteConnect(state: AsbRemoteState, onRetry: () -> Unit, modifier:
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         when {
-            state.isPortTaken -> Problem("Another app on this device uses port ${AsbplayerLink.PORT}. Close it, then try again.", onRetry)
-            address == null -> Problem("This device isn't on a local network. Join the computer's Wi-Fi, then try again.", onRetry)
-            else -> Steps(address)
+            state.isPortTaken -> {
+                RemoteProblem("Another app on this device uses port ${AsbplayerLink.PORT}. Close it, then try again.", onRetry)
+            }
+
+            address == null -> {
+                RemoteProblem("This device isn't on a local network. Join the computer's Wi-Fi, then try again.", onRetry)
+            }
+
+            else -> {
+                Steps(address)
+            }
         }
     }
 }
 
+/** Why nothing can connect, and a way to try again. */
 @Composable
-private fun Problem(text: String, onRetry: () -> Unit) {
+internal fun RemoteProblem(text: String, onRetry: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(text = text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
         FilledTonalButton(onClick = onRetry) { Text("Try again") }
@@ -80,17 +89,18 @@ private fun Steps(address: String) {
 private fun StepsCard(address: String) {
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.fillMaxWidth().padding(16.dp)) {
-            Step(number = 1, text = "On the computer, open asbplayer's settings, then Misc.")
-            Step(number = 2, text = "Turn on the WebSocket client.")
-            Step(number = 3, text = "Set the server URL to:")
-            Address(address)
+            RemoteStep(number = 1, text = "On the computer, open asbplayer's settings, then Misc.")
+            RemoteStep(number = 2, text = "Turn on the WebSocket client.")
+            RemoteStep(number = 3, text = "Set the server URL to:")
+            RemoteAddressText(address)
             AddressButtons(address)
         }
     }
 }
 
+/** Copy and share for [address]. */
 @Composable
-private fun AddressButtons(address: String) {
+internal fun AddressButtons(address: String) {
     val context = LocalContext.current
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilledTonalButton(onClick = { copy(context, address) }) { Text("Copy") }
@@ -98,8 +108,9 @@ private fun AddressButtons(address: String) {
     }
 }
 
+/** What to type on the computer. */
 @Composable
-private fun Address(address: String) {
+internal fun RemoteAddressText(address: String) {
     Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
         SelectionContainer(Modifier.fillMaxWidth().padding(16.dp)) {
             Text(text = address, style = MaterialTheme.typography.titleMedium, fontFamily = FontFamily.Monospace)
@@ -107,8 +118,9 @@ private fun Address(address: String) {
     }
 }
 
+/** One numbered step. */
 @Composable
-private fun Step(number: Int, text: String) {
+internal fun RemoteStep(number: Int, text: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(text = "$number", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
         Text(text = text, style = MaterialTheme.typography.bodyLarge)
@@ -116,7 +128,7 @@ private fun Step(number: Int, text: String) {
 }
 
 private fun copy(context: Context, address: String) {
-    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("asbplayer", address))
+    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("address", address))
 }
 
 private fun share(context: Context, address: String) {

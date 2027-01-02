@@ -12,17 +12,21 @@ import java.io.DataInputStream
 import java.io.IOException
 import java.net.ServerSocket
 import java.net.Socket
+import java.net.URLDecoder
 
 /**
  * A WebSocket server on the local network for a program on the user's computer to connect to.
  * Only clients that ask for exactly [path] are accepted: it holds a random token, so other
- * devices on the network can't pose as the player.
+ * devices on the network can't pose as the player. Plain requests go to [pages]. A client silent for
+ * [idleTimeoutMs] is gone.
  */
 class WebSocketServer(
     private val port: Int,
     private val path: String,
     private val scope: CoroutineScope,
     private val listener: Listener,
+    private val pages: HttpPages = HttpPages { HttpReply.NOT_FOUND },
+    private val idleTimeoutMs: Int = IDLE_TIMEOUT_MS,
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) {
     /** What happens on the server; called on I/O threads. */
@@ -87,7 +91,7 @@ class WebSocketServer(
 
     private fun serve(socket: Socket) {
         try {
-            socket.soTimeout = IDLE_TIMEOUT_MS
+            socket.soTimeout = idleTimeoutMs
             socket.tcpNoDelay = true
             DataInputStream(BufferedInputStream(socket.getInputStream())).use { input ->
                 if (handshake(socket, input)) talk(socket, input)
@@ -124,21 +128,49 @@ class WebSocketServer(
             line = readLine(input)
         }
         val key = headers["sec-websocket-key"]
-        val isAccepted = key != null && request.split(' ').getOrNull(1) == path
-        val response =
-            if (key != null && isAccepted) {
+        val target = request.split(' ').getOrNull(1).orEmpty()
+        val isAccepted = key != null && target == path
+        if (key != null && isAccepted) {
+            val response =
                 listOf(
                     "HTTP/1.1 101 Switching Protocols",
                     "Upgrade: websocket",
                     "Connection: Upgrade",
                     "Sec-WebSocket-Accept: ${WebSocketFrames.acceptKey(key)}",
                 )
-            } else {
-                Log.w(TAG, "refused a client: wrong address or not a WebSocket")
-                listOf("HTTP/1.1 404 Not Found", "Content-Length: 0", "Connection: close")
-            }
-        socket.getOutputStream().write((response.joinToString(CRLF) + CRLF + CRLF).toByteArray())
+            socket.getOutputStream().write((response.joinToString(CRLF) + CRLF + CRLF).toByteArray())
+        } else {
+            val length = headers["content-length"]?.toLongOrNull() ?: 0
+            val query = target.substringAfter('?', "").split('&').filter { it.isNotEmpty() }
+            val plain =
+                HttpRequest(
+                    method = request.substringBefore(' '),
+                    path = target.substringBefore('?'),
+                    query = query.associate { decoded(it.substringBefore('=')) to decoded(it.substringAfter('=', "")) },
+                    length = length,
+                    body = input,
+                )
+            reply(socket, if (key == null) pages.answer(plain) else HttpReply.NOT_FOUND)
+        }
         return isAccepted
+    }
+
+    private fun decoded(text: String): String = runCatching { URLDecoder.decode(text, "UTF-8") }.getOrDefault(text)
+
+    private fun reply(socket: Socket, reply: HttpReply) {
+        val head =
+            listOf(
+                "HTTP/1.1 ${reply.status}",
+                "Content-Type: ${reply.type}",
+                "Content-Length: ${reply.body.size}",
+                "Cache-Control: no-store",
+                "X-Content-Type-Options: nosniff",
+                "Connection: close",
+            )
+        val out = socket.getOutputStream()
+        out.write((head.joinToString(CRLF) + CRLF + CRLF).toByteArray())
+        out.write(reply.body)
+        out.flush()
     }
 
     private fun readLine(input: DataInputStream): String {

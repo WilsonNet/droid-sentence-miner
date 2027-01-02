@@ -113,8 +113,9 @@ private fun SourceChoices(state: AsbRemoteState, remote: AsbplayerRemote, onDone
     }
 }
 
+/** One of several options in a menu. */
 @Composable
-private fun Choice(name: String, isSelected: Boolean, onPick: () -> Unit) {
+internal fun Choice(name: String, isSelected: Boolean, onPick: () -> Unit) {
     DropdownMenuItem(
         text = { Text(text = name, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         leadingIcon = { RadioButton(selected = isSelected, onClick = null) },
@@ -122,8 +123,9 @@ private fun Choice(name: String, isSelected: Boolean, onPick: () -> Unit) {
     )
 }
 
+/** A bar's title, with a smaller [detail] under it. */
 @Composable
-private fun BarTitle(title: String, detail: String, modifier: Modifier = Modifier) {
+internal fun BarTitle(title: String, detail: String, modifier: Modifier = Modifier) {
     Column(modifier) {
         Text(text = title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (detail.isNotBlank()) {

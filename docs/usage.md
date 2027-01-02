@@ -128,6 +128,27 @@ that build, run `pnpm --filter @project/extension run build` in its checkout, op
 switch on *Developer mode*, choose *Load unpacked* and pick `extension/.output/chrome-mv3`. Switch the
 store version off while using it; settings move over with asbplayer's *Export* / *Import settings*.
 
+## Videos on the computer, lines on the tablet
+
+For video files you have on a computer. Nothing is installed there, and the videos never leave it.
+
+1. Open *More* → *Remote control* → *Videos on your computer*. It shows an address like
+   `http://192.168.0.10:8767/ab12cd34`. Both devices must be on the same network. The last part is a private
+   key. The address works while the screen is open and for ten minutes after.
+2. Open it on the computer in Chrome, Edge or another Chromium browser.
+3. Drop a video or a folder on the page, or choose one. A subtitle file with the video's name next to it
+   loads by itself (drop or choose the folder, or both files together). Otherwise use *Subtitles* on this device: *Find on Jimaku* or *Load
+   file*, or drop the file on the playing video.
+4. If the lines come early or late, tap *Sync to audio*. The lines are kept for that video.
+5. Tap a word for its definition, a time to play from there, *+ Anki* for a card with audio and picture.
+
+The page remembers in that browser how far each video was watched. A browser can't reopen a folder by itself:
+after closing the page, pick the title under *Continue watching* and choose the same folder again. If the router gives this device a new
+address, the browser sees a new site and its history starts empty.
+
+Keys on the page: space play/pause, ←/→ 5 s, A/D previous/next line, N/P next/previous episode, C subtitles, M mute,
+L episode list, F full screen. Which video formats play depends on the browser; subtitles inside an MKV aren't read.
+
 ## Watching videos and mining from subtitles
 
 1. **Video** tab → **Add videos**. Pick the episodes *and* their `.srt`/`.ass` files together.

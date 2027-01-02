@@ -286,8 +286,25 @@ bounds), `SubtitleLineRow` (time + text), and `LineDock`, `PlayPauseButton` and 
 history, not sent to its Anki), reads audio and picture back from `get-mining-history` and builds the
 card with `CardMiner`. The recording goes through `AsbClipAudio` first (decode, `AudioPcm.normalize`, AAC), like
 the app's own clips, unless *Normalize volume* is off. `AsbName` takes the video's name from the subtitle
-track's file name, because Netflix's tab title is only "Netflix". Another player would be a second package beside `asbplayer/` and a second row in
-`MoreTools`.
+track's file name, because Netflix's tab title is only "Netflix".
+
+### Videos on the computer (`remote/player/`, `web-player/`)
+
+Here the app owns the subtitles and the page owns playback. `PlayerLink` runs the same `WebSocketServer` on port 8767 with
+`HttpPages` for plain requests: `GET /<token>` is the page, `/<token>/ws` the socket, `POST /<token>/answer?id=`
+brings a file the app asked for (a clip, a picture, an episode's audio) and `POST /<token>/subtitle` a subtitle file.
+Messages are `PlayerCommand` (app → page, `cmd`) and `PlayerReport` (page → app, `event`), mirrored in
+`web-player/src/link.ts`. The newest page wins. The idle timeout is 150 s, because a hidden tab's timers run once a minute.
+
+- **Page** (`web-player/`, TypeScript, built by `pnpm build` into one file, `assets/player/index.html`, which is committed).
+  Browsers can't switch audio tracks, so mediabunny demuxes the file and feeds Media Source Extensions with the chosen
+  track; nothing is re-encoded. Plain http is not a secure context: no File System Access, WebCodecs or AudioWorklet, which is also
+  why a folder can't be reopened by itself. `history.ts` keeps what was watched in `localStorage`, `browser.ts` draws the folders.
+- **Subtitles** (`PlayerSubtitles`) implement `SubtitleWorkbench`, the interface the Sync panel works on; the local player's is
+  `VideoWorkbench`. `SubtitleShelf` keeps the synced lines per video file name in `files/player-subtitles`.
+- **Sync to audio** asks the page for the whole audio track (cut, not recorded) and runs `SpeechDetector` here.
+- **Cards** use `VideoCardMiner` with the clip and picture from the page.
+- The screens share `LineStageLayout`, `StageLine` and `LineTranscript` (`ui/components/`) with the asbplayer remote.
 
 ## Local audio (`localaudio/`)
 

@@ -67,6 +67,33 @@ jobs:
             app/build/test-results/
           retention-days: 14
 
+  web-player:
+    name: Player page check and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web-player
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.15.0
+          run_install: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web-player/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run check
+      - run: pnpm run build
+      - name: The committed page is the built one
+        run: git diff --exit-code -- ../app/src/main/assets/player
+
   site:
     name: Site check and build
     runs-on: ubuntu-24.04

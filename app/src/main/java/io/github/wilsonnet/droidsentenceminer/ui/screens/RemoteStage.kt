@@ -1,31 +1,15 @@
 package io.github.wilsonnet.droidsentenceminer.ui.screens
 
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import io.github.wilsonnet.droidsentenceminer.remote.asbplayer.AsbLine
 import io.github.wilsonnet.droidsentenceminer.remote.asbplayer.AsbRemoteState
 import io.github.wilsonnet.droidsentenceminer.remote.asbplayer.AsbplayerRemote
 import io.github.wilsonnet.droidsentenceminer.ui.components.DockSize
@@ -34,13 +18,9 @@ import io.github.wilsonnet.droidsentenceminer.ui.components.LineDockActions
 import io.github.wilsonnet.droidsentenceminer.ui.components.PlayPauseButton
 import io.github.wilsonnet.droidsentenceminer.ui.components.PlayerColors
 import io.github.wilsonnet.droidsentenceminer.ui.components.PlayerSeekBar
-import io.github.wilsonnet.droidsentenceminer.ui.components.TappableLine
+import io.github.wilsonnet.droidsentenceminer.ui.components.StageLine
 import kotlinx.coroutines.delay
 
-private const val LINE_MAX_SP = 30
-private const val LINE_MIN_SP = 20
-private const val LINE_WIDTH_DIVISOR = 17f
-private const val LINE_HEIGHT_FACTOR = 1.45f
 private const val BUTTON_DP = 56
 private const val ICON_DP = 28
 private const val POSITION_TICK_MS = 250L
@@ -69,53 +49,19 @@ internal fun RemoteControls(
     }
 }
 
-/**
- * Where the video player has its picture: the line being said, large. An open lookup keeps its line
- * here. It is above the list so the definition has the screen under it.
- */
+/** The line being said, large. An open lookup keeps its line here. */
 @Composable
 internal fun RemoteLine(state: AsbRemoteState, lookup: RemoteLookup, modifier: Modifier = Modifier) {
     val line = lookup.pick?.line ?: state.lines.getOrNull(state.activeLine)
-    val dismiss = Modifier.pointerInput(lookup) { detectTapGestures { lookup.close() } }
-    BoxWithConstraints(contentAlignment = Alignment.Center, modifier = modifier.then(dismiss)) {
-        val sizeSp = (maxWidth.value / LINE_WIDTH_DIVISOR).toInt().coerceIn(minimumValue = LINE_MIN_SP, maximumValue = LINE_MAX_SP)
-        val scroll = Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 8.dp)
-        if (line == null) {
-            Text(
-                text = if (state.isFollowable) "The first line shows here." else OLD_VERSION,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = scroll,
-            )
-        } else {
-            LargeLine(line = line, sizeSp = sizeSp, lookup = lookup, modifier = scroll)
-        }
-    }
-}
-
-@Composable
-private fun LargeLine(line: AsbLine, sizeSp: Int, lookup: RemoteLookup, modifier: Modifier = Modifier) {
-    var bounds by remember { mutableStateOf(Rect.Zero) }
-    val style =
-        MaterialTheme.typography.headlineSmall.copy(
-            fontSize = sizeSp.sp,
-            lineHeight = (sizeSp * LINE_HEIGHT_FACTOR).sp,
-            fontWeight = FontWeight.Medium,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-    TappableLine(
-        text = line.text,
-        highlight = lookup.rangeIn(line),
-        style = style,
-        onPick = { range, word ->
-            // The definition opens under the whole line, not over its next row.
-            val anchor = Rect(left = word.left, top = bounds.top, right = word.right, bottom = bounds.bottom)
-            lookup.open(RemotePick(line = line, range = range, anchor = anchor))
+    StageLine(
+        text = line?.text,
+        highlight = line?.let(lookup::rangeIn),
+        hint = if (state.isFollowable) "The first line shows here." else OLD_VERSION,
+        onPick = { range, anchor ->
+            if (line != null) lookup.open(RemotePick(line = line, range = range, anchor = anchor))
         },
         onMiss = lookup::close,
-        modifier = modifier.onGloballyPositioned { bounds = it.boundsInWindow() },
+        modifier = modifier,
     )
 }
 

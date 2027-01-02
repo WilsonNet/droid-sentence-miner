@@ -26,12 +26,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.wilsonnet.droidsentenceminer.ui.components.SubtitleLineRow
 import io.github.wilsonnet.droidsentenceminer.video.player.VideoSession
+import io.github.wilsonnet.droidsentenceminer.video.player.VideoWorkbench
 
 private const val SCROLL_CONTEXT_LINES = 2
 
@@ -43,11 +46,14 @@ fun VideoPanelContent(
     onPanel: (VideoPanel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
+    val workbench = remember(session) { VideoWorkbench(context, session) }
+    val sync = rememberAutoSync(workbench.title)
     Surface(color = MaterialTheme.colorScheme.surface, modifier = modifier) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.navigationBars)) {
             PanelTabs(panel, onPanel)
             when (panel) {
-                VideoPanel.SYNC -> VideoSyncPanel(session, Modifier.weight(1f).verticalScroll(rememberScrollState()))
+                VideoPanel.SYNC -> VideoSyncPanel(workbench, sync, Modifier.weight(1f).verticalScroll(rememberScrollState()))
                 VideoPanel.SETTINGS -> VideoSettingsPanel(session, Modifier.weight(1f).verticalScroll(rememberScrollState()))
                 VideoPanel.LINES, VideoPanel.NONE -> SubtitleLinesPanel(session, Modifier.weight(1f))
             }

@@ -398,3 +398,23 @@ characters around the tap 208 ms, 32 characters 150 ms.
 
 What is left is the popup itself (window + composition 50–100 ms, HTML 40–210 ms, page load
 60–240 ms), shared with the manga reader and the other popups.
+
+## Videos on the computer (Xiaomi Pad 7 `c2bd6564` + Thorium on Linux, 2027-01-01)
+
+Test files: 24-minute HEVC Main10 MKVs with Opus English (default) and Japanese tracks. The subtitle was synthetic: our own
+Japanese sentences on the episode's real line times, shifted by +2.3 s.
+
+| What | Result |
+| --- | --- |
+| Opening an episode / the 105-minute film | 0.28 s / 0.25 s, Japanese track picked |
+| Playback | full speed, 0 dropped frames |
+| Seek | 43–553 ms |
+| One line's audio on the tablet / its picture (1920×1080) | 752 ms / 801 ms, for a line the video wasn't at |
+| *Sync to audio* | offset −2.22 s found in 7.9 s (expected −2.3 s) |
+| Layouts | tablet upright; 360 dp phone size upright and sideways |
+
+Jimaku, with the user's key: the sheet was filled in with *Jujutsu Kaisen*, episode 1; the season has its own entry (*第2期*) to tap, which
+listed 5 of 173 files. The Amazon file loaded 379 lines, and *Sync to audio* moved them by +0.10 s in 8.0 s.
+
+A card for 崩れる, added with *+ Anki* to the *DSM* test deck (Anime Cards): in AnkiDroid after about 2.3 s, with word, pitch graph, reading,
+glossary, sentence, word audio (local), the line's audio (`.m4a`) and the picture (`.jpg`) filled.

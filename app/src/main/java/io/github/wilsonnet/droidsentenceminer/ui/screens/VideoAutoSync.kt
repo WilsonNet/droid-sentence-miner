@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -17,7 +18,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -25,18 +28,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import io.github.wilsonnet.droidsentenceminer.AppContainer
 import io.github.wilsonnet.droidsentenceminer.video.library.VideoEntity
-import io.github.wilsonnet.droidsentenceminer.video.media.SpeechDetector
-import io.github.wilsonnet.droidsentenceminer.video.player.VideoSession
 import io.github.wilsonnet.droidsentenceminer.video.subs.SubtitleCue
 import io.github.wilsonnet.droidsentenceminer.video.subs.SubtitleFiles
 import io.github.wilsonnet.droidsentenceminer.video.subs.SubtitleParser
-import io.github.wilsonnet.droidsentenceminer.video.sync.ActivitySignal
 import io.github.wilsonnet.droidsentenceminer.video.sync.SubtitleSync
+import io.github.wilsonnet.droidsentenceminer.video.sync.SubtitleUpload
+import io.github.wilsonnet.droidsentenceminer.video.sync.SubtitleWorkbench
 import io.github.wilsonnet.droidsentenceminer.video.sync.SyncResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -44,15 +46,27 @@ import java.util.Locale
 
 private const val MS_PER_SECOND_DOUBLE = 1000.0
 
-// Busy / result state of the automatic sync section, and the dispatchers its work runs on.
-private class AutoSyncState(
+/** Busy / result state of the automatic sync, and where its work runs. */
+internal class AutoSyncState(
+    /** Ends with the video, not with the Sync tab. */
+    val scope: CoroutineScope,
     val io: CoroutineDispatcher = Dispatchers.IO,
     val compute: CoroutineDispatcher = Dispatchers.Default,
 ) {
     var progress by mutableStateOf<Float?>(null)
     var message by mutableStateOf<String?>(null)
     var undo by mutableStateOf<List<SubtitleCue>?>(null)
-    var speech: ActivitySignal? = null
+}
+
+/** The sync of the video [name]: it goes on while other tabs are open, and ends when another video does open. */
+@Composable
+internal fun rememberAutoSync(name: String): AutoSyncState {
+    val state =
+        key(name) {
+            val scope = rememberCoroutineScope()
+            remember { AutoSyncState(scope) }
+        }
+    return state
 }
 
 /**
@@ -62,61 +76,52 @@ private class AutoSyncState(
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun VideoAutoSyncSection(session: VideoSession, modifier: Modifier = Modifier) {
+internal fun VideoAutoSyncSection(workbench: SubtitleWorkbench, state: AutoSyncState, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val state = remember { AutoSyncState() }
+    val scope = state.scope
     var isJimakuOpen by remember { mutableStateOf(false) }
     val referencePicker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) scope.launch { state.syncToReference(context = context, session = session, uri = uri) }
+            if (uri != null) scope.launch { state.syncToReference(context = context, workbench = workbench, uri = uri) }
         }
     val filePicker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) scope.launch { state.loadFile(context = context, session = session, uri = uri) }
+            if (uri != null) scope.launch { state.loadFile(context = context, workbench = workbench, uri = uri) }
         }
     val isBusy = state.progress != null
+    val timeline by workbench.timeline.collectAsState()
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = modifier) {
-        Text("Automatic sync", style = MaterialTheme.typography.titleSmall)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = {
-                scope.launch { state.syncToAudio(context = context, session = session) }
-            }, enabled = !isBusy) { Text("Sync to audio") }
-            OutlinedButton(onClick = {
-                referencePicker.launch(arrayOf("*/*"))
-            }, enabled = !isBusy) { Text("Sync to another subtitle") }
-        }
-        Text(
-            "Audio: matches the lines to speech, finds commercial-break jumps and framerate. " +
-                "Another subtitle: use a correctly timed file (e.g. English) as the reference.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        state.progress?.let { LinearProgressIndicator(progress = { it }, modifier = Modifier.fillMaxWidth()) }
-        state.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-        state.undo?.let { previous ->
-            TextButton(onClick = {
-                session.applySynced(previous)
-                state.undo = null
-                state.message = "Undone."
-            }) { Text("Undo sync") }
-        }
         Text("Subtitles", style = MaterialTheme.typography.titleSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { filePicker.launch(arrayOf("*/*")) }, enabled = !isBusy) { Text("Load file") }
             OutlinedButton(onClick = { isJimakuOpen = true }, enabled = !isBusy) { Text("Find on Jimaku") }
         }
+        state.progress?.let { LinearProgressIndicator(progress = { it }, modifier = Modifier.fillMaxWidth()) }
+        state.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        state.undo?.let { previous ->
+            TextButton(onClick = {
+                workbench.applySynced(previous)
+                state.undo = null
+                state.message = "Undone."
+            }) { Text("Undo sync") }
+        }
+        if (!timeline.isEmpty) {
+            AutoSyncButtons(
+                isBusy = isBusy,
+                onAudio = { scope.launch { state.syncToAudio(workbench) } },
+                onReference = { referencePicker.launch(arrayOf("*/*")) },
+            )
+        }
     }
     if (isJimakuOpen) {
         JimakuSubtitleSheet(
-            seriesTitle = session.source.title,
-            fileName = session.source.title,
+            seriesTitle = workbench.series,
+            fileName = workbench.title,
             onPicked = { name, bytes ->
                 isJimakuOpen = false
                 scope.launch {
                     state.useSubtitles(
-                        context = context,
-                        session = session,
+                        workbench = workbench,
                         name = name,
                         bytes = bytes,
                         source = VideoEntity.SUBTITLE_JIMAKU,
@@ -128,8 +133,26 @@ fun VideoAutoSyncSection(session: VideoSession, modifier: Modifier = Modifier) {
     }
 }
 
-private suspend fun AutoSyncState.syncToAudio(context: Context, session: VideoSession) {
-    val cues = session.timeline.value.cues
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AutoSyncButtons(isBusy: Boolean, onAudio: () -> Unit, onReference: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 12.dp)) {
+        Text("Automatic sync", style = MaterialTheme.typography.titleSmall)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = onAudio, enabled = !isBusy) { Text("Sync to audio") }
+            OutlinedButton(onClick = onReference, enabled = !isBusy) { Text("Sync to another subtitle") }
+        }
+        Text(
+            "Audio: matches the lines to speech, finds commercial-break jumps and framerate. " +
+                "Another subtitle: use a correctly timed file (e.g. English) as the reference.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+private suspend fun AutoSyncState.syncToAudio(workbench: SubtitleWorkbench) {
+    val cues = workbench.timeline.value.cues
     if (cues.isEmpty()) {
         message = "Load subtitles first."
         return
@@ -138,9 +161,13 @@ private suspend fun AutoSyncState.syncToAudio(context: Context, session: VideoSe
     progress = 0f
     val started = System.nanoTime()
     try {
-        val signal = speech ?: detectSpeech(context = context, session = session, state = this)
-        val result = withContext(compute) { SubtitleSync.toAudio(cues, signal) }
-        apply(session = session, state = this, before = cues, result = result, startedNs = started)
+        val signal = workbench.detectSpeech { progress = it }
+        if (signal == null) {
+            message = "Couldn't read the audio."
+        } else {
+            val result = withContext(compute) { SubtitleSync.toAudio(cues, signal) }
+            apply(workbench = workbench, state = this, before = cues, result = result, startedNs = started)
+        }
     } catch (e: CancellationException) {
         throw e
     } catch (e: IllegalStateException) {
@@ -151,21 +178,8 @@ private suspend fun AutoSyncState.syncToAudio(context: Context, session: VideoSe
     }
 }
 
-// Speech activity of the episode (mpv decode + VAD), kept on the state for the next sync.
-private suspend fun detectSpeech(context: Context, session: VideoSession, state: AutoSyncState): ActivitySignal {
-    val speech =
-        SpeechDetector().detect(
-            context = context,
-            uri = session.source.uri,
-            onProgress = { p -> state.progress = p },
-            durationMs = session.player.state.value.durationMs,
-        )
-    state.speech = speech
-    return speech
-}
-
-private suspend fun AutoSyncState.syncToReference(context: Context, session: VideoSession, uri: Uri) {
-    val cues = session.timeline.value.cues
+private suspend fun AutoSyncState.syncToReference(context: Context, workbench: SubtitleWorkbench, uri: Uri) {
+    val cues = workbench.timeline.value.cues
     if (cues.isEmpty()) {
         message = "Load subtitles first."
         return
@@ -182,7 +196,7 @@ private suspend fun AutoSyncState.syncToReference(context: Context, session: Vid
             message = "That file has no subtitle lines."
         } else {
             val result = withContext(compute) { SubtitleSync.toReference(cues, reference) }
-            apply(session = session, state = this, before = cues, result = result, startedNs = started)
+            apply(workbench = workbench, state = this, before = cues, result = result, startedNs = started)
         }
     } catch (e: IllegalArgumentException) {
         message = "Couldn't read that subtitle file: ${e.message.orEmpty()}"
@@ -192,13 +206,13 @@ private suspend fun AutoSyncState.syncToReference(context: Context, session: Vid
 }
 
 private fun apply(
-    session: VideoSession,
+    workbench: SubtitleWorkbench,
     state: AutoSyncState,
     before: List<SubtitleCue>,
     result: SyncResult,
     startedNs: Long,
 ) {
-    session.applySynced(result.cues)
+    workbench.applySynced(result.cues)
     state.undo = before
     val tookMs = (System.nanoTime() - startedNs) / NANOS_PER_MS
     val offsets = result.segments.joinToString(", ") { signedSeconds(it.offsetMs) + " s" }
@@ -210,19 +224,18 @@ private fun apply(
     }
 }
 
-private suspend fun AutoSyncState.loadFile(context: Context, session: VideoSession, uri: Uri) {
+private suspend fun AutoSyncState.loadFile(context: Context, workbench: SubtitleWorkbench, uri: Uri) {
     val name = uri.lastPathSegment?.substringAfterLast('/') ?: "subtitles.srt"
     val bytes = withContext(io) { context.contentResolver.openInputStream(uri)?.use { it.readBytes() } }
     if (bytes == null) {
         message = "Couldn't open that file."
     } else {
-        useSubtitles(context = context, session = session, name = name, bytes = bytes, source = VideoEntity.SUBTITLE_FILE)
+        useSubtitles(workbench = workbench, name = name, bytes = bytes, source = VideoEntity.SUBTITLE_FILE)
     }
 }
 
 private suspend fun AutoSyncState.useSubtitles(
-    context: Context,
-    session: VideoSession,
+    workbench: SubtitleWorkbench,
     name: String,
     bytes: ByteArray,
     source: String,
@@ -233,16 +246,9 @@ private suspend fun AutoSyncState.useSubtitles(
         message = "No subtitle lines in $name."
         return
     }
-    session.setSubtitles(cues)
+    workbench.use(SubtitleUpload(name = name, bytes = bytes, cues = cues, source = source))
     undo = null
     message = "Loaded ${cues.size} lines from $name."
-    val videoId = session.source.videoId
-    if (videoId >= 0) {
-        val container = AppContainer.from(context)
-        container.appScope.launch {
-            container.videoRepo.setSubtitle(id = videoId, name = name, bytes = bytes, source = source)
-        }
-    }
 }
 
 private const val TAG = "DSM-VideoSync"

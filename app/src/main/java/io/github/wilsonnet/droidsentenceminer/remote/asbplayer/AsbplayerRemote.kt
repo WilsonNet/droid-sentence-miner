@@ -2,6 +2,7 @@ package io.github.wilsonnet.droidsentenceminer.remote.asbplayer
 
 import android.os.SystemClock
 import androidx.compose.runtime.Immutable
+import io.github.wilsonnet.droidsentenceminer.remote.PlaybackClock
 import io.github.wilsonnet.droidsentenceminer.remote.RemoteAddress
 import io.github.wilsonnet.droidsentenceminer.remote.RemotePrefs
 import kotlinx.coroutines.CoroutineScope
@@ -77,7 +78,7 @@ class AsbplayerRemote(private val scope: CoroutineScope, private val prefs: Remo
     private var linesKey: String = ""
 
     // The last known position and when it was read, to place the current line between polls.
-    @Volatile private var clock = UNKNOWN
+    @Volatile private var clock = PlaybackClock.UNKNOWN
 
     /** What the screen shows. */
     val state: StateFlow<AsbRemoteState> = mutableState.asStateFlow()
@@ -141,7 +142,7 @@ class AsbplayerRemote(private val scope: CoroutineScope, private val prefs: Remo
 
     /** Plays or pauses the video. */
     fun setPaused(isPaused: Boolean) {
-        clock = Clock(positionMs = clock.now(), atMs = SystemClock.elapsedRealtime(), rate = if (isPaused) 0.0 else 1.0)
+        clock = PlaybackClock.startingAt(positionMs = clock.now(), rate = if (isPaused) 0.0 else 1.0)
         mutableState.update { it.copy(isPaused = isPaused) }
         scope.launch {
             // The shortcut only toggles: one at a time, and only when the video isn't there already.
@@ -254,7 +255,7 @@ class AsbplayerRemote(private val scope: CoroutineScope, private val prefs: Remo
                 withTimeoutOrNull(POLL_MS) { nudge.receive() }
             }
             linesKey = ""
-            clock = UNKNOWN
+            clock = PlaybackClock.UNKNOWN
             mutableState.update {
                 it.copy(isConnected = false, media = emptyList(), current = null, lines = emptyList(), activeLine = -1)
             }
@@ -269,7 +270,7 @@ class AsbplayerRemote(private val scope: CoroutineScope, private val prefs: Remo
         val hasTrack = tracks.any { it.number == state.value.track }
         val track = if (hasTrack) state.value.track else tracks.firstOrNull()?.number ?: 0
         // Another video: the old position says nothing about it.
-        if (current?.id != state.value.current?.id) clock = UNKNOWN
+        if (current?.id != state.value.current?.id) clock = PlaybackClock.UNKNOWN
         mutableState.update { it.copy(media = media, current = current, track = track) }
     }
 
@@ -281,7 +282,7 @@ class AsbplayerRemote(private val scope: CoroutineScope, private val prefs: Remo
         if (playback != null) {
             // Read about halfway through the round trip.
             val readAt = (asked + SystemClock.elapsedRealtime()) / 2
-            clock = Clock(positionMs = playback.positionMs, atMs = readAt, rate = if (playback.isPaused) 0.0 else playback.rate)
+            clock = PlaybackClock(positionMs = playback.positionMs, atMs = readAt, rate = if (playback.isPaused) 0.0 else playback.rate)
             mutableState.update { it.copy(isPaused = playback.isPaused) }
         }
         refreshLines(current, playback?.revision.orEmpty())
@@ -312,7 +313,7 @@ class AsbplayerRemote(private val scope: CoroutineScope, private val prefs: Remo
     }
 
     private fun moveClock(positionMs: Long) {
-        clock = Clock(positionMs = positionMs, atMs = SystemClock.elapsedRealtime(), rate = clock.rate)
+        clock = PlaybackClock.startingAt(positionMs = positionMs, rate = clock.rate)
         showActiveLine()
     }
 
@@ -321,13 +322,7 @@ class AsbplayerRemote(private val scope: CoroutineScope, private val prefs: Remo
         mutableState.update { it.copy(activeLine = AsbLines.lastStarted(it.lines, clock.now())) }
     }
 
-    private class Clock(val positionMs: Long, val atMs: Long, val rate: Double) {
-        fun now(): Long = positionMs + ((SystemClock.elapsedRealtime() - atMs) * rate).toLong()
-    }
-
     private companion object {
-        // Before every line, and standing still.
-        val UNKNOWN = Clock(positionMs = -1, atMs = 0, rate = 0.0)
         const val SEEK = "seek-timestamp"
         const val BLIND_SEEK_MS = 600L
         const val LINGER_MS = 10 * 60_000L

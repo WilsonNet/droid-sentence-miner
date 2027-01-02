@@ -15,7 +15,20 @@ versions are the `v*` tags that publish a signed APK on
   asbplayer records on the computer. Needs asbplayer 1.25; play/pause and hiding the subtitles on the
   computer need our build of it for now.
 
+- **Videos on your computer**: play your own video files in the computer's browser and use the phone or tablet
+  as the remote. Open *More → Videos on your computer*, type the address it shows into Chrome or Edge, and drop a
+  video or a whole folder on the page. Nothing to install on the computer, and the videos stay there.
+  - The current line large on top, all lines below it, tap a word for its definition; cards get the line's audio
+    cut from the file and its picture.
+  - Subtitles from the video's folder, from Jimaku, from this device, or dropped on the page, with the video
+    player's sync tools: to the audio, to another subtitle, or by hand. Synced lines are kept for each video.
+  - The study language's audio track is picked by itself; switch it from either side.
+  - This device's volume keys, and a button in the top bar, set the volume on the computer.
+  - The page lists the folder's episodes, lets you browse its subfolders, and remembers in that browser what you watched and where you
+    stopped.
+
 ### Changed
+- The Sync panel shows its timing tools once the video has subtitles, and a sync goes on while you look at another tab.
 - The *Settings* tab is now **More**: remote control on top, all the settings right below.
 
 ## [0.22.0] — 2026-12-26
